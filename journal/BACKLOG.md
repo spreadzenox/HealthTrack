@@ -1125,8 +1125,15 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       (`aria-live`). Test d'abord, captures Réglages.
     - PROP-SIM-19 relevée une 5ᵉ fois (pesée cachée, aucune confirmation) ; calories dépensées sans courbe (maquette
       `tendances-courbes/`).
-    - À vérifier : ronds de progression de Ma journée remplis dans le désordre (2 personas, sans capture) ; sommeil
-      de l'iPhone seul (horaires de coucher de Santé) ; « Où en sont vos analyses » quand rien n'est net à J45.
+    - [x] **POLISH-AGIR-ETAT** (fait le 28/11 17:30 ; « À vérifier » de la synthèse : « Où en sont vos analyses » à J45
+      menait à la vue d'ensemble d'Objectifs, qui ne dit rien des analyses) : Agir vide dit l'état en une phrase,
+      « Vos analyses ont comparé 18 facteurs à votre bien-être : aucun lien assez net pour l’instant. » (même compte
+      que le détail, `resultsView().compared`), puis « Continuez à noter… » et le lien « Ce qui va avec votre
+      bien-être » ; avant les premières analyses, « Vos premières analyses dans 12 jours. » ; le lien du bien-être
+      ouvre `/recommendations/bien-etre` (le ventre ouvrait déjà son détail). `emptyStatus` dans `Act.jsx` ; 3 tests
+      vus rouges puis verts ; captures clair, sombre et 2 jours d'historique.
+    - À vérifier : ronds de progression de Ma journée remplis dans le désordre (fait, POLISH-RONDS-ORDRE) ; sommeil
+      de l'iPhone seul (horaires de coucher de Santé).
     - Écartés dans la synthèse : Health Connect dans la version web ; heure de « Midi » (voulue) ; jalons 7, 14,
       28 jours ; point « auj. » partiel ; objectif poids (hors brief).
 - **Sprint du 16/11 20:20 au 17/11 03:00 (étapes 8 à 15 en parallèle, `sprint/SPRINT.md`) — état relevé par

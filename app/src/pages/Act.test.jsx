@@ -17,7 +17,28 @@ describe('Agir (ORG-1, ORG-1b)', () => {
     // POLISH-SIM-5 : ce qui remplira l'écran, ce qu'est un essai, et où voir l'avancement
     // POLISH-SIM-43 : une seule durée, vraie pour les deux sortes d'essais (réintroduction 3 jours, piste 10 jours depuis REFONTE-6c-2)
     expect(screen.getByText(/l’essayer ici, de 3 à 10 jours selon la piste,/)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Où en sont vos analyses' })).toHaveAttribute('href', '/recommendations')
+    // POLISH-AGIR-ETAT (personas du 28/11 08:30) : le lien ouvre le détail, qui dit où en sont les analyses
+    expect(screen.getByRole('link', { name: 'Où en sont vos analyses' })).toHaveAttribute('href', '/recommendations/bien-etre')
+  })
+
+  // POLISH-AGIR-ETAT : à J45 sans piste nette, Agir vide disait seulement « Quand vos analyses repèrent une piste » ;
+  // la persona ne savait pas si les analyses avaient tourné. L'état des analyses se dit en une phrase.
+  it('état vide, analyses faites sans piste nette : combien de facteurs comparés, et le lien vers leur détail', async () => {
+    const f = (key) => ({ key, label: key, theme: 'sleep', actionable: true, net: false, effect: 0.1, low: -0.2, high: 0.4 })
+    const results = { outcomes: { wellbeing: { status: 'ready', beatsPersistence: true, horizons: { short: { id: 'short', label: 'Court terme', status: 'ready', daysHave: 40, daysNeeded: 14, factors: [f('a'), f('b'), f('c')] } } } } }
+    wrap({ challenges: [], gut: [], pistes: null, results })
+    expect(await screen.findByText('Rien en cours pour l’instant')).toBeInTheDocument()
+    expect(screen.getByText('Vos analyses ont comparé 3 facteurs à votre bien-être : aucun lien assez net pour l’instant.')).toBeInTheDocument()
+    expect(screen.queryByText(/Quand vos analyses repèrent une piste/)).toBeNull()
+    expect(screen.getByText('Continuez à noter votre bien-être chaque jour.')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Ce qui va avec votre bien-être' })).toHaveAttribute('href', '/recommendations/bien-etre')
+  })
+
+  it('état vide, analyses pas encore prêtes : dans combien de jours', async () => {
+    const results = { outcomes: { wellbeing: { status: 'locked', daysToFirst: 4, horizons: { short: { id: 'short', status: 'locked', daysHave: 3, daysNeeded: 7 } } } } }
+    wrap({ challenges: [], gut: [], pistes: null, results })
+    expect(await screen.findByText('Vos premières analyses dans 4 jours.')).toBeInTheDocument()
+    expect(screen.getByText(/Quand vos analyses repèrent une piste/)).toBeInTheDocument()
   })
 
   // POLISH-AGIR-RETOUR : comme les autres pages ouvertes depuis un onglet, Agir dit où revenir (l'onglet allumé est Accueil)
