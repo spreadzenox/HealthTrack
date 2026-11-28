@@ -1147,13 +1147,13 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       28 jours ; point « auj. » partiel ; objectif poids (hors brief).
   - **Passage des personas du 28/11 20:30** (run « idées », [`synthèse`](simulations/2026-11-28-2030-synthese.md) ;
     « Stressé et pressé » J14, iPhone seul, et « Ventre et données » J1, iPhone + Apple Watch, build App Store) :
-    - [ ] **POLISH-SOURCE-IPHONE-SEUL** (petit, sûr) : Accueil › Vos données du jour d'un iPhone sans montre dit
+    - [x] **POLISH-SOURCE-IPHONE-SEUL** (**fait le 28/11 22:30** : `measureTiles` marque `inBedOnly` une nuit faite seulement de plages « au lit » ; `todayBySource` range en Téléphone une nuit estimée, `inBedOnly`, ou dont toutes les sources sont un iPhone (« App Santé · iPhone de … ») ; l'Apple Watch reste une montre ; les pas suivent ; 2 tests vus rouges puis verts ; capture persona iPhone seul J14 `--store=appstore` : « D’après votre téléphone. » et « Ajouter un appareil ») (petit, sûr) : Accueil › Vos données du jour d'un iPhone sans montre dit
       « D'après votre montre ou bague. » sous Sommeil et Pas. `todayBySource` (`services/today.js`) range toute nuit
       non estimée en « Montre » ; la nuit « au lit » de Santé (`inBed`, source « iPhone ») est mesurée, donc en
       Montre, et les pas du même appareil la suivent. Une nuit venue du seul téléphone (source « iPhone », ou `inBed`
       seul) va dans Téléphone : « D'après votre téléphone. ». Test d'abord (`today.test.js`), capture Accueil
       `--store=appstore`.
-    - [ ] **POLISH-ANALYSER-LIBELLE** (petit, sûr) : Réglages › Analyse des repas dit « Quand vous touchez
+    - [x] **POLISH-ANALYSER-LIBELLE** (**fait le 28/11 22:30**, première moitié : « Quand vous lancez l’analyse d’un repas » dans Réglages, test d'abord, capture Play. **Seconde moitié écartée** : « Décochez… » reviendrait sur POLISH-SIM-140 (22/11), corrigé exprès parce qu'une seule habitude, Méditation, est cochée d'office sur quatre ; la SPEC supposait tout coché. Test qui l'interdit gardé) (petit, sûr) : Réglages › Analyse des repas dit « Quand vous touchez
       « Analyser » » (`Settings.jsx`), les boutons s'appellent « Remplir avec l'IA » et « Analyser les ingrédients ».
       Écrire « Quand vous lancez l'analyse d'un repas ». Même run : l'étape 4 de l'accueil dit « Cochez les habitudes
       qui vous parlent. » alors que « Méditation » est déjà cochée ; la SPEC (`comprendre.SPEC.md` l. 129) dit

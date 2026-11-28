@@ -234,6 +234,11 @@ const TILE_MATCHERS = {
   steps: (e, day) => e.type === 'steps' && localDateKey(e.at) === day,
 }
 
+function sleepInBedOnly(entries, day) {
+  const nights = (entries || []).filter((e) => e && TILE_MATCHERS.sleep(e, day))
+  return nights.length > 0 && nights.every((e) => e.payload?.sleepState === 'inBed')
+}
+
 function formatSleep(minutes) {
   const h = Math.floor(minutes / 60)
   const m = Math.round(minutes % 60)
@@ -273,6 +278,8 @@ export function measureTiles(summary, entries, now = new Date(), yesterday = nul
       // La nuit est rangée au jour du réveil : « cette nuit », comme VFC et pas disent « hier » (POL-PLAY-27)
       when: sleep.s.sleepMinutes == null ? null : sleep.when ? 'nuit d’avant' : 'cette nuit',
       sources: sourcesOf('sleep', sleep.d),
+      // POLISH-SOURCE-IPHONE-SEUL : seulement des plages « au lit » (horaires de coucher du téléphone), sans phases
+      inBedOnly: sleepInBedOnly(entries, sleep.d),
     },
     sdnn?.s.hrvSdnn != null
       ? { key: 'hrv', measure: 'hrvSdnn', label: 'Variabilité cardiaque', value: `${Math.round(sdnn.s.hrvSdnn)} ms`, when: sdnn.when, sources: sourcesOf('hrvSdnn', sdnn.d) }
@@ -290,6 +297,9 @@ export function measureTiles(summary, entries, now = new Date(), yesterday = nul
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v)
 
 const WATCH_LABELS = new Set([SOURCE_LABELS.huawei_watch, SOURCE_LABELS.samsung_watch])
+// Une nuit de l'app Santé écrite par l'iPhone lui-même (« App Santé · iPhone de Julie ») vient du téléphone
+const IPHONE_DEVICE = /^iphone\b/i
+const fromIphone = (t) => t.sources?.length > 0 && t.sources.every((l) => IPHONE_DEVICE.test(l.split(' · ').pop()))
 
 /** « 2 h 15 », « 45 min » */
 function formatMinutes(min) {
@@ -314,7 +324,8 @@ function lastOfDay(entries, type, day, ok = () => true) {
  * « Vos données du jour » rangées par source (TESTEUR-1d-b, maquette journal/maquettes/aujourdhui §2.4) :
  * - `watch` (Montre) : sommeil, VFC de la nuit, FC au repos, et les pas quand ils viennent de la montre (montre
  *   connue, ou même appareil que la nuit) ;
- * - `phone` (Téléphone) : pas, nuit estimée par le téléphone, temps d'écran ;
+ * - `phone` (Téléphone) : pas, nuit estimée par le téléphone ou venue de lui seul (iPhone, plages « au lit »),
+ *   temps d'écran ;
  * - `scale` (Balance) : la dernière pesée du jour (POLISH-SIM-84) ; un poids saisi dans l'app va dans `noted` ;
  * - `noted` (Noté par vous) : dernière note du bien-être (menthe) et du ventre (pêche, seulement avec « Mon ventre »)
  *   du jour, repas et cigarettes du jour. Jamais une note d'hier.
@@ -329,7 +340,7 @@ export function todayBySource({ tiles = [], summary = null, entries = [], now = 
   const device = (l) => l.split(' · ').pop()
   const shown = tiles.filter((t) => t.value != null)
   for (const t of shown) {
-    if (t.key === 'sleep' && t.estimated) phone.push(t)
+    if (t.key === 'sleep' && (t.estimated || t.inBedOnly || fromIphone(t))) phone.push(t)
     else if (t.key !== 'steps') watch.push(t)
   }
   const watchDevices = new Set(watch.flatMap((t) => (t.sources || []).map(device)))
