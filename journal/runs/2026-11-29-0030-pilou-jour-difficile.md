@@ -25,7 +25,7 @@ vert (Tests, émulateur A56, Build & Release, Play — AAB) · **TestFlight** : 
   défaut de contraste ni de débordement relevé par le banc.
 - Note de Nouveautés `2026-11-29-0030-pilou-jour-difficile.json` (commune aux deux magasins).
 - Lint sans erreur, build OK, Vitest 462 fichiers verts (4 808 tests). Le test des formules bannies a refusé « votre compagnon » dans la note de Nouveautés : réécrite (« l’humeur de Pilou »).
-- PR prête (non brouillon) : un seul build iOS.
+- PR #1341 prête (non brouillon) : un seul build iOS ; checks en cours à la fin du run.
 
 ## Non touché
 - Le widget Android natif (`PilouWidgetRule.java`) a ses propres règles : à regarder au prochain passage des personas.
