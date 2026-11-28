@@ -1116,6 +1116,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       « Valider » puis « Continuer » ; phases du sommeil (nouvelle vue).
   - **Passage des personas du 28/11 08:30** (run « idées », [`synthèse`](simulations/2026-11-28-0830-synthese.md) ;
     « Tout mesurer » J1, Android seul, et « Prendre soin de soi » J45, iPhone seul) :
+    - [x] **POLISH-RONDS-ORDRE** (fait le 28/11 16:30 ; « À vérifier » de la synthèse des personas du 28/11 08:30) : les points de « Encore N choses aujourd'hui » (bannière de Pilou, Ma journée) suivaient l'ordre des lignes (Matin, Midi, Soir, puis le reste) : noter son bien-être en premier remplissait le 4ᵉ point. `dotsOf` (`PilouBanner.jsx`) met les points faits d'abord, comme une jauge ; les cercles Matin, Midi, Soir de la ligne Repas gardent leur ordre. Test `PilouBanner.test.jsx` vu rouge puis vert ; capture `--history-days=1 --wellbeing-today --now=09:30` : ● ○ ○ ○.
     - [x] **POLISH-KCAL-ARRONDI** (fait le 28/11 09:30 : `mealKcal` = somme exacte arrondie une fois, totaux du jour aussi ; test 2 × 50 g d'Abondance = 393) (petit, sûr) : un repas fait « ≈ 527 kcal » sur sa carte et « ≈ 526 kcal » dans
       Données › Nutrition ; la carte additionne des kcal arrondies par aliment (`mealKcal` → `itemKcal`), Nutrition
       arrondit la somme. Un seul calcul (somme exacte arrondie une fois) partout. Test d'abord.
