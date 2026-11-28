@@ -57,13 +57,13 @@ describe('summaryChips — séances de sport (POLISH-SIM-58)', () => {
   const chip = (workouts) => summaryChips({ workouts }).find(([label]) => /éance/.test(label))
 
   it('une séance : son type et sa durée', () => {
-    expect(chip({ count: 1, minutes: 56, type: 'cycling' })).toEqual(['Séance', 'Vélo, 56 min'])
+    expect(chip({ count: 1, minutes: 56, type: 'cycling' })).toEqual(['Séance', 'Vélo, 56 min'])
     expect(chip({ count: 1, minutes: null, type: 'swimming' })).toEqual(['Séance', 'Natation'])
-    expect(chip({ count: 1, minutes: 30, type: null })).toEqual(['Séance', '30 min'])
+    expect(chip({ count: 1, minutes: 30, type: null })).toEqual(['Séance', '30 min'])
   })
 
   it('plusieurs séances : le nombre dans le titre, la durée totale en valeur', () => {
-    expect(chip({ count: 2, minutes: 70, type: null })).toEqual(['2 séances', '1 h 10'])
+    expect(chip({ count: 2, minutes: 70, type: null })).toEqual(['2 séances', '1 h 10'])
     expect(chip({ count: 2, minutes: null, type: null })).toEqual(['Séances', '2'])
   })
 
@@ -77,7 +77,7 @@ describe('summaryChips — séances de sport (POLISH-SIM-58)', () => {
 describe('summaryChips — nuit de la montre (MONTRE-SCORE, I200)', () => {
   it('montre le score de la montre et la FC de la nuit juste après le sommeil', () => {
     const chips = summaryChips({ sleepMinutes: 441, watchSleepScore: 82, sleepHr: 57, steps: 4000 })
-    expect(chips.slice(0, 3)).toEqual([['Sommeil', '7 h 21'], ['Score de nuit', '82 / 100'], ['Cœur la nuit', '57 bpm']])
+    expect(chips.slice(0, 3)).toEqual([['Sommeil', '7 h 21'], ['Score de nuit', '82 / 100'], ['Cœur la nuit', '57 bpm']])
     expect(chipTheme('Score de nuit')).toBe('night')
   })
 
@@ -107,7 +107,7 @@ describe('chipValueBreaks — grande police (GRANDE-POLICE-1)', () => {
     expect(breaks('2\u202f285 kcal')).toEqual([`2\u202f285${NB}kcal`])
     expect(breaks('36,6 °C')).toEqual([`36,6${NB}°C`])
     expect(breaks('14 /min')).toEqual([`14${NB}/min`])
-    expect(breaks('8 h 21')).toEqual([`8${NB}h${NB}21`])
+    expect(breaks('8 h 21')).toEqual([`8${NB}h${NB}21`])
   })
 
   it('coupe seulement entre deux morceaux qui se lisent seuls', () => {

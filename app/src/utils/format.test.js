@@ -3,23 +3,35 @@ import { formatDuration, sleepStateLabel, periodLabel, pickLabelIndices, formatS
 
 describe('formatDuration', () => {
   it('affiche heures et minutes', () => {
-    expect(formatDuration(390)).toBe('6 h 30')
-    expect(formatDuration(425)).toBe('7 h 05')
+    expect(formatDuration(390)).toBe('6 h 30')
+    expect(formatDuration(425)).toBe('7 h 05')
   })
   it('affiche des heures rondes sans minutes', () => {
-    expect(formatDuration(480)).toBe('8 h')
+    expect(formatDuration(480)).toBe('8 h')
   })
   it('affiche les durées courtes en minutes', () => {
-    expect(formatDuration(45)).toBe('45 min')
-    expect(formatDuration(0)).toBe('0 min')
+    expect(formatDuration(45)).toBe('45 min')
+    expect(formatDuration(0)).toBe('0 min')
   })
   it('arrondit à la minute', () => {
-    expect(formatDuration(59.6)).toBe('1 h')
+    expect(formatDuration(59.6)).toBe('1 h')
   })
   it('renvoie une chaîne vide pour une valeur invalide', () => {
     expect(formatDuration(undefined)).toBe('')
     expect(formatDuration(NaN)).toBe('')
     expect(formatDuration(-5)).toBe('')
+  })
+})
+
+describe('POLISH-NBSP-UNITE : nombre et unité ne se séparent jamais à la ligne', () => {
+  // À 320 px en grande police, « 7 h 35 » se coupait en « 7 » / « h 35 » (détail du sommeil, 28/11 19:30).
+  const breakable = / /
+  it('formatDuration n’a que des espaces insécables', () => {
+    for (const v of [45, 390, 425, 480]) expect(formatDuration(v)).not.toMatch(breakable)
+    expect(formatDuration(425).replace(/\u00a0/g, ' ')).toBe('7 h 05')
+  })
+  it('formatClock n’a que des espaces insécables', () => {
+    for (const v of [7 * 60, 23 * 60 + 27]) expect(formatClock(v)).not.toMatch(breakable)
   })
 })
 
@@ -142,9 +154,9 @@ describe('shortFoodName', () => {
 
 describe('formatClock', () => {
   it('formats minutes after midnight as a French clock time rounded to 5 min', () => {
-    expect(formatClock(23 * 60 + 27)).toBe('23 h 25')
-    expect(formatClock(7 * 60)).toBe('7 h')
-    expect(formatClock(1439)).toBe('0 h')
+    expect(formatClock(23 * 60 + 27)).toBe('23 h 25')
+    expect(formatClock(7 * 60)).toBe('7 h')
+    expect(formatClock(1439)).toBe('0 h')
   })
 })
 

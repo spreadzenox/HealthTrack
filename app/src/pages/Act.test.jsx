@@ -134,7 +134,7 @@ describe('Agir (ORG-1, ORG-1b)', () => {
     const trialsData = { trials: [{ id: 1, payload: live }, { id: 2, payload: ended }], summaries: new Map(), outcomes: { wellbeing: new Map(), digestion: new Map() } }
     render(<MemoryRouter><Act now={now} read={async () => ({ challenges: [], gut: [], pistes: null, results: null, trialsData })} /></MemoryRouter>)
     const current = await screen.findByRole('region', { name: 'En cours' })
-    const link = screen.getByRole('link', { name: /Dormir au moins 7 h 30/ })
+    const link = screen.getByRole('link', { name: /Dormir au moins 7\sh\s30/ })
     expect(current).toContainElement(link)
     expect(link).toHaveTextContent(/Jour 8 sur 10\. Aujourd’hui, jour (avec|sans)/)
     expect(current).not.toHaveTextContent(/^Sommeil/)

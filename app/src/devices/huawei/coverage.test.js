@@ -44,8 +44,8 @@ describe('watchCoverage (écran « Montre », M5)', () => {
 
   it('dernière valeur, date et nombre sur 7 jours pour chaque type reçu', () => {
     const rows = watchCoverage(sample(), { now: NOW })
-    expect(row(rows, 'sleep')).toMatchObject({ status: 'ok', count: 2, unit: 'nuits', last: { value: '7 h 30 · score 82', at: new Date(t(0, 7)).toISOString() } })
-    expect(row(rows, 'nap')).toMatchObject({ status: 'ok', count: 1, last: { value: '40 min' } })
+    expect(row(rows, 'sleep')).toMatchObject({ status: 'ok', count: 2, unit: 'nuits', last: { value: '7 h 30 · score 82', at: new Date(t(0, 7)).toISOString() } })
+    expect(row(rows, 'nap')).toMatchObject({ status: 'ok', count: 1, last: { value: '40 min' } })
     expect(row(rows, 'hrvNight')).toMatchObject({ count: 2, last: { value: '48 ms' } })
     expect(row(rows, 'hrvDay')).toMatchObject({ count: 1, last: { value: '35 ms' } })
     expect(row(rows, 'skinTemp').last.value).toBe('33,7 °C')
@@ -57,7 +57,7 @@ describe('watchCoverage (écran « Montre », M5)', () => {
     // Le total du jour rendu par la montre l'emporte sur la somme des heures
     expect(row(rows, 'steps')).toMatchObject({ count: 1, unit: 'jour', last: { value: '4 321 pas' } })
     expect(row(rows, 'calories').last.value).toBe('210 kcal')
-    expect(row(rows, 'workouts').last.value).toBe('Course à pied · 45 min · cœur 142 bpm en moyenne · 5:24 /km')
+    expect(row(rows, 'workouts').last.value).toBe('Course à pied · 45 min · cœur 142 bpm en moyenne · 5:24 /km')
   })
 
   it('ne compte que la montre en direct, et dit « plus ancien » au-delà de 7 jours', () => {

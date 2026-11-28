@@ -434,7 +434,7 @@ function SleepPisteCard({ evenings, onTry, trialId = null }) {
       <h3 id="reco-sleep-piste" className="reco-section-title">Une piste pour vos nuits</h3>
       <ul className="reco-pistes">
         <li className="today-card reco-piste" data-tone={THEME_TONE.sleep ?? 'stone'} data-testid="reco-sleep-piste">
-          <span className="reco-piste-title">Pas d’écran après 22 h</span>
+          <span className="reco-piste-title">Pas d’écran après 22&nbsp;h</span>
           <span className="reco-piste-text">Ensuite, on regarde si votre sommeil change.</span>
           {trialId == null && <span className="reco-piste-text reco-piste-how">{TRIAL_DAYS / 2} soirs sans écran, {TRIAL_DAYS / 2} comme d’habitude, tirés au sort.</span>}
           {trialId != null

@@ -86,24 +86,24 @@ describe('Jour ouvert par défaut (T3)', () => {
 describe('« Ce qui a pu peser » dit ce qui s’est passé (T4)', () => {
   const c = (key, value, usual, horizon = 'short', points = -0.3) => ({ key, label: key, theme: 'sleep', horizon, points, value, usual })
   it('sommeil : nuits plus courtes ou plus longues, avec la durée', () => {
-    expect(contributionText(c('sleepMinutes', 381, 450))).toBe('Nuits plus courtes que d’habitude (6 h 21)')
-    expect(contributionText(c('sleepMinutes', 500, 450, 'medium'))).toBe('Nuits plus longues que d’habitude ces derniers jours (8 h 20)')
+    expect(contributionText(c('sleepMinutes', 381, 450))).toBe('Nuits plus courtes que d’habitude (6 h 21)')
+    expect(contributionText(c('sleepMinutes', 500, 450, 'medium'))).toBe('Nuits plus longues que d’habitude ces derniers jours (8 h 20)')
   })
   it('sommeil au court terme : la nuit même, au singulier, comme la maquette (T4-suite)', () => {
-    expect(contributionText({ ...c('sleepMinutes', 400, 450), dayValue: 381 })).toBe('Nuit plus courte que d’habitude (6 h 21)')
-    expect(contributionText({ ...c('sleepMinutes', 480, 450), dayValue: 500 })).toBe('Nuit plus longue que d’habitude (8 h 20)')
+    expect(contributionText({ ...c('sleepMinutes', 400, 450), dayValue: 381 })).toBe('Nuit plus courte que d’habitude (6 h 21)')
+    expect(contributionText({ ...c('sleepMinutes', 480, 450), dayValue: 500 })).toBe('Nuit plus longue que d’habitude (8 h 20)')
     // La nuit même va dans l'autre sens que la fenêtre : on garde la fenêtre (deux nuits).
-    expect(contributionText({ ...c('sleepMinutes', 400, 450), dayValue: 470 })).toBe('Nuits plus courtes que d’habitude (6 h 40)')
+    expect(contributionText({ ...c('sleepMinutes', 400, 450), dayValue: 470 })).toBe('Nuits plus courtes que d’habitude (6 h 40)')
   })
   it('POLISH-SIM-143 : la veille seule (jour sans repas noté) se dit « La veille »', () => {
     expect(contributionText({ ...c('fiber_g', 3, 12), eveOnly: true })).toBe('La veille, moins de fibres que d’habitude (3 g)')
-    expect(contributionText({ ...c('sleepMinutes', 381, 450), eveOnly: true })).toBe('La veille, nuit plus courte que d’habitude (6 h 21)')
+    expect(contributionText({ ...c('sleepMinutes', 381, 450), eveOnly: true })).toBe('La veille, nuit plus courte que d’habitude (6 h 21)')
     expect(contributionText({ ...c('fiber_g', 3, 12, 'medium'), eveOnly: true })).toBe('Moins de fibres que d’habitude ces derniers jours (3 g)')
   })
   it('alcool en verres, écran tard en durée, pas et FODMAP en quantité', () => {
     expect(contributionText(c('alcohol_g', 10, 0))).toBe('Plus d’alcool que d’habitude (1 verre)')
     expect(contributionText(c('alcohol_g', 3, 0))).toBe('Plus d’alcool que d’habitude (moins d’un verre)')
-    expect(contributionText(c('screen_late_minutes', 45, 20, 'long'))).toBe('Plus d’écran tard le soir que d’habitude ces dernières semaines (45 min)')
+    expect(contributionText(c('screen_late_minutes', 45, 20, 'long'))).toBe('Plus d’écran tard le soir que d’habitude ces dernières semaines (45 min)')
     expect(contributionText(c('steps', 4210, 7000))).toMatch(/^Moins de pas que d’habitude \(4\s210\)$/)
     expect(contributionText(c('fodmap_lactose', 0, 0.4, 'long'))).toBe('Moins de repas riches en lactose que d’habitude ces dernières semaines')
     expect(contributionText(c('fodmap_fructans', 2, 0.5))).toMatch(/^Plus de repas riches en fructanes que d’habitude \(2 repas\)$/)

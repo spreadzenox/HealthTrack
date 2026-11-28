@@ -188,7 +188,7 @@ describe('rapport : essais d’Agir (ORG-8)', () => {
     const { reportTrials } = await import('./buildReport')
     const payload = createTrial({ key: 'sleepMinutes', label: 'Sommeil', theme: 'sleep', outcome: 'wellbeing', effect: 0.4, center: 420, usualChange: { amount: 30 } }, { now: new Date(2026, 10, 1, 9) })
     const rows = reportTrials([{ type: 'trial', at: payload.startedAt, payload }], new Date(2026, 10, 3, 10))
-    expect(rows).toEqual([expect.objectContaining({ label: 'Sommeil', instruction: 'Dormir au moins 7 h 30', state: 'en cours', outcome: 'bien-être' })])
+    expect(rows).toEqual([expect.objectContaining({ label: 'Sommeil', instruction: 'Dormir au moins 7 h 30', state: 'en cours', outcome: 'bien-être' })])
     expect(reportTrials([], new Date())).toEqual([])
     // REFONTE-6c-2 : un essai fini se dit avec les mots du bilan
     const ended = reportTrials([{ type: 'trial', at: payload.startedAt, payload: { ...payload, kept: true } }], new Date(2027, 0, 3, 10))

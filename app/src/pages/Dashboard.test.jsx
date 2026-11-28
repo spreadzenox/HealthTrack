@@ -120,7 +120,7 @@ describe('Dashboard', () => {
     const steps = { id: 2, type: 'steps', source: 'health_connect', at: now.toISOString(), payload: { value: 4200, period: 'day' } }
     listEntries.mockImplementation(async ({ type } = {}) => (type === 'trial' ? [trial(true)] : type ? [] : [steps]))
     const { unmount } = renderDashboard()
-    const link = await screen.findByRole('link', { name: /Dormir au moins 7 h 30/ })
+    const link = await screen.findByRole('link', { name: /Dormir au moins 7\sh\s30/ })
     expect(link).toHaveAttribute('href', '/agir/essai/9')
     expect(link).toHaveTextContent('Essai · jour 4 sur 10 · aujourd’hui, jour avec')
     // POLISH-SIM-126 : la carte garde le mot « Agir » (la note des Nouveautés dit « Agir s’ouvre depuis le bas de l’Accueil »)
@@ -133,7 +133,7 @@ describe('Dashboard', () => {
     // Un jour « sans » : la carte reste en bas, sous les données du jour
     listEntries.mockImplementation(async ({ type } = {}) => (type === 'trial' ? [trial(false)] : type ? [] : [steps]))
     renderDashboard()
-    const quiet = await screen.findByRole('link', { name: /Dormir au moins 7 h 30/ })
+    const quiet = await screen.findByRole('link', { name: /Dormir au moins 7\sh\s30/ })
     expect(quiet).toHaveTextContent('aujourd’hui, jour sans')
     const data2 = await screen.findByRole('heading', { name: 'Vos données du jour' })
     expect(data2.compareDocumentPosition(quiet) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
@@ -164,7 +164,7 @@ describe('Dashboard', () => {
     expect(lit.mock.calls[0][0]).toMatchObject({ date: key(-1) })
     unmount()
     renderDashboard()
-    await screen.findByRole('link', { name: /Dormir au moins 7 h 30/ })
+    await screen.findByRole('link', { name: /Dormir au moins 7\sh\s30/ })
     expect(lit).toHaveBeenCalledTimes(1)
     off()
   })

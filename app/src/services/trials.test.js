@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { createTrial, instruction, trialStatus, habitStatus, bilanWords, proposal, TRIAL_DAYS, homeTrial, homeActIdle, lanterns, pilouSays, morningLantern, withTodayLateScreen, trialOutcome, sleepOutcome, sleepScreenPiste, SLEEP_PISTE_MIN } from './trials'
 
-const sleep = { key: 'sleepMinutes', label: 'Sommeil', theme: 'sleep', outcome: 'wellbeing', effect: 0.4, center: 420, usualChange: { amount: 30, unit: 'min', text: '30 min de sommeil de plus' } }
+const sleep = { key: 'sleepMinutes', label: 'Sommeil', theme: 'sleep', outcome: 'wellbeing', effect: 0.4, center: 420, usualChange: { amount: 30, unit: 'min', text: '30 min de sommeil de plus' } }
 const START = new Date(2026, 10, 1, 9)
 const seq = (vals) => { let i = 0; return () => vals[i++ % vals.length] }
 
@@ -12,9 +12,9 @@ describe('Essais (ORG-8)', () => {
     expect(t.schedule).toHaveLength(10)
     expect(t.schedule.filter((d) => d.with)).toHaveLength(5)
     expect(t.schedule[9].date).toBe('2026-11-10')
-    expect(proposal(sleep).detail).toBe('Lien repéré : +0,4 point de bien-être pour 30 min de sommeil de plus. 5 jours avec, 5 jours sans, tirés au sort.')
+    expect(proposal(sleep).detail).toBe('Lien repéré : +0,4 point de bien-être pour 30 min de sommeil de plus. 5 jours avec, 5 jours sans, tirés au sort.')
     expect(t.schedule[0].date).toBe('2026-11-01')
-    expect(instruction(t)).toBe('Dormir au moins 7 h 30')
+    expect(instruction(t)).toBe('Dormir au moins 7 h 30')
     expect(instruction(t, false)).toBe('Comme d’habitude')
     expect(instruction(createTrial({ ...sleep, key: 'fiber_g', label: 'Fibres' }, { now: START }))).toBe('Un peu plus de fibres que d’habitude')
     expect(instruction(createTrial({ ...sleep, key: 'alcohol_g', label: 'Alcool', effect: -0.5 }, { now: START }))).toBe('Un peu moins d’alcool que d’habitude')
@@ -26,7 +26,7 @@ describe('Essais (ORG-8)', () => {
     expect(instruction(createTrial(steps, { now: START }))).toBe('Faire au moins 8\u202f700 pas')
     expect(createTrial({ ...steps, effect: -0.3 }, { now: START }).threshold).toBe(4700)
     expect(createTrial({ ...sleep, center: 423 }, { now: START }).threshold).toBe(455)
-    const screen = { key: 'screen_minutes', label: 'Temps d’écran', theme: 'context', outcome: 'wellbeing', effect: -0.2, center: 187, usualChange: { amount: 30, unit: 'min', text: '30 min d’écran de plus' } }
+    const screen = { key: 'screen_minutes', label: 'Temps d’écran', theme: 'context', outcome: 'wellbeing', effect: -0.2, center: 187, usualChange: { amount: 30, unit: 'min', text: '30 min d’écran de plus' } }
     expect(createTrial(screen, { now: START }).threshold).toBe(155)
   })
 
@@ -37,7 +37,7 @@ describe('Essais (ORG-8)', () => {
     expect(s.calendar[0].held).toBe(true)
     expect(s.calendar[1].held).toBe(false)
     expect(s.ask).toMatchObject({ date: '2026-11-03', missing: 'Nous n’avons pas reçu vos données de sommeil pour hier soir.' })
-    expect(s.ask.question).toBe('Hier, dormir au moins 7 h 30 : c’était tenu ?')
+    expect(s.ask.question).toBe('Hier, dormir au moins 7 h 30 : c’était tenu ?')
     expect(trialStatus({ ...t, answers: { '2026-11-03': true } }, { summaries, now: new Date(2026, 10, 4, 10) }).ask).toBeNull()
   })
 
@@ -48,7 +48,7 @@ describe('Essais (ORG-8)', () => {
     expect(s1.ask).toMatchObject({ date: '2026-11-04', when: 'hier', question: 'Hier, comme d’habitude : c’était tenu ?' })
     expect(s1.ask.missing).toBe('Nous n’avons pas reçu vos données de sommeil pour hier soir.')
     const s2 = trialStatus({ ...t, answers: { '2026-11-04': true } }, { now: at })
-    expect(s2.ask).toMatchObject({ date: '2026-11-03', when: 'avant-hier', question: 'Avant-hier, dormir au moins 7 h 30 : c’était tenu ?' })
+    expect(s2.ask).toMatchObject({ date: '2026-11-03', when: 'avant-hier', question: 'Avant-hier, dormir au moins 7 h 30 : c’était tenu ?' })
     expect(s2.ask.missing).toBe('Nous n’avons pas reçu vos données de sommeil pour cette nuit-là.')
     const s3 = trialStatus({ ...t, answers: { '2026-11-04': true, '2026-11-03': false } }, { now: at })
     expect(s3.ask).toMatchObject({ date: '2026-11-02', when: 'lundi', question: 'Lundi, comme d’habitude : c’était tenu ?' })
@@ -186,7 +186,7 @@ describe('UPG-1 : l’essai en cours sur la carte Agir de l’Accueil', () => {
 
   it('un jour « avec » : la consigne et le jour ; il ouvre la page de l’essai', () => {
     expect(homeTrial([row(7, ten)], new Date(2026, 10, 3, 10))).toEqual({
-      to: '/agir/essai/7', title: 'Dormir au moins 7 h 30', detail: 'Essai · jour 3 sur 10 · aujourd’hui, jour avec', withToday: true,
+      to: '/agir/essai/7', title: 'Dormir au moins 7 h 30', detail: 'Essai · jour 3 sur 10 · aujourd’hui, jour avec', withToday: true,
     })
   })
 
@@ -204,7 +204,7 @@ describe('UPG-1 : l’essai en cours sur la carte Agir de l’Accueil', () => {
     expect(homeTrial([row(7, ten)], new Date(2026, 10, 4, 10))).toMatchObject({ detail: 'Essai · jour 4 sur 10 · aujourd’hui, jour sans', withToday: false })
     const later = { ...ten, startedAt: '2026-11-02T09:00:00.000Z', schedule: ten.schedule.map((d, i) => ({ date: `2026-11-${String(i + 2).padStart(2, '0')}`, with: !d.with })) }
     const two = homeTrial([row(8, later), row(7, ten)], new Date(2026, 10, 3, 10))
-    expect(two).toMatchObject({ to: '/agir', title: 'Dormir au moins 7 h 30', detail: '2 essais en cours · jour 3 sur 10 · aujourd’hui, jour avec' })
+    expect(two).toMatchObject({ to: '/agir', title: 'Dormir au moins 7 h 30', detail: '2 essais en cours · jour 3 sur 10 · aujourd’hui, jour avec' })
   })
 
   describe('LANT-1 : une lanterne par jour avec', () => {
@@ -321,16 +321,16 @@ describe('LANT-3 : la lanterne du matin sur l’îlot', () => {
 })
 
 describe('REFONTE-6c-7 (SPEC comprendre § 6.5 et § 7) : la piste « Écran tard » se teste soir par soir', () => {
-  const late = { key: 'screen_late_minutes', label: 'Écran tard (veille au soir, 22 h–4 h)', theme: 'context', outcome: 'wellbeing', effect: -0.5, center: 45, usualChange: { amount: 30, unit: 'min', text: '30 min d’écran le soir de plus' } }
+  const late = { key: 'screen_late_minutes', label: 'Écran tard (veille au soir, 22 h–4 h)', theme: 'context', outcome: 'wellbeing', effect: -0.5, center: 45, usualChange: { amount: 30, unit: 'min', text: '30 min d’écran le soir de plus' } }
   const sched = [...Array(4)].map((_, i) => ({ date: `2026-11-0${i + 1}`, with: i % 2 === 0 }))
 
   it('la consigne : « Pas d’écran après 22 h », la même mesure que le reste de l’app (moins de 30 min)', () => {
     const t = createTrial(late, { now: START })
-    expect(instruction(t)).toBe('Pas d’écran après 22 h')
+    expect(instruction(t)).toBe('Pas d’écran après 22 h')
     expect(instruction(t, false)).toBe('Comme d’habitude')
     expect(t.threshold).toBe(30)
-    expect(proposal(late).title).toBe('Pas d’écran après 22 h')
-    expect(instruction(createTrial({ ...late, effect: 0.3 }, { now: START }))).toBe('Écran après 22 h permis')
+    expect(proposal(late).title).toBe('Pas d’écran après 22 h')
+    expect(instruction(createTrial({ ...late, effect: 0.3 }, { now: START }))).toBe('Écran après 22 h permis')
   })
 
   it('la tenue d’un soir se lit au résumé du lendemain (écran de 22 h à 4 h rangé au jour du réveil)', () => {
@@ -345,7 +345,7 @@ describe('REFONTE-6c-7 (SPEC comprendre § 6.5 et § 7) : la piste « Écran tar
   it('sans écran mesuré : « Hier soir, pas d’écran après 22 h ? » se demande le matin', () => {
     const t = { ...createTrial(late, { now: START }), schedule: sched }
     const s = trialStatus(t, { summaries: new Map([['2026-11-02', { lateScreenMinutes: 0 }], ['2026-11-03', { lateScreenMinutes: 0 }]]), now: new Date(2026, 10, 4, 10) })
-    expect(s.ask).toMatchObject({ date: '2026-11-03', question: 'Hier, pas d’écran après 22 h : c’était tenu ?', missing: 'Nous n’avons pas reçu votre temps d’écran d’hier soir.' })
+    expect(s.ask).toMatchObject({ date: '2026-11-03', question: 'Hier, pas d’écran après 22 h : c’était tenu ?', missing: 'Nous n’avons pas reçu votre temps d’écran d’hier soir.' })
   })
 })
 
@@ -378,7 +378,7 @@ describe('REFONTE-6c-9 (SPEC comprendre § 6.5) : la piste « Pas d’écran apr
     const f = sleepScreenPiste(ev(-40))
     expect(f).toMatchObject({ key: 'screen_late_minutes', outcome: 'sleep', theme: 'sleep' })
     const t = createTrial(f, { now: START })
-    expect(instruction(t)).toBe('Pas d’écran après 22 h')
+    expect(instruction(t)).toBe('Pas d’écran après 22 h')
     expect(t.direction).toBe('less')
     expect(trialOutcome(t)).toBe('sleep')
   })

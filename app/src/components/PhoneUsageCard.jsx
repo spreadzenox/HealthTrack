@@ -214,7 +214,7 @@ export default function PhoneUsageCard({
           {today ? (
             <p className="weather-today">
               <span className="weather-today-label">Aujourd’hui</span> {formatScreenMinutes(today.screenMinutes)} d’écran
-              {today.lateScreenMinutes > 0 && ` · ${formatScreenMinutes(today.lateScreenMinutes)} hier soir après 22 h`}
+              {today.lateScreenMinutes > 0 && ` · ${formatScreenMinutes(today.lateScreenMinutes)} hier soir après 22\u00a0h`}
               {today.unlocks > 0 &&
                 (FEATURES.iosStore
                   ? ` · ${today.unlocks} prise${today.unlocks > 1 ? 's' : ''} en main`
