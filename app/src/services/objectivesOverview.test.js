@@ -49,6 +49,24 @@ describe('objectiveCard (refonte « Compagnon », étape 6a)', () => {
     expect(TREND_WORDS.flat).toBe('Plutôt stable cette semaine')
   })
 
+  it('REFONTE-6a-2 : la fourchette du score, moyenne des bornes basses et hautes des jours de la semaine', () => {
+    const c = objectiveCard('wellbeing', states([3, 3, 3, 4, 4, 4, 4]), NOW)
+    expect(c.low).toBeCloseTo(25 / 7 - 0.3, 5)
+    expect(c.high).toBeCloseTo(25 / 7 + 0.3, 5)
+    expect(c.low).toBeLessThanOrEqual(c.score)
+    expect(c.high).toBeGreaterThanOrEqual(c.score)
+  })
+
+  it('REFONTE-6a-2 : sans bornes pour un jour, pas de fourchette (rien d’inventé) ; pas de fourchette sans score', () => {
+    const s = states([3, 3, 3, 4, 4, 4, 4])
+    s.days[2].wellbeing = { mean: s.days[2].wellbeing.mean }
+    const c = objectiveCard('wellbeing', s, NOW)
+    expect(c.state).toBe('score')
+    expect(c.low).toBeNull()
+    expect(c.high).toBeNull()
+    expect(objectiveCard('wellbeing', states([4, null, 4, 4]), NOW)).toMatchObject({ low: null, high: null })
+  })
+
   it('les jours notés se comptent sur tout l’historique, le score sur la semaine', () => {
     const c = objectiveCard('wellbeing', states([5, 5, 5, 5, 5, 5, 5, 2, 2, 2, 2, 2, 2, 2]), NOW)
     expect(c.noted).toBe(14)

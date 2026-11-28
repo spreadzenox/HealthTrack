@@ -48,6 +48,19 @@ function Bars({ bars }) {
   )
 }
 
+/** REFONTE-6a-2 : la fourchette du score sur l'échelle de 1 à 5, montrée et non écrite (méta-leçon 4). */
+function ScoreRange({ card }) {
+  if (card.low == null || card.high == null) return null
+  const at = (v) => ((Math.min(SCALE_MAX, Math.max(SCALE_MIN, v)) - SCALE_MIN) / (SCALE_MAX - SCALE_MIN)) * 100
+  return (
+    <span className="objective-range" role="img" data-testid={`objective-range-${card.key}`}
+      aria-label={`Probablement entre ${n1(card.low)} et ${n1(card.high)} sur 5`}>
+      <span className="objective-range-band" style={{ left: `${at(card.low)}%`, width: `${Math.max(1, at(card.high) - at(card.low))}%` }} />
+      <span className="objective-range-dot" style={{ left: `${at(card.score)}%` }} />
+    </span>
+  )
+}
+
 function Gauge({ noted, need }) {
   return (
     <span className="objective-gauge" aria-hidden="true">
@@ -65,6 +78,7 @@ export function ObjectiveCard({ card }) {
         {card.state === 'score' && (
           <>
             <span className="objective-score"><span className="mono">{n1(card.score)}</span> / <span className="mono">5</span></span>
+            <ScoreRange card={card} />
             {card.trend && <span className="objective-trend"><span aria-hidden="true">{ARROW[card.trend]} </span>{TREND_WORDS[card.trend]}</span>}
             <Bars bars={card.bars} />
             {/* UPG-6 : l’Accueil montre la note du jour, ici c’est la moyenne */}
