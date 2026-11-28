@@ -23,6 +23,16 @@ données », local-first :
 
 Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`** (numéros I1…).
 
+## 🍏 Avertissement Apple du 28/11 (relayé par l'orchestrateur à la demande du propriétaire)
+
+- [ ] **INFRA-XCODE27** : courriel App Store Connect sur le build 1381.1381 (version 893), **ITMS-90725** : app compilée
+  avec le SDK iOS 26.5 ; **à partir d'avril 2027**, tout envoi doit être compilé avec le SDK iOS 27 (Xcode 27 ou plus).
+  Livraison acceptée, rien de bloquant aujourd'hui. Constat : `ios-testflight.yml`, `ios-build.yml` et
+  `ios-face-models.yml` tournent sur `macos-latest` avec `setup-xcode` en `latest-stable`, qui donne encore Xcode 26.
+  À faire (sans urgence, avant fin février 2027) : passer ces jobs sur une image macOS qui fournit Xcode 27 (ou épingler
+  la version), un build TestFlight d'essai, vérifier `xcodebuild -version` dans le log, et corriger ce que le nouveau SDK
+  casse. Respecter CI-ECO (au plus 3 h de Mac par jour).
+
 ## 🍎 Retours du propriétaire du 18/11 (App Store, abonnements, testeurs, Sécurité des données)
 
 - [ ] **R18-TESTEURS** : 4 inscrits sur 12 au test fermé. **Kit prêt le 18/11 18:30** (`INVITATION-TESTEURS.md` § 0 : messages A à D, 3 liens, canaux ; § 3 et missions des jours 3, 7, 10 réécrits pour la refonte ; P12 à jour). Reste : le nombre d'inscrits à chaque bilan ; prolonger `until` (2/12) sur demande du propriétaire si le 12ᵉ s'inscrit après le 18/11.
