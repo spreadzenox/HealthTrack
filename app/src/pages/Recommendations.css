@@ -929,9 +929,23 @@
 }
 
 .reco-family-label {
+  --reco-sep: 0.9rem;
   display: inline-flex;
   align-items: center;
   gap: 2px;
+  /* POLISH-320-SEP : le point d'une valeur passée à la ligne sort à gauche et n'est plus vu */
+  overflow: hidden;
+}
+
+/* POLISH-320-SEP : le nom réserve la largeur du point ; la valeur recule d'autant, son point vient dans cette marge */
+.reco-family-title {
+  margin-right: var(--reco-sep);
+}
+
+.reco-family-sep {
+  display: inline-block;
+  width: var(--reco-sep);
+  text-align: center;
 }
 
 /* L'icône chevron pointe vers le bas : tournée vers la droite, comme dans Objectifs (7d-4). */
@@ -1043,6 +1057,7 @@
 }
 
 .reco-family-usual {
+  margin-left: calc(-1 * var(--reco-sep));
   font-weight: 400;
   font-size: 0.88rem;
 }

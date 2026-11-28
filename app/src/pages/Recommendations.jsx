@@ -258,9 +258,14 @@ function Families({ outcome, families, base, usuals = {} }) {
             <>
               <span className="reco-family-name">
                 <span className="reco-family-label">
-                  {fam.label}
-                  {/* REFONTE-6b-2 : ce que vous faites d'habitude dans la famille (SPEC comprendre § 6.3) */}
-                  {usuals[fam.id] && <span className="reco-family-usual" data-testid={`reco-family-usual-${fam.id}`}>&nbsp;· {monoDigits(usuals[fam.id])}</span>}
+                  <span className="reco-family-title">{fam.label}</span>
+                  {/* REFONTE-6b-2 : ce que vous faites d'habitude dans la famille (SPEC comprendre § 6.3) ;
+                      POLISH-320-SEP : le point est à part, l'étiquette le coupe quand la valeur passe à la ligne */}
+                  {usuals[fam.id] && <>{' '}
+                    <span className="reco-family-usual" data-testid={`reco-family-usual-${fam.id}`}>
+                      <span className="reco-family-sep" aria-hidden="true">· </span>{monoDigits(usuals[fam.id])}
+                    </span>
+                  </>}
                   {to && <LineIcon name="chevron" size={16} className="reco-family-chevron" />}
                 </span>
                 {fam.lead && fam.lead !== fam.label && <span className="reco-family-lead">{fam.lead}</span>}
