@@ -420,6 +420,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **28/11 18:30** — **PERSONAS-OUTIL-5** (outil seulement) : « Il faut vos nuits au moins un jour sur deux » vu par une persona iPhone seul (28/11 08:30) venait de l'outil, qui ne fabriquait aucune nuit pour l'iPhone sans montre ; l'app lit bien les horaires de coucher de Santé (« au lit ») et les compte comme sommeil mesuré. L'outil les fabrique désormais ; rejoué au 45ᵉ jour, Sommeil est comparé. Aucun code de l'app, aucun build de Mac.
 - **28/11 11:30** — Run de code : POLISH-6c-9-a, la ligne sans piste du détail d'une famille dit « Aucun lien assez net pour l'instant avec votre bien-être. » (ou « … votre confort digestif. ») au lieu de « … dans cette famille. », qui contredisait la piste des nuits juste au-dessus. Test d'abord.
 - **28/11 10:30** — Run de code : fin de la SPEC comprendre § 6.5 (Objectifs › Sommeil) : les 14 barres montent une à une, puis les deux moyennes se tracent (rien ne bouge avec « réduire les animations ») ; Pilou attend sous la carte « Une piste pour vos nuits ». Tests d'abord.
 - **28/11 15:30** — Run de code : REFONTE-6e-2, captures à 320 px et en version Play sans abonnement ; défaut vu et corrigé, POLISH-320-SEP : à 320 px, « Alimentation · 18 repas en 14 jours » passait à la ligne avec un point orphelin en tête ; le point est coupé quand la valeur passe à la ligne. Tests d'abord.
