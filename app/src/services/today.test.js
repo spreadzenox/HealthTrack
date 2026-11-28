@@ -138,6 +138,13 @@ describe('measureTiles', () => {
     { type: 'steps', source: 'health_connect', at: at(20), payload: { value: 9000 } }, // hier
   ]
 
+  it('marque une nuit faite seulement de plages « au lit » (POLISH-SOURCE-IPHONE-SEUL)', () => {
+    const night = (state) => ({ type: 'sleep', source: 'health_connect', at: at(20, 23), payload: { durationMinutes: 450, endDate: at(21, 6), sleepState: state, sourceName: 'iPhone' } })
+    expect(measureTiles({ sleepMinutes: 450 }, [night('inBed')], NOW)[0].inBedOnly).toBe(true)
+    expect(measureTiles({ sleepMinutes: 450 }, [night('inBed'), night('deep')], NOW)[0].inBedOnly).toBe(false)
+    expect(measureTiles({ sleepMinutes: 452 }, entries, NOW)[0].inBedOnly).toBe(false)
+  })
+
   it('donne sommeil, VFC et pas du jour avec la source de chaque chiffre', () => {
     const tiles = measureTiles({ sleepMinutes: 452, hrv: 41.2, steps: 3456 }, entries, NOW)
     expect(tiles.map((t) => [t.label, t.value])).toEqual([['Sommeil', '7 h 32'], ['Variabilité cardiaque', '41 ms'], ['Pas', '3 456']])
@@ -348,6 +355,28 @@ describe('todayBySource (TESTEUR-1d-b)', () => {
     expect(same.map((g) => [g.id, keys(g)])).toEqual([['watch', ['sleep', 'steps']]])
     const other = todayBySource({ tiles: tiles({ sleep: { sources: ['Health Connect · Garmin'] } }), summary: {}, entries: [], now: NOW })
     expect(other.map((g) => [g.id, keys(g)])).toEqual([['watch', ['sleep', 'hrv']], ['phone', ['steps']]])
+  })
+
+  // POLISH-SOURCE-IPHONE-SEUL (personas du 28/11 soir, iPhone seul) : la nuit « au lit » de Santé vient du téléphone
+  it('une nuit venue du seul iPhone, ou seulement « au lit », va avec le téléphone, et ses pas aussi', () => {
+    const iphone = todayBySource({
+      tiles: tiles({ sleep: { sources: ['App Santé · iPhone'] }, hrv: { value: null, sources: [] }, steps: { sources: ['App Santé · iPhone'] } }),
+      summary: {}, entries: [], now: NOW,
+    })
+    expect(iphone.map((g) => [g.id, keys(g)])).toEqual([['phone', ['sleep', 'steps']]])
+    expect(sourcesSentence(iphone)).toBe('D’après votre téléphone.')
+    expect(todayBySource({
+      tiles: tiles({ sleep: { sources: ['App Santé · iPhone de Julie'] }, hrv: { value: null, sources: [] }, steps: { value: null } }), summary: {}, entries: [], now: NOW,
+    }).map((g) => g.id)).toEqual(['phone'])
+    const inBed = todayBySource({
+      tiles: tiles({ sleep: { inBedOnly: true, sources: ['Health Connect'] }, hrv: { value: null, sources: [] }, steps: { value: null } }), summary: {}, entries: [], now: NOW,
+    })
+    expect(inBed.map((g) => g.id)).toEqual(['phone'])
+    // l'Apple Watch reste une montre
+    const watch = todayBySource({
+      tiles: tiles({ sleep: { sources: ['App Santé · Apple Watch de Julie'] }, hrv: { value: null, sources: [] }, steps: { value: null } }), summary: {}, entries: [], now: NOW,
+    })
+    expect(watch.map((g) => g.id)).toEqual(['watch'])
   })
 
   it('« Noté par vous » : dernière note du bien-être et du ventre du jour, repas et cigarettes ; jamais hier', () => {

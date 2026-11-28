@@ -42,7 +42,7 @@ function RelayAiBlock() {
     <div className="settings-block">
       <h3 className="section-title">Analyse des repas (IA)</h3>
       <p className="page-intro">
-        Quand vous touchez « Analyser », notre serveur envoie la photo ou la description du repas à une IA de
+        Quand vous lancez l’analyse d’un repas, notre serveur envoie la photo ou la description du repas à une IA de
         Google, en Europe. Sans IA, vous pouvez ajouter les aliments à la main.
       </p>
       <AiCreditsHint />
