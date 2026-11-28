@@ -1,0 +1,168 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/_temp/dd-tests/Build/Products/HalcyaUITests_iphonesimulator26.5-arm64-x86_64.xctestrun -destination id=9A69A419-485F-4D52-958E-41462990C38C "-only-testing:HalcyaUITests/NotificationsUITests/testToucherLeRappelDePortion"
+
+2026-11-28 22:44:20.758 xcodebuild[42282:117277] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-11-28 22:44:20.781 xcodebuild[42282:117277] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:9A69A419-485F-4D52-958E-41462990C38C, OS:26.2, name:iPhone 16e }
+{ platform:iOS Simulator, arch:x86_64, id:9A69A419-485F-4D52-958E-41462990C38C, OS:26.2, name:iPhone 16e }
+2026-11-28 22:44:21.081 xcodebuild[42282:117277] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-11-28 22:44:22.791298+0000 HalcyaUITests-Runner[42828:118571] [Default] Running tests...
+2026-11-28 22:44:22.825898+0000 HalcyaUITests-Runner[42828:118767] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-28 22:44:23.576.
+Test Suite 'HalcyaUITests.xctest' started at 2026-11-28 22:44:23.576.
+Test Suite 'NotificationsUITests' started at 2026-11-28 22:44:23.577.
+Test Case '-[HalcyaUITests.NotificationsUITests testToucherLeRappelDePortion]' started.
+    t =     0.00s Start Test at 2026-11-28 22:44:23.578
+    t =     0.02s Set Up
+    t =     0.02s Pressing Home button
+2026-11-28 22:44:23.625906+0000 HalcyaUITests-Runner[42828:118778] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =     0.49s Waiting 90.0s for Any (First Match) to exist
+    t =     1.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     1.50s         Checking existence of `Any (First Match)`
+    t =     1.58s         Capturing element debug description
+    t =     2.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     2.57s         Checking existence of `Any (First Match)`
+    t =     2.65s         Capturing element debug description
+    t =     3.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     3.51s         Checking existence of `Any (First Match)`
+    t =     3.58s         Capturing element debug description
+    t =     4.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     4.51s         Checking existence of `Any (First Match)`
+    t =     4.58s         Capturing element debug description
+    t =     5.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     5.51s         Checking existence of `Any (First Match)`
+    t =     5.58s         Capturing element debug description
+    t =     6.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     6.52s         Checking existence of `Any (First Match)`
+    t =     6.58s         Capturing element debug description
+    t =     7.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     7.52s         Checking existence of `Any (First Match)`
+    t =     7.59s         Capturing element debug description
+    t =     8.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     8.51s         Checking existence of `Any (First Match)`
+    t =     8.60s         Capturing element debug description
+    t =     9.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     9.54s         Checking existence of `Any (First Match)`
+    t =     9.62s         Capturing element debug description
+    t =    10.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    10.54s         Checking existence of `Any (First Match)`
+    t =    10.60s         Capturing element debug description
+    t =    11.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    11.54s         Checking existence of `Any (First Match)`
+    t =    11.61s         Capturing element debug description
+    t =    12.58s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    12.58s         Checking existence of `Any (First Match)`
+    t =    12.66s         Capturing element debug description
+    t =    13.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    13.51s         Checking existence of `Any (First Match)`
+    t =    13.58s         Capturing element debug description
+    t =    14.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    14.54s         Checking existence of `Any (First Match)`
+    t =    14.60s         Capturing element debug description
+    t =    15.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    15.58s         Checking existence of `Any (First Match)`
+    t =    15.66s         Capturing element debug description
+    t =    16.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    16.51s         Checking existence of `Any (First Match)`
+    t =    16.58s         Capturing element debug description
+    t =    17.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    17.56s         Checking existence of `Any (First Match)`
+    t =    17.65s         Capturing element debug description
+    t =    18.49s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.49s         Checking existence of `Any (First Match)`
+    t =    18.57s         Capturing element debug description
+    t =    19.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    19.51s         Checking existence of `Any (First Match)`
+    t =    19.60s         Capturing element debug description
+    t =    20.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    20.54s         Checking existence of `Any (First Match)`
+    t =    20.62s         Capturing element debug description
+    t =    21.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    21.54s         Checking existence of `Any (First Match)`
+    t =    21.61s         Capturing element debug description
+    t =    22.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.54s         Checking existence of `Any (First Match)`
+    t =    22.62s         Capturing element debug description
+    t =    23.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    23.56s         Checking existence of `Any (First Match)`
+    t =    23.64s         Capturing element debug description
+    t =    24.58s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    24.58s         Checking existence of `Any (First Match)`
+    t =    24.64s         Capturing element debug description
+    t =    25.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    25.50s         Checking existence of `Any (First Match)`
+    t =    25.56s         Capturing element debug description
+    t =    26.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    26.51s         Checking existence of `Any (First Match)`
+    t =    26.59s         Capturing element debug description
+    t =    27.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    27.54s         Checking existence of `Any (First Match)`
+    t =    27.63s         Capturing element debug description
+    t =    28.49s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    28.49s         Checking existence of `Any (First Match)`
+    t =    28.56s         Capturing element debug description
+    t =    29.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    29.51s         Checking existence of `Any (First Match)`
+    t =    29.60s         Capturing element debug description
+    t =    30.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    30.54s         Checking existence of `Any (First Match)`
+    t =    30.59s         Capturing element debug description
+    t =    31.55s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    31.55s         Checking existence of `Any (First Match)`
+    t =    31.61s         Capturing element debug description
+    t =    32.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    32.56s         Checking existence of `Any (First Match)`
+    t =    32.62s         Capturing element debug description
+    t =    33.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    33.51s         Checking existence of `Any (First Match)`
+    t =    33.59s         Capturing element debug description
+    t =    34.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    34.51s         Checking existence of `Any (First Match)`
+    t =    34.57s         Capturing element debug description
+    t =    35.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    35.51s         Checking existence of `Any (First Match)`
+    t =    35.56s         Capturing element debug description
+    t =    36.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    36.50s         Checking existence of `Any (First Match)`
+    t =    36.55s         Capturing element debug description
+    t =    37.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    37.51s         Checking existence of `Any (First Match)`
+    t =    37.59s         Capturing element debug description
+    t =    38.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    38.51s         Checking existence of `Any (First Match)`
+    t =    38.56s         Capturing element debug description
+    t =    39.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    39.51s         Checking existence of `Any (First Match)`
+    t =    39.57s         Capturing element debug description
+    t =    40.51s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    40.51s         Checking existence of `Any (First Match)`
+    t =    40.59s         Capturing element debug description
+    t =    41.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    41.52s         Checking existence of `Any (First Match)`
+    t =    41.55s Tap Any (First Match)
+    t =    41.56s     Wait for com.apple.springboard to idle
+    t =    42.10s     Find the Any (First Match)
+    t =    42.13s     Check for interrupting elements affecting "NotificationShortLookView" BannerNotification
+    t =    42.21s     Synthesize event
+    t =    42.51s     Wait for com.apple.springboard to idle
+    t =    43.67s Wait for fr.jpesquet.sante to become Running Foreground
+    t =    43.67s Tear Down
+Test Case '-[HalcyaUITests.NotificationsUITests testToucherLeRappelDePortion]' passed (43.684 seconds).
+Test Suite 'NotificationsUITests' passed at 2026-11-28 22:45:07.263.
+	 Executed 1 test, with 0 failures (0 unexpected) in 43.684 (43.686) seconds
+Test Suite 'HalcyaUITests.xctest' passed at 2026-11-28 22:45:07.263.
+	 Executed 1 test, with 0 failures (0 unexpected) in 43.684 (43.687) seconds
+Test Suite 'Selected tests' passed at 2026-11-28 22:45:07.264.
+	 Executed 1 test, with 0 failures (0 unexpected) in 43.684 (43.688) seconds
+2026-11-28 22:45:07.722 xcodebuild[42282:117277] [MT] IDETestOperationsObserverDebug: 46.634 elapsed -- Testing started completed.
+2026-11-28 22:45:07.722 xcodebuild[42282:117277] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-28 22:45:07.722 xcodebuild[42282:117277] [MT] IDETestOperationsObserverDebug: 46.634 sec, +46.634 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/HalcyaUITests-bfqlwihwycuspvfwxlthlywjgule/Logs/Test/Test-HalcyaUITests-2026.11.28_22-44-20-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
