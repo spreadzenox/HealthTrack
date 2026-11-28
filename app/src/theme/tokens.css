@@ -35,19 +35,23 @@
   --peach-text: #5a4033;
   --peach-label: #8a3a12;
   --peach-track: #f2bb93;
+  --peach-pebble: #ff9c66; /* galet du cairn des familles (SPEC comprendre, POLISH-CAIRN-TEINTE) */
   --honey-bg: #fff3d1; /* miel = habitudes (refonte « Compagnon », brief § 6) */
   --honey-text: #5a4520;
   --honey-label: #7a5200;
   --honey-track: #eecb6c; /* le #f2d27a du brief ne fait que 1,33:1 sur le fond : assombri au plus juste (1,42:1) */
+  --honey-pebble: #f2b84b;
   --lilac-bg: #ece9ff; /* lilas = activité et sport */
   --lilac-text: #3e3870;
   --lilac-bar: #4b3fc9;
   --lilac-label: #4b3fc9; /* = lilac-bar : étiquette et galet du cairn (POLISH-SIM-145) */
   --lilac-track: #c6bff5; /* rail de la barre de progression (≥ 1,4:1 sur lilas) */
+  --lilac-pebble: #9d8bf7;
   --night-bg: #e4eaf7; /* bleu nuit = sommeil */
   --night-text: #26324f;
   --night-label: #2c3f7a;
   --night-track: #b4c2e6;
+  --night-pebble: #5d78d6;
   --rose-bg: #fbe6ee; /* rose framboise = corps (FC, VFC, respiration, température, stress) */
   --rose-text: #5c2f40;
   --rose-label: #a3214f;
@@ -56,6 +60,7 @@
   --stone-text: #3d4744;
   --stone-label: #4a5550;
   --stone-track: #c2c9c6;
+  --stone-pebble: #a3aca8;
 
   /* Badges et accents graphiques (ambre et menthe vive : jamais pour du texte) */
   --color-badge: #c2410c;
