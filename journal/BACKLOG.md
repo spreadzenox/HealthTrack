@@ -1145,6 +1145,28 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       « Sommeil · 8 h 03 par nuit », comparé. Outil seulement (pas de build iPhone : chemin exclu).
     - Écartés dans la synthèse : Health Connect dans la version web ; heure de « Midi » (voulue) ; jalons 7, 14,
       28 jours ; point « auj. » partiel ; objectif poids (hors brief).
+  - **Passage des personas du 28/11 20:30** (run « idées », [`synthèse`](simulations/2026-11-28-2030-synthese.md) ;
+    « Stressé et pressé » J14, iPhone seul, et « Ventre et données » J1, iPhone + Apple Watch, build App Store) :
+    - [ ] **POLISH-SOURCE-IPHONE-SEUL** (petit, sûr) : Accueil › Vos données du jour d'un iPhone sans montre dit
+      « D'après votre montre ou bague. » sous Sommeil et Pas. `todayBySource` (`services/today.js`) range toute nuit
+      non estimée en « Montre » ; la nuit « au lit » de Santé (`inBed`, source « iPhone ») est mesurée, donc en
+      Montre, et les pas du même appareil la suivent. Une nuit venue du seul téléphone (source « iPhone », ou `inBed`
+      seul) va dans Téléphone : « D'après votre téléphone. ». Test d'abord (`today.test.js`), capture Accueil
+      `--store=appstore`.
+    - [ ] **POLISH-ANALYSER-LIBELLE** (petit, sûr) : Réglages › Analyse des repas dit « Quand vous touchez
+      « Analyser » » (`Settings.jsx`), les boutons s'appellent « Remplir avec l'IA » et « Analyser les ingrédients ».
+      Écrire « Quand vous lancez l'analyse d'un repas ». Même run : l'étape 4 de l'accueil dit « Cochez les habitudes
+      qui vous parlent. » alors que « Méditation » est déjà cochée ; la SPEC (`comprendre.SPEC.md` l. 129) dit
+      « Déjà coché : décochez ce qui ne vous parle pas. ». Tests du texte.
+    - À préparer en proposition (run « idées ») : **PROP-SIM-21 candidate**, dire une fois « je ne note pas mes
+      repas » (Stressé J14 : « Repas 0/3 », « Encore 3 choses » et « notez vos repas un jour sur deux » chaque jour).
+      Vérifier d'abord la bulle Repas sans objectif digestif.
+    - À étudier : Pilou passe à « De bonne humeur » juste après une note de 2 avec « Stress » ; le brief § 8 le veut
+      réconfortant un jour difficile.
+    - Écartés dans la synthèse : « Health Connect » sur iPhone (plateforme web ; **PERSONAS-OUTIL-6** candidate :
+      simuler iOS avec `--store=appstore`) ; rappels absents (modules natifs) ; ail manquant (analyse factice) ;
+      « 3,4 » (notes décimales de la démo) ; prix pendant Gold offert (P23) ; courbes (« go courbes ») ; jalons 7, 14,
+      28 jours.
 - **Sprint du 16/11 20:20 au 17/11 03:00 (étapes 8 à 15 en parallèle, `sprint/SPRINT.md`) — état relevé par
   l'intégrateur le 17/11 à 02:30 d'après `sprint/LOT-*.md` des branches `claude/sprint-*`** : #1047 (PHOTO, relais),
   #1048 (MONDE) et #1053 (SCÈNE) sur main, puis #1062 (SCÈNE 2, f135f54) #1056 (BULLES, ed1fa08, 23:52) et #1060 (VIE, 42072c6, 00:16) et #1050 (PHOTO, dedb890, 00:26), puis #1057 (MONDE, ae8e213, 00:40) et #1058 (PILOU, 99c1de6, 00:58), puis #1052 (STUDIO, 5e749d3, 01:22, v774) et #1066 (BULLES 2, 82c3f2c, 01:30). Tests de main verts (un rouge isolé sur 99c1de6 : `Dashboard.test.jsx` « Méditation · oui, changer la réponse » introuvable, vert aux commits suivants : à surveiller, POLISH-FLAKY ci-dessous). Puis #1067 (VIE 5, 929d5ec, 02:07) et #1070 (SCÈNE 4, assemblage, 930dcdd, 02:09, v777, APK 35 331 266 octets) ; #1065 fermée (contenue dans #1070). Lots finis : PHOTO, MONDE, BULLES, VIE, SCÈNE. Puis #1071 (PILOU 3, 9b785e3, 02:38). En PR à 02:40 : #1072 (STUDIO 4), tous checks verts sauf « Build iOS (simulateur) et captures », en cours.
