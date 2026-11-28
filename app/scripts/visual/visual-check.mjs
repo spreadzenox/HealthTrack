@@ -65,6 +65,7 @@
  *                                          cartes (REFONTE-6a) ; --history-days=2 : avant le premier score
  *   npm run visual -- --routes=/recommendations --gut-links  # bilans du soir du ventre : une piste repas → ventre
  *                                          --gut-links=lactose : gêne les jours de lait ou yaourt (piste par sous-groupe, N5)
+ *                                          --gut-links=lactose-net : la même, plus marquée (lien net, REFONTE-6e-2)
  *   npm run visual -- --routes=/reintroduction --fodmap  # réintroduction guidée (7b) : 8 jours de ventre calme, choix ;
  *                                          --click="Blé" : préparation ; --fodmap=day2 : test du lait au jour 2 ;
  *                                          =question : gêne après la portion ; =result : résultat et pause ;
@@ -1419,10 +1420,14 @@ async function main() {
       for (let n = 74; n >= 1; n--) {
         const bilan = daysAgo(n, 21)
         const start = daysAgo(n, 0)
-        const culprit = args['gut-links'] === 'lactose' ? /^(lait|yaourt)/i : /^banane/i
+        const lactose = String(args['gut-links']).startsWith('lactose')
+        const culprit = lactose ? /^(lait|yaourt)/i : /^banane/i
+        // lactose-net : lien plus marqué (gêne presque chaque jour de lait, presque jamais sinon), pour un lien net
+        // sur un groupe FODMAP et la ligne « À tester d'après vos analyses » du confort digestif (REFONTE-6e-2)
+        const [pWith, pWithout] = args['gut-links'] === 'lactose-net' ? [0.95, 0.03] : [0.75, 0.15]
         const banana = entries.some((e) => e.type === 'food' && new Date(e.at) >= start && new Date(e.at) < bilan &&
           e.payload?.items?.some((it) => culprit.test(it.ingredient)))
-        const level = rnd() < (banana ? 0.75 : 0.15) ? (rnd() < 0.5 ? 'pain' : 'discomfort') : 'calm'
+        const level = rnd() < (banana ? pWith : pWithout) ? (rnd() < 0.5 ? 'pain' : 'discomfort') : 'calm'
         entries.push({ type: 'gut', source: 'app_gut', at: bilan.toISOString(), payload: { level, scope: 'day' } })
       }
     }

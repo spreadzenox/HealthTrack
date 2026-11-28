@@ -85,3 +85,15 @@ describe('cairn des galets', async () => {
     expect(stones[2].quiet).toBe(true)
   })
 })
+
+describe('cairn des galets, rendu', async () => {
+  const { default: Cairn } = await import('./Cairn')
+  it('peint un galet net de la couleur vive de sa famille, un galet sans lien de son rail (POLISH-CAIRN-TEINTE)', () => {
+    const { container } = render(<Cairn families={[
+      { id: 'nutrition', tone: 'peach', state: 'net', level: 3 },
+      { id: 'sleep', tone: 'night', state: 'none', level: 0 },
+    ]} />)
+    const fills = [...container.querySelectorAll('ellipse')].map((e) => e.getAttribute('fill'))
+    expect(fills).toEqual(['var(--peach-pebble)', 'var(--night-track)'])
+  })
+})

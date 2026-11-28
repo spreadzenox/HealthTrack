@@ -339,9 +339,10 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   - [x] **REFONTE-6e-iOS** (#1022 mergée le 15/11 à 19:39 ; captures regardées sur `captures/pr-1022`) : embarquée par la PR IOS-HEAD du 15/11 17:35 (le code partagé du jour, 6e compris, part
     sur iPhone à son merge) ; à cocher quand la PR est mergée et les captures `recommendations-ventre` et
     `reintroduction` regardées sur simulateur.
-  - [ ] **REFONTE-6e-2 — Restes de 6e** : capturer « À tester d'après vos analyses » (données de démo avec un lien
-    net sur un groupe FODMAP), le sombre, 320 px, la version Play sans abonnement ; retirer les tests FODMAP d'Agir
+  - [ ] **REFONTE-6e-2 — Restes de 6e** : ~~capturer « À tester d'après vos analyses » (données de démo avec un lien
+    net sur un groupe FODMAP), le sombre~~ (**fait le 28/11 14:30** : `--gut-links=lactose-net` au banc visuel ; clair et sombre conformes ; défaut vu, **POLISH-CAIRN-TEINTE** ci-dessous), 320 px, la version Play sans abonnement ; retirer les tests FODMAP d'Agir
     quand Agir rejoint l'Accueil (étape 10).
+  - [x] **POLISH-CAIRN-TEINTE** (28/11 14:30) : le cairn des familles peignait les galets avec `--<teinte>-label` (texte) ; en clair, le gros galet pêche était brun foncé `#8a3a12`. Tokens `--<teinte>-pebble` aux couleurs de la SPEC comprendre (pêche `#ff9c66`, bleu nuit `#5d78d6`, lilas `#9d8bf7`, plus miel `#f2b84b` et gris `#a3aca8`), mêmes en sombre ; `Cairn.jsx` ; 3 tests ; captures clair et sombre.
 - [x] **IOS-HEAD — Une seule PR pour `app/` et `iphone/`** — **mergée le 15/11 à 19:39 (#1022) ; build TestFlight 1096.1096 envoyée à 19:40, plus grande que 1092.1093 (vérifié)** (à merger par le run
   suivant, build macOS verte et captures regardées) : `iphone/upstream.json` suit `HEAD` ; `ios-build.yml` suit
   aussi `app/**` et `relay/**` (son job Ubuntu est le contrôle « les correctifs s'appliquent »), `ios-testflight.yml`

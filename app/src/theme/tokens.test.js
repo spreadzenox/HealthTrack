@@ -74,6 +74,17 @@ describe('tokens de design', () => {
       }
     })
 
+    it(`peignent les galets du cairn d'une couleur vive, pas de celle du texte (thème ${name})`, () => {
+      // POLISH-CAIRN-TEINTE : avec l'étiquette (#8a3a12), le gros galet de l'Alimentation faisait une tache brune.
+      // SPEC comprendre (accessoires) : pêche #FF9C66, bleu nuit #5D78D6, lilas #9D8BF7.
+      expect(LIGHT).toMatchObject({ 'peach-pebble': '#ff9c66', 'night-pebble': '#5d78d6', 'lilac-pebble': '#9d8bf7' })
+      for (const t of ['peach', 'night', 'lilac', 'honey', 'stone']) {
+        expect(theme[`${t}-pebble`], t).toBeDefined()
+        expect(theme[`${t}-pebble`], t).not.toBe(theme[`${t}-label`])
+        expect(contrast(theme[`${t}-pebble`], theme['color-bg']), t).toBeGreaterThanOrEqual(1.5)
+      }
+    })
+
     it(`donnent à chaque thème une étiquette et un rail, peints par le cairn des familles (thème ${name})`, () => {
       // POLISH-SIM-145 : Cairn.jsx peint `var(--<teinte>-label)` ; une variable absente donnait un galet noir.
       for (const t of Object.keys(THEMES)) {
