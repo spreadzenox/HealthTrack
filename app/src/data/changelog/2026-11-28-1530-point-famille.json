@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-28",
+  "kind": "correctif",
+  "title": "Objectifs : plus de point en début de ligne",
+  "items": [
+    "Sur un petit écran, quand « 18 repas en 14 jours » passe sous le nom de la famille, la ligne ne commence plus par un point."
+  ]
+}

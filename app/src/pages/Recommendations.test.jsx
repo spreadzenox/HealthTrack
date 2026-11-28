@@ -642,6 +642,23 @@ describe('REFONTE-6b-2 : la valeur habituelle à côté de chaque famille', () =
     expect(screen.getByTestId('reco-family-sleep').querySelector('.reco-family-label')).toHaveTextContent(/^Sommeil\s·\s7 h 05 par nuit$/)
   })
 
+  it('POLISH-320-SEP : le point est à part, masqué pour le lecteur d’écran, le nom aussi', async () => {
+    const now = new Date()
+    const days = []
+    for (let n = 1; n <= 10; n++) {
+      const d = new Date(now.getTime() - n * 86_400_000)
+      const dateKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+      days.push({ dateKey, summary: { sleepMinutes: 425, steps: 8400, meals: 0 } })
+    }
+    renderPage({ readFamilyDays: async () => days }, readyResults)
+    const usual = await screen.findByTestId('reco-family-usual-sleep')
+    const sep = usual.querySelector('.reco-family-sep')
+    expect(sep).not.toBeNull()
+    expect(sep).toHaveAttribute('aria-hidden', 'true')
+    expect(sep.textContent.trim()).toBe('·')
+    expect(screen.getByTestId('reco-family-sleep').querySelector('.reco-family-title')).toHaveTextContent(/^Sommeil$/)
+  })
+
   it('REFONTE-6c-3 : le détail d’une famille dit ses 14 derniers jours sous le titre ; rien sans mesure', async () => {
     const now = new Date()
     const days = []
