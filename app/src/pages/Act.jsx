@@ -33,6 +33,28 @@ async function readAct() {
   return { challenges, gut, wellbeing, pistes: readPistesSummary(), trialsData, results }
 }
 
+const EMPTY_WORDS = {
+  wellbeing: { what: 'votre bien-être', weigh: 'Ce qui va avec votre bien-être' },
+  digestion: { what: 'votre confort digestif', weigh: 'Ce qui va avec votre confort digestif' },
+}
+
+/** État des analyses pour Agir vide : comparées sans piste nette, ou pas encore prêtes (POLISH-AGIR-ETAT). */
+function emptyStatus(view, outcomeId) {
+  const w = EMPTY_WORDS[outcomeId]
+  if (view.state === 'results' && view.compared && !view.pistes?.length) {
+    const n = view.compared.count
+    return {
+      compared: `Vos analyses ont comparé ${n} facteur${n > 1 ? 's' : ''} à ${w.what} : aucun lien assez net pour l’instant.`,
+      link: w.weigh,
+    }
+  }
+  if (view.state === 'locked' && view.daysLeft > 0) {
+    const n = view.daysLeft
+    return { locked: `Vos premières analyses dans ${n} jour${n > 1 ? 's' : ''}.`, link: 'Où en sont vos analyses' }
+  }
+  return { link: 'Où en sont vos analyses' }
+}
+
 function Card({ item, action }) {
   return (
     <li>
@@ -148,6 +170,9 @@ export default function Act({ read = readAct, now }) {
   dayStart.setHours(0, 0, 0, 0)
   const notedToday = ((gutFirst ? data.gut : data.wellbeing) ?? []).some((e) => new Date(e.at) >= dayStart && new Date(e.at) <= at)
   const empty = !current.length && !kept.length && !proposedTrials.length && !fodmap.proposed.length && !done.length
+  // POLISH-AGIR-ETAT (personas du 28/11 08:30) : l'état vide dit où en sont les analyses et mène à leur détail
+  const outcomeId = gutFirst ? 'digestion' : 'wellbeing'
+  const status = emptyStatus(resultsView(data.results?.outcomes?.[outcomeId]), outcomeId)
   return (
     <section className="act-page" aria-labelledby="act-title">
       {/* POLISH-AGIR-RETOUR : ouverte depuis l'Accueil (onglet allumé), comme les pages d'Objectifs qui disent où revenir */}
@@ -156,9 +181,12 @@ export default function Act({ read = readAct, now }) {
       {empty ? (
         <div className="today-card act-empty">
           <p className="act-empty-title">Rien en cours pour l’instant</p>
-          <p className="act-empty-text">Quand vos analyses repèrent une piste, vous pourrez l’essayer ici, de 3 à 10 jours selon la piste, pour voir si elle compte pour vous.</p>
-          {!notedToday && <p className="act-empty-text">D’ici là, notez votre {gutFirst ? 'digestion' : 'bien-être'} chaque jour.</p>}
-          <Link to={gutFirst ? '/recommendations/ventre' : '/recommendations'} className="act-empty-link">Où en sont vos analyses</Link>
+          {status.compared
+            ? <p className="act-empty-text">{status.compared}</p>
+            : <p className="act-empty-text">Quand vos analyses repèrent une piste, vous pourrez l’essayer ici, de 3 à 10 jours selon la piste, pour voir si elle compte pour vous.</p>}
+          {status.locked && <p className="act-empty-text">{status.locked}</p>}
+          {!notedToday && <p className="act-empty-text">{status.compared ? 'Continuez à noter' : 'D’ici là, notez'} votre {gutFirst ? 'digestion' : 'bien-être'} chaque jour.</p>}
+          <Link to={gutFirst ? '/recommendations/ventre' : '/recommendations/bien-etre'} className="act-empty-link">{status.link}</Link>
         </div>
       ) : (
         <>
