@@ -1161,8 +1161,15 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - À préparer en proposition (run « idées ») : **PROP-SIM-21 candidate**, dire une fois « je ne note pas mes
       repas » (Stressé J14 : « Repas 0/3 », « Encore 3 choses » et « notez vos repas un jour sur deux » chaque jour).
       Vérifier d'abord la bulle Repas sans objectif digestif.
-    - À étudier : Pilou passe à « De bonne humeur » juste après une note de 2 avec « Stress » ; le brief § 8 le veut
-      réconfortant un jour difficile.
+    - [x] **POLISH-PILOU-JOUR-DIFFICILE** (**fait le 29/11 00:30** ; « À étudier » de la synthèse) : Pilou passait à
+      « De bonne humeur » juste après une note de 2 avec « Stress » ; le brief § 8 le veut réconfortant un jour
+      difficile. `hardDay` (`companion/bubbles/mood.js`) : la dernière note saisie du jour est « Bof » ou « Difficile »
+      (une lecture du visage ne compte pas) ; `dayMood(…, { hard })` garde la montée de la jauge (chaque geste compte,
+      SPEC île § 3) mais son mot devient « Près de vous », l'étiquette de l'île et le bandeau « Pilou est près de
+      vous », et la scène reçoit une humeur 0 (expression tranquille). Une meilleure note plus tard rend le mot du cran.
+      5 tests vus rouges puis verts (`mood.test.js`, `CompanionHome.test.jsx`) ; banc visuel `--wellbeing-today=low` ;
+      captures clair et sombre relues. Non touché : le widget Android natif (`PilouWidgetRule.java`, ses propres
+      règles), à vérifier au prochain passage des personas.
     - Écartés dans la synthèse : « Health Connect » sur iPhone (plateforme web ; **PERSONAS-OUTIL-6** candidate :
       simuler iOS avec `--store=appstore`) ; rappels absents (modules natifs) ; ail manquant (analyse factice) ;
       « 3,4 » (notes décimales de la démo) ; prix pendant Gold offert (P23) ; courbes (« go courbes ») ; jalons 7, 14,

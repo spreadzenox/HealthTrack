@@ -3,13 +3,28 @@
  * Elle dit le fait d'avoir noté, jamais le contenu : chaque geste du jour la fait monter, « Oui » comme « Non ».
  * Plancher « Tranquille » ; elle ne redescend jamais dans la journée (une saisie annulée ne la fait pas baisser) :
  * le plus haut cran atteint est gardé pour la date du jour, sur le téléphone seulement.
+ * Jour difficile (dernière note du jour « Bof » ou « Difficile », brief § 8) : la jauge monte quand même, mais son mot
+ * devient « Près de vous » et Pilou reste au calme, jamais « De bonne humeur » juste après (POLISH-PILOU-JOUR-DIFFICILE).
  */
 import { localDateKey } from '../../services/analysisEngine'
+import { scoreToChoice } from '../../services/mood/wellbeingScale'
 
 export const MOOD_WORDS = ['Tranquille', 'De bonne humeur', 'Content', 'Ravi', 'Rayonnant']
 export const MOOD_TOP = MOOD_WORDS.length - 1
 
+export const MOOD_HARD_WORD = 'Près de vous'
+
 const KEY = 'halcya.companion.moodDay'
+
+/** La dernière note de bien-être du jour (saisie, pas une lecture du visage) est « Bof » ou « Difficile ». */
+export function hardDay(entries, now = new Date()) {
+  const today = localDateKey(now.toISOString())
+  const last = (entries || [])
+    .filter((e) => e?.type === 'wellbeing' && e.source === 'app_wellbeing' && e.at && localDateKey(e.at) === today)
+    .sort((a, b) => (a.at < b.at ? 1 : -1))[0]
+  const choice = last ? scoreToChoice(last.payload?.score) : null
+  return choice != null && choice <= 2
+}
 
 /**
  * Cran tiré des gestes du jour : 0 sans rien, le plus haut quand tout est noté ; le premier geste fait toujours
@@ -35,9 +50,10 @@ function read(storage) {
 
 /**
  * Cran affiché : le plus haut du jour entre celui d'avant et celui des gestes ; gardé pour la journée.
- * @returns {{ level: number, word: string, fill: number, rose: boolean }} `rose` : il vient de monter
+ * @returns {{ level: number, word: string, fill: number, rose: boolean, calm: boolean }} `rose` : il vient de monter ;
+ *   `calm` : jour difficile, Pilou garde son expression tranquille
  */
-export function dayMood(done, total, { now = new Date(), storage = globalThis.localStorage } = {}) {
+export function dayMood(done, total, { now = new Date(), storage = globalThis.localStorage, hard = false } = {}) {
   const day = localDateKey(now.toISOString())
   const saved = read(storage)
   const before = saved?.day === day && Number.isInteger(saved.level) ? saved.level : 0
@@ -49,5 +65,6 @@ export function dayMood(done, total, { now = new Date(), storage = globalThis.lo
       // stockage plein ou absent : la jauge reste juste pour cet affichage
     }
   }
-  return { level, word: MOOD_WORDS[level], fill: moodFill(level), rose: level > before }
+  const calm = hard && level > 0
+  return { level, word: calm ? MOOD_HARD_WORD : MOOD_WORDS[level], fill: moodFill(level), rose: level > before, calm }
 }

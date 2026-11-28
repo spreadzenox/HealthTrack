@@ -47,6 +47,7 @@
  *                                          jours (aujourd'hui et hier) sont gardées (T3, captures à côté de la maquette)
  *   npm run visual -- --routes=/tendances?vue=jour --no-face --wellbeing-today  # sans caméra : la note seule en Jour
  *   npm run visual -- --routes=/agir --history-days=2 --wellbeing-today  # Agir vide, bien-être noté il y a une heure
+ *                                          --wellbeing-today=low : « Bof » il y a une minute (Accueil, jour difficile)
  *   npm run visual -- --routes=/ma-journee --day-done --tz=Pacific/Kiritimati  # Ma journée finie : « Plus rien à
  *                                          faire » (refonte étape 3 ; un fuseau où il est tard) ; =partial : un repas
  *                                          et le bien-être notés, « Déjà noté (2) »
@@ -1370,7 +1371,10 @@ async function main() {
     }
     if (args['wellbeing-today']) {
       // Bien-être déjà noté aujourd'hui, il y a une heure (POLISH-SIM-92 : Agir vide ne redemande pas la note).
-      entries.push({ type: 'wellbeing', source: 'app_wellbeing', at: new Date(Date.now() - 3600_000).toISOString(), payload: { score: 4 } })
+      // --wellbeing-today=low : « Bof » noté il y a une minute, la note la plus récente du jour (jour difficile,
+      // POLISH-PILOU-JOUR-DIFFICILE : la jauge de Pilou dit « Près de vous »).
+      const low = args['wellbeing-today'] === 'low'
+      entries.push({ type: 'wellbeing', source: 'app_wellbeing', at: new Date(Date.now() - (low ? 60_000 : 3600_000)).toISOString(), payload: { score: low ? 1.25 : 4 } })
     }
     if (args.calibration) {
       // Début de la lecture du visage : une seule note de bien-être, hier (calibration de départ, 1 jour sur 3).
