@@ -15,7 +15,8 @@ export const CONTEXT_TYPES = new Set(['weather', 'phone_usage'])
 
 /**
  * Matériel simplifié, d'après les colonnes « données reçues » de PERSONAS.md :
- * - phone : téléphone seul (pas et calories du téléphone ; ni sommeil, ni cœur, ni poids) ;
+ * - phone : téléphone seul (pas et calories du téléphone ; ni cœur, ni poids ; sur iPhone, les horaires de coucher,
+ *   PERSONAS-OUTIL-5 ; sur Android, aucune nuit) ;
  * - watch : Galaxy Watch par Health Connect (pas, sommeil, FC, SpO₂ ; ni VFC, ni FC au repos, ni température, ni
  *   respiration : Samsung ne les y écrit pas, PERSONAS.md config. 4 ; Garmin et Xiaomi ressemblent) ;
  * - watch-hrv : montre qui envoie aussi la VFC (Fitbit, Pixel Watch, Oura…) ;
@@ -64,6 +65,26 @@ const IOS_SOURCE_NAME = { ...SOURCE_NAME, phone: 'iPhone', watch: 'Apple Watch',
 /** Magasin joué : `play` (Android, défaut) ou `appstore` (iPhone). */
 export const STORES = ['play', 'appstore']
 const defaultSource = (equipment, store) => (store === 'appstore' ? IOS_SOURCE_NAME : SOURCE_NAME)[equipment]
+
+/**
+ * PERSONAS-OUTIL-5 : iPhone seul (PERSONAS.md config. 2, « Sommeil : horaires de coucher de l'iPhone seulement »).
+ * L'iPhone écrit dans Santé une plage « au lit » par nuit (HKCategoryValueSleepAnalysis.inBed, horaires de coucher),
+ * sans phases ; l'app la compte à défaut de phases (`nightlySleep`, `dailyJournal`). Plage = la nuit de la démo,
+ * couchée 15 min plus tôt et levée 10 min plus tard ; les nuits sans montre de la démo restent sans plage.
+ */
+const IPHONE_BEDTIME = new Set(['phone', 'phone-scale'])
+const isDemoNight = (e) => e.type === 'sleep' && e.source === 'health_connect'
+
+function bedtimeEntry(e) {
+  const start = new Date(new Date(e.at).getTime() - 15 * 60000)
+  const end = new Date(new Date(e.payload.endDate).getTime() + 10 * 60000)
+  return {
+    type: 'sleep',
+    source: 'health_connect',
+    at: start.toISOString(),
+    payload: { durationMinutes: Math.round((end - start) / 60000), endDate: end.toISOString(), unit: 'minute', sleepState: 'inBed', connector: 'health_connect', sourceName: 'iPhone' },
+  }
+}
 
 function withSourceName(entry, sourceName) {
   // PERSONAS-OUTIL-2 : la démo range les pesées sous la connexion Withings directe, absente de la variante play ;
@@ -129,13 +150,14 @@ export function personaEntries(entries, { day, equipment, notes = 'full', goals 
   if (!FACE.includes(face)) throw new Error(`Lecture du visage inconnue : ${face} (attendu : ${FACE.join(', ')})`)
   const start = (n) => { const d = new Date(now); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (n - 1)); return d }
   const from = day <= 1 ? start(30) : start(day)
+  const bedtime = store === 'appstore' && IPHONE_BEDTIME.has(equipment)
   return entries.filter((e) => {
     const at = new Date(e.at)
     if (at < from || at > now) return false
     if (day <= 1 && (APP_TYPES.has(e.type) || CONTEXT_TYPES.has(e.type))) return false
     if (face === 'off' && e.type === 'face_burst') return false
-    return keepForEquipment(e, equipment) && keepForNotes(e, notes)
-  }).map((e) => withSourceName(e, sourceName))
+    return (keepForEquipment(e, equipment) || (bedtime && isDemoNight(e))) && keepForNotes(e, notes)
+  }).map((e) => (bedtime && isDemoNight(e) ? bedtimeEntry(e) : withSourceName(e, sourceName)))
     .concat(spo2Entries({ from, now, equipment, sourceName }))
     .concat(day > 1 && goals.includes('cycle') ? cycleEntries({ from, now }) : [])
     .concat(day > 1 && notes === 'full' && goals.includes('gut') ? gutEntries(entries, { from, now }) : [])

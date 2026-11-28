@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { personaEntries, keepForEquipment, freshOnboarding } from './personaData.mjs'
 import { migrateGoals } from '../../src/settings/onboarding.js'
 import { generateDemoEntries } from '../visual/demoData.mjs'
+import { buildDailyJournal } from '../../src/services/dailyJournal.js'
 import { summarizeHealthConnectSources, missingWatchMetrics } from '../../src/devices/healthApps.js'
 
 const now = new Date('2026-11-08T15:00:00')
@@ -100,9 +101,33 @@ describe('personaEntries', () => {
     expect([...names('phone-scale')]).toEqual(['iPhone', 'Withings'])
     expect([...names('apple-watch')]).toEqual(['Apple Watch'])
     expect([...names('watch')]).toEqual(['Apple Watch'])
-    expect([...names('phone', { sourceName: 'Garmin Connect' })]).toEqual(['Garmin Connect']) // --source garde la main
+    // --source garde la main sur les mesures ; les horaires de coucher restent ceux de l'iPhone (PERSONAS-OUTIL-5)
+    expect([...names('phone', { sourceName: 'Garmin Connect' })].sort()).toEqual(['Garmin Connect', 'iPhone'])
     for (const eq of ['phone', 'watch', 'huawei', 'phone-scale']) expect(names(eq).has('Samsung Health')).toBe(false)
     expect(() => personaEntries(demo, { day: 14, equipment: 'phone', now, store: 'nokia' })).toThrow(/Magasin inconnu/)
+  })
+
+  // PERSONAS-OUTIL-5 (synthèse des personas du 28/11 08:30, « Prendre soin de soi » J45, iPhone seul : « Il faut vos
+  // nuits au moins un jour sur deux ») : PERSONAS.md config. 2, « Sommeil : horaires de coucher de l'iPhone seulement ».
+  // L'iPhone écrit dans Santé des plages « au lit » (HKCategoryValueSleepAnalysis.inBed), sans phases ; l'outil n'en
+  // fabriquait aucune. Android seul n'écrit toujours aucune nuit dans Health Connect.
+  it('PERSONAS-OUTIL-5 : iPhone seul, des nuits « au lit » de l’iPhone, sans phases ; Android seul, aucune nuit', () => {
+    for (const equipment of ['phone', 'phone-scale']) {
+      const nights = personaEntries(demo, { day: 45, equipment, now, store: 'appstore' }).filter((e) => e.type === 'sleep')
+      expect(nights.length).toBeGreaterThan(30)
+      expect(new Set(nights.map((e) => e.payload.sleepState))).toEqual(new Set(['inBed']))
+      expect(new Set(nights.map((e) => e.payload.sourceName))).toEqual(new Set(['iPhone']))
+      expect(nights.every((e) => e.payload.durationMinutes > 0 && new Date(e.payload.endDate) > new Date(e.at))).toBe(true)
+    }
+    expect(personaEntries(demo, { day: 45, equipment: 'phone', now }).some((e) => e.type === 'sleep')).toBe(false)
+    expect(personaEntries(demo, { day: 1, equipment: 'phone', now, store: 'appstore' }).some((e) => e.type === 'sleep')).toBe(true)
+  })
+
+  it('PERSONAS-OUTIL-5 : l’app compte ces nuits comme du sommeil mesuré (« au lit » à défaut de phases), pas estimé', () => {
+    const list = personaEntries(demo, { day: 14, equipment: 'phone', now, store: 'appstore' })
+    const days = buildDailyJournal(list).filter((d) => d.summary.sleepMinutes != null)
+    expect(days.length).toBeGreaterThan(8)
+    expect(days.every((d) => !d.summary.sleepEstimated)).toBe(true)
   })
 
   it('--source : l’app qui écrit dans Health Connect suit le téléphone tiré (Pixel → Google Fit, Amazfit → Zepp)', () => {

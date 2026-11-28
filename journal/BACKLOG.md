@@ -1132,8 +1132,16 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       bien-être » ; avant les premières analyses, « Vos premières analyses dans 12 jours. » ; le lien du bien-être
       ouvre `/recommendations/bien-etre` (le ventre ouvrait déjà son détail). `emptyStatus` dans `Act.jsx` ; 3 tests
       vus rouges puis verts ; captures clair, sombre et 2 jours d'historique.
-    - À vérifier : ronds de progression de Ma journée remplis dans le désordre (fait, POLISH-RONDS-ORDRE) ; sommeil
-      de l'iPhone seul (horaires de coucher de Santé).
+    - À vérifier : ronds de progression de Ma journée remplis dans le désordre (fait, POLISH-RONDS-ORDRE) ; ~~sommeil
+      de l'iPhone seul (horaires de coucher de Santé)~~ (vérifié le 28/11 18:30 : défaut de l'outil, pas de l'app,
+      **PERSONAS-OUTIL-5** ci-dessous).
+    - [x] **PERSONAS-OUTIL-5 — Nuits « au lit » de l'iPhone seul** (fait le 28/11 18:30) : l'app lit bien les plages
+      « au lit » de Santé (`sleepStateFromValue` du greffon : `inBed`) et les compte à défaut de phases
+      (`nightlySleep`, `dailyJournal`, nuit mesurée et non estimée) ; c'est l'outil qui n'en fabriquait aucune pour
+      `--equipment=phone` (et `phone-scale`) avec `--store=appstore`, d'où « Il faut vos nuits au moins un jour sur
+      deux ». `personaData.mjs` donne à ces configurations une plage `inBed` par nuit de la démo, source « iPhone »
+      (PERSONAS.md config. 2) ; Android seul reste sans nuit. 2 tests vus rouges puis verts ; capture iPhone seul J45 :
+      « Sommeil · 8 h 03 par nuit », comparé. Outil seulement (pas de build iPhone : chemin exclu).
     - Écartés dans la synthèse : Health Connect dans la version web ; heure de « Midi » (voulue) ; jalons 7, 14,
       28 jours ; point « auj. » partiel ; objectif poids (hors brief).
 - **Sprint du 16/11 20:20 au 17/11 03:00 (étapes 8 à 15 en parallèle, `sprint/SPRINT.md`) — état relevé par
