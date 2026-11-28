@@ -38,6 +38,21 @@ describe('Objectifs, vue d’ensemble (refonte « Compagnon », étape 6a)', () 
     expect(card).toHaveAttribute('href', '/recommendations/bien-etre')
   })
 
+  it('REFONTE-6a-2 : la fourchette du score se montre sous le chiffre (méta-leçon 4), sans phrase de plus', async () => {
+    goals([])
+    show(states([3, 3, 3, 3, 4, 4, 4]))
+    const card = await screen.findByTestId('objective-wellbeing')
+    const range = screen.getByTestId('objective-range-wellbeing')
+    expect(range).toHaveAttribute('role', 'img')
+    expect(range).toHaveAttribute('aria-label', 'Probablement entre 3,1 et 3,7 sur 5')
+    expect(range).toHaveTextContent('')
+    // la bande va de 3,1 à 3,7 sur l'échelle 1 à 5, le point au score
+    const bandEl = range.querySelector('.objective-range-band')
+    expect(parseFloat(bandEl.style.left)).toBeCloseTo(((24 / 7 - 0.3 - 1) / 4) * 100, 1)
+    expect(parseFloat(bandEl.style.width)).toBeCloseTo((0.6 / 4) * 100, 1)
+    expect(card).toHaveTextContent('3,4 / 5')
+  })
+
   it('UPG-6 : le score dit que c’est la moyenne des 7 derniers jours (l’Accueil montre la note du jour)', async () => {
     goals([])
     show(states([3, 3, 3, 3, 4, 4, 4]))

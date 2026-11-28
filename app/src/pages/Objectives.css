@@ -30,6 +30,36 @@
   line-height: 1.1;
 }
 
+/* REFONTE-6a-2 : la fourchette du score sur l'échelle 1 à 5 (piste, bande, point au score) */
+.objective-range {
+  position: relative;
+  display: block;
+  width: min(100%, 160px);
+  height: 6px;
+  margin: 2px 0 4px;
+  border-radius: 3px;
+  background: var(--tone-track);
+}
+
+.objective-range-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+  background: var(--tone-label);
+  opacity: 0.45;
+}
+
+.objective-range-dot {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--tone-label);
+  transform: translate(-50%, -50%);
+}
+
 .objective-trend,
 .objective-wait {
   font-size: 0.95rem;

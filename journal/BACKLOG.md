@@ -263,11 +263,11 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   - [x] **REFONTE-6a-iOS** (15/11 14:15 : **#1014 mergée**, code v1088, 51 correctifs sans retouche, 15 checks
     verts, build sur simulateur verte) : Objectifs regardé sur iPhone 17 Pro (clair, sombre, sans donnée) et le
     détail du bien-être (pistes floutées et « Débloquer » : la période de lancement est finie sur iPhone).
-  - [ ] **REFONTE-6a-2 — Restes de 6a** : ~~la visite guidée ne montre pas la vue d'ensemble (ses 3 étapes d'Objectifs
+  - [x] **REFONTE-6a-2 — Restes de 6a** (soldé le 28/11 13:30) : ~~la visite guidée ne montre pas la vue d'ensemble (ses 3 étapes d'Objectifs
     pointent sur le détail du bien-être)~~ (**fait le 27/11 19:30** : « Objectifs » s'ouvre sur `/recommendations`,
     l'exemple du jour 14 y montre les cartes, « Au jour 14 : vos scores », puis « Vos premières pistes » sur le détail) ; captures à 320 px et en grand texte ; ~~état « pas assez de notes cette
     semaine » jamais capturé~~ (**fait le 27/11 18:30**, `--wellbeing-gap=week --no-face`, clair, sombre, 320 px ; il
-    n'apparaissait jamais pour le bien-être : **POLISH-SEMAINE-NOTEE** ci-dessous) ; fourchette du score non montrée (méta-leçon 4).
+    n'apparaissait jamais pour le bien-être : **POLISH-SEMAINE-NOTEE** ci-dessous) ; ~~fourchette du score non montrée (méta-leçon 4)~~ (**fait le 28/11 13:30** : `objectiveCard` rend `low` et `high`, moyennes des bornes à 80 % de TS-1 des jours de la semaine, sans resserrer, les jours voisins se trompant ensemble ; aucune si un jour n'a pas de bornes ; carte d'Objectifs : piste 1 à 5, bande et point au score, `role="img"`, « Probablement entre 3,1 et 3,7 sur 5 » pour les lecteurs d'écran seulement ; 3 tests ; captures clair, sombre, 320 px en police 1,3). Reste de 6a-2 : rien d'autre que les captures à 320 px déjà faites.
   - [x] **POLISH-SEMAINE-NOTEE** (27/11 18:30, PR en brouillon) : `objectiveCard` ne comptait que les barres qui ont une
     valeur, et le modèle (TS-1) en donne une à chaque jour : avec un seul jour noté dans la semaine, Objectifs montrait
     « 3,2 / 5 · Plutôt stable » et Pilou « Une semaine plutôt régulière ». Un score demande désormais aussi 3 jours
