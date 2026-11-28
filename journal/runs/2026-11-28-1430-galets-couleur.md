@@ -23,7 +23,7 @@ Halcya » (inchangé ; build du soir à 21:20) · **Parité** : 70 % (33/47), in
   sombre) et 1 dans `Ceremony7.test.jsx` (remplissage d'un galet net et d'un galet sans lien), vus rouges puis verts.
 
 ## Vérifications
-- Suite complète : 4 791 tests verts ; build OK ; lint propre sur les fichiers touchés.
+- Suite complète : 4 791 tests verts ; build OK ; lint propre sur les fichiers touchés. Premier passage CI rouge : la note de Nouveautés, ajoutée après la suite locale, portait le type « correction » au lieu de « correctif » ; corrigé, test relancé.
 - Captures relues : confort digestif (`--onboarding=gut --gut-links=lactose-net`) clair et sombre, bien-être
   (`--habits=history`, galet miel) clair.
 - iPhone : code partagé seulement ; build iOS sur simulateur quand la PR passe en « prête ».
