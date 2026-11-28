@@ -21,6 +21,12 @@ export function formatAt(at) {
 }
 
 /**
+ * POLISH-NBSP-UNITE : espace insécable entre un nombre et son unité (« 7 h 35 », « 45 min ») : sur un petit écran en
+ * grande police, la ligne ne se coupe jamais entre « 7 » et « h 35 ».
+ */
+export const NBSP = '\u00a0'
+
+/**
  * Durée lisible : 390 → « 6 h 30 », 480 → « 8 h », 45 → « 45 min ».
  * @param {number} minutes
  * @returns {string}
@@ -28,10 +34,10 @@ export function formatAt(at) {
 export function formatDuration(minutes) {
   if (typeof minutes !== 'number' || !Number.isFinite(minutes) || minutes < 0) return ''
   const total = Math.round(minutes)
-  if (total < 60) return `${total} min`
+  if (total < 60) return `${total}${NBSP}min`
   const h = Math.floor(total / 60)
   const m = total % 60
-  return m === 0 ? `${h} h` : `${h} h ${String(m).padStart(2, '0')}`
+  return m === 0 ? `${h}${NBSP}h` : `${h}${NBSP}h${NBSP}${String(m).padStart(2, '0')}`
 }
 
 /** Minutes après minuit → « 23 h 25 » (arrondi à 5 min). */
@@ -39,7 +45,7 @@ export function formatClock(minutes) {
   const m = (Math.round(minutes / 5) * 5) % 1440
   const h = Math.floor(m / 60)
   const mm = m % 60
-  return mm === 0 ? `${h} h` : `${h} h ${String(mm).padStart(2, '0')}`
+  return mm === 0 ? `${h}${NBSP}h` : `${h}${NBSP}h${NBSP}${String(mm).padStart(2, '0')}`
 }
 
 const SLEEP_STATE_LABELS = {

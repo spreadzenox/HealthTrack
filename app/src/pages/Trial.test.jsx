@@ -28,7 +28,7 @@ describe('Un essai (ORG-8)', () => {
   it('la consigne du jour, le calendrier, la question seulement si les données manquent', async () => {
     renderTrial(new Date(2026, 10, 3, 10))
     // POLISH-AGIR-TITRES : la consigne est le titre ; la carte du jour ne la répète pas
-    expect(await screen.findByRole('heading', { level: 1, name: 'Dormir au moins 7 h 30' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Dormir au moins 7 h 30' })).toBeInTheDocument()
     // POLISH-SIM-138 : la carte dit ce que le jour demande, en mots simples
     expect(screen.getByText('Aujourd’hui : dormir au moins 7 h 30.')).toBeInTheDocument()
     expect(document.querySelector('.trial-today')).not.toHaveTextContent(/jour avec/)
@@ -253,7 +253,7 @@ describe('REFONTE-6c-9 : un essai qui suit le sommeil', () => {
 
   it('le résultat se lit en durée de sommeil, et le retour mène au détail Sommeil', async () => {
     renderSleep(new Date(2026, 10, 7, 10))
-    expect(await screen.findByRole('heading', { level: 1, name: 'Pas d’écran après 22 h' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Pas d’écran après 22 h' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: '← Sommeil' })).toHaveAttribute('href', '/recommendations/bien-etre/famille/sleep')
     expect(screen.getByText(line('Chaque point : votre sommeil la nuit qui suit un jour avec ou sans.'))).toBeInTheDocument()
     expect(screen.getByText(/^Après 6 lendemains : \+1 h 08, entre/)).toBeInTheDocument()

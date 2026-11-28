@@ -14,7 +14,7 @@ import { FODMAP_GROUPS } from './fodmapChallenge'
 import { localDateKey } from './analysisEngine'
 import { DEVIATION_MIN_PAST_DAYS, DEVIATION_WINDOW_DAYS } from './dayDeviations'
 import { AUTO_LATE_SCREEN_MIN } from './behaviorTags'
-import { formatDuration } from '../utils/format'
+import { formatDuration, NBSP } from '../utils/format'
 import { appLocale } from '../i18n/locale.js'
 
 export const MEDIUM_FROM = 0.25
@@ -242,10 +242,10 @@ export function eveningsText(evenings) {
   const { late, other, lateCount, otherCount, diff } = evenings
   const d = Math.round(diff)
   return {
-    late: `Soirs avec écran après 22 h : ${formatDuration(late)}`,
+    late: `Soirs avec écran après 22${NBSP}h : ${formatDuration(late)}`,
     other: `Autres soirs : ${formatDuration(other)}`,
     diff: d === 0 ? 'pas d’écart' : `${d < 0 ? '−' : '+'}${formatDuration(Math.abs(d))}`,
-    sentence: `Les soirs avec écran après 22 h, vous dormez ${Math.abs(d) < EVENING_SENTENCE_MIN
+    sentence: `Les soirs avec écran après 22${NBSP}h, vous dormez ${Math.abs(d) < EVENING_SENTENCE_MIN
       ? 'à peu près autant que les autres soirs'
       : `${formatDuration(Math.abs(d))} de ${d < 0 ? 'moins' : 'plus'}`}.`,
     note: `Observé sur ${lateCount + otherCount} nuits : un lien, pas une preuve.`,

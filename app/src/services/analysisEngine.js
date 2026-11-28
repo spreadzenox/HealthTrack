@@ -274,7 +274,7 @@ export const VARIABLE_META = {
     group: 'lifestyle',
   },
   screen_late_minutes: {
-    label: 'Écran tard (veille au soir, 22 h–4 h)',
+    label: 'Écran tard (veille au soir, 22 h–4 h)',
     unit: 'min',
     format: (v) => formatScreenMinutes(v),
     direction: 'lower_better',

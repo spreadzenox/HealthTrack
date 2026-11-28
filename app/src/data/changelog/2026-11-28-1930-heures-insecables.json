@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-28",
+  "kind": "correctif",
+  "title": "Les heures ne se coupent plus en deux",
+  "items": [
+    "Sur un petit écran ou en grande police, « 7 h 35 » ou « 22 h » ne passent plus à la ligne entre le nombre et l’unité, par exemple dans le détail de vos nuits."
+  ]
+}

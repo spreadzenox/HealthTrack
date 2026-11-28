@@ -49,7 +49,7 @@ const MEASURED = {
   // REFONTE-6c-7 (SPEC comprendre § 6.5 et § 7) : « Pas d'écran après 22 h ». Un soir se juge sur la mesure « écran
   // tard » de l'app (au moins AUTO_LATE_SCREEN_MIN minutes entre 22 h et 4 h), la même que les points ambre du détail
   // Sommeil et les pistes : un même objet, une seule mesure. Elle est rangée au jour du réveil (`nextDay`).
-  screen_late_minutes: { field: 'lateScreenMinutes', nextDay: true, fixed: AUTO_LATE_SCREEN_MIN, text: { less: 'Pas d’écran après 22 h', more: 'Écran après 22 h permis' }, missing: 'Nous n’avons pas reçu votre temps d’écran d’hier soir.', missingOld: 'Nous n’avons pas reçu votre temps d’écran de ce soir-là.' },
+  screen_late_minutes: { field: 'lateScreenMinutes', nextDay: true, fixed: AUTO_LATE_SCREEN_MIN, text: { less: 'Pas d’écran après 22 h', more: 'Écran après 22 h permis' }, missing: 'Nous n’avons pas reçu votre temps d’écran d’hier soir.', missingOld: 'Nous n’avons pas reçu votre temps d’écran de ce soir-là.' },
 }
 
 /** REFONTE-4b-3 : facteur « habitude » (habit_<id> d'Analyses), lu dans les réponses oui / non de Ma journée. */
@@ -171,7 +171,7 @@ export const SLEEP_PISTE_MIN = 10
  */
 export function sleepScreenPiste(evenings) {
   if (!evenings || !isNum(evenings.diff) || evenings.diff > -SLEEP_PISTE_MIN) return null
-  return { key: 'screen_late_minutes', label: 'Écran après 22 h', theme: 'sleep', outcome: 'sleep', effect: -1, center: null }
+  return { key: 'screen_late_minutes', label: 'Écran après 22 h', theme: 'sleep', outcome: 'sleep', effect: -1, center: null }
 }
 
 /**

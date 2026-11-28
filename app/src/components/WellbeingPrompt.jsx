@@ -65,7 +65,7 @@ async function recentCaptures() {
 /** How the app captures each tag it no longer asks for, in tag order. */
 const AUTO_HINTS = {
   late_meal: `Repas tardif (repas noté après ${LATE_MEAL_FROM_HOUR} h)`,
-  late_screen: `Écran tard (≥ ${AUTO_LATE_SCREEN_MIN} min après 22 h)`,
+  late_screen: `Écran tard (≥ ${AUTO_LATE_SCREEN_MIN} min après 22\u00a0h)`,
   evening_sport: `Sport le soir (séance après ${EVENING_SPORT_FROM_HOUR} h)`,
   travel: 'Voyage (fuseau horaire changé aujourd’hui)',
 }

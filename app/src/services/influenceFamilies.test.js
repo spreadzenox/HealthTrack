@@ -140,7 +140,7 @@ describe('REFONTE-6b-2 : la valeur habituelle de chaque famille (SPEC comprendre
     for (let n = 1; n <= 14; n++) days.push(day(n, { sleepMinutes: n <= 7 ? 420 : 430, steps: 8000 + n * 10, meals: n % 2 }))
     days.push(day(0, { sleepMinutes: 300, steps: 500, meals: 2 }))
     const u = familyUsuals(days, now)
-    expect(u.sleep).toBe('7 h 05 par nuit')
+    expect(u.sleep).toBe('7 h 05 par nuit')
     expect(u.activity).toMatch(/^8\s?075 pas par jour$/)
     // aujourd'hui compte pour les repas (13 jours passés + aujourd'hui) : 7 impairs entre 1 et 13, plus 2
     expect(u.nutrition).toBe('9 repas en 14 jours')
@@ -163,7 +163,7 @@ describe('REFONTE-6b-2 : la valeur habituelle de chaque famille (SPEC comprendre
     for (let n = 1; n <= 14; n++) days.push(day(n, { sleepMinutes: n <= 7 ? 420 : 430, steps: 8000 + n * 10, meals: n % 2 }))
     days.push(day(0, { sleepMinutes: 300, steps: 500, meals: 2 }))
     const p = familyPeriods(days, now)
-    expect(p.sleep).toBe('Vos 14 dernières nuits · d’habitude 7 h 05')
+    expect(p.sleep).toBe('Vos 14 dernières nuits · d’habitude 7 h 05')
     expect(p.activity).toMatch(/^Vos 14 derniers jours · d’habitude 8\s?075 pas par jour$/)
     expect(p.nutrition).toBe('Vos 14 derniers jours · 9 repas notés')
     expect(familyPeriods([day(2, { meals: 1 })], now)).toEqual({ nutrition: 'Vos 14 derniers jours · 1 repas noté' })
@@ -217,23 +217,29 @@ describe('REFONTE-6b-2 : la valeur habituelle de chaque famille (SPEC comprendre
 
   it('REFONTE-6c-5 : la phrase des deux moyennes', () => {
     expect(eveningsText({ late: 400, other: 440, lateCount: 4, otherCount: 9, diff: -40 })).toEqual({
-      late: 'Soirs avec écran après 22 h : 6 h 40',
-      other: 'Autres soirs : 7 h 20',
-      diff: '−40 min',
-      sentence: 'Les soirs avec écran après 22 h, vous dormez 40 min de moins.',
+      late: 'Soirs avec écran après 22 h : 6 h 40',
+      other: 'Autres soirs : 7 h 20',
+      diff: '−40 min',
+      sentence: 'Les soirs avec écran après 22 h, vous dormez 40 min de moins.',
       note: 'Observé sur 13 nuits : un lien, pas une preuve.',
     })
-    expect(eveningsText({ late: 450, other: 440, lateCount: 3, otherCount: 3, diff: 10 }).diff).toBe('+10 min')
+    expect(eveningsText({ late: 450, other: 440, lateCount: 3, otherCount: 3, diff: 10 }).diff).toBe('+10 min')
     expect(eveningsText({ late: 440, other: 440, lateCount: 3, otherCount: 3, diff: 0 }).diff).toBe('pas d’écart')
     expect(eveningsText(null)).toBeNull()
   })
 
+  it('POLISH-NBSP-UNITE : « 22 h » et les durées ne se coupent pas à la ligne', () => {
+    const t = eveningsText({ late: 455, other: 447, lateCount: 4, otherCount: 9, diff: 8 })
+    expect(t.sentence).toContain('après 22\u00a0h,')
+    expect(t.late).toBe('Soirs avec écran après 22\u00a0h : 7\u00a0h\u00a035')
+  })
+
   it('REFONTE-6c-8 (SPEC § 6.5, la carte) : l’écart en une phrase, « à peu près autant » sous 10 min', () => {
     const t = (diff) => eveningsText({ late: 440 + diff, other: 440, lateCount: 4, otherCount: 9, diff }).sentence
-    expect(t(-75)).toBe('Les soirs avec écran après 22 h, vous dormez 1 h 15 de moins.')
-    expect(t(25)).toBe('Les soirs avec écran après 22 h, vous dormez 25 min de plus.')
-    expect(t(-9)).toBe('Les soirs avec écran après 22 h, vous dormez à peu près autant que les autres soirs.')
-    expect(t(0)).toBe('Les soirs avec écran après 22 h, vous dormez à peu près autant que les autres soirs.')
+    expect(t(-75)).toBe('Les soirs avec écran après 22 h, vous dormez 1 h 15 de moins.')
+    expect(t(25)).toBe('Les soirs avec écran après 22 h, vous dormez 25 min de plus.')
+    expect(t(-9)).toBe('Les soirs avec écran après 22 h, vous dormez à peu près autant que les autres soirs.')
+    expect(t(0)).toBe('Les soirs avec écran après 22 h, vous dormez à peu près autant que les autres soirs.')
   })
 
   it('pas de barres sans la ligne d’en-tête (rien sans mesure)', () => {

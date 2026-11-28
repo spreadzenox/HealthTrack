@@ -617,7 +617,7 @@ describe('VARIABLE_META', () => {
   })
 
   it('formats sleep duration in hours and minutes', () => {
-    expect(VARIABLE_META.sleepMinutes.format(431)).toBe('7 h 11')
+    expect(VARIABLE_META.sleepMinutes.format(431)).toBe('7 h 11')
   })
 
   it('avgHR has direction neutral', () => {
@@ -1949,7 +1949,7 @@ describe('valeurs manquantes (mesure absente ≠ 0)', () => {
     const sleep = result.featureImportance.find((f) => f.variable === 'sleepMinutes')
     expect(sleep).toBeDefined()
     // Nuits enregistrées ≈ (400 + 460 + 490) / 3 = 450 min ≈ 7 h 30 ; en comptant les nuits manquantes à 0 : ≈ 5 h 37.
-    expect(sleep.advice).toMatch(/7 h [23]\d/)
+    expect(sleep.advice).toMatch(/7\sh\s[23]\d/)
   })
 
   it('modèle avancé : une mesure présente moins d\'un jour sur deux n\'entre pas dans le modèle', () => {
