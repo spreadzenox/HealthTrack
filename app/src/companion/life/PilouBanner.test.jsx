@@ -35,6 +35,13 @@ describe('PilouBanner', () => {
     expect(container.querySelectorAll('.day-dot.is-todo')).toHaveLength(3)
   })
 
+  it('les points se remplissent de gauche à droite, quel que soit l’ordre des saisies (POLISH-RONDS-ORDRE)', () => {
+    const slots = [{ id: 'morning', filled: false }, { id: 'noon', filled: false }, { id: 'evening', filled: false }]
+    const { container } = show([], { tasks: [{ id: 'meals', done: false, slots, count: 0 }, { id: 'wellbeing', done: true }], remaining: 3 })
+    const dots = [...container.querySelectorAll('.day-dot')].map((d) => d.classList.contains('is-todo'))
+    expect(dots).toEqual([false, true, true, true])
+  })
+
   it('un repas noté le nourrit, avec son nom', () => {
     setCompanionName('Bulle')
     const { again } = show([])

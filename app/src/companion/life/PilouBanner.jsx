@@ -22,10 +22,17 @@ const MEDITATE_THEN_MS = 2900
  * @param {{ entries: object[], tasks: { id: string, done: boolean }[], remaining: number, todayKey: string,
  *   now?: Date }} props
  */
-/** Un point par chose du compte : un par repas (cercle de la ligne Repas), un par autre ligne (POLISH-SIM-168). */
-const dotsOf = (tasks) => tasks.flatMap((t) => (t.id === 'meals' && t.slots
-  ? t.slots.map((s) => ({ id: `meals:${s.id}`, done: s.filled }))
-  : [{ id: t.id, done: t.done }]))
+/**
+ * Un point par chose du compte : un par repas (cercle de la ligne Repas), un par autre ligne (POLISH-SIM-168).
+ * Les points faits viennent d'abord, comme une jauge : noter son bien-être avant le premier repas remplit le
+ * premier point, pas le quatrième (POLISH-RONDS-ORDRE, personas du 28/11).
+ */
+const dotsOf = (tasks) => {
+  const dots = tasks.flatMap((t) => (t.id === 'meals' && t.slots
+    ? t.slots.map((s) => ({ id: `meals:${s.id}`, done: s.filled }))
+    : [{ id: t.id, done: t.done }]))
+  return [...dots.filter((d) => d.done), ...dots.filter((d) => !d.done)]
+}
 
 export default function PilouBanner({ entries, tasks, remaining, todayKey, now }) {
   const name = useCompanionName()
