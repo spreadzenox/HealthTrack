@@ -23,6 +23,7 @@ import { useEntitlement } from '../hooks/useEntitlement'
 import LineIcon from '../components/LineIcon'
 import FaceUnlockSetting from '../components/FaceUnlockSetting'
 import HabitsSetting from '../components/HabitsSetting'
+import CalorieGoalSetting from '../components/CalorieGoalSetting'
 import StudioSetting from '../companion/studio/StudioSetting'
 import MotionSetting from '../companion/MotionSetting'
 import LanguageSetting from '../components/LanguageSetting'
@@ -270,6 +271,9 @@ export default function Settings() {
 
       {/* Refonte étape 4 : ce que la personne note par oui ou non dans Ma journée. */}
       <HabitsSetting />
+
+      {/* R29-REPAS-CALORIES : la quête des repas de Ma journée */}
+      <CalorieGoalSetting />
 
       {/* Refonte étape 8 : les mouvements de Pilou (mouvements réduits, brief § 7.7). */}
       <MotionSetting />

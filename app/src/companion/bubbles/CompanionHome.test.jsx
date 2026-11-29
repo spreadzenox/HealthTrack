@@ -32,8 +32,8 @@ describe('CompanionHome — les bulles', () => {
     expect(within(list).getAllByRole('listitem')).toHaveLength(4)
     expect(screen.getByRole('button', { name: 'Bien-être, à faire, touchez pour noter' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Méditation, à faire, touchez pour noter' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Repas, 0 sur 3/ })).toBeInTheDocument()
-    expect(screen.getByText('Pilou est tranquille · Encore 6 choses aujourd’hui')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Repas, touchez pour photographier un repas' })).toBeInTheDocument()
+    expect(screen.getByText('Pilou est tranquille · Encore 4 choses aujourd’hui')).toBeInTheDocument()
   })
 
   it('une habitude s’ouvre en question ; « Non » est noté comme « Oui »', () => {
@@ -82,7 +82,7 @@ describe('CompanionHome — les bulles', () => {
     expect(meter).toHaveAttribute('aria-valuenow', '1')
     expect(meter).toHaveAttribute('aria-valuetext', 'Près de vous')
     expect(screen.queryByText(/de bonne humeur/)).toBeNull()
-    expect(screen.getByText('Pilou est près de vous · Encore 5 choses aujourd’hui')).toBeInTheDocument()
+    expect(screen.getByText('Pilou est près de vous · Encore 3 choses aujourd’hui')).toBeInTheDocument()
     expect(events.find((e) => e.type === 'mood:changed').payload).toMatchObject({ word: 'Près de vous', value: 0 })
     off()
   })
@@ -146,7 +146,7 @@ describe('CompanionHome — la première semaine', () => {
 
   it('à l’ouverture : l’humeur, les fleurs et les cadeaux déjà reçus sont dits à la scène', () => {
     renderHome({ wellbeing: { noted: 3, todayNoted: true }, entries: [{ id: 'a', type: 'food', at: new Date(2026, 10, 16, 8).toISOString() }] })
-    expect(bus.last('mood:changed')).toMatchObject({ word: 'De bonne humeur', done: 1, planned: 6 })
+    expect(bus.last('mood:changed')).toMatchObject({ done: 1, planned: 4 })
     expect(bus.last('flowers:set').flowers).toEqual([{ id: 'a', theme: 'peche', angleDeg: -74, radius: 0.95, scale: 1 }])
     expect(bus.last('gift:placed')).toEqual({ day: 2, item: 'lanterne', items: ['arbuste', 'lanterne'] })
   })
@@ -177,6 +177,6 @@ describe('CompanionHome — la nuit et le jour 14', () => {
 
   it('le nom choisi est celui qu’on lit partout', () => {
     renderHome({ name: 'Nuage' })
-    expect(screen.getByText('Nuage est tranquille · Encore 6 choses aujourd’hui')).toBeInTheDocument()
+    expect(screen.getByText('Nuage est tranquille · Encore 4 choses aujourd’hui')).toBeInTheDocument()
   })
 })

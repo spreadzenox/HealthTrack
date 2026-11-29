@@ -1013,3 +1013,36 @@ label.pastel-tile { cursor: pointer; }
   align-self: stretch;
   margin-top: 4px;
 }
+
+/* Paramètres › Calories du jour (R29-REPAS-CALORIES) : le repère, réglable par 50 kcal */
+.calorie-goal-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 12px 0 4px;
+}
+
+.calorie-goal-step {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border: 2px solid var(--color-brand);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-brand);
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.calorie-goal-step:disabled {
+  opacity: 0.4;
+}
+
+.calorie-goal-value {
+  min-width: 7em;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+}

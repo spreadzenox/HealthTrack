@@ -18,6 +18,7 @@ beforeEach(() => {
 import { getBodySettings, setBodySettings } from '../settings/bodySettings'
 import { getHiddenLinks, setHiddenLinks } from '../settings/hiddenLinks'
 import { getHabits, setHabits } from '../settings/habits'
+import { setCalorieGoal, getCalorieGoal } from '../settings/calorieGoal'
 import { companionName, markMet, needsMeeting } from '../companion/life/companionState'
 import {
   createEntry,
@@ -1082,6 +1083,31 @@ describe('habitudes dans la sauvegarde (refonte étape 4)', () => {
     await importFromJson(JSON.stringify({ version: 1, entries: [entry], habits: [{ id: 'meditation' }, { id: 'custom:marche', label: 'Marche' }] }), { merge: true })
     expect(getHabits().map((h) => h.id)).toEqual(['meditation', 'reading', 'custom:piano'])
     expect(parseBackup(JSON.stringify([entry])).habits).toEqual([])
+  })
+})
+
+describe('calories du jour dans la sauvegarde (R29-REPAS-CALORIES)', () => {
+  const entry = { type: 'wellbeing', source: 'app_wellbeing', at: '2026-11-29T09:00:00.000Z', payload: { score: 3 } }
+  beforeEach(async () => {
+    localStorage.clear()
+    await deleteAllEntries()
+  })
+
+  it('le repère et le choix suivent l’export ; un ancien fichier ne change rien', async () => {
+    expect(JSON.parse(await exportToJson())).not.toHaveProperty('calorieGoal')
+    setCalorieGoal({ enabled: false, targetKcal: 1900 })
+    await createEntry(entry)
+    const json = await exportToJson()
+    expect(JSON.parse(json).calorieGoal).toEqual({ enabled: false, targetKcal: 1900 })
+    localStorage.clear()
+    await importFromJson(JSON.stringify({ version: 1, entries: [entry] }))
+    expect(getCalorieGoal()).toEqual({ enabled: true, targetKcal: null })
+    await importFromJson(json)
+    expect(getCalorieGoal()).toEqual({ enabled: false, targetKcal: 1900 })
+    // ajout : le réglage de l'appareil prime
+    setCalorieGoal({ enabled: true, targetKcal: 2200 })
+    await importFromJson(json, { merge: true })
+    expect(getCalorieGoal()).toEqual({ enabled: true, targetKcal: 2200 })
   })
 })
 

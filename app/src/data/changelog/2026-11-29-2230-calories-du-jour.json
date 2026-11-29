@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-29",
+  "kind": "amélioration",
+  "variants": ["play", "sideload"],
+  "title": "Calories du jour dans Ma journée",
+  "items": [
+    "« Calories du jour » remplace les cercles Matin, Midi, Soir : le total de vos repas, chacun avec ses calories. Mangez autant de fois que vous voulez.",
+    "Choisissez votre repère dans Paramètres, ou décochez « Compter mes calories » pour voir vos repas sans chiffre."
+  ]
+}

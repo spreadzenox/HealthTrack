@@ -1,9 +1,13 @@
 import { describe, it, expect } from 'vitest'
 import { habitEntry } from './habits'
+import { getNutritionTable } from '../data/nutritionTable'
 import { dayChecklist, mealSlotOf, mealSlotOfEntry, slotMealAt, MEAL_SLOTS } from './dayChecklist'
 
 const at = (h, m = 0, dayOffset = 0) => new Date(2026, 10, 15 + dayOffset, h, m).toISOString()
 const meal = (h, dish = 'Repas') => ({ id: `m${h}`, type: 'food', at: at(h), payload: { dish } })
+// kcal pour 100 g d'Abondance dans la table locale (Ciqual)
+const ABONDANCE = getNutritionTable().Abondance.energy_kcal
+const kmeal = (h, grams) => ({ id: `k${h}`, type: 'food', at: at(h), payload: { items: [{ ingredient: 'Abondance', quantity_g: grams }] } })
 const NOON = new Date(2026, 10, 15, 12, 0)
 const EVENING = new Date(2026, 10, 15, 20, 0)
 
@@ -41,46 +45,62 @@ describe('cercle touché (POLISH-SIM-122)', () => {
     expect(slotMealAt('inconnu', MORNING)).toBe(MORNING.toISOString())
   })
 
-  it('Midi touché à 08:34 : c’est le cercle Midi qui se remplit', () => {
-    const lunch = { id: 'x', type: 'food', at: at(8, 34), payload: { dish: 'Salade', slot: 'noon' } }
-    const c = dayChecklist([lunch], { now: MORNING })
-    expect(c.tasks[0].slots.map((s) => s.filled)).toEqual([false, true, false])
-  })
 })
 
 describe('dayChecklist', () => {
   it('journée vide sans objectif digestion : repas et bien-être, jamais le ventre', () => {
     const c = dayChecklist([], { now: NOON, askGut: false })
-    expect(c.tasks.map((t) => t.id)).toEqual(['meals', 'wellbeing'])
-    // trois repas et le bien-être : chaque repas compte pour une chose (POLISH-SIM-168)
-    expect(c.remaining).toBe(4)
+    expect(c.tasks.map((t) => t.id)).toEqual(['calories', 'wellbeing'])
+    // les calories du jour comptent pour une chose (R29-REPAS-CALORIES)
+    expect(c.remaining).toBe(2)
     expect(c.allDone).toBe(false)
-    expect(c.tasks[0].slots.map((s) => s.filled)).toEqual([false, false, false])
   })
 
   it('avec l’objectif digestion : le ventre attend le soir, puis se note', () => {
     const before = dayChecklist([], { now: NOON, askGut: true })
-    expect(before.tasks.map((t) => t.id)).toEqual(['meals', 'wellbeing', 'gut'])
+    expect(before.tasks.map((t) => t.id)).toEqual(['calories', 'wellbeing', 'gut'])
     expect(before.tasks[2]).toMatchObject({ done: false, available: false })
-    expect(before.remaining).toBe(5)
+    expect(before.remaining).toBe(3)
     const after = dayChecklist([], { now: EVENING, askGut: true })
     expect(after.tasks[2]).toMatchObject({ done: false, available: true })
   })
 
-  it('les repas remplissent leurs cercles ; la ligne est faite à 3 sur 3', () => {
-    const two = dayChecklist([meal(8), meal(13)], { now: EVENING, askGut: false })
-    expect(two.tasks[0].slots.map((s) => s.filled)).toEqual([true, true, false])
-    expect(two.tasks[0].done).toBe(false)
-    expect(two.tasks[0].count).toBe(2)
-    const three = dayChecklist([meal(8), meal(13), meal(19)], { now: EVENING, askGut: false })
-    expect(three.tasks[0].done).toBe(true)
-    expect(three.remaining).toBe(1)
+  it('la ligne « Calories du jour » additionne les repas ; sans repère, faite au premier repas (R29-REPAS-CALORIES)', () => {
+    const none = dayChecklist([], { now: NOON, calories: { enabled: true, targetKcal: null } })
+    expect(none.tasks[0]).toMatchObject({ id: 'calories', done: false, kcal: 0, target: null, counting: true })
+    const one = dayChecklist([kmeal(8, 200)], { now: NOON, calories: { enabled: true, targetKcal: null } })
+    expect(one.tasks[0].done).toBe(true)
+    expect(one.tasks[0].kcal).toBe(Math.round(ABONDANCE * 2))
   })
 
-  it('deux repas dans le même créneau ne remplissent qu’un cercle', () => {
-    const c = dayChecklist([meal(12), meal(14)], { now: EVENING, askGut: false })
-    expect(c.tasks[0].slots.map((s) => s.filled)).toEqual([false, true, false])
-    expect(c.tasks[0].count).toBe(1)
+  it('avec un repère : faite à 90 %, rien de signalé au-delà', () => {
+    const goal = { enabled: true, targetKcal: 2000 }
+    const per100 = ABONDANCE
+    const grams = (k) => Math.round((k / per100) * 100)
+    const short = dayChecklist([kmeal(8, grams(900)), kmeal(13, grams(850))], { now: EVENING, calories: goal })
+    expect(short.tasks[0].done).toBe(false)
+    expect(short.remaining).toBe(2)
+    const enough = dayChecklist([kmeal(8, grams(900)), kmeal(13, grams(900))], { now: EVENING, calories: goal })
+    expect(enough.tasks[0].kcal).toBeGreaterThanOrEqual(1800)
+    expect(enough.tasks[0].done).toBe(true)
+    expect(enough.remaining).toBe(1)
+  })
+
+  it('un repas aux grammes inconnus est signalé, sans kcal inventées', () => {
+    const c = dayChecklist([meal(8), kmeal(13, 100)], { now: EVENING, calories: { enabled: true, targetKcal: 2000 } })
+    const rows = c.tasks[0].meals
+    expect(rows.map((r) => r.kcal)).toEqual([0, Math.round(ABONDANCE)])
+    expect(rows.map((r) => r.uncounted)).toEqual([false, false])
+    const vague = { id: 'v', type: 'food', at: at(19), payload: { items: [{ ingredient: 'Abondance', quantity: '1 part' }] } }
+    expect(dayChecklist([vague], { now: EVENING, calories: { enabled: true, targetKcal: 2000 } }).tasks[0].meals[0].uncounted).toBe(true)
+  })
+
+  it('« Compter mes calories » décoché : la ligne reste, hors du compte', () => {
+    const c = dayChecklist([], { now: NOON, calories: { enabled: false, targetKcal: 2000 } })
+    expect(c.tasks[0]).toMatchObject({ id: 'calories', optional: true, counting: false, done: false, target: null })
+    expect(c.remaining).toBe(1)
+    const noted = dayChecklist([{ id: 4, type: 'wellbeing', at: at(9), payload: { score: 4 } }], { now: NOON, calories: { enabled: false } })
+    expect(noted.allDone).toBe(true)
   })
 
   it('seule une note de bien-être d’aujourd’hui compte ; une lecture du visage ne coche rien', () => {
@@ -133,26 +153,23 @@ describe('dayChecklist', () => {
       { id: 4, type: 'wellbeing', at: at(9), payload: { score: 4 } },
       { id: 5, type: 'gut', at: at(19, 30), payload: { level: 'calm', scope: 'day' } },
     ]
-    const c = dayChecklist(entries, { now: EVENING, askGut: true })
+    const c = dayChecklist(entries, { now: EVENING, askGut: true, calories: { enabled: true, targetKcal: null } })
     expect(c.allDone).toBe(true)
     expect(c.remaining).toBe(0)
     expect(c.noted.map((n) => n.kind)).toEqual(['meal', 'wellbeing', 'meal', 'meal', 'gut'])
   })
 
   it('« déjà noté » compte aussi les repas d’une ligne encore ouverte', () => {
-    const c = dayChecklist([meal(8)], { now: NOON, askGut: false })
+    const c = dayChecklist([meal(8)], { now: NOON, askGut: false, calories: { enabled: true, targetKcal: 2000 } })
     expect(c.noted).toHaveLength(1)
-    expect(c.remaining).toBe(3)
+    expect(c.remaining).toBe(2)
   })
 
-  it('un repas noté, c’est une chose de moins, même si la ligne Repas reste ouverte (POLISH-SIM-168)', () => {
-    const before = dayChecklist([], { now: NOON, askGut: true })
-    const one = dayChecklist([meal(8)], { now: NOON, askGut: true })
-    const two = dayChecklist([meal(8), meal(12)], { now: NOON, askGut: true })
-    expect(one.tasks[0].done).toBe(false)
-    expect([before.remaining, one.remaining, two.remaining]).toEqual([5, 4, 3])
-    // deux repas dans le même créneau ne remplissent qu'un cercle : une seule chose de moins
-    expect(dayChecklist([meal(8), meal(9)], { now: NOON, askGut: true }).remaining).toBe(4)
+  it('le repère vient du réglage local quand rien n’est passé', () => {
+    localStorage.setItem('healthtrack_calorie_goal', JSON.stringify({ enabled: true, targetKcal: 1800 }))
+    expect(dayChecklist([], { now: NOON }).tasks[0].target).toBe(1800)
+    localStorage.removeItem('healthtrack_calorie_goal')
+    expect(dayChecklist([], { now: NOON }).tasks[0].target).toBeNull()
   })
 })
 
@@ -162,8 +179,8 @@ describe('habitudes dans la checklist (refonte étape 4)', () => {
 
   it('ajoute une ligne par habitude suivie, entre le bien-être et la digestion', () => {
     const list = dayChecklist([], { now, askGut: true, habits })
-    expect(list.tasks.map((t) => t.id)).toEqual(['meals', 'wellbeing', 'habit:meditation', 'habit:reading', 'gut'])
-    expect(list.remaining).toBe(7)
+    expect(list.tasks.map((t) => t.id)).toEqual(['calories', 'wellbeing', 'habit:meditation', 'habit:reading', 'gut'])
+    expect(list.remaining).toBe(5)
   })
 
   it('tient « non » pour une réponse : la ligne est faite, et rangée dans « Déjà noté »', () => {
@@ -177,7 +194,7 @@ describe('habitudes dans la checklist (refonte étape 4)', () => {
   it('ne demande rien pour une habitude qui n’est plus suivie', () => {
     const entries = [{ id: 7, ...habitEntry(habits[1], '2026-11-15', true) }]
     const list = dayChecklist(entries, { now, habits: [] })
-    expect(list.tasks.map((t) => t.id)).toEqual(['meals', 'wellbeing'])
+    expect(list.tasks.map((t) => t.id)).toEqual(['calories', 'wellbeing'])
     expect(list.noted).toEqual([])
   })
 })

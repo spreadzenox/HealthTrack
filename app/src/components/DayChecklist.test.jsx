@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent, within, waitFor } from '@testing-library/react'
 import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom'
 import DayChecklist from './DayChecklist'
@@ -17,13 +17,14 @@ function show(props) {
 }
 
 describe('DayChecklist (refonte étape 3)', () => {
-  it('journée vide : « Encore 4 choses aujourd’hui » (trois repas et le bien-être), les trois cercles des repas et « Noter » le bien-être', () => {
+  it('journée vide : « Encore 2 choses aujourd’hui », la carte « Calories du jour » et « Noter » le bien-être', () => {
     const { props } = show()
-    expect(screen.getByText('Encore 4 choses aujourd’hui')).toBeInTheDocument()
-    const meals = screen.getByRole('group', { name: 'Repas' })
-    for (const label of ['Matin', 'Midi', 'Soir']) {
-      expect(within(meals).getByRole('button', { name: `${label} : photographier le repas` })).toBeInTheDocument()
-    }
+    expect(screen.getByText('Encore 2 choses aujourd’hui')).toBeInTheDocument()
+    const card = screen.getByRole('group', { name: 'Calories du jour' })
+    expect(within(card).getByTestId('day-kcal-total')).toHaveTextContent('0 kcal')
+    expect(within(card).getByRole('button', { name: 'Photographier un repas' })).toBeInTheDocument()
+    expect(within(card).getByRole('link', { name: 'Décrire' })).toHaveAttribute('href', '/repas/nouveau')
+    expect(within(card).getByRole('link', { name: 'Choisir mon repère' })).toHaveAttribute('href', '/settings#calories')
     fireEvent.click(within(screen.getByRole('group', { name: 'Bien-être' })).getByRole('button', { name: 'Noter' }))
     expect(props.onWellbeing).toHaveBeenCalled()
     expect(screen.queryByText(/digestion/i)).not.toBeInTheDocument()
@@ -31,30 +32,43 @@ describe('DayChecklist (refonte étape 3)', () => {
   })
 
   it('une seule chose restante s’écrit au singulier', () => {
-    show({ entries: [meal(8, 'Tartines'), meal(13, 'Salade'), meal(19, 'Soupe')], now: EVENING })
+    show({ entries: [meal(8, 'Tartines')], now: EVENING })
     expect(screen.getByText('Encore 1 chose aujourd’hui')).toBeInTheDocument()
   })
 
-  it('un repas noté, c’est une chose de moins (POLISH-SIM-168)', () => {
-    const { again } = show({ entries: [] })
-    expect(screen.getByText('Encore 4 choses aujourd’hui')).toBeInTheDocument()
-    again({ entries: [meal(8, 'Tartines')] })
-    expect(screen.getByText('Encore 3 choses aujourd’hui')).toBeInTheDocument()
-    expect(within(screen.getByRole('group', { name: 'Repas' })).getByText('1 sur 3')).toBeInTheDocument()
+  describe('avec un repère (R29-REPAS-CALORIES)', () => {
+    beforeEach(() => localStorage.setItem('healthtrack_calorie_goal', JSON.stringify({ enabled: true, targetKcal: 2000 })))
+    afterEach(() => localStorage.clear())
+    const kmeal = (h, dish, grams) => ({ id: `k${h}`, type: 'food', at: at(h), payload: { dish, items: [{ ingredient: 'Abondance', quantity_g: grams }] } })
+
+    it('le total, la barre et les repas avec leurs kcal ; « grammes à préciser » sans grammes', () => {
+      const vague = { id: 'v', type: 'food', at: at(13), payload: { dish: 'Salade', items: [{ ingredient: 'Abondance', quantity: '1 part' }] } }
+      show({ entries: [kmeal(8, 'Tartines', 100), vague] })
+      const card = screen.getByRole('group', { name: 'Calories du jour' })
+      expect(within(card).getByTestId('day-kcal-total')).toHaveTextContent(/sur 2.000.kcal/)
+      expect(within(card).getByRole('progressbar', { name: 'Calories du jour' })).toHaveAttribute('aria-valuemax', '2000')
+      expect(within(card).getByRole('link', { name: /Tartines.*kcal/ })).toHaveAttribute('href', '/food')
+      expect(within(card).getByRole('link', { name: /Salade.*grammes à préciser/ })).toBeInTheDocument()
+      expect(within(card).queryByRole('link', { name: 'Choisir mon repère' })).not.toBeInTheDocument()
+      expect(screen.getByText('Encore 2 choses aujourd’hui')).toBeInTheDocument()
+    })
+
+    it('à 90 % du repère, la carte part comme une ligne faite', async () => {
+      const { again } = show({ entries: [] })
+      again({ entries: [kmeal(8, 'Tartines', 1000), kmeal(13, 'Salade', 1000)] })
+      expect(screen.getByRole('status')).toHaveTextContent('Calories du jour : noté. Encore 1 chose aujourd’hui.')
+      await waitFor(() => expect(screen.queryByRole('group', { name: 'Calories du jour' })).not.toBeInTheDocument(), { timeout: 2000 })
+    })
   })
 
-  it('un repas noté remplit son cercle, qui mène aux repas ; les autres ouvrent l’appareil photo', () => {
+  it('« Compter mes calories » décoché : les repas sans chiffre, hors du compte', () => {
+    localStorage.setItem('healthtrack_calorie_goal', JSON.stringify({ enabled: false, targetKcal: 2000 }))
     show({ entries: [meal(8, 'Tartines')] })
-    const meals = screen.getByRole('group', { name: 'Repas' })
-    expect(within(meals).getByRole('link', { name: 'Matin : noté' })).toHaveAttribute('href', '/food')
-    expect(within(meals).getByRole('button', { name: 'Midi : photographier le repas' })).toBeInTheDocument()
-    expect(within(meals).getByText('1 sur 3')).toBeInTheDocument()
-  })
-
-  it('« Vos repas » sous les cercles mène à tous les repas, même avant le premier du jour (POLISH-SIM-137)', () => {
-    show()
-    const meals = screen.getByRole('group', { name: 'Repas' })
-    expect(within(meals).getByRole('link', { name: 'Vos repas' })).toHaveAttribute('href', '/food')
+    const card = screen.getByRole('group', { name: 'Repas' })
+    expect(within(card).queryByText(/kcal/)).not.toBeInTheDocument()
+    expect(within(card).getByRole('link', { name: /Tartines/ })).toBeInTheDocument()
+    expect(screen.getByText('Encore 1 chose aujourd’hui')).toBeInTheDocument()
+    localStorage.clear()
   })
 
   it('les liens vers les repas disent qu’on vient de Ma journée (POLISH-SIM-162)', () => {
@@ -62,6 +76,7 @@ describe('DayChecklist (refonte étape 3)', () => {
       const { state } = useLocation()
       return <p>repas depuis {state?.tab}</p>
     }
+    localStorage.setItem('healthtrack_calorie_goal', JSON.stringify({ enabled: true, targetKcal: 2000 }))
     render(
       <MemoryRouter initialEntries={['/ma-journee']}>
         <Routes>
@@ -70,8 +85,9 @@ describe('DayChecklist (refonte étape 3)', () => {
         </Routes>
       </MemoryRouter>,
     )
-    fireEvent.click(screen.getByRole('link', { name: 'Matin : noté' }))
+    fireEvent.click(screen.getByRole('link', { name: /Tartines/ }))
     expect(screen.getByText('repas depuis /ma-journee')).toBeInTheDocument()
+    localStorage.clear()
   })
 
   it('avec l’objectif digestion, le ventre attend 18 h puis ouvre le bilan du jour', () => {
@@ -110,7 +126,7 @@ describe('DayChecklist (refonte étape 3)', () => {
   it('une ligne faite part de la liste et passe dans « Déjà noté », que l’on ouvre pour modifier', async () => {
     const { again, props } = show({ entries: [] })
     again({ entries: [note] })
-    expect(screen.getByRole('status')).toHaveTextContent('Bien-être : noté. Encore 3 choses aujourd’hui.')
+    expect(screen.getByRole('status')).toHaveTextContent('Bien-être : noté. Encore 1 chose aujourd’hui.')
     await waitFor(() => expect(screen.queryByRole('group', { name: 'Bien-être' })).not.toBeInTheDocument(), { timeout: 2000 })
     const toggle = screen.getByRole('button', { name: 'Déjà noté (1)' })
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
@@ -124,17 +140,12 @@ describe('DayChecklist (refonte étape 3)', () => {
     expect(screen.getByRole('heading', { name: 'Plus rien à faire, bravo !' })).toBeInTheDocument()
     expect(screen.getByText('Tout est noté pour aujourd’hui. Pilou garde vos bulles jusqu’à demain.')).toBeInTheDocument()
     expect(screen.queryByText(/Encore/)).not.toBeInTheDocument()
-    expect(screen.queryByRole('group', { name: 'Repas' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('group', { name: 'Calories du jour' })).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Déjà noté (5)' }))
     expect(screen.getByRole('link', { name: /Salade/ })).toHaveAttribute('href', '/food')
     expect(screen.getByRole('button', { name: /Digestion du jour.*Calme/ })).toBeInTheDocument()
   })
 
-  it('aucune calorie dans Ma journée', () => {
-    show({ entries: [{ ...meal(8, 'Tartines'), payload: { dish: 'Tartines', items: [{ name: 'Pain', kcal: 200 }] } }] })
-    fireEvent.click(screen.getByRole('button', { name: 'Déjà noté (1)' }))
-    expect(screen.queryByText(/kcal/)).not.toBeInTheDocument()
-  })
 })
 
 describe('DayChecklist : habitudes (refonte étape 4)', () => {
@@ -144,7 +155,7 @@ describe('DayChecklist : habitudes (refonte étape 4)', () => {
   it('une ligne miel par habitude, avec « Oui » et « Non » de même poids', () => {
     const onHabit = vi.fn()
     show({ habits, onHabit })
-    expect(screen.getByText('Encore 6 choses aujourd’hui')).toBeInTheDocument()
+    expect(screen.getByText('Encore 4 choses aujourd’hui')).toBeInTheDocument()
     const line = screen.getByRole('group', { name: 'Méditation' })
     expect(line).toHaveAttribute('data-tone', 'honey')
     const [oui, non] = within(line).getAllByRole('button')
@@ -164,7 +175,7 @@ describe('DayChecklist : habitudes (refonte étape 4)', () => {
     expect(within(first).getByText('Noté')).toBeInTheDocument()
     expect(first.className).not.toContain('is-leaving')
     expect(within(first).queryByRole('button', { name: 'Non' })).not.toBeInTheDocument()
-    expect(screen.getByRole('status')).toHaveTextContent('Méditation : noté. Encore 5 choses aujourd’hui.')
+    expect(screen.getByRole('status')).toHaveTextContent('Méditation : noté. Encore 3 choses aujourd’hui.')
     await new Promise((r) => setTimeout(r, 1000))
     expect(screen.getByRole('group', { name: 'Méditation' })).toBeInTheDocument()
     const groups = screen.getAllByRole('group').map((g) => g.getAttribute('aria-label'))
@@ -179,7 +190,7 @@ describe('DayChecklist : habitudes (refonte étape 4)', () => {
     expect(line.className).toContain('is-leaving')
     expect(screen.getByRole('group', { name: 'Méditation' }).className).toContain('is-leaving')
     expect(within(line).getByText('Noté')).toBeInTheDocument()
-    expect(screen.getByRole('status')).toHaveTextContent('Lecture : noté. Encore 4 choses aujourd’hui.')
+    expect(screen.getByRole('status')).toHaveTextContent('Lecture : noté. Encore 2 choses aujourd’hui.')
     await waitFor(() => expect(screen.queryByRole('group', { name: 'Lecture' })).not.toBeInTheDocument(), { timeout: 2000 })
     expect(screen.queryByRole('group', { name: 'Méditation' })).not.toBeInTheDocument()
   })
