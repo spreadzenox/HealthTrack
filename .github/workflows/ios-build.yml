@@ -14,7 +14,7 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
-    paths: ["iphone/**", "app/**", "relay/**", ".github/workflows/ios-build.yml", "!app/android/**", "!app/store/**", "!app/**.md", "!app/scripts/persona/**", "!iphone/journal/**", "!iphone/**.md", "!iphone/store/**", "!iphone/site/**", "!iphone/scripts/site.mjs", "!iphone/scripts/store-*.mjs", "!iphone/fusion/**"]
+    paths: ["iphone/**", "app/**", "relay/**", ".github/workflows/ios-build.yml", "!app/android/**", "!app/store/**", "!app/**.md", "!app/scripts/persona/**", "!app/scripts/visual/visual-check.mjs", "!iphone/journal/**", "!iphone/**.md", "!iphone/store/**", "!iphone/site/**", "!iphone/scripts/site.mjs", "!iphone/scripts/store-*.mjs", "!iphone/fusion/**"]
   schedule:
     - cron: "20 20 * * *" # 21:20 à Paris (heure d'hiver) : une heure de build, fini avant l'Alpha de 23:45
   workflow_dispatch:
@@ -88,7 +88,7 @@ jobs:
         run: |
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then echo "changed=oui" >> "$GITHUB_OUTPUT"; exit 0; fi
           SPEC=(":(top)iphone" ":(top)app" ":(top)relay" ":(top).github/workflows/ios-build.yml"
-            ":(top,exclude)app/android" ":(top,exclude)app/store" ":(top,exclude,glob)app/**/*.md" ":(top,exclude)iphone/journal"
+            ":(top,exclude)app/android" ":(top,exclude)app/store" ":(top,exclude)app/scripts/visual/visual-check.mjs" ":(top,exclude,glob)app/**/*.md" ":(top,exclude)iphone/journal"
             ":(top,exclude,glob)iphone/**/*.md" ":(top,exclude)iphone/store" ":(top,exclude)iphone/site" ":(top,exclude)iphone/fusion")
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             iphone/scripts/pr-changed.sh ios-build.yml "Build iOS (simulateur) et captures" "${SPEC[@]}"

@@ -2766,7 +2766,17 @@ Ordre : (a) bascule du relais → polissage des textes « slop IA » (demande du
     Reste connu : du 30/11 au 02/12 l'inscrit lit « Gold offert jusqu'au 2 déc. » (le relais ne sert le 27/12
     qu'après la fin de la période commune) ; entre l'ouverture du 03/12 et la réponse du relais, version gratuite
     sans carte.
-  - [ ] **P44-3** (app et textes ; 3a et 3b faites, reste la vérification) : vérifier sur l'émulateur ce que lit un testeur le 02/12 (cartes FIN-LANCEMENT-1
+  - [x] **P44-3** (**vérifié le 29/11 05:30** en captures, variante play, relais factice : (1) du 30/11 au 02/12, tout
+    testeur lit « Gold offert jusqu'au 2 déc. 2026 · Ensuite, vos notes et vos repas … restent gratuits » ; (2) un
+    inscrit (P44-2b), à sa première vérification après le 02/12 : « Gold offert jusqu'au 24 déc. 2026 · Gold est
+    prolongé : vous n'avez rien à payer. » (date factice J+25 ; le relais servira le 27/12) ; (3) un non-inscrit : « Le
+    test est terminé. Merci ! · Rien n'est effacé … · Voir les formules », écran Premium avec Silver et Gold. Note de
+    Nouveautés déjà là (`2026-11-15-0135-gold-prolonge.json`), message E d'`INVITATION-TESTEURS.md` à jour (27/12).
+    **Défaut de l'outil trouvé et corrigé** : le relais factice recalculait `launchUntil` à chaque vérification
+    (4 par capture) ; la date changeait de quelques millisecondes, `launchExtendedNotice` ne la reconnaissait plus et
+    la carte (2) disparaissait avec `--launch-extended` ; dates comptées depuis un instant fixe (`relayT0`). Le vrai
+    relais sert une date fixe : l'app n'est pas en cause. `visual-check.mjs` exclu du build iOS (paths et SPEC de
+    `ios-build.yml`), comme `app/scripts/persona/**` ; `demoData.mjs` reste dedans (embarqué).) Texte d'origine : vérifier sur l'émulateur ce que lit un testeur le 02/12 (cartes FIN-LANCEMENT-1
     et 2, « Gold offert … jusqu'au 27 décembre »), et ce que lit celui qui n'a rien analysé ; note de Nouveautés
     (`"variants": ["play"]`) ; `INVITATION-TESTEURS.md` et la fiche du test si elles donnent la date du 2 décembre.
 - [x] **GOLD-a4 — prix 2027** (02/11 00:33) : `PRICE_SCHEDULE = [{ from: '2027-01-01', factor: 2 }]` dans
