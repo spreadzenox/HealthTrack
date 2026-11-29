@@ -703,6 +703,10 @@ En cas de doute : prendre l'item du haut de `BACKLOG.md` → « Prochaines étap
 
 ## 4. Outillage
 
+- **Ne rien pousser sur une PR pendant son build iPhone** (29/11) : sur une PR, le filtre `paths` de `ios-build.yml`
+  porte sur tout le diff de la PR, donc même un push du journal seul relance le workflow et `cancel-in-progress` annule
+  le build en cours. Pousser le journal avant de passer la PR en « prête », ou après la fin du build (il est alors
+  sauté par « Code iOS changé depuis le dernier build ? »).
 - **Vérification visuelle** : `cd app && npm run visual` — lance Vite, injecte ~75 jours de
   données de démo corrélées (`scripts/visual/demoData.mjs`), capture chaque page dans un
   viewport Galaxy A56 (412×915, Chromium/Playwright). Options : `--empty`, `--light`,

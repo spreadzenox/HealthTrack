@@ -25,7 +25,15 @@ la version 893 · **Parité** : 70 % (33/47), inchangée (code partagé, aucun c
 - Journal : BACKLOG (#1350 et #1351 notées mergées, INFRA-HC-BUSY), PARITE.md (ligne de #1351), résumé.
 
 ## Merge
-Voir la fin de ce compte rendu (complétée avant le merge).
+- Faux pas : un push du journal pendant le build iPhone l'a annulé (sur une PR, le filtre `paths` de
+  `ios-build.yml` porte sur tout le diff de la PR, pas sur le dernier commit ; `cancel-in-progress`). Le premier build
+  n'avait tourné qu'environ 1,5 min ; le second (run 46258119818) a fini **vert en 30 min**. Règle notée dans la
+  charte (Outillage) : ne rien pousser sur une PR pendant son build iPhone.
+- Captures iPhone (`captures/pr-1351`, iPhone 16e) : la rencontre n'y est pas capturée ; l'Accueil vierge qui la suit
+  est intact. Code partagé sans correctif iPhone, même écran attendu.
+- Tous les checks verts sur 10f8262 (5 émulateurs, Build APK, Frontend, Relais, iOS), branche à jour sur main.
+- Push de ce texte (journal seul), puis **#1351 mergée en squash**, titre et texte écrits sans ligne d'attribution.
+  Build & Release et l'APK du merge sont à vérifier au run suivant.
 
 ## Suite proposée
 1. Vérifier Build & Release du merge de #1351 (APK) et l'émulateur sur main.
