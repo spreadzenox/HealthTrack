@@ -11,8 +11,11 @@ avant la build du soir) ; 1244.1244 gardée pour la version 893 · **Parité** :
 - 11:30, heure de Paris : run de code. Priorité (b) : finir #1350.
 
 ## Fait
-- **#1350** passée en « prête » : un seul build iPhone. Merge au run suivant une fois tout vert (build iPhone
-  d'environ 26 min), capture iPhone de Ma journée à relire si elle y est.
+- **#1350** passée en « prête » : un seul build iPhone (environ 26 min), émulateurs et tests verts. Captures
+  iPhone de Ma journée relues (`captures/pr-1350`, iPhone 16e) : en démo, « Noter un moment » sous « Votre digestion
+  ce soir · À partir de 18 h », comme sur Android ; sans données, la ligne n'apparaît pas (objectif digestion non
+  choisi), rien de cassé. Branche à jour sur main : **mergée en squash** (db07bb3). Build & Release et l'APK publié
+  sont à vérifier au run suivant.
 - **POLISH-RENCONTRE-VIDE** (branche `claude/rencontre-texte`, PR en brouillon pour ne pas lancer un 2ᵉ build Mac
   avant la fin de #1350) : la persona « Ventre, sans technique » (J1, 29/11 08:30, 2ᵉ relevé après le 28/11) voyait
   après « Commencer » Pilou seul sans texte pendant l'éclosion (la bulle « Bonjour ! » n'arrive qu'à 3,6 s), puis
@@ -32,8 +35,8 @@ avant la build du soir) ; 1244.1244 gardée pour la version 893 · **Parité** :
     PARITE.md : ligne ajoutée au merge (évite un conflit avec #1350).
 
 ## Suite proposée
-1. Run suivant : merger #1350 si vert (capture iPhone relue) ; puis mettre la PR de la rencontre à jour sur main,
-   la passer en « prête », build iPhone, merge au run d'après ; ligne PARITE.md.
+1. Run suivant : vérifier Build & Release de db07bb3 (APK) ; passer **#1351** (rencontre, déjà à jour sur main) en
+   « prête », build iPhone, capture iPhone de la rencontre si elle y est, merge ; ligne PARITE.md.
 2. Puis l'une des vérifications du BACKLOG relevées par les personas (note « Douleur (1) » contre 2,4 sur la courbe
    de Tendances, digestion absente de Données au jour 1).
 3. Run « idées » de 20:30 : PROP-SIM-22, deux personas. Lundi 30/11 : archiver S48 (`heures-mac.sh`). 02/12 : P44-2b.
