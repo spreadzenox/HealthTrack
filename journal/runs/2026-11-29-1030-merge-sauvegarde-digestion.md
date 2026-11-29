@@ -24,14 +24,19 @@ la version 893 · **Parité** : 70 % (33/47), inchangée (code partagé, aucun c
   - Captures `/ma-journee --onboarding=gut --now=10:00 --play`, claire et sombre, relues :
     [clair](captures/2026-11-29-1030/digestion-moment-clair.png).
   - Nouveautés : `2026-11-29-1030-digestion-avant-soir.json` (play, sideload) et sa jumelle iPhone (appstore).
-    PARITE.md : ligne ajoutée au merge de #1350 (évite un conflit avec #1349).
+    PARITE.md : ligne ajoutée sur #1350 après le merge de #1349.
 
 ## Merge
-Voir la fin du fichier (mise à jour après le build iPhone).
+- Build iPhone de #1349 (run 46247838262) vert en 32 min ; capture iPhone de Sauvegarde relue
+  (`captures/pr-1349`, `iphone-16e-demo-clair-data.png` : « 396 notes, 853 mesures importées et votre profil »).
+- Push du journal seul ensuite : Tests, émulateurs et Build APK verts, build iPhone sauté (CI-ECO-JOURNAL).
+- **#1349 mergée** en squash (44d5a01), titre et texte écrits sans ligne d'attribution.
+- #1350 remise à jour sur main (44d5a01), test ciblé vert ; reste brouillon.
+- Build & Release sur 44d5a01 : vert, release **v980** publiée (APK 35,7 Mo) ; Tests, émulateur A56 et Play — AAB (test interne) encore en cours à la fin du run, à vérifier au run suivant.
 
 ## Suite proposée
 1. Run suivant : #1350 à jour sur main, passée en « prête », build iPhone, capture iPhone de Ma journée avant 18 h si
-   elle y est, merge ; ligne PARITE.md.
+   elle y est, merge.
 2. Puis POLISH-RENCONTRE-VIDE (une phrase dès l'affichage de la rencontre, « Passer » stable).
 3. Run « idées » de 20:30 : PROP-SIM-22, deux personas. Lundi 30/11 : archiver S48 (`heures-mac.sh`). 02/12 : P44-2b.
 

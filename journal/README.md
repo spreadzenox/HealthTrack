@@ -52,7 +52,7 @@ En attendant, ce run-ci n'a lancé aucun build iPhone (journal seulement).
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v927** (#1275, 26/11 03:35 UTC, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101363** (version du 26/11) partie le 27/11 à 04:34 UTC (cron de 23:45, parti avec 4 h 50 de retard) | **1400.1400** (build du 28/11 au soir) chez « Testeurs Halcya », soumise à l'examen bêta le 29/11 02:33 UTC et validée, 1381.1381 expirée le 29/11 03:39 UTC ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission ; build du soir et TestFlight à 21:20 (même retard) |
+| Dernière version | release **v980** (#1349, 29/11 10:25 UTC, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101363** (version du 26/11) partie le 27/11 à 04:34 UTC (cron de 23:45, parti avec 4 h 50 de retard) | **1400.1400** (build du 28/11 au soir) chez « Testeurs Halcya », soumise à l'examen bêta le 29/11 02:33 UTC et validée, 1381.1381 expirée le 29/11 03:39 UTC ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission ; build du soir et TestFlight à 21:20 (même retard) |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
