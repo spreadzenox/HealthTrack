@@ -52,7 +52,7 @@ En attendant, ce run-ci n'a lancé aucun build iPhone (journal seulement).
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v980** (#1349, 29/11 10:25 UTC, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101363** (version du 26/11) partie le 27/11 à 04:34 UTC (cron de 23:45, parti avec 4 h 50 de retard) | **1400.1400** (build du 28/11 au soir) chez « Testeurs Halcya », soumise à l'examen bêta le 29/11 02:33 UTC et validée, 1381.1381 expirée le 29/11 03:39 UTC ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission ; build du soir et TestFlight à 21:20 (même retard) |
+| Dernière version | release **v981** (#1350, 29/11 11:03 UTC, APK 34 Mo) ; test interne à chaque merge ; Alpha : **101363** (version du 26/11) partie le 27/11 à 04:34 UTC (cron de 23:45, parti avec 4 h 50 de retard) | **1400.1400** (build du 28/11 au soir) chez « Testeurs Halcya », soumise à l'examen bêta le 29/11 02:33 UTC et validée, 1381.1381 expirée le 29/11 03:39 UTC ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission ; build du soir et TestFlight à 21:20 (même retard) |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -78,6 +78,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 29/11 12:30 — [main reverdie, rencontre mergée](runs/2026-11-29-1230-merge-rencontre.md) | 🔧 | Un test de l'émulateur Android 16 a échoué sur main à cause d'un verrou interne de Health Connect (rien à voir avec l'app) : relancé, vert. Fin de la rencontre de Pilou (#1351) : un seul build iPhone, captures relues, mergée ; dans la build du soir. Rien à faire de votre côté |
 | 29/11 11:30 — [La rencontre de Pilou a son texte](runs/2026-11-29-1130-rencontre-texte.md) | 🔧 | Après « Commencer », l'écran de la rencontre montrait Pilou seul une seconde, sans texte, avec un « Passer » qui disparaissait (relevé deux fois par les personas). Une phrase s'affiche tout de suite (« Quelqu’un arrive sur l’îlot ») et « Passer » est en bas, à la place du bouton qui suit (Android et iPhone, PR #1351, finie au run suivant). #1350 (« Noter un moment » avant 18 h) mergée après son build iPhone, captures relues ; dans la build du soir. Rien à faire de votre côté |
 | 29/11 10:30 — [Sauvegarde mergée, digestion du matin](runs/2026-11-29-1030-merge-sauvegarde-digestion.md) | 🔧 | Fin de #1349 : un seul build iPhone, captures relues, mergée ; dans la build du soir. Et une gêne du matin se note maintenant depuis Ma journée : avant 18 h, « Noter un moment » sous « Votre digestion ce soir » (PR #1350, finie au run suivant). Rien à faire de votre côté |
 | 29/11 09:30 — [Sauvegarde : notes et mesures à part](runs/2026-11-29-0930-sauvegarde-compte.md) | 🔧 | Réglages › Sauvegarde disait « 61 entrées et votre profil » après deux saisies au 1er jour (relevé par une persona ce matin) ; il dit « 2 notes, 59 mesures importées et votre profil » (Android et iPhone). Mergée au run de 10:30 (#1349). Rien à faire de votre côté |

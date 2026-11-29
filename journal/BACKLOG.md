@@ -1213,11 +1213,14 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       bulle de l'Accueil ou le bouton du bas. Sous la ligne en attente, un lien « Noter un moment » vers la même
       feuille. Test d'abord, captures clair et sombre. **Codé le 29/11 10:30, PR brouillon #1350** : `NoteLine`
       reçoit `onMoment` (même `onGut`, feuille « Ma digestion » qui propose le moment avant 18 h) ; la spec
-      (grisé, « À partir de … ») est gardée, le lien s'ajoute dessous. Reste : passer en « prête », build iPhone, merger.
-    - [x] **POLISH-RENCONTRE-VIDE** (29/11 11:30, PR en brouillon) : après « Commencer », environ une seconde de Pilou
+      (grisé, « À partir de … ») est gardée, le lien s'ajoute dessous. **Mergée le 29/11 11:30 (#1350, db07bb3).**
+    - [x] **POLISH-RENCONTRE-VIDE** (29/11 11:30, #1351, mergée au run de 12:30) : après « Commencer », environ une seconde de Pilou
       seul sans texte, « Passer » qui disparaît (2ᵉ fois, 28/11 puis 29/11). Pendant l'éclosion, une carte sous le ciel
       dit « Quelqu’un arrive sur l’îlot » / « Dans un instant, vous choisirez son nom. » dès la première image (sans
       entrée animée) et porte « Passer » en bas, à la place du futur « Valider » (`MeetPilou.jsx`).
+    - [ ] **INFRA-HC-BUSY** (29/11 12:30) : l'émulateur API 36 a échoué sur main (db07bb3) avec `SQLITE_BUSY` dans
+      Health Connect (`canWriteAndReadSteps`), comme le 05/11 (`canWriteAndReadHeartRate`) ; reverdi par relance. À la
+      3ᵉ fois : dans `HealthConnectTest`, réessayer une fois l'écriture sur `SQLiteDatabaseLockedException`.
     - À préparer en proposition (prochain run « idées ») : **PROP-SIM-22 candidate**, une seule échéance par objectif
       à l'écran (« 7 », « 14 », « 28 jours », « 5 jours avec une gêne », « 1 jour noté » relevés par les deux
       personas ; 3ᵉ et 4ᵉ de la semaine, seuil fixé le 28/11).
