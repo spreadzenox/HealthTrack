@@ -142,15 +142,17 @@ describe('Journal › Tendances (ORG-3)', () => {
     )
     const chart = await screen.findByRole('img', { name: 'Courbe de Confort digestif' })
     const notes = chart.querySelectorAll('.trends-note')
-    expect(notes).toHaveLength(1)
-    const dot = chart.querySelectorAll('.trends-dot.is-full')[2]
-    expect(Number(notes[0].getAttribute('y'))).toBeGreaterThan(Number(dot.getAttribute('cy')))
+    // POLISH-NOTE-TOUJOURS : un losange par jour noté, aussi sur les deux « calme » où l'estimation y est
+    expect(notes).toHaveLength(3)
+    const dots = chart.querySelectorAll('.trends-dot.is-full')
+    expect(Number(notes[0].getAttribute('y')) + 4).toBeCloseTo(Number(dots[0].getAttribute('cy')), 5)
+    expect(Number(notes[2].getAttribute('y'))).toBeGreaterThan(Number(dots[2].getAttribute('cy')))
     const legend = within(container.querySelector('.trends-legend.is-period'))
     expect(legend.getByText('votre note')).toBeInTheDocument()
     expect(legend.getByText('l’estimation du jour')).toBeInTheDocument()
   })
 
-  it('POLISH-NOTE-LOSANGE : sans écart entre note et estimation, ni losange ni légende', async () => {
+  it('POLISH-NOTE-LOSANGE : sans jour noté, ni losange ni légende', async () => {
     const { container } = renderAt('/tendances')
     await screen.findByRole('img', { name: 'Courbe de Bien-être' })
     expect(container.querySelector('.trends-chart .trends-note')).toBeNull()

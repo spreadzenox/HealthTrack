@@ -1224,9 +1224,13 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - À préparer en proposition (prochain run « idées ») : **PROP-SIM-22 candidate**, une seule échéance par objectif
       à l'écran (« 7 », « 14 », « 28 jours », « 5 jours avec une gêne », « 1 jour noté » relevés par les deux
       personas ; 3ᵉ et 4ᵉ de la semaine, seuil fixé le 28/11).
-    - À vérifier en run de code avant d'en faire une étape : note digestive « Douleur (1) » contre 2,4 estimé sur la
-      courbe de Tendances et losanges « Gêne » qui semblent cachés (J14) ; digestion absente de Données au jour 1 ;
-      pesto à 100 g et sans fructanes.
+    - [x] **POLISH-NOTE-TOUJOURS** (29/11 13:30, vérifié puis codé) : « Douleur (1) » contre 2,4 est voulu (estimation
+      lissée, la note est en losange à 1 et la ligne du jour le dit). Mais les losanges ne se traçaient que si
+      l'estimation s'écartait d'au moins 0,25 : en démo, 4 losanges pour 6 jours notés en Semaine (« Gêne » à 3,1 sans
+      losange, et la légende dit du point « l'estimation du jour »). Désormais un losange sur chaque jour noté
+      (`trendsData.js`, `NOTE_APART` retiré), plus petit en Mois (`TrendsViewer.jsx`, taille selon la largeur d'un
+      jour). Tests vus rouges puis verts ; captures Semaine (digestion, bien-être), Mois clair et sombre relues.
+    - À vérifier encore en run de code : digestion absente de Données au jour 1 ; pesto à 100 g et sans fructanes.
     - Relevées encore : PROP-SIM-20 (« évitez / ça va » en mots simples, « sans technique » J1).
     - Écartés dans la synthèse : « Midi » à 08:35 (POLISH-SIM-122) ; « Encore 5 choses » après une douleur du matin
       (POLISH-SIM-123) ; Méditation cochée (POLISH-SIM-140) ; « Matin » ouvre la caméra (brief § 4) ; Santé et visage

@@ -77,10 +77,12 @@ export function periodDates(period, now = new Date()) {
 
 /**
  * POLISH-NOTE-LOSANGE (personas « Ventre et données » des 22 et 24/11) : la note du jour telle que donnée (bien-être
- * de 1 à 5, ventre calme 5, gêne 3, douleur 1), tracée en losange quand l'estimation lissée s'en écarte d'au moins
- * NOTE_APART ; la ligne et sa fourchette restent l'estimation. Affichage seulement : le modèle ne change pas.
+ * de 1 à 5, ventre calme 5, gêne 3, douleur 1), tracée en losange ; la ligne et sa fourchette restent l'estimation.
+ * Affichage seulement : le modèle ne change pas.
+ * POLISH-NOTE-TOUJOURS (persona « Ventre et données » J14, 29/11 : 3 losanges pour 13 jours notés) : le losange se
+ * trace sur chaque jour noté, même quand l'estimation tombe dessus ; sinon une « Gêne » lissée vers 3,1 ne se
+ * distinguait plus d'un jour sans note (la légende dit du point « l'estimation du jour »).
  */
-export const NOTE_APART = 0.25
 function notedValue(key, noted) {
   if (key === 'wellbeing') return isNum(noted?.wellbeing) ? toDisplay(noted.wellbeing) : null
   if (key === 'digestion') return GUT_SCORE[noted?.digestion] ?? null
@@ -115,7 +117,7 @@ export function buildTrendSeries({ states = null, days = [], period = 'week', no
         if (!v) continue
         const note = d.future ? null : notedValue(m.key, d.noted)
         pts.push({ date, ...v, observed: Boolean(d.observed?.[m.key]), future: Boolean(d.future),
-          ...(isNum(note) && Math.abs(note - v.value) >= NOTE_APART ? { note } : {}) })
+          ...(isNum(note) ? { note } : {}) })
       } else if (date < today || (date === today && !m.cumulative)) {
         // POLISH-SIM-127 : un cumul (pas, écran) n'a pas sa valeur du jour tant que la journée n'est pas finie
         const raw = byDate.get(date)?.[m.field]

@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { buildTrendSeries, periodDates, canAdd, unitsOf, detailSource, trendMeasure } from './trendsData'
+import { toDisplay } from './mood/wellbeingScale'
 
 const NOW = new Date(2026, 10, 7, 20)
 const band = (mean) => ({ mean, low: mean - 0.5, high: mean + 0.5, sd: 0.4 })
@@ -41,7 +42,7 @@ describe('Tendances (ORG-3)', () => {
     expect(r.series.digestion.map((p) => p.date)).toEqual(['2026-11-07'])
   })
 
-  it('POLISH-NOTE-LOSANGE : la note du jour, telle que donnée, quand l’estimation s’en écarte', () => {
+  it('POLISH-NOTE-LOSANGE : la note du jour, telle que donnée, même quand l’estimation s’en écarte', () => {
     const pain = { ...state('2026-11-06'), observed: { wellbeing: true, digestion: true },
       noted: { wellbeing: 3.75, digestion: 'pain' }, wellbeing: band(3.8), digestionOwn: band(1.9) }
     const calm = { ...state('2026-11-07'), observed: { wellbeing: false, digestion: true },
@@ -52,10 +53,10 @@ describe('Tendances (ORG-3)', () => {
     // douleur = 1 (même échelle que « vous avez noté « douleur » (1) »), l'estimation reste la ligne
     expect(gut[0].note).toBe(1)
     expect(gut[0].value).toBeGreaterThan(2)
-    // calme = 5 et l'estimation y est : pas de second point
-    expect(gut[1].note).toBeUndefined()
-    // bien-être : note 3,75 en interne (affichée 4), estimation affichée 4,04 : trop proche pour un second point
-    expect(r.series.wellbeing.find((p) => p.date === '2026-11-06').note).toBeUndefined()
+    // POLISH-NOTE-TOUJOURS (persona J14 du 29/11) : calme = 5 et l'estimation y est, la note se voit quand même
+    expect(gut[1].note).toBe(5)
+    expect(r.series.wellbeing.find((p) => p.date === '2026-11-06').note).toBe(toDisplay(3.75))
+    // un jour sans note n'a pas de losange
     expect(r.series.wellbeing.find((p) => p.date === '2026-11-05').note).toBeUndefined()
   })
 
