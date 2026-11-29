@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-29",
+  "kind": "correctif",
+  "variants": ["play", "sideload"],
+  "title": "Tendances, vue Jour : des mots plus clairs",
+  "items": [
+    "Si vous n’utilisez pas la lecture du visage, un jour sans note dit « Pas de note de bien-être ce jour-là » au lieu de parler du visage.",
+    "Dans « + », les mesures à une valeur par jour disent qu’elles s’ouvrent en Semaine ou en Mois."
+  ]
+}

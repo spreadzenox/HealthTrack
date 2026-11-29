@@ -16,6 +16,7 @@ recompte ligne par ligne (l'ancien total, 48 %, datait du 31/10 et ne suivait pl
 sans objet (Android #612). 10/11 : ligne « Cycle » ajoutée (✅, décision « Ok cycle ») : 31 sur 46, toujours 67 %.
 13/11 : ligne « Taille du texte du système » ajoutée (✅, #499) : 32 sur 47, **68 %**. 13/11 11:00 : « Test fermé » ❌ → ✅ (TestFlight externe en
 place depuis le 9/11, ligne oubliée) ; « Anti-abus » ❌ → 🟡 : 33 sur 47, **70 %**.
+29/11 14:30 : POLISH-JOUR-SANS-VISAGE (Tendances › Jour : sans lecture du visage jamais faite, « Pas de note de bien-être ce jour-là » ; phrase de « + » reformulée ; `TrendsViewer.jsx`, `Trends.jsx`) : code partagé, aucun correctif iPhone ; note de Nouveautés appstore ; parité inchangée (70 %).
 29/11 13:30 : POLISH-NOTE-TOUJOURS (un losange « votre note » sur chaque jour noté dans Tendances, plus petit en Mois, `services/trendsData.js`, `components/TrendsViewer.jsx`) : code partagé, aucun correctif iPhone ; note de Nouveautés appstore ; parité inchangée (70 %).
 29/11 11:30 : POLISH-RENCONTRE-VIDE (carte « Quelqu’un arrive sur l’îlot » et « Passer » dès la première image de la rencontre, `companion/life/MeetPilou.jsx`) : code partagé, aucun correctif iPhone ; note de Nouveautés appstore ; parité inchangée (70 %).
 29/11 10:30 : POLISH-DIGESTION-AVANT-SOIR (« Noter un moment » sous la digestion du soir avant 18 h, `components/DayChecklist.jsx`) : code partagé, aucun correctif iPhone ; note de Nouveautés appstore ; parité inchangée (70 %).

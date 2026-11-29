@@ -46,6 +46,11 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   propriétaire demande d'augmenter la fréquence ; proposer un rythme précis.
 - [ ] **R29-BG-MAJ** : sur Android, après une **mise à jour automatique** de l'app, la lecture en arrière-plan au
   déverrouillage se désactive, donc plus de notification. La relancer d'elle-même après mise à jour (ou alerter).
+  *Diagnostic du run du 29/11 15:30* : Android coupe toujours le service caméra à la mise à jour et interdit de le
+  relancer depuis l'arrière-plan. La sideload prévient (`FaceResumeReceiver` sur `MY_PACKAGE_REPLACED` →
+  `FaceResumeNotice`), mais `src/playFaceUnlock/AndroidManifest.xml` retire ce récepteur : en play, aucun avis. Piste :
+  un récepteur play limité à la mise à jour et au redémarrage, qui ne fait que poster « Touchez pour reprendre la
+  lecture » (aucun service démarré, aucune tâche horaire) ; `distribution.android.test.js` et PLAY-CONFORMITE § 1 bis.
 - [ ] **R29-REPAS-TEXTE** : l'ajout d'un repas **par description** (au lieu d'une photo) est difficile à trouver.
   Le rendre accessible dès l'entrée « Repas ».
 - [ ] **R29-REPAS-ANCIENNE-PAGE** : l'ajout d'un repas et la lecture par IA renvoient vers **l'ancienne page**, devenue
@@ -1268,7 +1273,13 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       losange, et la légende dit du point « l'estimation du jour »). Désormais un losange sur chaque jour noté
       (`trendsData.js`, `NOTE_APART` retiré), plus petit en Mois (`TrendsViewer.jsx`, taille selon la largeur d'un
       jour). Tests vus rouges puis verts ; captures Semaine (digestion, bien-être), Mois clair et sombre relues.
-    - À vérifier encore en run de code : digestion absente de Données au jour 1 ; pesto à 100 g et sans fructanes.
+    - [x] **POLISH-JOUR-SANS-VISAGE** (29/11 14:30, vérifié puis codé) : « digestion absente de Données au jour 1 » :
+      la douleur de 08:35 était bien dans « Vos saisies » de la vue Jour ; le défaut était le graphique, qui disait
+      « Aucune lecture du visage ce jour-là » à qui ne l'a jamais activée. Sans lecture du visage jamais faite
+      (`faceOn`, `moodFaceBursts`) : « Pas de note de bien-être ce jour-là ». Phrase de « + » en Jour : « Une valeur par
+      jour : ces courbes s’ouvrent en Semaine (ou en Mois) ». Tests vus rouges puis verts ; capture `--no-face`
+      relue. Reste possible (proposition, pas codé) : la note digestive du jour en losange pêche dans la vue Jour.
+    - À vérifier encore en run de code : pesto à 100 g et sans fructanes.
     - Relevées encore : PROP-SIM-20 (« évitez / ça va » en mots simples, « sans technique » J1).
     - Écartés dans la synthèse : « Midi » à 08:35 (POLISH-SIM-122) ; « Encore 5 choses » après une douleur du matin
       (POLISH-SIM-123) ; Méditation cochée (POLISH-SIM-140) ; « Matin » ouvre la caméra (brief § 4) ; Santé et visage

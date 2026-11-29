@@ -295,6 +295,9 @@ describe('Journal › Tendances (ORG-3)', () => {
     const detail = await screen.findByRole('group', { name: /Détail du samedi 7 novembre/ })
     expect(detail).toHaveTextContent('Pas encore de note')
     expect(detail.textContent).not.toMatch(/estimé|3,0/)
+    // POLISH-JOUR-SANS-VISAGE : sans lecture du visage activée, le graphique ne parle pas du visage
+    expect(screen.getByText('Pas de note de bien-être ce jour-là')).toBeInTheDocument()
+    expect(screen.queryByText(/lecture du visage/)).not.toBeInTheDocument()
   })
 
   // Correction T2 du propriétaire (07/11 vers 23:50) : la vue Jour de la maquette, l'ancien historique retiré
@@ -367,7 +370,7 @@ describe('Journal › Tendances (ORG-3)', () => {
     const menu = screen.getByRole('list', { name: 'Mesures à ajouter' })
     const sleep = within(menu).getByRole('button', { name: /Sommeil/ })
     expect(sleep).toHaveClass('is-daily')
-    expect(screen.getByText('Une valeur par jour, en Semaine')).toBeInTheDocument()
+    expect(screen.getByText('Une valeur par jour : ces courbes s’ouvrent en Semaine')).toBeInTheDocument()
     fireEvent.click(sleep)
     expect(screen.getByRole('button', { name: 'Semaine' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('img', { name: 'Courbe de Bien-être, Sommeil' })).toBeInTheDocument()
@@ -481,7 +484,7 @@ describe('POLISH-SIM-81 : une mesure touchée en Jour garde sa courbe', () => {
   }
   it('« Poids » sans courbe en Semaine ouvre le Mois, avec sa courbe', async () => {
     const menu = await open([...steps, ...weighIns])
-    expect(screen.getByText('Une valeur par jour, en Semaine ou en Mois')).toBeInTheDocument()
+    expect(screen.getByText('Une valeur par jour : ces courbes s’ouvrent en Semaine ou en Mois')).toBeInTheDocument()
     fireEvent.click(within(menu).getByRole('button', { name: /Poids/ }))
     expect(screen.getByRole('img', { name: 'Courbe de Poids' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Mois' })).toHaveAttribute('aria-pressed', 'true')
@@ -495,7 +498,7 @@ describe('POLISH-SIM-81 : une mesure touchée en Jour garde sa courbe', () => {
   })
   it('toutes les mesures ont une courbe en Semaine : la phrase ne parle que de la Semaine', async () => {
     await open(steps)
-    expect(screen.getByText('Une valeur par jour, en Semaine')).toBeInTheDocument()
+    expect(screen.getByText('Une valeur par jour : ces courbes s’ouvrent en Semaine')).toBeInTheDocument()
   })
   // POLISH-SIM-81b : du Mois à la Semaine, la mesure choisie qui n'a de courbe qu'en Mois reste visible, grisée
   it('« Poids » choisi en Mois reste en Semaine, grisé, et ramène au Mois', async () => {

@@ -155,7 +155,7 @@ function Chart({ data, keys, selected, onSelect, marks = [] }) {
  * heure, reliées par un trait fin ; la note en losange ; aujourd'hui, l'après « maintenant » grisé. Ni moyenne, ni
  * fourchette par lecture, ni attendu (le pointillé ne sert qu'au futur).
  */
-function DayChart({ date, view }) {
+function DayChart({ date, view, faceOn = true }) {
   const { readings, note, nowHour } = view
   const first = Math.min(6, ...readings.map((r) => Math.floor(r.hour)), note ? Math.floor(note.hour) : 6)
   const x = (h) => PAD.l + ((h - first) / (24 - first)) * (W - PAD.l - PAD.r)
@@ -190,7 +190,10 @@ function DayChart({ date, view }) {
           )}
         </g>
         {!readings.length && !note && (
-          <text className="trends-day-none" x={(PAD.l + W - PAD.r) / 2} y={H / 2} textAnchor="middle">Aucune lecture du visage ce jour-là</text>
+          <text className="trends-day-none" x={(PAD.l + W - PAD.r) / 2} y={H / 2} textAnchor="middle">
+            {/* POLISH-JOUR-SANS-VISAGE : qui n'a jamais activé la lecture du visage n'en entend pas parler ici */}
+            {faceOn ? 'Aucune lecture du visage ce jour-là' : 'Pas de note de bien-être ce jour-là'}
+          </text>
         )}
       </svg>
       {(readings.length > 0 || note) && (
@@ -291,11 +294,12 @@ function DayDetail({ data, keys, date, onClose = null, extra = null, marks = [],
  * `dayReadings(date)` : les lectures et la note du jour pour la vue Jour (dayReadingsView).
  * `initialDay` : jour ouvert par défaut en vue Jour (latestReadingDay).
  * `readDayEntries` : lecture des saisies d'un jour pour « Vos saisies » (DayEntries ; par défaut le stockage).
+ * `faceOn` : la lecture du visage a déjà servi (sinon la vue Jour vide parle de la note, pas du visage).
  * `onKeys(keys)` : appelé quand la personne change les mesures affichées (POLISH-SIM-130 : gardées pour la session).
  */
 export default function TrendsViewer({
   states, days, now, initialKeys = ['wellbeing'], period, onPeriod, dayReadings = null, dayExtra = null, changes = null,
-  initialDay = null, readDayEntries = undefined, onKeys = null,
+  initialDay = null, readDayEntries = undefined, onKeys = null, faceOn = true,
 }) {
   const [keys, setKeysState] = useState(initialKeys)
   const setKeys = (next) => {
@@ -426,7 +430,8 @@ export default function TrendsViewer({
       {adding && isDay && (
         <>
         <p className="trends-add-caption">
-          {dayAddable.filter((k) => k !== 'wellbeing').every((k) => dailyPeriod(k) === 'week') ? 'Une valeur par jour, en Semaine' : 'Une valeur par jour, en Semaine ou en Mois'}
+          {dayAddable.filter((k) => k !== 'wellbeing').every((k) => dailyPeriod(k) === 'week') ? 'Une valeur par jour : ces courbes s’ouvrent en Semaine'
+            : 'Une valeur par jour : ces courbes s’ouvrent en Semaine ou en Mois'}
         </p>
         <ul className="trends-add-menu" aria-label="Mesures à ajouter">
           {dayAddable.map((k) => {
@@ -489,7 +494,7 @@ export default function TrendsViewer({
               <LineIcon name="chevron" size={18} />
             </button>
           </div>
-          {dayHourly && <DayChart date={day} view={dayReadings ? dayReadings(day) : { readings: [], note: null, nowHour: null }} />}
+          {dayHourly && <DayChart date={day} faceOn={faceOn} view={dayReadings ? dayReadings(day) : { readings: [], note: null, nowHour: null }} />}
           <DayDetail data={data} keys={dayKeys} date={day} titled={false} readEntries={readDayEntries}
             extra={dayExtra?.(day, dayKeys) ?? null} />
         </>
