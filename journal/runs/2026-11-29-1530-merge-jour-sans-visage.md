@@ -22,6 +22,13 @@ avant la build du soir) ; 1244.1244 gardée pour la version 893 · **Parité** :
 ## Suite proposée
 1. Retours du propriétaire du 29/11 (#1354) dans l'ordre du BACKLOG, en commençant par R29-REPAS-ANCIENNE-PAGE et
    R29-REPAS-TEXTE (bugs de parcours), puis R29-BG-MAJ ; R29-REPAS-CALORIES demande une maquette d'abord.
+   **Diagnostic de R29-BG-MAJ (fait pendant l'attente, sans code)** : après une mise à jour, Android arrête toujours
+   le service caméra et interdit de le relancer depuis l'arrière-plan. La variante sideload prévient aussitôt
+   (`FaceResumeReceiver` sur `MY_PACKAGE_REPLACED` → `FaceResumeNotice`), mais `src/playFaceUnlock/AndroidManifest.xml`
+   **retire ce récepteur** (avec `FaceResumeJob`) : en play, rien ne prévient, d'où « pas de notification ». Piste :
+   garder dans play un récepteur limité à `MY_PACKAGE_REPLACED` et `BOOT_COMPLETED` qui ne fait que poster la
+   notification « Touchez pour reprendre la lecture » (aucun service démarré, aucune tâche horaire), mettre à jour
+   `distribution.android.test.js` et `journal/PLAY-CONFORMITE.md` § 1 bis, test sur émulateur (mise à jour d'APK).
 2. Si le job API 36 expire encore : réessai sur `SQLITE_BUSY` dans `HealthConnectTest` (piste du run de 12:30).
 3. Lundi 30/11 : archiver S48 (`heures-mac.sh`). 02/12 : P44-2b.
 
