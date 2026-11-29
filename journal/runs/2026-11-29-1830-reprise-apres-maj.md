@@ -26,8 +26,8 @@ inchangée (fonction propre à Android : l'iPhone n'a pas de lecture au déverro
 - Nouveautés : `2026-11-29-1830-reprise-apres-maj.json` (play seulement).
 
 ## Suite proposée
-1. Run suivant : checks de la PR (émulateurs, AAB play avec `--face-unlock-play`), merge. Aucun build iPhone attendu
-   (natif Android seulement).
+1. #1357 : tous les checks verts (5 émulateurs, Build APK, Vitest, iOS sans changement de code), mergée en fin de run.
+   Run suivant : vérifier Build & Release, Play — AAB (contrôle `--face-unlock-play` du manifeste) et l'émulateur sur main.
 2. Reste de R29-REPAS-ANCIENNE-PAGE (cartes de résultat de l'analyse), R29-NOTIF-IOS, R29-NOTIF-PLUS ;
    R29-REPAS-CALORIES avec maquette (run « idées » de 20:00).
 3. Lundi 30/11 : archiver S48 (`heures-mac.sh`). 02/12 : P44-2b.

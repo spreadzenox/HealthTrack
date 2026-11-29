@@ -51,7 +51,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   `FaceResumeNotice`), mais `src/playFaceUnlock/AndroidManifest.xml` retire ce récepteur : en play, aucun avis. Piste :
   un récepteur play limité à la mise à jour et au redémarrage, qui ne fait que poster « Touchez pour reprendre la
   lecture » (aucun service démarré, aucune tâche horaire) ; `distribution.android.test.js` et PLAY-CONFORMITE § 1 bis.
-  *Run du 29/11 18:30 (PR à finir)* : `playFaceUnlock/AndroidManifest.xml` garde `FaceResumeReceiver` (seule différence
+  *Run du 29/11 18:30 (#1357, mergée)* : `playFaceUnlock/AndroidManifest.xml` garde `FaceResumeReceiver` (seule différence
   ajoutée avec `src/play`, vérifiée par `distribution.android.test.js` et `check-play-manifest.sh`) ; le récepteur suit
   l'interrupteur de la variante (`runPref()` : « unlock » en play) et ne programme la vérification horaire qu'en
   sideload (`FACE_KEEPALIVE`). L'avis dit la cause (« Arrêtée par la mise à jour. Touchez « Reprendre » pour la
