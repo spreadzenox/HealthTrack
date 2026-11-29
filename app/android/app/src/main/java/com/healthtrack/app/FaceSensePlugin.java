@@ -244,10 +244,8 @@ public class FaceSensePlugin extends Plugin {
         FaceSenseService.prefs(getContext()).edit().putBoolean("enabled", false)
                 .putBoolean(FaceSenseService.UNLOCK_PREF, false).apply();
         if (BuildConfig.FACE_UNLOCK) getContext().stopService(new Intent(getContext(), FaceSenseService.class));
-        if (BuildConfig.FACE_KEEPALIVE) {
-            FaceResumeJob.cancel(getContext());
-            FaceResumeNotice.cancel(getContext());
-        }
+        if (BuildConfig.FACE_UNLOCK) FaceResumeNotice.cancel(getContext());
+        if (BuildConfig.FACE_KEEPALIVE) FaceResumeJob.cancel(getContext());
         call.resolve();
     }
 
@@ -257,6 +255,7 @@ public class FaceSensePlugin extends Plugin {
         FaceSenseService.prefs(getContext()).edit().putBoolean(FaceSenseService.UNLOCK_PREF, false).apply();
         if (BuildConfig.FACE_UNLOCK && !BuildConfig.FACE_KEEPALIVE) {
             getContext().stopService(new Intent(getContext(), FaceSenseService.class));
+            FaceResumeNotice.cancel(getContext());
         }
         call.resolve();
     }

@@ -2,6 +2,7 @@ package com.healthtrack.app.face;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -45,5 +46,15 @@ public class FaceResumeTest {
         long recent = NOW - 10 * 60_000L;
         assertNull(FaceResume.decide(true, false, false, true, recent, NOW, FaceResume.TRIGGER_BOOT));
         assertNull(FaceResume.decide(true, false, false, true, recent, NOW, FaceResume.TRIGGER_UPDATE));
+    }
+
+    @Test
+    public void miseAJour_leTexteLeDit() {
+        assertTrue(FaceResume.shortText(FaceResume.TRIGGER_UPDATE).startsWith("Arrêtée par la mise à jour."));
+        assertEquals("La mise à jour de Halcya a arrêté la lecture du visage. Touchez « Reprendre » : Halcya s'ouvre et"
+                + " la relance.", FaceResume.longText(FaceResume.TRIGGER_UPDATE, "Halcya"));
+        assertTrue(FaceResume.longText(FaceResume.TRIGGER_BOOT, "Halcya").startsWith("Le redémarrage du téléphone"));
+        assertTrue(FaceResume.shortText(P).startsWith("Android l'a mise en pause."));
+        assertTrue(FaceResume.longText(P, "Halcya").contains("économiser la batterie"));
     }
 }

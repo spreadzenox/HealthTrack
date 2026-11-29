@@ -2,14 +2,15 @@
 <!-- Variante play AVEC l'interrupteur faceUnlockPlay (POL-1, journal/PLAY-CONFORMITE.md §1 bis) : copie de
      src/play/AndroidManifest.xml qui GARDE le service caméra de premier plan (lecture au déverrouillage, démarrée
      seulement app ouverte, notification permanente avec « Arrêter ») et ses permissions FOREGROUND_SERVICE(_CAMERA).
-     Restent retirés : la relance (vérification horaire, redémarrage, mise à jour) et l'exemption de batterie. Toute
-     autre différence avec src/play fait échouer src/config/distribution.android.test.js. -->
+     Restent retirés : la vérification horaire (FaceResumeJob) et l'exemption de batterie. FaceResumeReceiver est
+     gardé (R29-BG-MAJ) : après une mise à jour ou un redémarrage, il ne fait que poster « Lecture du visage arrêtée ·
+     Reprendre » (aucun service démarré : Android l'interdit, « Reprendre » rouvre l'app). Toute autre différence avec
+     src/play fait échouer src/config/distribution.android.test.js. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
     <application>
         <service android:name="com.healthtrack.app.FaceResumeJob" tools:node="remove" />
-        <receiver android:name="com.healthtrack.app.FaceResumeReceiver" tools:node="remove" />
 
         <!-- Rappel de fin d'essai (TrialReminder.java, VC-18b) : l'alarme n'atteint le récepteur que par notre intention
              explicite ; seuls le redémarrage et la mise à jour de l'app viennent du système. -->

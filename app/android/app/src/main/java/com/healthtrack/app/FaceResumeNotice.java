@@ -30,10 +30,10 @@ final class FaceResumeNotice {
     static String check(Context context, String trigger) {
         SharedPreferences p = FaceSenseService.prefs(context);
         long now = System.currentTimeMillis();
-        String quiet = FaceResume.decide(p.getBoolean("enabled", false), FaceSenseService.isRunning(),
+        String quiet = FaceResume.decide(p.getBoolean(FaceSenseService.runPref(), false), FaceSenseService.isRunning(),
                 CompanionPlugin.isAppInForeground(), FaceSenseService.hasCameraPermission(context),
                 p.getLong("resumeNoticeAt", 0), now, trigger);
-        if (quiet == null && !post(context)) quiet = "notifications_off";
+        if (quiet == null && !post(context, trigger)) quiet = "notifications_off";
         SharedPreferences.Editor e = p.edit().putLong("resumeCheckAt", now).putString("resumeCheckTrigger", trigger)
                 .putString("resumeCheck", quiet == null ? "notified" : quiet);
         if (quiet == null) e.putLong("resumeNoticeAt", now).putInt("resumeNotices", p.getInt("resumeNotices", 0) + 1);
@@ -41,7 +41,7 @@ final class FaceResumeNotice {
         return quiet;
     }
 
-    private static boolean post(Context context) {
+    private static boolean post(Context context, String trigger) {
         try {
             NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm == null || !nm.areNotificationsEnabled()) return false;
@@ -58,10 +58,9 @@ final class FaceResumeNotice {
             nm.notify(NOTIFICATION_ID, new NotificationCompat.Builder(context, CHANNEL)
                     .setSmallIcon(R.drawable.ic_stat_healthtrack)
                     .setContentTitle("Lecture du visage arrêtée")
-                    .setContentText("Android l'a mise en pause. Touchez « Reprendre » pour la relancer.")
-                    .setStyle(new NotificationCompat.BigTextStyle().bigText("Android a mis la lecture du visage en"
-                            + " pause, souvent pour économiser la batterie. Touchez « Reprendre » : "
-                            + context.getString(R.string.app_name) + " s'ouvre et la relance."))
+                    .setContentText(FaceResume.shortText(trigger))
+                    .setStyle(new NotificationCompat.BigTextStyle().bigText(
+                            FaceResume.longText(trigger, context.getString(R.string.app_name))))
                     .setPriority(NotificationCompat.PRIORITY_LOW)
                     .setOnlyAlertOnce(true)
                     .setAutoCancel(true)
@@ -85,7 +84,7 @@ final class FaceResumeNotice {
         cancel(context);
         SharedPreferences p = FaceSenseService.prefs(context);
         p.edit().putInt("resumeTaps", p.getInt("resumeTaps", 0) + 1).apply();
-        if (!p.getBoolean("enabled", false) || FaceSenseService.isRunning()
+        if (!p.getBoolean(FaceSenseService.runPref(), false) || FaceSenseService.isRunning()
                 || !FaceSenseService.hasCameraPermission(context)) return;
         try {
             // App à l'écran : startService suffit, et un refus dans le service ne fait pas tuer l'app (FaceSensePlugin).
