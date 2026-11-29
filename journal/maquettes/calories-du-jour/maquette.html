@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette — calories du jour (R29-REPAS-CALORIES)</title>
+<!--
+  Maquette statique de R29-REPAS-CALORIES (décision du propriétaire du 29/11 : « calories à la place » du compte de
+  repas ; run « idées » du 29/11 20:30). Données synthétiques.
+  Paramètres : ?state=jour|repere|fait|reglages  ?theme=dark
+  Rendu : node journal/maquettes/calories-du-jour/render.mjs (depuis la racine du dépôt, app/ installé).
+-->
+<link rel="stylesheet" href="../../../app/src/theme/tokens.css">
+<style>
+  @font-face { font-family: 'Nunito Variable'; font-weight: 200 1000;
+    src: url('../../../app/node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2') format('woff2'); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); }
+  .screen { width: 412px; min-height: 851px; margin: 0 auto; padding: 0 var(--gutter) 90px; position: relative; }
+  .brand { display: flex; justify-content: space-between; align-items: center; height: 60px; font-weight: 800; font-size: 19px; }
+  .brand .logo { display: inline-block; width: 30px; height: 30px; border-radius: 9px; background: var(--color-ink);
+    vertical-align: middle; margin-right: 8px; }
+  .gear { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--color-ink); opacity: .8; }
+  h1 { font-size: 24px; font-weight: 800; margin: 4px 0 14px; }
+  .banner { display: flex; gap: 14px; align-items: center; background: var(--color-surface); border-radius: 22px;
+    padding: 12px 14px; margin-bottom: 14px; }
+  .pilou { width: 64px; height: 64px; border-radius: 50%; flex: none;
+    background: radial-gradient(circle at 50% 60%, #7cc6a0 0 34%, #f6c7d6 35% 100%); }
+  .banner b { display: block; font-size: 16px; line-height: 1.3; }
+  .banner small { display: flex; justify-content: space-between; align-items: center; color: var(--color-ink-2);
+    font-size: 14px; margin-top: 6px; }
+  .dots i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--color-brand); margin-left: 4px; }
+  .dots i.f { background: var(--color-brand); }
+  .card { border-radius: 22px; padding: 18px; margin-bottom: 14px; }
+  .meal { background: var(--peach-bg); color: var(--peach-text); }
+  .meal .head { display: flex; justify-content: space-between; font-weight: 800; font-size: 17px; }
+  .meal .head span { font-weight: 600; font-size: 15px; }
+  .slots { display: flex; justify-content: space-around; margin: 18px 0 10px; }
+  .slot { text-align: center; font-size: 15px; }
+  .slot i { display: block; width: 60px; height: 60px; border-radius: 50%; border: 2px dashed var(--peach-track); margin: 0 auto 8px; }
+  .link { text-align: center; text-decoration: underline; font-size: 14px; }
+  .ask { border-top: 1px solid var(--peach-track); margin-top: 14px; padding-top: 12px; font-size: 14px; line-height: 1.4; }
+  .ask .row { display: flex; gap: 10px; margin-top: 10px; }
+  .btn { border-radius: 14px; padding: 9px 14px; font-weight: 800; font-size: 14px; border: 1.5px solid var(--peach-label);
+    color: var(--peach-label); background: transparent; }
+  .btn.plain { border-color: transparent; color: var(--peach-text); font-weight: 600; text-decoration: underline; }
+  .well { background: var(--mint-bg); color: var(--mint-text); display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
+  .well span { font-weight: 600; font-size: 14px; color: var(--color-ink-2); }
+  .noted { color: var(--color-ink-2); margin: 6px 4px 16px; }
+  .habit { color: var(--color-brand); font-weight: 800; margin: 0 0 20px; }
+  .strip { display: flex; gap: 8px; }
+  .strip div { flex: 1; border-radius: 16px; padding: 14px 6px; text-align: center; font-weight: 800; font-size: 14px; background: var(--color-surface); }
+  .strip .main { background: var(--color-brand); color: var(--color-on-brand); }
+  .toast { margin-top: 14px; background: var(--color-ink); color: var(--color-bg); border-radius: 14px; padding: 12px 14px;
+    font-size: 14px; display: flex; justify-content: space-between; }
+  .toast u { font-weight: 800; }
+  .nav { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: var(--color-bg);
+    border-top: 1px solid var(--color-border); display: flex; }
+  .nav div { flex: 1; text-align: center; font-size: 11px; padding-top: 36px; color: var(--color-ink-2); position: relative; }
+  .nav div::before { content: ''; position: absolute; left: 50%; top: 10px; width: 22px; height: 22px; margin-left: -11px; border-radius: 7px;
+    border: 2px solid currentColor; opacity: .7; }
+  .nav .on { color: var(--color-brand); font-weight: 800; }
+  /* Paramètres */
+  .stitle { font-size: 16px; font-weight: 800; margin: 22px 0 10px; }
+  .choice { display: flex; align-items: center; gap: 12px; border: 1.5px solid var(--color-border); border-radius: 14px;
+    padding: 13px 14px; margin-bottom: 8px; font-weight: 700; }
+  .choice.sel { border-color: var(--color-brand); }
+  .choice i { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--color-ink-2); flex: none; }
+  .choice.sel i { background: var(--color-brand); border-color: var(--color-brand); }
+  .choice em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--color-ink-2); font-weight: 600; }
+  .hint { font-size: 13px; color: var(--color-ink-2); line-height: 1.45; margin: 6px 2px 0; }
+  .new { outline: 2.5px dashed var(--rose-label); outline-offset: 6px; border-radius: 16px; }
+  /* Objectifs */
+  .fam { border-radius: 18px; padding: 14px 16px; margin-bottom: 10px; background: var(--color-surface); }
+  .fam b { display: block; font-size: 16px; }
+  .fam p { margin: 6px 0 0; font-size: 14px; color: var(--color-ink-2); }
+  .fam.peach { background: var(--peach-bg); color: var(--peach-text); }
+  .fam.peach p { color: var(--peach-text); }
+  .fam .strike { text-decoration: line-through; opacity: .6; }
+  .hidden { display: none; }
+  .legend { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 74px; font-size: 12px; color: var(--rose-label); font-weight: 700; }
+
+  .kcal { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 8px; }
+  .kcal b { font-size: 30px; font-weight: 900; color: var(--peach-label); }
+  .kcal span { font-size: 15px; }
+  .bar { height: 12px; border-radius: 6px; background: var(--peach-track); overflow: hidden; opacity: .9; }
+  .bar i { display: block; height: 100%; border-radius: 6px; background: var(--peach-label); }
+  .meals { list-style: none; padding: 0; margin: 12px 0 4px; font-size: 14px; }
+  .meals li { display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--peach-track); }
+  .meals li em { font-style: normal; text-decoration: underline; }
+  .acts { display: flex; gap: 10px; margin-top: 12px; }
+  .acts .btn { flex: 1; text-align: center; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--color-bg); border-radius: 26px 26px 0 0;
+    padding: 22px var(--gutter) 30px; box-shadow: 0 -10px 40px rgba(0,0,0,.25); }
+  .sheet h2 { margin: 0 0 6px; font-size: 20px; }
+  .stepper { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 18px 0 8px; }
+  .stepper i { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--color-border); font-style: normal;
+    display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; }
+  .stepper b { font-size: 34px; font-weight: 900; }
+  .main-btn { display: block; text-align: center; background: var(--color-brand); color: var(--color-on-brand); border-radius: 16px;
+    padding: 14px; font-weight: 800; margin-top: 16px; }
+  .shade { position: absolute; inset: 0; background: rgba(0,0,0,.35); }
+</style>
+</head>
+<body>
+<script>
+  const q = new URLSearchParams(location.search)
+  if (q.get('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark')
+  window.STATE = q.get('state') || 'jour'
+</script>
+
+<!-- 1, 2, 3 : Ma journée -->
+<div class="screen" id="journee">
+  <div class="brand"><span><span class="logo"></span>Halcya</span><div class="gear"></div></div>
+  <h1>Ma journée</h1>
+  <div class="banner"><div class="pilou"></div><div style="flex:1"><b id="phrase">Midi est noté. Merci !</b>
+    <small><span id="left">Encore 2 choses aujourd’hui</span><span class="dots" id="dots"><i class="f"></i><i></i><i></i></span></small></div></div>
+
+  <div class="card meal new" id="meal">
+    <div class="head">Calories du jour <span id="goal">repère 2 100</span></div>
+    <div class="kcal"><b id="sum">1 240</b><span>kcal</span></div>
+    <div class="bar"><i id="fill" style="width:59%"></i></div>
+    <ul class="meals" id="meals">
+      <li><span>08:10 · Tartines, café au lait</span><span>420 kcal</span></li>
+      <li><span>12:40 · Riz, poulet, courgettes</span><span>820 kcal</span></li>
+      <li><span>16:30 · Pomme, amandes</span><em>grammes à préciser</em></li>
+    </ul>
+    <div class="acts"><span class="btn">Photographier</span><span class="btn">Décrire</span></div>
+    <div class="link" style="margin-top:12px">Vos repas</div>
+  </div>
+
+  <div class="card well" id="well">Bien-être <span>À noter</span></div>
+  <div class="noted" id="noted">Déjà noté (3) ⌄</div>
+  <div class="habit">Suivre une habitude</div>
+  <div class="strip"><div class="main">Repas</div><div>Bien-être</div><div>Autre chose</div></div>
+  <div class="legend" id="legend">Pointillés roses : ce qui change (la carte remplace « Repas 0 sur 3 »).</div>
+  <div class="nav"><div>Accueil</div><div class="on">Ma journée</div><div>Objectifs</div><div>Données</div></div>
+
+  <div class="shade hidden" id="shade"></div>
+  <div class="sheet hidden" id="sheet">
+    <h2>Votre repère du jour</h2>
+    <p class="hint" style="font-size:14px">Estimé d’après votre profil (femme, 34 ans, 1,68 m, 63 kg) et vos pas des 14 derniers jours. C’est un repère, à vous de l’ajuster.</p>
+    <div class="stepper"><i>−</i><b>2 100</b><i>+</i></div>
+    <p class="hint" style="text-align:center">kcal par jour · par pas de 50</p>
+    <span class="main-btn">C’est mon repère</span>
+    <div class="link" style="margin-top:14px">Ne pas compter les calories</div>
+  </div>
+</div>
+
+<!-- 4 : Paramètres -->
+<div class="screen hidden" id="reglages">
+  <div class="brand"><span>‹ Paramètres</span></div>
+  <div class="stitle">Vos objectifs</div>
+  <div class="choice sel"><i></i>Mon bien-être<em>Toujours suivi</em></div>
+  <div class="choice"><i></i>Confort digestif</div>
+  <div class="new" style="margin-top:22px;padding:2px 0 6px">
+    <div class="stitle" style="margin-top:6px">Ma journée</div>
+    <div class="choice sel"><i></i>Compter mes calories<em>repère 2 100 kcal ›</em></div>
+    <p class="hint">Sans cette case, Ma journée garde vos repas du jour sans calories ni repère, et ne les compte pas dans ce qui reste à faire.</p>
+  </div>
+  <div class="stitle">Rappels</div>
+  <div class="choice sel"><i></i>Bien-être, le soir</div>
+  <div class="legend">Pointillés roses : ce qui est nouveau.</div>
+</div>
+
+<script>
+  const s = window.STATE, $ = (id) => document.getElementById(id)
+  if (s === 'reglages') { $('journee').classList.add('hidden'); $(s).classList.remove('hidden') }
+  if (s === 'repere') { $('shade').classList.remove('hidden'); $('sheet').classList.remove('hidden'); $('legend').classList.add('hidden') }
+  if (s === 'fait') {
+    $('meal').classList.add('hidden')
+    $('phrase').textContent = 'Le soir est noté. Votre repère est atteint.'
+    $('left').textContent = 'Encore 1 chose aujourd’hui'
+    $('dots').innerHTML = '<i class="f"></i><i class="f"></i><i></i>'
+    $('noted').innerHTML = 'Déjà noté (4) ⌄<br><span style="font-size:14px">Calories du jour : 2 060 kcal sur 2 100 · repère atteint</span>'
+    $('noted').classList.add('new')
+    $('legend').textContent = 'La carte part comme les autres lignes faites ; le total reste dans « Déjà noté ».'
+  }
+</script>
+</body>
+</html>
