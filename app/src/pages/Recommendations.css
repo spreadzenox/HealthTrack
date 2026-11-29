@@ -846,6 +846,11 @@
   color: var(--text);
 }
 
+/* POLISH-PISTE-VERROU : « N pistes repérées », au-dessus des pistes floutées */
+.reco-locked-count {
+  margin: 0 0 12px;
+}
+
 .reco-next {
   font-size: 0.85rem;
   color: var(--text-muted);
