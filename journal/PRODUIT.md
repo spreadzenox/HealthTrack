@@ -137,6 +137,7 @@ corrélation ≠ causalité) et D6 (science personnelle, normes — FODMAP compr
 
 ## 2. Jalons (ordre de livraison conseillé) et état
 
+> 29/11 23:30 : #1360 (R29-REPAS-CALORIES, 1re partie) mergée, release v989 ; captures Android et iPhone relues. Prochain : 2e partie (feuille du repère au premier repas), puis R29-NOTIF-PLUS.
 > 29/11 22:30 : R29-REPAS-CALORIES, 1re partie : « Calories du jour » remplace les cercles Matin, Midi, Soir de Ma journée (une chose du compte, faite à 90 % du repère ou au premier repas sans repère), bulle et widget, Paramètres › « Calories du jour » (repère proposé par le profil, réglable par 50, case pour ne pas compter), export et import. Reste : feuille du repère au premier repas. Prochain : finir la PR, puis la 2e partie et R29-NOTIF-PLUS.
 > 29/11 20:30 (run « idées ») : #1358 (R29-NOTIF-IOS) mergée. Maquette de R29-REPAS-CALORIES (`maquettes/calories-du-jour/` : carte « Calories du jour », repère réglable proposé une fois, faite à 90 %, case pour ne pas compter) et rythme de R29-NOTIF-PLUS au BACKLOG (proposition à la fin de l'accueil, rappel de midi, absence J+3/J+7/J+14). Prochain run de code : R29-REPAS-CALORIES.
 > 29/11 19:30 : R29-NOTIF-IOS : sur iPhone, un rappel allumé sans réponse d'iOS fait poser la question des notifications à l'ouverture, une fois par lancement (jamais sur Android). Prochain : finir la PR (build iOS), puis R29-NOTIF-PLUS (rythme des rappels, avec maquette) et R29-REPAS-CALORIES.
