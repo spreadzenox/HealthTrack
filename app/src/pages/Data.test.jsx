@@ -13,6 +13,7 @@ vi.mock('../storage/localHealthStorage', () => ({
   parseBackup: vi.fn(),
   countAllEntries: vi.fn(),
   countEntries: vi.fn(),
+  countUserNotes: vi.fn(),
 }))
 
 // Le rapport PDF a ses propres tests (DoctorReportCard.test.jsx)
@@ -489,6 +490,25 @@ describe('Data page — ce que contient la sauvegarde (POL-PLAY-79)', () => {
     await act(async () => { window.dispatchEvent(new CustomEvent('health-entries-updated')) })
     expect(await screen.findByText(/Rien à sauvegarder pour l’instant/)).toBeInTheDocument()
     countEntries.mockReset()
+  })
+
+  it('sépare vos notes des mesures importées (POLISH-SAUVEGARDE-COMPTE)', async () => {
+    const { countAllEntries, countEntries, countUserNotes } = await import('../storage/localHealthStorage')
+    countAllEntries.mockResolvedValue(62)
+    countEntries.mockImplementation(async ({ type } = {}) => (type === 'context' ? 1 : 0))
+    countUserNotes.mockResolvedValue(2)
+    renderData()
+    expect(await screen.findByText(countText(/^2 notes, 59 mesures importées et votre profil$/))).toBeInTheDocument()
+    countUserNotes.mockResolvedValue(1)
+    countAllEntries.mockResolvedValue(2)
+    await act(async () => { window.dispatchEvent(new CustomEvent('health-entries-updated')) })
+    expect(await screen.findByText(countText(/^1 note et votre profil$/))).toBeInTheDocument()
+    countUserNotes.mockResolvedValue(0)
+    countAllEntries.mockResolvedValue(41)
+    await act(async () => { window.dispatchEvent(new CustomEvent('health-entries-updated')) })
+    expect(await screen.findByText(countText(/^40 mesures importées et votre profil$/))).toBeInTheDocument()
+    countEntries.mockReset()
+    countUserNotes.mockReset()
   })
 
   it('se met à jour après un import ou une nouvelle entrée', async () => {

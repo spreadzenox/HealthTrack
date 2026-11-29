@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
-import { exportToJson, importFromJson, parseBackup, countAllEntries, countEntries } from '../storage/localHealthStorage'
+import { exportToJson, importFromJson, parseBackup, countAllEntries, countEntries, countUserNotes } from '../storage/localHealthStorage'
 import { compactWatchSpo2Once } from '../services/spo2Slots'
 import { fixWatchKcalOnce } from '../services/watchKcalFix'
 import { deleteAllMyData } from '../services/deleteAllData'
@@ -26,6 +26,16 @@ async function nativePlatform() {
 
 function formatCount(n) {
   return n.toLocaleString(appLocale())
+}
+
+/** « 2 notes, 59 mesures importées » : ce que vous avez noté d'abord, puis ce qui est arrivé seul (POLISH-SAUVEGARDE-COMPTE). */
+function backupContents(total, notes) {
+  if (notes == null) return plural(total, 'entrée')
+  const measures = total - notes
+  const parts = []
+  if (notes > 0) parts.push(plural(notes, 'note'))
+  if (measures > 0) parts.push(plural(measures, 'mesure importée', 'mesures importées'))
+  return parts.join(', ')
 }
 
 function plural(n, singular, pluralForm = `${singular}s`) {
@@ -78,12 +88,22 @@ export default function Data() {
   const fileInputRef = useRef(null)
   // Ce que contiendra la sauvegarde (POL-PLAY-79) : null tant qu'inconnu ou si le comptage échoue (export laissé possible).
   const [entryCount, setEntryCount] = useState(null)
+  // Dont vos notes (POLISH-SAUVEGARDE-COMPTE) : null si inconnu, la ligne dit alors seulement « N entrées ».
+  const [noteCount, setNoteCount] = useState(null)
   const refreshCount = useCallback(() => {
     Promise.resolve()
       // Le fuseau horaire du jour (entrée `context`, notée seule par l'app) n'est pas une saisie : il part dans
       // la sauvegarde mais ne compte pas, sinon une installation vierge affiche « 1 entrée » (REVUE-320-SOMBRE-2).
-      .then(() => Promise.all([countAllEntries(), Promise.resolve(countEntries({ type: 'context' })).catch(() => 0)]))
-      .then(([n, auto]) => setEntryCount(typeof n === 'number' ? Math.max(0, n - (Number(auto) || 0)) : null), () => setEntryCount(null))
+      .then(() => Promise.all([
+        countAllEntries(),
+        Promise.resolve(countEntries({ type: 'context' })).catch(() => 0),
+        Promise.resolve(countUserNotes()).catch(() => null),
+      ]))
+      .then(([n, auto, notes]) => {
+        const total = typeof n === 'number' ? Math.max(0, n - (Number(auto) || 0)) : null
+        setEntryCount(total)
+        setNoteCount(total != null && typeof notes === 'number' ? Math.min(notes, total) : null)
+      }, () => { setEntryCount(null); setNoteCount(null) })
   }, [])
   useEffect(() => {
     refreshCount()
@@ -247,7 +267,7 @@ export default function Data() {
               : 'Un fichier JSON, à garder en lieu sûr.'}
           </p>
           {entryCount > 0 && (
-            <p className="data-count">{monoDigits(plural(entryCount, 'entrée'))} et votre profil</p>
+            <p className="data-count">{monoDigits(backupContents(entryCount, noteCount))} et votre profil</p>
           )}
           <button type="button" className="btn" onClick={handleExport} disabled={nothingToExport}>
             Télécharger la sauvegarde

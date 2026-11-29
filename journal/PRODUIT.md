@@ -137,6 +137,8 @@ corrélation ≠ causalité) et D6 (science personnelle, normes — FODMAP compr
 
 ## 2. Jalons (ordre de livraison conseillé) et état
 
+> 29/11 10:30 : #1349 (Sauvegarde) passée en « prête », un seul build iPhone, mergée ; POLISH-DIGESTION-AVANT-SOIR codé en PR brouillon #1350 (« Noter un moment » sous la digestion du soir avant 18 h). Prochain : finir #1350 (build iOS), puis POLISH-RENCONTRE-VIDE.
+> 29/11 09:30 : POLISH-SAUVEGARDE-COMPTE : Réglages › Sauvegarde sépare vos notes et les mesures importées (« 2 notes, 59 mesures importées et votre profil »). Prochain : finir la PR (build iOS), puis POLISH-DIGESTION-AVANT-SOIR.
 > 29/11 03:30 : #1342 (widget) mergée ; CI-ECO-JOURNAL : sur une PR, le build macOS est sauté quand rien de concerné n'a changé depuis le dernier build iOS réussi de la même PR (journal seul). Prochain : restes de la refonte ou FUSION-3.
 > 29/11 02:30 : POLISH-WIDGET-JOUR-DIFFICILE : le widget Android ne fait plus la fête juste après une note « Bof » ou « Difficile » (même règle que l'Accueil). Prochain : finir la PR (build iOS), puis les restes de la refonte ou FUSION-3.
 > 29/11 00:30 : polish de la refonte, POLISH-PILOU-JOUR-DIFFICILE (brief § 8) : après une note « Bof » ou « Difficile », la jauge de Pilou dit « Près de vous » et Pilou garde un air calme. Prochain : finir la PR (build iOS), puis les restes de la refonte ou FUSION-3.
@@ -423,6 +425,8 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **29/11 10:30** — #1349 finie (build iPhone unique, mergée). POLISH-DIGESTION-AVANT-SOIR (🔧, code partagé) : avant 18 h, « Noter un moment » sous « Votre digestion ce soir » ouvre la feuille « Ma digestion » ; PR brouillon #1350.
+- **29/11 09:30** — POLISH-SAUVEGARDE-COMPTE (🔧, code partagé) : la ligne de Sauvegarde compte à part les notes (`countUserNotes`, index `source`) et les mesures importées ; PR en brouillon.
 - **29/11 08:30** — Run « idées », personas : « Ventre, sans technique » J1 (Android seul) et « Ventre et données » J14 (iPhone + Apple Watch). Un défaut de l'outil corrigé (PERSONAS-OUTIL-8, « 390 non lues » sur iPhone) ; trois petits défauts probables au BACKLOG (POLISH-SAUVEGARDE-COMPTE, POLISH-DIGESTION-AVANT-SOIR, POLISH-RENCONTRE-VIDE) ; délais 7, 14 et 28 jours relevés par une 3ᵉ et une 4ᵉ persona (PROP-SIM-22 à préparer). **Proposition PROP-SIM-21** (maquette, aucun code) : dire une fois « je ne note pas mes repas » sans l'objectif digestif ; `maquettes/repas-facultatifs/README.md` ; réponse attendue « PROP-SIM-21 A / B / non ». [`synthèse`](simulations/2026-11-29-0830-synthese.md).
 - **29/11 07:30** — CI économe (📓, aucun code) : heures de Mac de S48 relevées au 29/11 07:00 : **57,3 h** (8,9 h par jour du 23 au 28/11 ; builds de PR 50,6 h sur 182 jobs ; 28/11 = 11,4 h, record de la semaine). Relevé outillé : `journal/outils/heures-mac.sh <début> <fin>` (jours à l'heure de Paris, par origine, 20 s). Aucun build iPhone lancé.
 - **29/11 06:30** — **POLISH-PISTE-VERROU** (reste de REFONTE-6b-2) : sans abonnement, le détail d'un objectif dit « 1 piste repérée pour votre bien-être. » au-dessus des pistes floutées, sans nommer le facteur (parcours voulu : « 2 pistes repérées… », aperçu flouté, « Débloquer ») ; la barre floutée seule ne disait rien, ni à l'œil ni au lecteur d'écran. Test d'abord ; code partagé, l'iPhone suit.
