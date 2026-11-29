@@ -54,6 +54,8 @@ function Chart({ data, keys, selected, onSelect, marks = [] }) {
   }
   const step = dates.length > 14 ? 7 : 1
   const colW = (W - PAD.l - PAD.r) / Math.max(1, dates.length - 1)
+  // POLISH-NOTE-TOUJOURS : un losange par jour noté ; en Mois, plus petit pour que deux jours voisins ne se touchent pas
+  const noteSize = Math.min(8, Math.round(colW * 0.5 * 10) / 10)
   const fmtAxis = (v) => v.toLocaleString(appLocale(), { maximumFractionDigits: 2 })
   // POLISH-SIM-3 : avec deux axes, chacun prend la couleur de sa courbe (si une seule couleur porte cette unité).
   const axisTone = (u) => {
@@ -125,8 +127,8 @@ function Chart({ data, keys, selected, onSelect, marks = [] }) {
             {/* POLISH-NOTE-LOSANGE : la note telle que donnée, en losange (comme dans la vue Jour), quand l'estimation
                 s'en écarte ; la ligne reste l'estimation */}
             {past.filter((p) => Number.isFinite(p.note)).map((p) => (
-              <rect key={`note-${p.date}`} className="trends-note" x={x(p.date) - 4} y={y(p.note) - 4} width={8} height={8}
-                transform={`rotate(45 ${x(p.date)} ${y(p.note)})`} />
+              <rect key={`note-${p.date}`} className={`trends-note${noteSize < 8 ? ' is-small' : ''}`} x={x(p.date) - noteSize / 2}
+                y={y(p.note) - noteSize / 2} width={noteSize} height={noteSize} transform={`rotate(45 ${x(p.date)} ${y(p.note)})`} />
             ))}
           </g>
         )

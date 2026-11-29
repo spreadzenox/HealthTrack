@@ -424,6 +424,10 @@ button.trends-chip {
   stroke-width: 2.5;
 }
 
+.trends-note.is-small {
+  stroke-width: 1.8;
+}
+
 .trends-after-now rect {
   fill: var(--color-bg);
   opacity: 0.7;
