@@ -39,8 +39,16 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   journée demande : maquette d'abord (mode polish). **Décision du propriétaire du 29/11 vers 15:35 : « oui, calories à
   la place de PROP-SIM-21 »** — PROP-SIM-21 (repas facultatifs) n'est pas retenue ; la quête du jour devient un
   nombre de calories au lieu de « Repas 0 sur 3 ».
-- [ ] **R29-NOTIF-IOS** : sur iPhone, la demande d'autorisation des notifications n'apparaît pas toujours. Vérifier
+- [~] **R29-NOTIF-IOS** : sur iPhone, la demande d'autorisation des notifications n'apparaît pas toujours. Vérifier
   quand et comment elle est demandée, la rendre systématique au bon moment.
+  *Run du 29/11 19:30 (PR à finir)* : la question n'était posée qu'au geste qui allume un rappel (note du soir, bilan
+  digestif, portion). Un rappel déjà allumé sans réponse d'iOS (réglages revenus de la copie de secours `iosSettings`,
+  rappel allumé dans une build plus ancienne, question écartée) restait muet. `services/reminderNotifications.js` :
+  à l'ouverture, après la synchro des rappels, si l'un est allumé et que les notifications ne sont pas autorisées,
+  `requestNotifications` une fois par lancement ; iOS ne montre sa question que si elle n'a jamais eu de réponse
+  (`NotificationAuthorization`), donc un refus n'est jamais redemandé. Jamais sur Android (la question y reviendrait
+  à chaque ouverture). Reste, avec R29-NOTIF-PLUS : un nouvel utilisateur n'a aucun rappel allumé par défaut, donc
+  aucune question ; proposer les rappels au bon moment (fin de l'accueil ou première note) avec le rythme.
 - [ ] **R29-NOTIF-PLUS** : envoyer **un peu plus** de rappels (noter sa journée, etc.), y compris après une longue
   période sans ouvrir l'app. À concilier avec la méta-leçon A6 (rappels rares, jamais culpabilisants) : le
   propriétaire demande d'augmenter la fréquence ; proposer un rythme précis.

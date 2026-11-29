@@ -137,6 +137,7 @@ corrélation ≠ causalité) et D6 (science personnelle, normes — FODMAP compr
 
 ## 2. Jalons (ordre de livraison conseillé) et état
 
+> 29/11 19:30 : R29-NOTIF-IOS : sur iPhone, un rappel allumé sans réponse d'iOS fait poser la question des notifications à l'ouverture, une fois par lancement (jamais sur Android). Prochain : finir la PR (build iOS), puis R29-NOTIF-PLUS (rythme des rappels, avec maquette) et R29-REPAS-CALORIES.
 > 29/11 10:30 : #1349 (Sauvegarde) passée en « prête », un seul build iPhone, mergée ; POLISH-DIGESTION-AVANT-SOIR codé en PR brouillon #1350 (« Noter un moment » sous la digestion du soir avant 18 h). Prochain : finir #1350 (build iOS), puis POLISH-RENCONTRE-VIDE.
 > 29/11 09:30 : POLISH-SAUVEGARDE-COMPTE : Réglages › Sauvegarde sépare vos notes et les mesures importées (« 2 notes, 59 mesures importées et votre profil »). Prochain : finir la PR (build iOS), puis POLISH-DIGESTION-AVANT-SOIR.
 > 29/11 03:30 : #1342 (widget) mergée ; CI-ECO-JOURNAL : sur une PR, le build macOS est sauté quand rien de concerné n'a changé depuis le dernier build iOS réussi de la même PR (journal seul). Prochain : restes de la refonte ou FUSION-3.
