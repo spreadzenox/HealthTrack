@@ -1230,7 +1230,13 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       losange, et la légende dit du point « l'estimation du jour »). Désormais un losange sur chaque jour noté
       (`trendsData.js`, `NOTE_APART` retiré), plus petit en Mois (`TrendsViewer.jsx`, taille selon la largeur d'un
       jour). Tests vus rouges puis verts ; captures Semaine (digestion, bien-être), Mois clair et sombre relues.
-    - À vérifier encore en run de code : digestion absente de Données au jour 1 ; pesto à 100 g et sans fructanes.
+    - [x] **POLISH-JOUR-SANS-VISAGE** (29/11 14:30, vérifié puis codé) : « digestion absente de Données au jour 1 » :
+      la douleur de 08:35 était bien dans « Vos saisies » de la vue Jour ; le défaut était le graphique, qui disait
+      « Aucune lecture du visage ce jour-là » à qui ne l'a jamais activée. Sans lecture du visage jamais faite
+      (`faceOn`, `moodFaceBursts`) : « Pas de note de bien-être ce jour-là ». Phrase de « + » en Jour : « Une valeur par
+      jour : ces courbes s’ouvrent en Semaine (ou en Mois) ». Tests vus rouges puis verts ; capture `--no-face`
+      relue. Reste possible (proposition, pas codé) : la note digestive du jour en losange pêche dans la vue Jour.
+    - À vérifier encore en run de code : pesto à 100 g et sans fructanes.
     - Relevées encore : PROP-SIM-20 (« évitez / ça va » en mots simples, « sans technique » J1).
     - Écartés dans la synthèse : « Midi » à 08:35 (POLISH-SIM-122) ; « Encore 5 choses » après une douleur du matin
       (POLISH-SIM-123) ; Méditation cochée (POLISH-SIM-140) ; « Matin » ouvre la caméra (brief § 4) ; Santé et visage

@@ -17,6 +17,7 @@ import { buildTrendSeries, defaultTrendsView } from '../services/trendsData'
 import { keepKeys, readKeptKeys } from '../services/trendsKeptKeys'
 import { dayFaceDetail, dayReadingsView, latestReadingDay } from '../services/trendsDay'
 import { loadFaceMoodEntries } from '../services/mood/faceMoodData'
+import { moodFaceBursts } from '../services/faceBursts'
 import { exampleEntries, isExampleMode } from '../storage/exampleMode'
 
 const readStates = () => getAnalysis('dayStates').catch(() => null)
@@ -118,6 +119,7 @@ export default function Trends({
           onKeys={(k) => !isExampleMode() && keepKeys(k)}
           dayReadings={(date) => dayReadingsView(data.face, date, now || new Date())}
           initialDay={latestReadingDay(data.face, now || new Date())}
+          faceOn={moodFaceBursts(data.face).length > 0}
           dayExtra={dayExtra}
           changes={changes}
           readDayEntries={readDayEntries}
