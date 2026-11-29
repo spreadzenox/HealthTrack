@@ -36,8 +36,9 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
 
 - [ ] **R29-REPAS-CALORIES** : « Repas 0 sur 3 » gêne qui mange plus ou moins de trois repas ; le propriétaire
   préfère un **objectif quotidien de calories** (« daily quest ») à la place du compte de repas. Change ce que Ma
-  journée demande : maquette d'abord (mode polish), à rapprocher de PROP-SIM-21 (repas facultatifs), à laquelle le
-  propriétaire n'a pas répondu A / B / non.
+  journée demande : maquette d'abord (mode polish). **Décision du propriétaire du 29/11 vers 15:35 : « oui, calories à
+  la place de PROP-SIM-21 »** — PROP-SIM-21 (repas facultatifs) n'est pas retenue ; la quête du jour devient un
+  nombre de calories au lieu de « Repas 0 sur 3 ».
 - [ ] **R29-NOTIF-IOS** : sur iPhone, la demande d'autorisation des notifications n'apparaît pas toujours. Vérifier
   quand et comment elle est demandée, la rendre systématique au bon moment.
 - [ ] **R29-NOTIF-PLUS** : envoyer **un peu plus** de rappels (noter sa journée, etc.), y compris après une longue
@@ -1277,7 +1278,8 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     vos repas ? » ; « Ne plus les demander » retire la ligne, la bulle et leur part de « Encore N choses » (le bouton
     Repas reste) ; même choix dans Paramètres ; Objectifs › Alimentation le dit. Variante B : repas qui ne comptent
     plus, sans question. Vérifié : `dayChecklist` ajoute toujours les repas, quel que soit l'objectif. Attend
-    « PROP-SIM-21 A / B / non ».
+    « PROP-SIM-21 A / B / non ». **Réponse du propriétaire du 29/11 vers 15:35 : non, remplacée par R29-REPAS-CALORIES
+    (« calories à la place de PROP-SIM-21 »).**
 - **Sprint du 16/11 20:20 au 17/11 03:00 (étapes 8 à 15 en parallèle, `sprint/SPRINT.md`) — état relevé par
   l'intégrateur le 17/11 à 02:30 d'après `sprint/LOT-*.md` des branches `claude/sprint-*`** : #1047 (PHOTO, relais),
   #1048 (MONDE) et #1053 (SCÈNE) sur main, puis #1062 (SCÈNE 2, f135f54) #1056 (BULLES, ed1fa08, 23:52) et #1060 (VIE, 42072c6, 00:16) et #1050 (PHOTO, dedb890, 00:26), puis #1057 (MONDE, ae8e213, 00:40) et #1058 (PILOU, 99c1de6, 00:58), puis #1052 (STUDIO, 5e749d3, 01:22, v774) et #1066 (BULLES 2, 82c3f2c, 01:30). Tests de main verts (un rouge isolé sur 99c1de6 : `Dashboard.test.jsx` « Méditation · oui, changer la réponse » introuvable, vert aux commits suivants : à surveiller, POLISH-FLAKY ci-dessous). Puis #1067 (VIE 5, 929d5ec, 02:07) et #1070 (SCÈNE 4, assemblage, 930dcdd, 02:09, v777, APK 35 331 266 octets) ; #1065 fermée (contenue dans #1070). Lots finis : PHOTO, MONDE, BULLES, VIE, SCÈNE. Puis #1071 (PILOU 3, 9b785e3, 02:38). En PR à 02:40 : #1072 (STUDIO 4), tous checks verts sauf « Build iOS (simulateur) et captures », en cours.
