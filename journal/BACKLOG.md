@@ -39,7 +39,13 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   journée demande : maquette d'abord (mode polish). **Décision du propriétaire du 29/11 vers 15:35 : « oui, calories à
   la place de PROP-SIM-21 »** — PROP-SIM-21 (repas facultatifs) n'est pas retenue ; la quête du jour devient un
   nombre de calories au lieu de « Repas 0 sur 3 ».
-- [~] **R29-NOTIF-IOS** : sur iPhone, la demande d'autorisation des notifications n'apparaît pas toujours. Vérifier
+  *Run « idées » du 29/11 20:30* : maquette [`maquettes/calories-du-jour/`](maquettes/calories-du-jour/README.md).
+  Carte « Calories du jour » (total, barre vers le repère, repas listés avec leurs kcal, « grammes à préciser » pour
+  un repas incomplet, « Photographier » et « Décrire »), plus de cercles Matin/Midi/Soir ; repère proposé une fois
+  par `computeDailyEnergyKcal` (profil de Données, pas), réglable par 50 kcal ; faite à 90 % du repère, rien de
+  signalé au-delà ; compte pour une chose ; case « Compter mes calories » dans Paramètres (décochée : repas sans
+  chiffre, hors du compte). Prochain run de code : l'implémenter (code partagé, iPhone dans le même run).
+- [x] **R29-NOTIF-IOS** : sur iPhone, la demande d'autorisation des notifications n'apparaît pas toujours. Vérifier
   quand et comment elle est demandée, la rendre systématique au bon moment.
   *Run du 29/11 19:30 (PR à finir)* : la question n'était posée qu'au geste qui allume un rappel (note du soir, bilan
   digestif, portion). Un rappel déjà allumé sans réponse d'iOS (réglages revenus de la copie de secours `iosSettings`,
@@ -49,9 +55,22 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   (`NotificationAuthorization`), donc un refus n'est jamais redemandé. Jamais sur Android (la question y reviendrait
   à chaque ouverture). Reste, avec R29-NOTIF-PLUS : un nouvel utilisateur n'a aucun rappel allumé par défaut, donc
   aucune question ; proposer les rappels au bon moment (fin de l'accueil ou première note) avec le rythme.
+  *#1358 mergée au run du 29/11 20:30* (tous les checks verts, build iPhone compris). La suite vit dans R29-NOTIF-PLUS.
 - [ ] **R29-NOTIF-PLUS** : envoyer **un peu plus** de rappels (noter sa journée, etc.), y compris après une longue
   période sans ouvrir l'app. À concilier avec la méta-leçon A6 (rappels rares, jamais culpabilisants) : le
   propriétaire demande d'augmenter la fréquence ; proposer un rythme précis.
+  *Rythme proposé au run « idées » du 29/11 20:30* (aucun nouvel écran : une ligne de l'accueil et des réglages ;
+  constat : les trois rappels existants, note du soir à l'heure apprise, bilan digestif et portion, sont éteints par
+  défaut, et rien n'existe après une absence) :
+  1. **Proposer** la note du soir à la fin de l'accueil (« Activer » / « Plus tard », jamais précoché), et une fois
+     à la première note de bien-être si « Plus tard » ; sur iPhone, c'est aussi là que vient la question d'iOS.
+  2. **Un rappel de midi** si rien n'est noté à 13:30 (calories du jour ou bien-être), seulement les jours où la
+     note du soir est allumée : au plus 2 rappels par jour en tout.
+  3. **Absence** : à chaque ouverture, des rappels locaux reprogrammés à J+3, J+7 et J+14 (« Pilou garde votre
+     place. Une note de 10 secondes ? »), puis plus rien ; annulés dès qu'on ouvre l'app. Aucun reproche, aucun
+     compteur de jours manqués (méta-leçon A6, brief § 5).
+  4. Chacun se coupe dans Paramètres › Rappels. Aucune donnée ne sort : rappels programmés sur le téléphone.
+  Prochain run de code après R29-REPAS-CALORIES, sauf objection du propriétaire (« NOTIF-PLUS : … »).
 - [x] **R29-BG-MAJ** : sur Android, après une **mise à jour automatique** de l'app, la lecture en arrière-plan au
   déverrouillage se désactive, donc plus de notification. La relancer d'elle-même après mise à jour (ou alerter).
   *Diagnostic du run du 29/11 15:30* : Android coupe toujours le service caméra à la mise à jour et interdit de le

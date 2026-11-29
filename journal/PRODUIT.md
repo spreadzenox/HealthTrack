@@ -137,6 +137,7 @@ corrélation ≠ causalité) et D6 (science personnelle, normes — FODMAP compr
 
 ## 2. Jalons (ordre de livraison conseillé) et état
 
+> 29/11 20:30 (run « idées ») : #1358 (R29-NOTIF-IOS) mergée. Maquette de R29-REPAS-CALORIES (`maquettes/calories-du-jour/` : carte « Calories du jour », repère réglable proposé une fois, faite à 90 %, case pour ne pas compter) et rythme de R29-NOTIF-PLUS au BACKLOG (proposition à la fin de l'accueil, rappel de midi, absence J+3/J+7/J+14). Prochain run de code : R29-REPAS-CALORIES.
 > 29/11 19:30 : R29-NOTIF-IOS : sur iPhone, un rappel allumé sans réponse d'iOS fait poser la question des notifications à l'ouverture, une fois par lancement (jamais sur Android). Prochain : finir la PR (build iOS), puis R29-NOTIF-PLUS (rythme des rappels, avec maquette) et R29-REPAS-CALORIES.
 > 29/11 10:30 : #1349 (Sauvegarde) passée en « prête », un seul build iPhone, mergée ; POLISH-DIGESTION-AVANT-SOIR codé en PR brouillon #1350 (« Noter un moment » sous la digestion du soir avant 18 h). Prochain : finir #1350 (build iOS), puis POLISH-RENCONTRE-VIDE.
 > 29/11 09:30 : POLISH-SAUVEGARDE-COMPTE : Réglages › Sauvegarde sépare vos notes et les mesures importées (« 2 notes, 59 mesures importées et votre profil »). Prochain : finir la PR (build iOS), puis POLISH-DIGESTION-AVANT-SOIR.
