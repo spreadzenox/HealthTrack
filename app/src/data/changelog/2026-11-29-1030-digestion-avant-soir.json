@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-29",
+  "kind": "correctif",
+  "variants": ["play", "sideload"],
+  "title": "Ma journée : une gêne se note aussi avant le soir",
+  "items": [
+    "Avant 18 h, sous « Votre digestion ce soir », « Noter un moment » ouvre la même feuille que le bouton Digestion : une gêne du matin se note là où vous regardez."
+  ]
+}

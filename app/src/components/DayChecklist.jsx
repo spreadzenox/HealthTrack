@@ -70,17 +70,21 @@ function MealsLine({ task }) {
   )
 }
 
-function NoteLine({ title, hint, sub, onNote }) {
+function NoteLine({ title, hint, sub, onNote, onMoment }) {
   return (
-    <div className="day-line-row">
-      <span className="day-line-titles">
-        <span className="day-line-title">{title}</span>
-        {sub && <span className="day-line-sub">{sub}</span>}
-      </span>
-      {onNote
-        ? <button type="button" className="day-line-btn" onClick={onNote}>Noter</button>
-        : <span className="day-line-hint">{hint}</span>}
-    </div>
+    <>
+      <div className="day-line-row">
+        <span className="day-line-titles">
+          <span className="day-line-title">{title}</span>
+          {sub && <span className="day-line-sub">{sub}</span>}
+        </span>
+        {onNote
+          ? <button type="button" className="day-line-btn" onClick={onNote}>Noter</button>
+          : <span className="day-line-hint">{hint}</span>}
+      </div>
+      {/* POLISH-DIGESTION-AVANT-SOIR : une gêne du matin se note ici aussi, dans la même feuille. */}
+      {onMoment && <button type="button" className="day-line-moment" onClick={onMoment}>Noter un moment</button>}
+    </>
   )
 }
 
@@ -172,7 +176,7 @@ export default function DayChecklist({ entries, askGut = false, habits = [], now
                 {t.id === 'gut' && (
                   <NoteLine title="Votre digestion ce soir" hint={`À partir de ${GUT_EVENING_FROM_HOUR} h`}
                     sub={t.moment ? `Dans la journée : ${gutLevelLabel(t.moment.payload?.level).toLowerCase()} à ${hhmm(t.moment.at)}` : null}
-                    onNote={t.available ? onGut : undefined} />
+                    onNote={t.available ? onGut : undefined} onMoment={t.available ? undefined : onGut} />
                 )}
               </>
             )}
