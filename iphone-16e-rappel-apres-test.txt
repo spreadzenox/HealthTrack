@@ -1,0 +1,70 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/_temp/dd-tests/Build/Products/HalcyaUITests_iphonesimulator26.5-arm64-x86_64.xctestrun -destination id=9A69A419-485F-4D52-958E-41462990C38C "-only-testing:HalcyaUITests/NotificationsUITests/testToucherLeRappelDePortion"
+
+2026-11-29 14:09:06.286 xcodebuild[45343:129141] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-11-29 14:09:06.350 xcodebuild[45343:129141] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:9A69A419-485F-4D52-958E-41462990C38C, OS:26.2, name:iPhone 16e }
+{ platform:iOS Simulator, arch:x86_64, id:9A69A419-485F-4D52-958E-41462990C38C, OS:26.2, name:iPhone 16e }
+2026-11-29 14:09:16.890 xcodebuild[45343:129141] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-11-29 14:09:23.605803+0000 HalcyaUITests-Runner[46671:132486] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-29 14:09:26.058.
+Test Suite 'HalcyaUITests.xctest' started at 2026-11-29 14:09:26.060.
+Test Suite 'NotificationsUITests' started at 2026-11-29 14:09:26.060.
+Test Case '-[HalcyaUITests.NotificationsUITests testToucherLeRappelDePortion]' started.
+    t =     0.00s Start Test at 2026-11-29 14:09:26.062
+    t =     0.14s Set Up
+    t =     0.15s Pressing Home button
+    t =     0.72s Waiting 90.0s for Any (First Match) to exist
+    t =     2.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     2.39s         Checking existence of `Any (First Match)`
+    t =     2.68s         Capturing element debug description
+    t =     2.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     2.75s         Checking existence of `Any (First Match)`
+    t =     2.87s         Capturing element debug description
+    t =     3.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     3.77s         Checking existence of `Any (First Match)`
+    t =     3.96s         Capturing element debug description
+    t =     4.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     4.73s         Checking existence of `Any (First Match)`
+    t =     4.83s         Capturing element debug description
+    t =     5.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     5.73s         Checking existence of `Any (First Match)`
+    t =     5.82s         Capturing element debug description
+    t =     6.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     6.73s         Checking existence of `Any (First Match)`
+    t =     6.84s         Capturing element debug description
+    t =     7.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     7.73s         Checking existence of `Any (First Match)`
+    t =     7.86s         Capturing element debug description
+    t =     8.81s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     8.81s         Checking existence of `Any (First Match)`
+    t =     8.94s         Capturing element debug description
+    t =     9.79s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     9.80s         Checking existence of `Any (First Match)`
+    t =    10.01s Tap Any (First Match)
+    t =    10.01s     Wait for com.apple.springboard to idle
+    t =    11.13s     Find the Any (First Match)
+    t =    11.24s     Check for interrupting elements affecting "NotificationShortLookView" BannerNotification
+    t =    11.49s     Synthesize event
+    t =    11.84s     Wait for com.apple.springboard to idle
+    t =    13.24s Wait for fr.jpesquet.sante to become Running Foreground
+    t =    13.24s Tear Down
+Test Case '-[HalcyaUITests.NotificationsUITests testToucherLeRappelDePortion]' passed (13.814 seconds).
+Test Suite 'NotificationsUITests' passed at 2026-11-29 14:09:39.877.
+	 Executed 1 test, with 0 failures (0 unexpected) in 13.814 (13.817) seconds
+Test Suite 'HalcyaUITests.xctest' passed at 2026-11-29 14:09:39.879.
+	 Executed 1 test, with 0 failures (0 unexpected) in 13.814 (13.819) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 14:09:39.880.
+	 Executed 1 test, with 0 failures (0 unexpected) in 13.814 (13.822) seconds
+2026-11-29 14:09:40.572 xcodebuild[45343:129141] [MT] IDETestOperationsObserverDebug: 23.671 elapsed -- Testing started completed.
+2026-11-29 14:09:40.573 xcodebuild[45343:129141] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-29 14:09:40.573 xcodebuild[45343:129141] [MT] IDETestOperationsObserverDebug: 23.671 sec, +23.671 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/HalcyaUITests-elmqpziznegobgbzmtoqwybxtvar/Logs/Test/Test-HalcyaUITests-2026.11.29_14-09-06-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
