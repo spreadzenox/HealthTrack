@@ -19,6 +19,13 @@
   console).
 - Merge en squash de #1341 : part dans la build iPhone et TestFlight de cette nuit et dans l'Alpha suivante.
 
+## Constat CI (heures de Mac)
+- Le commit de ce compte rendu, journal seul, a relancé un build iOS complet sur la PR : le job « Code iOS changé
+  depuis le dernier build ? » répond `changed=oui` pour tout événement autre que le cron. Chaque run « fin de PR »
+  qui pousse son compte rendu sur la branche coûte donc un build Mac de plus (~25 min). Piste **CI-ECO-JOURNAL** au
+  BACKLOG : sur une PR, sauter le build iOS quand seuls `journal/` (et les captures du journal) ont changé depuis le
+  dernier build vert de la même PR. En attendant, un run « fin de PR » peut garder son compte rendu pour la PR suivante.
+
 ## Suite proposée
 1. Soumission bêta de la build de cette nuit dès qu'Apple l'a traitée, puis expiration des anciennes.
 2. Widget Android natif (`PilouWidgetRule.java`) : vérifier au prochain passage des personas qu'il ne dit pas
