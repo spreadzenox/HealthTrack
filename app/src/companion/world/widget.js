@@ -17,6 +17,8 @@ export const WIDGET_POSES = Object.freeze({
 })
 
 export const NIGHT_TITLE = 'Le reste peut attendre demain'
+/** Un jour difficile, comme l'île de l'Accueil (POLISH-PILOU-JOUR-DIFFICILE). */
+export const HARD_DAY_TEXT = 'est près de vous'
 const WEEKDAYS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi']
 /** Une heure après le lever, Pilou finit de se réveiller. */
 const WAKING_MINUTES = 60
@@ -58,11 +60,13 @@ export function dayText(now, usageDay = null) {
 /**
  * État complet du widget : pose (nom de l'image), titre, ligne du jour, bulles qui restent (4 au plus, chacune
  * { label, theme }), texte pour le lecteur d'écran, et lien profond ouvert au toucher.
- * `bubbles` : les choses qui restent à noter aujourd'hui, dans l'ordre de l'Accueil.
+ * `bubbles` : les choses qui restent à noter aujourd'hui, dans l'ordre de l'Accueil. `hard` : jour difficile.
  */
-export function widgetState({ now = new Date(), name = 'Pilou', bubbles = [], usageDay = null, lastMealAt = null, wakeMinute, bedMinute } = {}) {
+export function widgetState({ now = new Date(), name = 'Pilou', bubbles = [], usageDay = null, lastMealAt = null, wakeMinute, bedMinute, hard = false } = {}) {
   let list = (bubbles || []).filter((b) => b && b.label)
-  const pose = widgetPose({ now, remaining: list.length, lastMealAt, wakeMinute, bedMinute })
+  let pose = widgetPose({ now, remaining: list.length, lastMealAt, wakeMinute, bedMinute })
+  // jour difficile (dernière note « Bof » ou « Difficile ») : jamais la fête, Pilou reste près de vous (brief § 8)
+  if (hard && pose === 'fete') pose = 'content'
   // la nuit, Pilou dort : pas de compte de ce qui reste, il attendra demain (specs/ile.SPEC.md § 5)
   const night = pose === 'dort' && list.length > 0
   const title = night ? NIGHT_TITLE : remainingText(list.length)
@@ -70,7 +74,8 @@ export function widgetState({ now = new Date(), name = 'Pilou', bubbles = [], us
   const day = dayText(now, usageDay)
   const shown = list.slice(0, MAX_BUBBLES).map(({ label, theme }) => ({ label, theme: theme || null }))
   const who = String(name || 'Pilou').trim() || 'Pilou'
-  const accessibility = [`${who} ${WIDGET_POSES[pose]}.`, list.length ? `${title} : ${list.map((b) => b.label).join(', ')}.` : `${title}.`, day + '.'].join(' ')
+  const mood = hard && pose !== 'dort' ? HARD_DAY_TEXT : WIDGET_POSES[pose]
+  const accessibility = [`${who} ${mood}.`, list.length ? `${title} : ${list.map((b) => b.label).join(', ')}.` : `${title}.`, day + '.'].join(' ')
   return { pose, title, day, bubbles: shown, more: Math.max(0, list.length - shown.length), accessibility, link: 'halcya://journee' }
 }
 

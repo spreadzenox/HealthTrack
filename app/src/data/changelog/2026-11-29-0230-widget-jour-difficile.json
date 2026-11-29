@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-29",
+  "kind": "correctif",
+  "variants": ["play", "sideload"],
+  "title": "Le widget de Pilou ne fait plus la fête un jour difficile",
+  "items": [
+    "Après une note de bien-être « Bof » ou « Difficile », le widget de l’écran d’accueil montre Pilou calme au lieu de la fête, comme dans l’app. Le lendemain, tout redevient normal."
+  ]
+}

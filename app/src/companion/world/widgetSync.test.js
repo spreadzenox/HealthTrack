@@ -26,6 +26,13 @@ describe('état du widget', () => {
     expect(s.planned).toEqual(['Repas du matin', 'Repas de midi', 'Repas du soir', 'Bien-être'])
     expect(s.usageDay).toBe(5)
     expect(s.wake).toBe(-1)
+    expect(s.hard).toBe(false)
+  })
+
+  it('dit au widget qu’une note « Bof » ou « Difficile » a été la dernière du jour', () => {
+    const note = (h, score) => ({ type: 'wellbeing', source: 'app_wellbeing', at: iso(h), payload: { score } })
+    expect(widgetDayState([note(9, 1.25)], { now }).hard).toBe(true)
+    expect(widgetDayState([note(9, 1.25), note(12, 3.75)], { now }).hard).toBe(false)
   })
 })
 

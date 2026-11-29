@@ -76,6 +76,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 29/11 02:30 — [Le widget ne fait plus la fête un jour difficile](runs/2026-11-29-0230-widget-jour-difficile.md) | 🔧 | Sur Android, le widget de l'écran d'accueil montrait Pilou en fête dès que tout était noté, même juste après « Difficile » ; il reste calme ce jour-là, comme l'Accueil. PR à finir au run suivant. Rien à faire de votre côté |
 | 29/11 01:30 — [Pilou près de vous mergé](runs/2026-11-29-0130-merge-pilou-jour-difficile.md) | 🔧 | Fin de la PR du run de 00:30 : vérifications refaites, captures Android et iPhone relues, mergée. Après une note « Bof » ou « Difficile », Pilou dit « Près de vous » ; dans la build de cette nuit. Rien à faire de votre côté |
 | 29/11 00:30 — [Un jour difficile, Pilou reste près de vous](runs/2026-11-29-0030-pilou-jour-difficile.md) | 🔧 | Après une note de bien-être « Bof » ou « Difficile », la jauge « Humeur de Pilou » disait « De bonne humeur » ; elle dit maintenant « Près de vous » et Pilou garde un air calme (brief § 8). Mergée au run de 01:30. Rien à faire de votre côté |
 | 28/11 23:30 — [Sources de l'iPhone seul mergées](runs/2026-11-28-2330-merge-source-iphone.md) | 🔧 | Fin de la PR du run de 22:30 : vérifications refaites, captures Android et iPhone relues, mergée. Le sommeil et les pas d'un iPhone sans montre disent « D'après votre téléphone. » ; dans la build de cette nuit. Rien à faire de votre côté |

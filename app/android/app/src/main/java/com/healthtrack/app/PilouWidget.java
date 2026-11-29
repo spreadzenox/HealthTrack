@@ -84,6 +84,7 @@ public class PilouWidget extends AppWidgetProvider {
             s.bed = o.optInt("bed", -1);
             s.usageDay = o.optInt("usageDay", 0);
             s.name = o.optString("name", "Pilou");
+            s.hard = o.optBoolean("hard", false);
         } catch (Exception ignored) {
             // état illisible : Pilou tranquille, sans liste
         }

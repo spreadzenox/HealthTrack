@@ -1170,6 +1170,13 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       5 tests vus rouges puis verts (`mood.test.js`, `CompanionHome.test.jsx`) ; banc visuel `--wellbeing-today=low` ;
       captures clair et sombre relues. Non touché : le widget Android natif (`PilouWidgetRule.java`, ses propres
       règles), à vérifier au prochain passage des personas.
+    - [x] **POLISH-WIDGET-JOUR-DIFFICILE** (**fait le 29/11 02:30**, suite du précédent) : le widget Android passait à
+      la pose « fête » (bouche ouverte, étincelles) dès que tout était noté, même juste après « Difficile ». L'état
+      envoyé au widget porte `hard` (`widgetDayState`, même `hardDay`) ; `PilouWidgetRule.java` et `widget.js` gardent
+      la pose « content » au lieu de « fete » ce jour-là, et le lecteur d'écran dit « Pilou est près de vous » (sauf
+      la nuit : « dort »). Le jour de Pilou suivant, `hard` ne compte plus (même jour seulement). Tests vus rouges puis
+      verts : `widget.test.js`, `widgetSync.test.js`, `PilouWidgetRuleTest` (JUnit lancé à la main, 8 verts). iPhone :
+      pas de widget (WidgetKit), rien à faire.
     - [ ] **CI-ECO-JOURNAL** (29/11 01:30) : sur une PR, sauter le build iOS sur simulateur quand seuls `journal/` ont
       changé depuis le dernier build vert de la même PR (aujourd'hui le job « Code iOS changé » dit `oui` hors cron ;
       un compte rendu poussé en fin de PR relance ~25 min de Mac). Aucun check rendu facultatif : le build vert du
