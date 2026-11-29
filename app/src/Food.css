@@ -646,3 +646,13 @@
 .meal-add-done {
   margin-top: 16px;
 }
+
+/* R29-REPAS-ANCIENNE-PAGE (suite) : « Ajouter un repas » de « Vos repas », vers l'écran « Nouveau repas » */
+.meal-add-link {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  justify-content: center;
+  text-decoration: none;
+  margin-bottom: 8px;
+}

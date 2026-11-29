@@ -61,9 +61,11 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   *Run du 29/11 16:30 (PR à finir)* : nouvel écran `/repas/nouveau` (`Food` en mode `add`) : flèche de retour, titre
   « Nouveau repas », trois choix pleine largeur sans cadre, « Refaire un repas », puis seulement le geste en cours
   (aperçu, analyse, ingrédients) ; « Terminé » ramène d'où l'on vient. Photo de l'Accueil, de Ma journée, « Décrire un
-  repas » et « Refaire » y mènent. Reste (run suivant) : `/food` (« Vos repas », depuis Nutrition) garde l'ancienne zone
-  d'ajout et les onglets de l'ancien Journal : la remplacer par un bouton « Ajouter un repas » vers le nouvel écran, et
-  épurer les cartes de résultat de l'analyse (encadré « Analyse IA · une estimation », texte d'avertissement).
+  repas » et « Refaire » y mènent (#1355, mergée au run du 29/11 17:30). *Run du 29/11 17:30* : `/food` (« Vos repas »)
+  n'a plus l'ancienne zone d'ajout ni « Refaire un repas » : un bouton « Ajouter un repas » pleine largeur vers
+  `/repas/nouveau` (caché sans repas : « Ajouter mon premier repas » suffit), et « Refaire » d'un repas passé y mène
+  aussi. Les onglets Tendances / Nutrition restent (ce sont ceux de Données). Reste : épurer les cartes de résultat de
+  l'analyse (encadré « Analyse IA · une estimation », texte d'avertissement).
 
 ## 🍏 Avertissement Apple du 28/11 (relayé par l'orchestrateur à la demande du propriétaire)
 

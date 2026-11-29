@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, within } from '@testing-library/react'
-import { BrowserRouter, MemoryRouter } from 'react-router-dom'
+import { BrowserRouter, MemoryRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Food from './Food'
 
 vi.mock('../storage/localHealthStorage', () => ({
@@ -151,19 +151,19 @@ describe('Food', () => {
   it('met la photo du repas en geste principal, galerie et description en second (POL-PLAY-34)', () => {
     render(
       <BrowserRouter>
-        <Food />
+        <Food add />
       </BrowserRouter>
     )
     const photo = screen.getByText('Photo du repas').closest('label')
     expect(photo).toHaveClass('upload-btn', 'upload-btn--primary')
     expect(screen.getByText('Galerie').closest('label')).not.toHaveClass('upload-btn--primary')
-    expect(screen.getByText('Décrire').closest('button')).not.toHaveClass('upload-btn--primary')
+    expect(screen.getByText(/Décrire/).closest('button')).not.toHaveClass('upload-btn--primary')
   })
 
   it('va droit aux trois façons de saisir, sans texte d’explication redondant', () => {
     render(
       <BrowserRouter>
-        <Food />
+        <Food add />
       </BrowserRouter>
     )
     expect(screen.queryByText(/Photographiez votre assiette/i)).not.toBeInTheDocument()
@@ -528,9 +528,10 @@ describe('Food — saisie sans photo', () => {
     localStorage.clear()
     const onUpdate = vi.fn()
     window.addEventListener('health-entries-updated', onUpdate)
-    render(<BrowserRouter><Food /></BrowserRouter>)
+    render(<BrowserRouter><Food add /></BrowserRouter>)
     fireEvent.click(screen.getByRole('button', { name: /Saisir sans photo/i }))
-    expect(screen.getByRole('heading', { name: /Nouveau repas/i })).toBeInTheDocument()
+    // Titre de l'écran « Nouveau repas » et titre du formulaire
+    expect(screen.getAllByRole('heading', { name: /Nouveau repas/i })).toHaveLength(2)
     expect(screen.getByRole('button', { name: /Enregistrer ce repas/i })).toBeDisabled()
     fireEvent.change(screen.getByLabelText(/Ajouter un ingrédient/i), { target: { value: 'abondance' } })
     fireEvent.click(screen.getByRole('option', { name: 'Abondance' }))
@@ -547,14 +548,14 @@ describe('Food — saisie sans photo', () => {
     expect(saved.payload.dish).toBeUndefined()
     expect(Math.abs(new Date(saved.at).getTime() - Date.now())).toBeLessThan(60_000)
     expect(onUpdate).toHaveBeenCalled()
-    expect(screen.queryByRole('heading', { name: /Nouveau repas/i })).not.toBeInTheDocument()
+    expect(screen.getAllByRole('heading', { name: /Nouveau repas/i })).toHaveLength(1)
     window.removeEventListener('health-entries-updated', onUpdate)
   })
 
   it('propose les repas habituels et les refait en un tap (grammes de la dernière fois)', async () => {
     const { listEntries, createEntry } = await import('../storage/localHealthStorage')
     listEntries.mockResolvedValue([fromage(2, '2026-10-08T12:00:00Z', 80), fromage(1, '2026-10-07T12:00:00Z', 100)])
-    render(<BrowserRouter><Food /></BrowserRouter>)
+    render(<BrowserRouter><Food add /></BrowserRouter>)
     const quick = await screen.findByRole('button', { name: /Refaire Fromage \(2 fois\)/i })
     // POLISH-SIM-111 : un repas noté une seule fois y figure aussi, le titre ne dit donc pas « habituels »
     expect(screen.getByRole('heading', { name: 'Refaire un repas' })).toBeInTheDocument()
@@ -571,12 +572,11 @@ describe('Food — saisie sans photo', () => {
     })
   })
 
-  it('« Refaire » sur un repas de la liste, Annuler ne crée rien', async () => {
+  it('« Refaire » un repas, Annuler ne crée rien', async () => {
     const { listEntries, createEntry } = await import('../storage/localHealthStorage')
     listEntries.mockResolvedValue([fromage(1, '2026-10-07T12:00:00Z', 100)])
-    render(<BrowserRouter><Food /></BrowserRouter>)
-    await screen.findByText('Fromage', { selector: '.meal-dish' })
-    fireEvent.click(mealAction(/Refaire ce repas/i))
+    render(<BrowserRouter><Food add /></BrowserRouter>)
+    fireEvent.click(await screen.findByRole('button', { name: /^Refaire Fromage/i }))
     expect(screen.getByLabelText(/Grammes de Abondance/i)).toHaveValue(100)
     fireEvent.click(screen.getByRole('button', { name: /^Annuler$/ }))
     expect(screen.queryByLabelText(/Grammes de Abondance/i)).not.toBeInTheDocument()
@@ -586,8 +586,8 @@ describe('Food — saisie sans photo', () => {
   it('refuse une heure dans le futur', async () => {
     const { listEntries, createEntry } = await import('../storage/localHealthStorage')
     listEntries.mockResolvedValue([fromage(1, '2026-10-07T12:00:00Z', 100)])
-    render(<BrowserRouter><Food /></BrowserRouter>)
-    fireEvent.click(await findMealAction(/Refaire ce repas/i))
+    render(<BrowserRouter><Food add /></BrowserRouter>)
+    fireEvent.click(await screen.findByRole('button', { name: /^Refaire Fromage/i }))
     fireEvent.change(screen.getByLabelText(/Heure du repas/i), { target: { value: '2999-01-01T12:00' } })
     fireEvent.click(screen.getByRole('button', { name: /Enregistrer ce repas/i }))
     expect(await screen.findByRole('alert')).toHaveTextContent(/futur/)
@@ -614,7 +614,7 @@ describe('Food — décrire un repas en quelques mots', () => {
       dish: 'Fromage et pain',
       items: [{ ingredient: 'Abondance', quantity: '30 g', quantity_g: 30, confidence: 'medium' }],
     })
-    render(<BrowserRouter><Food /></BrowserRouter>)
+    render(<BrowserRouter><Food add /></BrowserRouter>)
     fireEvent.click(screen.getByRole('button', { name: /Décrire ou saisir sans photo/i }))
     expect(screen.getByText(/Seul ce texte est envoyé à Google Gemini/i)).toBeInTheDocument()
     fireEvent.change(screen.getByLabelText(/Décrivez votre repas/i), { target: { value: 'un morceau d’abondance' } })
@@ -643,7 +643,7 @@ describe('Food — décrire un repas en quelques mots', () => {
       provider: 'gemini', model: 'm', dish: 'Pâtes à la carbonara',
       items: [{ ingredient: 'Abondance', quantity: '30 g', quantity_g: 30 }],
     })
-    render(<BrowserRouter><Food /></BrowserRouter>)
+    render(<BrowserRouter><Food add /></BrowserRouter>)
     fireEvent.click(screen.getByRole('button', { name: /Décrire ou saisir sans photo/i }))
     fireEvent.change(screen.getByLabelText(/Décrivez votre repas/i), { target: { value: 'salade de pâtes au thon' } })
     fireEvent.click(screen.getByRole('button', { name: /Remplir avec Gemini/i }))
@@ -666,7 +666,7 @@ describe('Food — décrire un repas en quelques mots', () => {
       provider: 'gemini', model: 'm', dish: 'Pâtes à la carbonara',
       items: [{ ingredient: 'Abondance', quantity: '30 g', quantity_g: 30 }],
     })
-    render(<BrowserRouter><Food /></BrowserRouter>)
+    render(<BrowserRouter><Food add /></BrowserRouter>)
     fireEvent.click(screen.getByRole('button', { name: /Décrire ou saisir sans photo/i }))
     fireEvent.change(screen.getByLabelText(/Décrivez votre repas/i), { target: { value: 'yaourt, banane, café' } })
     fireEvent.click(screen.getByRole('button', { name: /Remplir avec Gemini/i }))
@@ -693,7 +693,7 @@ describe('Food — décrire un repas en quelques mots', () => {
       provider: 'gemini', model: 'm', dish: 'Pâtes à la carbonara',
       items: [{ ingredient: 'Abondance', quantity: '30 g', quantity_g: 30 }],
     })
-    render(<BrowserRouter><Food /></BrowserRouter>)
+    render(<BrowserRouter><Food add /></BrowserRouter>)
     fireEvent.click(screen.getByRole('button', { name: /Décrire ou saisir sans photo/i }))
     fireEvent.change(screen.getByLabelText(/Décrivez votre repas/i), { target: { value: 'petit-déjeuner' } })
     fireEvent.click(screen.getByRole('button', { name: /Remplir avec Gemini/i }))
@@ -711,7 +711,7 @@ describe('Food — décrire un repas en quelques mots', () => {
       provider: 'gemini', dish: 'Pâtes à la carbonara',
       items: [{ ingredient: 'Abondance', quantity: '50 g', quantity_g: 50 }],
     })
-    render(<BrowserRouter><Food /></BrowserRouter>)
+    render(<BrowserRouter><Food add /></BrowserRouter>)
     fireEvent.change(screen.getByLabelText(/Choisir depuis la galerie/i), {
       target: { files: [new File(['x'], 'repas.jpg', { type: 'image/jpeg' })] },
     })
@@ -729,7 +729,7 @@ describe('Food — décrire un repas en quelques mots', () => {
     setGeminiApiKey('KEY')
     render(
       <MemoryRouter initialEntries={[{ pathname: '/food', state: { describeMeal: true } }]}>
-        <Food />
+        <Food add />
       </MemoryRouter>,
     )
     const field = await screen.findByLabelText(/Décrivez votre repas/i)
@@ -744,7 +744,7 @@ describe('Food — décrire un repas en quelques mots', () => {
     function Origin() { return <p>origine {useLocation().state?.tab ?? 'aucune'}</p> }
     render(
       <MemoryRouter initialEntries={[{ pathname: '/food', state: { describeMeal: true, tab: '/ma-journee' } }]}>
-        <Food />
+        <Food add />
         <Origin />
       </MemoryRouter>,
     )
@@ -757,7 +757,7 @@ describe('Food — décrire un repas en quelques mots', () => {
     setGeminiApiKey('KEY')
     const gemini = await import('../services/geminiStandalone')
     const spy = vi.spyOn(gemini, 'analyzeMealText').mockRejectedValue(new Error('Ce texte ne décrit pas un repas.'))
-    render(<BrowserRouter><Food /></BrowserRouter>)
+    render(<BrowserRouter><Food add /></BrowserRouter>)
     fireEvent.click(screen.getByRole('button', { name: /Décrire ou saisir sans photo/i }))
     fireEvent.change(screen.getByLabelText(/Décrivez votre repas/i), { target: { value: 'bonjour' } })
     fireEvent.click(screen.getByRole('button', { name: /Remplir avec Gemini/i }))
@@ -771,7 +771,7 @@ describe('Food — décrire un repas en quelques mots', () => {
     setGeminiApiKey('KEY')
     const gemini = await import('../services/geminiStandalone')
     const spy = vi.spyOn(gemini, 'analyzeMealText').mockResolvedValue({ provider: 'gemini', model: 'm', dish: null, items: [] })
-    render(<BrowserRouter><Food /></BrowserRouter>)
+    render(<BrowserRouter><Food add /></BrowserRouter>)
     fireEvent.click(screen.getByRole('button', { name: /Décrire ou saisir sans photo/i }))
     fireEvent.change(screen.getByLabelText(/Décrivez votre repas/i), { target: { value: 'riz' } })
     fireEvent.click(screen.getByRole('button', { name: /Remplir avec Gemini/i }))
@@ -783,7 +783,7 @@ describe('Food — décrire un repas en quelques mots', () => {
   })
 
   it('sans clé Gemini : pas de champ de description, renvoi vers les Paramètres', () => {
-    render(<BrowserRouter><Food /></BrowserRouter>)
+    render(<BrowserRouter><Food add /></BrowserRouter>)
     fireEvent.click(screen.getByRole('button', { name: /Décrire ou saisir sans photo/i }))
     expect(screen.queryByLabelText(/Décrivez votre repas/i)).not.toBeInTheDocument()
     expect(screen.getByText(/clé Gemini dans Réglages \(roue en haut à droite\) → Paramètres/i)).toBeInTheDocument()
@@ -797,8 +797,8 @@ describe('Food — décrire un repas en quelques mots', () => {
       id: 1, type: 'food', source: 'app_food', at: '2026-10-07T12:00:00Z',
       payload: { items: [{ ingredient: 'Abondance', quantity: '50 g', quantity_g: 50 }] },
     }])
-    render(<BrowserRouter><Food /></BrowserRouter>)
-    fireEvent.click(await findMealAction(/Refaire ce repas/i))
+    render(<BrowserRouter><Food add /></BrowserRouter>)
+    fireEvent.click(await screen.findByRole('button', { name: /^Refaire Abondance/i }))
     expect(screen.queryByLabelText(/Décrivez votre repas/i)).not.toBeInTheDocument()
   })
 })
@@ -847,5 +847,44 @@ describe('Food — derniers repas regroupés par jour', () => {
     )
     expect(await screen.findByText(/Refaire : Riz au poulet/)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /Décrire ou saisir sans photo/ })).not.toBeInTheDocument()
+  })
+})
+
+describe('Food — « Vos repas » mène au nouvel écran (R29-REPAS-ANCIENNE-PAGE)', () => {
+  function NewMealProbe() {
+    const { state } = useLocation()
+    return <p>Écran Nouveau repas {state?.redoMeal?.dish || ''}</p>
+  }
+  const renderList = () => render(
+    <MemoryRouter initialEntries={['/food']}>
+      <Routes>
+        <Route path="/food" element={<Food />} />
+        <Route path="/repas/nouveau" element={<NewMealProbe />} />
+      </Routes>
+    </MemoryRouter>
+  )
+
+  it('un seul bouton « Ajouter un repas », sans l’ancienne zone ni « Refaire un repas »', async () => {
+    const { listEntries } = await import('../storage/localHealthStorage')
+    listEntries.mockResolvedValue([
+      { id: 9, type: 'food', source: 'app_food', at: '2026-04-11T12:00:00', payload: { dish: 'Pâtes', items: [{ ingredient: 'Pâtes', quantity: '200 g' }] } },
+    ])
+    renderList()
+    await screen.findByText('Pâtes', { selector: '.meal-dish' })
+    expect(screen.queryByRole('button', { name: /Décrire ou saisir sans photo/i })).toBeNull()
+    expect(screen.queryByText('Refaire un repas')).toBeNull()
+    expect(document.querySelector('.upload-zone')).not.toBeVisible()
+    fireEvent.click(screen.getByRole('link', { name: /Ajouter un repas/i }))
+    expect(screen.getByText(/Écran Nouveau repas/)).toBeInTheDocument()
+  })
+
+  it('« Refaire » d’un repas passé ouvre le nouvel écran avec ce repas', async () => {
+    const { listEntries } = await import('../storage/localHealthStorage')
+    listEntries.mockResolvedValue([
+      { id: 9, type: 'food', source: 'app_food', at: '2026-04-11T12:00:00', payload: { dish: 'Pâtes', items: [{ ingredient: 'Pâtes', quantity: '200 g' }] } },
+    ])
+    renderList()
+    fireEvent.click(await findMealAction(/Refaire ce repas/i))
+    expect(screen.getByText('Écran Nouveau repas Pâtes')).toBeInTheDocument()
   })
 })

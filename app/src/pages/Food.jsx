@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect, useMemo } from 'react'
 import PilouFigure from '../companion/life/PilouFigure'
 import JournalTabs from '../components/JournalTabs'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { MEAL_ADD_PATH } from '../components/MealPhotoButton'
 import { takePendingMealPhoto } from '../services/mealPhotoHandoff'
 import '../Food.css'
 import { listEntries, createEntry } from '../storage/localHealthStorage'
@@ -282,11 +283,19 @@ export default function Food({ add = false }) {
         <>
           <JournalTabs />
           <h2 className="page-title">Vos repas</h2>
+          {/* R29-REPAS-ANCIENNE-PAGE (suite) : un seul bouton vers « Nouveau repas », sans l'ancienne zone d'ajout */}
+          {/* Sans repas, « Ajouter mon premier repas » (plus bas) suffit */}
+          {!preview && !quickMeal && !quickSaved && recentMeals.length > 0 && (
+            <Link to={MEAL_ADD_PATH} state={keepTab(location.state)} className="upload-btn upload-btn--primary meal-add-link">
+              <LineIcon name="plus" /> Ajouter un repas
+            </Link>
+          )}
         </>
       )}
 
       <div
-        hidden={add && Boolean(preview || quickMeal || quickSaved)}
+        // Sur « Vos repas », la zone reste dans la page (champs photo de « Ajouter mon premier repas ») mais cachée
+        hidden={add ? Boolean(preview || quickMeal || quickSaved) : true}
         className={`upload-zone${add ? ' meal-add-choices' : ''}`}
         onDrop={onDrop}
         onDragOver={onDragOver}
@@ -334,7 +343,7 @@ export default function Food({ add = false }) {
         </div>
       </div>
 
-      {!quickMeal && !(add && (preview || quickSaved)) && habits.length > 0 && (
+      {add && !quickMeal && !preview && !quickSaved && habits.length > 0 && (
         <div className="meal-habits">
           {/* POLISH-SIM-111 : un repas noté une fois y figure déjà (refaire un repas récent) */}
           <h3 className="section-title">Refaire un repas</h3>
@@ -518,7 +527,7 @@ export default function Food({ add = false }) {
                       ) : (
                         <MealRow
                           e={e}
-                          onRedo={() => redo(e.payload)}
+                          onRedo={() => navigate(MEAL_ADD_PATH, { state: { redoMeal: e.payload, ...keepTab(location.state) } })}
                           onEdit={() => setEditingId(e.id)}
                           onDeleted={(id) => setRecentMeals((meals) => meals.filter((m) => m.id !== id))}
                         />
