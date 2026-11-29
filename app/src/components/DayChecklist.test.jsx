@@ -78,11 +78,21 @@ describe('DayChecklist (refonte étape 3)', () => {
     const before = show({ askGut: true })
     const line = screen.getByRole('group', { name: 'Votre digestion ce soir' })
     expect(within(line).getByText('À partir de 18 h')).toBeInTheDocument()
-    expect(within(line).queryByRole('button')).not.toBeInTheDocument()
+    expect(within(line).queryByRole('button', { name: 'Noter' })).not.toBeInTheDocument()
     before.unmount()
     const { props } = show({ askGut: true, now: EVENING })
     fireEvent.click(within(screen.getByRole('group', { name: 'Votre digestion ce soir' })).getByRole('button', { name: 'Noter' }))
     expect(props.onGut).toHaveBeenCalled()
+  })
+
+  it('avant 18 h, la ligne du soir garde « Noter un moment » vers la même feuille (POLISH-DIGESTION-AVANT-SOIR)', () => {
+    const before = show({ askGut: true })
+    const line = screen.getByRole('group', { name: 'Votre digestion ce soir' })
+    fireEvent.click(within(line).getByRole('button', { name: 'Noter un moment' }))
+    expect(before.props.onGut).toHaveBeenCalledTimes(1)
+    before.unmount()
+    show({ askGut: true, now: EVENING })
+    expect(screen.queryByRole('button', { name: 'Noter un moment' })).not.toBeInTheDocument()
   })
 
   it('une gêne notée le matin : la ligne du soir la cite comme un moment et « Déjà noté » la montre (POLISH-SIM-123, 139)', () => {
