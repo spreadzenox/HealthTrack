@@ -215,6 +215,19 @@ export function legacyLastSeen(ids) {
   return [...ids].sort().filter((id) => id < REFONTE_FIRST_CHANGE).pop() ?? null
 }
 
+/**
+ * PERSONAS-OUTIL-8 (29/11) : dernière note de Nouveautés de la variante jouée, celle que l'accueil marque comme vue.
+ * Une note réservée à une autre variante n'est pas dans la liste de l'app : la prendre faisait voir à la persona iPhone
+ * toutes les notes comme non lues (« 390 non lues » au jour 14).
+ * @param {{ id: string, variants?: string[] }[]} notes
+ * @param {'play'|'appstore'|'sideload'} store
+ */
+export function latestSeenFor(notes, store) {
+  return notes
+    .filter((n) => !Array.isArray(n.variants) || n.variants.includes(store))
+    .map((n) => n.id).sort().pop() ?? null
+}
+
 /** Accueil terminé dans l'ancienne version : objectifs d'alors (« sport », « cycle »…), aucune version d'objectifs. */
 export function legacyOnboarding({ goals, doneAt }) {
   return { done: true, endedBy: 'completed', doneAt, step: 6, maxStep: 6, goals: [...goals] }

@@ -256,6 +256,18 @@ describe('legacy (mise à jour depuis la version des testeurs d\'avant la refont
     expect(legacyLastSeen(['2026-11-14-2335-a', '2026-11-15-0435-refonte-navigation', '2026-11-16-1230-b'])).toBe('2026-11-14-2335-a')
   })
 
+  it('PERSONAS-OUTIL-8 : la dernière note vue est la dernière de la variante jouée (iPhone : pas une note Android)', async () => {
+    const { latestSeenFor } = await import('./personaData.mjs')
+    const notes = [
+      { id: '2026-11-28-2230-commune' },
+      { id: '2026-11-29-0100-iphone', variants: ['appstore'] },
+      { id: '2026-11-29-0630-android', variants: ['play'] },
+    ]
+    expect(latestSeenFor(notes, 'appstore')).toBe('2026-11-29-0100-iphone')
+    expect(latestSeenFor(notes, 'play')).toBe('2026-11-29-0630-android')
+    expect(latestSeenFor(notes, 'sideload')).toBe('2026-11-28-2230-commune')
+  })
+
   it('l\'accueil d\'avant : objectifs « sport » et « cycle », sans version d\'objectifs', async () => {
     const { legacyOnboarding } = await import('./personaData.mjs')
     const s = legacyOnboarding({ goals: ['sport', 'cycle'], doneAt: '2026-11-01T10:00:00.000Z' })

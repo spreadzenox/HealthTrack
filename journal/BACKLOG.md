@@ -1198,6 +1198,36 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       simuler iOS avec `--store=appstore`) ; rappels absents (modules natifs) ; ail manquant (analyse factice) ;
       « 3,4 » (notes décimales de la démo) ; prix pendant Gold offert (P23) ; courbes (« go courbes ») ; jalons 7, 14,
       28 jours.
+  - **Passage des personas du 29/11 08:30** (run « idées », [`synthèse`](simulations/2026-11-29-0830-synthese.md) ;
+    « Ventre, sans technique » J1, Android seul, et « Ventre et données » J14, iPhone + Apple Watch, build App Store) :
+    - [x] **PERSONAS-OUTIL-8** (**fait le 29/11 08:30**, outil) : « 390 non lues » chez la persona iPhone J14 ; l'outil
+      marquait vue la dernière note du dossier, une note Android absente de la liste iPhone. `latestSeenFor`
+      (`personaData.mjs`) prend la dernière note de la variante jouée ; test vu rouge puis vert ; persona relancée.
+    - [ ] **POLISH-SAUVEGARDE-COMPTE** (petit) : Réglages › Sauvegarde dit « 61 entrées et votre profil » après deux
+      saisies au jour 1 (`Data.jsx`, `entryCount` compte les mesures importées). Écrire les notes et les mesures à
+      part (« 2 notes, 59 mesures importées et votre profil ») ; test d'abord, capture Play.
+    - [ ] **POLISH-DIGESTION-AVANT-SOIR** (petit, à confronter à `journee.SPEC.md` l. 70) : Ma journée › « Votre
+      digestion ce soir · À partir de 18 h » ne réagit pas avant l'heure ; une gêne du matin ne se note que par la
+      bulle de l'Accueil ou le bouton du bas. Sous la ligne en attente, un lien « Noter un moment » vers la même
+      feuille. Test d'abord, captures clair et sombre.
+    - [ ] **POLISH-RENCONTRE-VIDE** (à mesurer) : après « Commencer », environ une seconde de Pilou seul sans texte,
+      « Passer » qui disparaît (2ᵉ fois, 28/11 puis 29/11). Une phrase dès l'affichage, « Passer » stable.
+    - À préparer en proposition (prochain run « idées ») : **PROP-SIM-22 candidate**, une seule échéance par objectif
+      à l'écran (« 7 », « 14 », « 28 jours », « 5 jours avec une gêne », « 1 jour noté » relevés par les deux
+      personas ; 3ᵉ et 4ᵉ de la semaine, seuil fixé le 28/11).
+    - À vérifier en run de code avant d'en faire une étape : note digestive « Douleur (1) » contre 2,4 estimé sur la
+      courbe de Tendances et losanges « Gêne » qui semblent cachés (J14) ; digestion absente de Données au jour 1 ;
+      pesto à 100 g et sans fructanes.
+    - Relevées encore : PROP-SIM-20 (« évitez / ça va » en mots simples, « sans technique » J1).
+    - Écartés dans la synthèse : « Midi » à 08:35 (POLISH-SIM-122) ; « Encore 5 choses » après une douleur du matin
+      (POLISH-SIM-123) ; Méditation cochée (POLISH-SIM-140) ; « Matin » ouvre la caméra (brief § 4) ; Santé et visage
+      sur iPhone (outil).
+  - **Proposition PROP-SIM-21** (**maquette du 29/11 08:30**, [`maquettes/repas-facultatifs/`](maquettes/repas-facultatifs/README.md)) :
+    sans l'objectif « Confort digestif » et après 7 jours sans repas, Ma journée demande une fois « Vous ne notez pas
+    vos repas ? » ; « Ne plus les demander » retire la ligne, la bulle et leur part de « Encore N choses » (le bouton
+    Repas reste) ; même choix dans Paramètres ; Objectifs › Alimentation le dit. Variante B : repas qui ne comptent
+    plus, sans question. Vérifié : `dayChecklist` ajoute toujours les repas, quel que soit l'objectif. Attend
+    « PROP-SIM-21 A / B / non ».
 - **Sprint du 16/11 20:20 au 17/11 03:00 (étapes 8 à 15 en parallèle, `sprint/SPRINT.md`) — état relevé par
   l'intégrateur le 17/11 à 02:30 d'après `sprint/LOT-*.md` des branches `claude/sprint-*`** : #1047 (PHOTO, relais),
   #1048 (MONDE) et #1053 (SCÈNE) sur main, puis #1062 (SCÈNE 2, f135f54) #1056 (BULLES, ed1fa08, 23:52) et #1060 (VIE, 42072c6, 00:16) et #1050 (PHOTO, dedb890, 00:26), puis #1057 (MONDE, ae8e213, 00:40) et #1058 (PILOU, 99c1de6, 00:58), puis #1052 (STUDIO, 5e749d3, 01:22, v774) et #1066 (BULLES 2, 82c3f2c, 01:30). Tests de main verts (un rouge isolé sur 99c1de6 : `Dashboard.test.jsx` « Méditation · oui, changer la réponse » introuvable, vert aux commits suivants : à surveiller, POLISH-FLAKY ci-dessous). Puis #1067 (VIE 5, 929d5ec, 02:07) et #1070 (SCÈNE 4, assemblage, 930dcdd, 02:09, v777, APK 35 331 266 octets) ; #1065 fermée (contenue dans #1070). Lots finis : PHOTO, MONDE, BULLES, VIE, SCÈNE. Puis #1071 (PILOU 3, 9b785e3, 02:38). En PR à 02:40 : #1072 (STUDIO 4), tous checks verts sauf « Build iOS (simulateur) et captures », en cours.
