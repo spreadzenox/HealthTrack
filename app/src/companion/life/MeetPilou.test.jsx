@@ -35,6 +35,15 @@ describe('MeetPilou : la rencontre et le nom', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Continuer' }))
     expect(onDone).toHaveBeenCalledWith('Noisette')
   })
+
+  it('POLISH-RENCONTRE-VIDE : une phrase dès l’affichage, « Passer » sous elle à la place du futur « Valider »', () => {
+    render(<MeetPilou onDone={() => {}} />)
+    const card = screen.getByTestId('meet-arrive')
+    expect(card).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Quelqu’un arrive sur l’îlot' })).toBeInTheDocument()
+    expect(screen.getByText('Dans un instant, vous choisirez son nom.')).toBeInTheDocument()
+    expect(card).toContainElement(screen.getByRole('button', { name: 'Passer' }))
+  })
 })
 
 describe('LifeMoments : utilisateur d’avant la refonte', () => {

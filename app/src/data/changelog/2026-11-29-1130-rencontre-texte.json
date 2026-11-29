@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-29",
+  "kind": "correctif",
+  "variants": ["play", "sideload"],
+  "title": "Rencontre de Pilou : un texte dès la première seconde",
+  "items": [
+    "Pendant que Pilou arrive sur son îlot, une phrase dit ce qui se passe et « Passer » reste en bas, à la place du bouton qui suivra."
+  ]
+}
