@@ -297,6 +297,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     coupé ; un seul défaut, **POLISH-COMPTE-SUR** (fait) : la carte d'Objectifs disait « 9 sur 14 jours notés », le
     détail et la carte digestive de l'Accueil « 9/14 » ; partout « 9 sur 14 » (`Recommendations.jsx`,
     `DigestBlock.jsx`, tests `Recommendations.test.jsx`, `DigestBlock.test.jsx`).
+  - [x] **POLISH-PISTE-VERROU** (**fait le 29/11 06:30**, reste de REFONTE-6b-2 : capture de la version Play sans abonnement, `--play --launch-ended=2`) : dans le détail du bien-être et du confort digestif, une piste verrouillée n'était qu'une barre floutée et « Débloquer », sans un mot à l'œil ni au lecteur d'écran (la barre est `aria-hidden`). Au-dessus des pistes floutées : « 1 piste repérée pour votre bien-être. » / « 2 pistes repérées pour votre confort digestif. », sans nommer le facteur (PRODUIT.md, parcours : « 2 pistes repérées… », aperçu flouté, « Débloquer »). `Recommendations.jsx`, `.reco-locked-count` ; 2 tests `Recommendations.play.test.jsx` vus rouges puis verts ; captures clair et sombre. Code partagé : l'iPhone sans abonnement le reçoit aussi.
   - [x] **REFONTE-6c-1 — Le détail d'une famille** (15/11 14:35, Android) : une famille qui a des facteurs comparés
     est un lien (`/recommendations/bien-etre/famille/:family`, `/recommendations/ventre/famille/:family`) ;
     `familyDetail()` dans `services/influenceFamilies.js` (ses liens nets, un par facteur ; ses facteurs par délai

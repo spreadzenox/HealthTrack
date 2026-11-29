@@ -35,6 +35,19 @@ describe('Détail d’un objectif, variante play sans abonnement (REFONTE-6b)', 
     expect(document.body.textContent).not.toMatch(/Lien fort/)
   })
 
+  it('POLISH-PISTE-VERROU : la piste floutée dit ce qu’elle cache, sans le nommer', async () => {
+    render(<MemoryRouter><Recommendations read={async () => results} /></MemoryRouter>)
+    expect(await screen.findByText((_, el) => el?.tagName === 'P' && el.textContent === '1 piste repérée pour votre bien-être.')).toBeInTheDocument()
+    expect(document.body.textContent).not.toMatch(/Sommeil/)
+  })
+
+  it('POLISH-PISTE-VERROU : deux pistes, au pluriel', async () => {
+    const two = structuredClone(results)
+    two.outcomes.wellbeing.horizons.short.factors.push(f('steps', 'Pas', 0.5, 'activity'))
+    render(<MemoryRouter><Recommendations read={async () => two} /></MemoryRouter>)
+    expect(await screen.findByText((_, el) => el?.tagName === 'P' && el.textContent === '2 pistes repérées pour votre bien-être.')).toBeInTheDocument()
+  })
+
   it('REFONTE-6c : le détail d’une famille ne s’ouvre pas tant que les pistes sont floutées', async () => {
     render(
       <MemoryRouter initialEntries={['/recommendations/bien-etre/famille/sleep']}>

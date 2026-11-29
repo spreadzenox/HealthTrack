@@ -537,6 +537,13 @@ function Results({ outcome, view, locked, families = [], base, usuals }) {
       {!locked && families.length > 0 && <Families outcome={outcome} families={families} base={base} usuals={usuals} />}
       <section className="reco-block" aria-labelledby={`reco-pistes-${outcome}`}>
         <h3 id={`reco-pistes-${outcome}`} className="reco-section-title">Pistes à tester</h3>
+        {/* POLISH-PISTE-VERROU : sans abonnement, la barre floutée seule ne disait rien (ni à l'œil ni au lecteur
+            d'écran) ; dire combien de pistes attendent, sans en nommer aucune (PRODUIT.md : « 2 pistes repérées… ») */}
+        {locked && view.pistes.length > 0 && (
+          <p className="today-card-text reco-locked-count">
+            <span className="mono">{view.pistes.length}</span> piste{view.pistes.length > 1 ? 's repérées' : ' repérée'} pour {w.what}.
+          </p>
+        )}
         {view.pistes.length ? (
           <ul className="reco-pistes">
             {view.pistes.map((f) => <PisteCard key={f.key} f={f} locked={locked} />)}
