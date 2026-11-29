@@ -45,7 +45,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   par `computeDailyEnergyKcal` (profil de Données, pas), réglable par 50 kcal ; faite à 90 % du repère, rien de
   signalé au-delà ; compte pour une chose ; case « Compter mes calories » dans Paramètres (décochée : repas sans
   chiffre, hors du compte). Prochain run de code : l'implémenter (code partagé, iPhone dans le même run).
-  *Run du 29/11 22:30 (PR à finir), 1re partie* : `services/dayChecklist.js` (`caloriesTask` : tâche `calories` à la
+  *Run du 29/11 22:30, 1re partie (#1360 mergée au run de 23:30, release v989)* : `services/dayChecklist.js` (`caloriesTask` : tâche `calories` à la
   place de `meals`, une seule chose, faite à 90 % du repère, au premier repas sans repère, `optional` quand on ne
   compte pas), `settings/calorieGoal.js` (compter ou non, repère arrondi à 50, borné 1 000 à 4 500, dans l'export et
   l'import), carte `CaloriesLine` de `DayChecklist.jsx` (total, barre, repas et kcal, « grammes à préciser »,
