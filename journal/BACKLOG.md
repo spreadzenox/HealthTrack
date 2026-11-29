@@ -23,6 +23,34 @@ données », local-first :
 
 Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`** (numéros I1…).
 
+## 🗣️ Retours du propriétaire du 29/11 vers 14:40 (relayés par l'orchestrateur) — à traiter par les runs de code
+
+> Mot pour mot : « petite remarque si les gens veulent mnger + ou - de trois repas par jour c'est embêttant je pense
+> que le mieux ce serait de mettre un nombre de calorie en daily quest 🙂 les notifications sont un peu buggés sur
+> iphone je crois (demande d'autorisation pas systématique), il faudrait envoyer un peu plus de notifications pour les
+> rappels de note etc ... et même en cas de non utilisation pendant longtemps pareil. De plus lors de la mise à jour
+> automatique de l'app la lecture en arrière plan au déverouillage se desactive sur android c'est chiant parceque ça
+> génère pas de notification, de plus la feature qui permet d'ajouter un repas par descriptino plutot que par photo
+> est pas facilement accessible et l'ajout d'un repas et la lecture par IA renvoit vers l'ancienne page innaccessible
+> maintenant qui est moche est pas assez épurée voilà quelques remarques »
+
+- [ ] **R29-REPAS-CALORIES** : « Repas 0 sur 3 » gêne qui mange plus ou moins de trois repas ; le propriétaire
+  préfère un **objectif quotidien de calories** (« daily quest ») à la place du compte de repas. Change ce que Ma
+  journée demande : maquette d'abord (mode polish). **Décision du propriétaire du 29/11 vers 15:35 : « oui, calories à
+  la place de PROP-SIM-21 »** — PROP-SIM-21 (repas facultatifs) n'est pas retenue ; la quête du jour devient un
+  nombre de calories au lieu de « Repas 0 sur 3 ».
+- [ ] **R29-NOTIF-IOS** : sur iPhone, la demande d'autorisation des notifications n'apparaît pas toujours. Vérifier
+  quand et comment elle est demandée, la rendre systématique au bon moment.
+- [ ] **R29-NOTIF-PLUS** : envoyer **un peu plus** de rappels (noter sa journée, etc.), y compris après une longue
+  période sans ouvrir l'app. À concilier avec la méta-leçon A6 (rappels rares, jamais culpabilisants) : le
+  propriétaire demande d'augmenter la fréquence ; proposer un rythme précis.
+- [ ] **R29-BG-MAJ** : sur Android, après une **mise à jour automatique** de l'app, la lecture en arrière-plan au
+  déverrouillage se désactive, donc plus de notification. La relancer d'elle-même après mise à jour (ou alerter).
+- [ ] **R29-REPAS-TEXTE** : l'ajout d'un repas **par description** (au lieu d'une photo) est difficile à trouver.
+  Le rendre accessible dès l'entrée « Repas ».
+- [ ] **R29-REPAS-ANCIENNE-PAGE** : l'ajout d'un repas et la lecture par IA renvoient vers **l'ancienne page**, devenue
+  inaccessible autrement, jugée « moche » et pas assez épurée. La remplacer par un écran dans le style de la refonte.
+
 ## 🍏 Avertissement Apple du 28/11 (relayé par l'orchestrateur à la demande du propriétaire)
 
 - [ ] **INFRA-XCODE27** : courriel App Store Connect sur le build 1381.1381 (version 893), **ITMS-90725** : app compilée
@@ -1250,7 +1278,8 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     vos repas ? » ; « Ne plus les demander » retire la ligne, la bulle et leur part de « Encore N choses » (le bouton
     Repas reste) ; même choix dans Paramètres ; Objectifs › Alimentation le dit. Variante B : repas qui ne comptent
     plus, sans question. Vérifié : `dayChecklist` ajoute toujours les repas, quel que soit l'objectif. Attend
-    « PROP-SIM-21 A / B / non ».
+    « PROP-SIM-21 A / B / non ». **Réponse du propriétaire du 29/11 vers 15:35 : non, remplacée par R29-REPAS-CALORIES
+    (« calories à la place de PROP-SIM-21 »).**
 - **Sprint du 16/11 20:20 au 17/11 03:00 (étapes 8 à 15 en parallèle, `sprint/SPRINT.md`) — état relevé par
   l'intégrateur le 17/11 à 02:30 d'après `sprint/LOT-*.md` des branches `claude/sprint-*`** : #1047 (PHOTO, relais),
   #1048 (MONDE) et #1053 (SCÈNE) sur main, puis #1062 (SCÈNE 2, f135f54) #1056 (BULLES, ed1fa08, 23:52) et #1060 (VIE, 42072c6, 00:16) et #1050 (PHOTO, dedb890, 00:26), puis #1057 (MONDE, ae8e213, 00:40) et #1058 (PILOU, 99c1de6, 00:58), puis #1052 (STUDIO, 5e749d3, 01:22, v774) et #1066 (BULLES 2, 82c3f2c, 01:30). Tests de main verts (un rouge isolé sur 99c1de6 : `Dashboard.test.jsx` « Méditation · oui, changer la réponse » introuvable, vert aux commits suivants : à surveiller, POLISH-FLAKY ci-dessous). Puis #1067 (VIE 5, 929d5ec, 02:07) et #1070 (SCÈNE 4, assemblage, 930dcdd, 02:09, v777, APK 35 331 266 octets) ; #1065 fermée (contenue dans #1070). Lots finis : PHOTO, MONDE, BULLES, VIE, SCÈNE. Puis #1071 (PILOU 3, 9b785e3, 02:38). En PR à 02:40 : #1072 (STUDIO 4), tous checks verts sauf « Build iOS (simulateur) et captures », en cours.
