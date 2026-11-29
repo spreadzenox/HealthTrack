@@ -46,6 +46,11 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   propriétaire demande d'augmenter la fréquence ; proposer un rythme précis.
 - [ ] **R29-BG-MAJ** : sur Android, après une **mise à jour automatique** de l'app, la lecture en arrière-plan au
   déverrouillage se désactive, donc plus de notification. La relancer d'elle-même après mise à jour (ou alerter).
+  *Diagnostic du run du 29/11 15:30* : Android coupe toujours le service caméra à la mise à jour et interdit de le
+  relancer depuis l'arrière-plan. La sideload prévient (`FaceResumeReceiver` sur `MY_PACKAGE_REPLACED` →
+  `FaceResumeNotice`), mais `src/playFaceUnlock/AndroidManifest.xml` retire ce récepteur : en play, aucun avis. Piste :
+  un récepteur play limité à la mise à jour et au redémarrage, qui ne fait que poster « Touchez pour reprendre la
+  lecture » (aucun service démarré, aucune tâche horaire) ; `distribution.android.test.js` et PLAY-CONFORMITE § 1 bis.
 - [ ] **R29-REPAS-TEXTE** : l'ajout d'un repas **par description** (au lieu d'une photo) est difficile à trouver.
   Le rendre accessible dès l'entrée « Repas ».
 - [ ] **R29-REPAS-ANCIENNE-PAGE** : l'ajout d'un repas et la lecture par IA renvoient vers **l'ancienne page**, devenue
