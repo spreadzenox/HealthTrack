@@ -81,6 +81,21 @@ public class PilouWidgetRuleTest {
     }
 
     @Test
+    public void jourDifficile_presDeVous_jamaisLaFete() {
+        PilouWidgetRule.State s = state();
+        s.remaining = Arrays.asList();
+        s.hard = true;
+        PilouWidgetRule.View v = PilouWidgetRule.render(s, d(15, 0), ms(d(15, 0)));
+        assertEquals("content", v.pose);
+        assertEquals("Bulle est près de vous. Plus rien à faire. Jeudi · jour 3.", v.accessibility);
+        // la nuit, il dort quand même ; le lendemain, le jour difficile est oublié
+        assertEquals("Bulle dort. Plus rien à faire. Jeudi · jour 3.", PilouWidgetRule.render(s, d(23, 0), ms(d(23, 0))).accessibility);
+        LocalDateTime next = LocalDateTime.of(2026, 11, 20, 15, 0);
+        assertEquals("Bulle est content. Encore 3 choses : Repas, Bien-être, Méditation. Vendredi.",
+                PilouWidgetRule.render(s, next, ms(next)).accessibility);
+    }
+
+    @Test
     public void laNuit_leResteAttend() {
         PilouWidgetRule.View v = PilouWidgetRule.render(state(), d(23, 0), ms(d(23, 0)));
         assertEquals("dort", v.pose);

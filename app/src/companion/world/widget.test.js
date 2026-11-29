@@ -42,6 +42,17 @@ describe('widget', () => {
     for (const t of [s.accessibility, done.accessibility]) expect(t).not.toMatch(/manqu|oubli|retard|série/i)
   })
 
+  it('un jour difficile, Pilou reste près de vous : jamais la fête (POLISH-PILOU-JOUR-DIFFICILE)', () => {
+    const done = widgetState({ now: d(15), name: 'Bulle', bubbles: [], hard: true })
+    expect(done.pose).toBe('content')
+    expect(done.accessibility).toBe('Bulle est près de vous. Plus rien à faire. Jeudi.')
+    const left = widgetState({ now: d(13), bubbles: [{ label: 'Repas' }], lastMealAt: d(12, 15).toISOString(), hard: true })
+    expect(left.pose).toBe('rassasie')
+    expect(left.accessibility).toBe('Pilou est près de vous. Encore 1 chose : Repas. Jeudi.')
+    // la nuit, il dort quand même
+    expect(widgetState({ now: d(23), bubbles: [], hard: true }).accessibility).toBe('Pilou dort. Plus rien à faire. Jeudi.')
+  })
+
   it('la nuit, le reste attend demain, sans compte', () => {
     const s = widgetState({ now: d(23), name: 'Bulle', bubbles: [{ label: 'Repas' }, { label: 'Bien-être' }], usageDay: 3 })
     expect(s).toMatchObject({ pose: 'dort', title: 'Le reste peut attendre demain', bubbles: [], more: 0 })

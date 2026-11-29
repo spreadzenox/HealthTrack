@@ -24,6 +24,8 @@ public final class PilouWidgetRule {
     private static final int FED_MINUTES = 90;
     private static final int MAX_BUBBLES = 4;
     public static final String NIGHT_TITLE = "Le reste peut attendre demain";
+    /** Un jour difficile, comme l'île de l'Accueil (POLISH-PILOU-JOUR-DIFFICILE). */
+    public static final String HARD_DAY_TEXT = "est près de vous";
     private static final String[] WEEKDAYS = {"Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"};
 
     /** État gardé par l'app (PilouWidgetPlugin.update). */
@@ -36,6 +38,7 @@ public final class PilouWidgetRule {
         public int bed = -1;
         public int usageDay;            // jour d'usage (1…), 0 = inconnu
         public String name = "Pilou";
+        public boolean hard;            // jour difficile : dernière note du jour « Bof » ou « Difficile »
     }
 
     /** Ce que le widget affiche. */
@@ -104,6 +107,9 @@ public final class PilouWidgetRule {
 
         View v = new View();
         v.pose = pose(minute, left.size(), sinceMeal, st.wake, st.bed);
+        // jour difficile (le jour même seulement) : jamais la fête, Pilou reste près de vous (brief § 8)
+        boolean hard = sameDay && st.hard;
+        if (hard && "fete".equals(v.pose)) v.pose = "content";
         // la nuit, Pilou dort : pas de compte de ce qui reste, il attendra demain (specs/ile.SPEC.md § 5)
         boolean night = "dort".equals(v.pose) && !left.isEmpty();
         v.title = night ? NIGHT_TITLE : remainingText(left.size());
@@ -114,7 +120,8 @@ public final class PilouWidgetRule {
         if (left.size() > shown.size()) b.append(" · +").append(left.size() - shown.size());
         v.bubbles = b.toString();
         String who = st.name == null || st.name.trim().isEmpty() ? "Pilou" : st.name.trim();
-        v.accessibility = who + " " + poseText(v.pose) + ". "
+        String mood = hard && !"dort".equals(v.pose) ? HARD_DAY_TEXT : poseText(v.pose);
+        v.accessibility = who + " " + mood + ". "
                 + (left.isEmpty() ? v.title + "." : v.title + " : " + String.join(", ", left) + ".")
                 + " " + v.day + ".";
         return v;
