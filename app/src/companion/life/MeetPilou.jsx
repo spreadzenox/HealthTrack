@@ -1,6 +1,7 @@
 /**
  * La rencontre et le nom (lot VIE, étape 12 ; specs/comprendre.SPEC.md § 2 et § 3). Pilou pousse sur son îlot
- * (d'abord l'antenne, puis lui), salue, puis « Comment voulez-vous l'appeler ? ». « Passer » saute la séquence.
+ * (d'abord l'antenne, puis lui), salue, puis « Comment voulez-vous l'appeler ? ». Pendant l'éclosion, une carte dit « Quelqu’un arrive sur l’îlot » et porte
+ * « Passer », qui saute la séquence (POLISH-RENCONTRE-VIDE).
  * À « Valider », il saute une fois par syllabe de son nom (deux sauts au plus au-delà de 3 syllabes) et dit
  * « {nom} ! Ça me plaît. » Mouvements réduits : Pilou apparaît en fondu, sans saut.
  *
@@ -54,7 +55,6 @@ export default function MeetPilou({ mode = 'onboarding', onDone, hatchMs = HATCH
   const hops = named ? hopsFor(named) : 0
   return (
     <div className={`meet-pilou is-${phase}`} data-testid="meet-pilou">
-      {phase === 'hatch' && <h1 className="visually-hidden">Pilou arrive sur son îlot</h1>}
       <div className="meet-sky">
         <div className="meet-island" aria-hidden="true" />
         <div className={`meet-pilou-figure${named ? ` meet-hops-${hops}` : ''}`}>
@@ -62,10 +62,15 @@ export default function MeetPilou({ mode = 'onboarding', onDone, hatchMs = HATCH
             expr={named ? 'rayonnant' : phase === 'hatch' ? 'tranquille' : 'salut'} move={phase === 'name' ? 'wave' : 'none'} />
         </div>
         <p className="meet-bubble" role="status">{phase === 'hatch' ? 'Bonjour !' : said}</p>
-        {phase === 'hatch' && (
-          <button type="button" className="meet-skip" onClick={skip}>Passer</button>
-        )}
       </div>
+      {/* POLISH-RENCONTRE-VIDE : une phrase dès la première image, « Passer » à la place du futur « Valider ». */}
+      {phase === 'hatch' && (
+        <div className="meet-card meet-arrive" data-testid="meet-arrive">
+          <h1 className="meet-title">Quelqu’un arrive sur l’îlot</h1>
+          <p className="meet-lead">Dans un instant, vous choisirez son nom.</p>
+          <button type="button" className="btn btn-secondary meet-action" onClick={skip}>Passer</button>
+        </div>
+      )}
       {phase !== 'hatch' && (
         <form className="meet-card" onSubmit={phase === 'named' ? (e) => { e.preventDefault(); onDone(named) } : validate}>
           <h1 className="meet-title">Comment voulez-vous l’appeler ?</h1>

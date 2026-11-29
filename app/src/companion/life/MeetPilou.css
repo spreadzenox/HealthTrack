@@ -50,17 +50,6 @@
   animation: meet-bubble 320ms cubic-bezier(.34, 1.56, .64, 1) both;
 }
 .meet-pilou.is-hatch .meet-bubble { animation-delay: 3.6s; }
-.meet-skip {
-  position: absolute;
-  left: 12px;
-  top: 12px;
-  min-height: var(--tap-min);
-  padding: 0 14px;
-  border-radius: var(--radius-pill);
-  background: var(--life-white-veil);
-  color: var(--peach-text);
-  font-weight: 700;
-}
 .meet-card {
   display: flex;
   flex-direction: column;
@@ -71,6 +60,8 @@
   animation: meet-card 500ms cubic-bezier(.33, 1, .68, 1) both;
 }
 .meet-card { color: var(--text); }
+/* Visible dès la première image : pas d'entrée animée (POLISH-RENCONTRE-VIDE). */
+.meet-arrive { animation: none; }
 .meet-title { margin: 0; font-size: 1.45rem; font-weight: 900; line-height: 1.2; }
 .meet-lead { margin: 0; color: var(--text-muted); }
 .meet-field { position: relative; display: block; }
