@@ -1,0 +1,111 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/_temp/dd-tests/Build/Products/HalcyaUITests_iphonesimulator26.5-arm64-x86_64.xctestrun -destination id=9A69A419-485F-4D52-958E-41462990C38C "-only-testing:HalcyaUITests/NotificationsUITests/testAutoriserLesNotifications"
+
+2026-11-29 02:52:17.513 xcodebuild[53841:143313] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-11-29 02:52:17.538 xcodebuild[53841:143313] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:9A69A419-485F-4D52-958E-41462990C38C, OS:26.2, name:iPhone 16e }
+{ platform:iOS Simulator, arch:x86_64, id:9A69A419-485F-4D52-958E-41462990C38C, OS:26.2, name:iPhone 16e }
+2026-11-29 02:52:21.400 xcodebuild[53841:143313] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-11-29 02:52:31.061757+0000 HalcyaUITests-Runner[54448:144832] [Default] Running tests...
+2026-11-29 02:52:31.227553+0000 HalcyaUITests-Runner[54448:145428] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-11-29 02:52:31.273158+0000 HalcyaUITests-Runner[54448:145428] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-29 02:52:34.468.
+Test Suite 'HalcyaUITests.xctest' started at 2026-11-29 02:52:34.470.
+Test Suite 'NotificationsUITests' started at 2026-11-29 02:52:34.470.
+Test Case '-[HalcyaUITests.NotificationsUITests testAutoriserLesNotifications]' started.
+    t =     0.01s Start Test at 2026-11-29 02:52:34.476
+    t =     0.44s Set Up
+    t =     0.44s Open fr.jpesquet.sante
+    t =     0.44s     Activate fr.jpesquet.sante
+    t =     0.58s         Wait for fr.jpesquet.sante to idle
+    t =     0.96s Waiting 20.0s for "Autoriser" Button to exist
+    t =     1.98s     Checking `Expect predicate `existsNoRetry == 1` for object "Autoriser" Button`
+    t =     1.98s         Checking existence of `"Autoriser" Button`
+    t =     2.90s Checking existence of `"Autoriser" Button`
+    t =     3.00s Tap "Autoriser" Button
+    t =     3.00s     Wait for com.apple.springboard to idle
+    t =     3.05s     Find the "Autoriser" Button
+    t =     3.18s     Check for interrupting elements affecting "Autoriser" Button
+    t =     3.40s     Synthesize event
+    t =     3.84s     Wait for com.apple.springboard to idle
+    t =     5.69s Checking `Expect predicate `exists == 0` for object "Autoriser" Button`
+    t =     5.69s     Checking existence of `"Autoriser" Button`
+    t =     5.74s     Capturing element debug description
+    t =     5.74s         Requesting snapshot of accessibility hierarchy for app with pid 21806
+    t =     5.82s         Find: Descendants matching type Alert
+    t =     5.82s         Find: Descendants matching type Button
+    t =     5.82s         Find: Elements matching predicate '"Autoriser" IN identifiers'
+    t =     5.82s         Requesting snapshot of accessibility hierarchy for app with pid 21806
+    t =     5.89s         Find: Descendants matching type Alert
+    t =     5.89s         Find: Descendants matching type Button
+    t =     5.90s         Requesting snapshot of accessibility hierarchy for app with pid 21806
+    t =     5.95s         Find: Descendants matching type Alert
+    t =     5.95s         Requesting snapshot of accessibility hierarchy for app with pid 21806
+    t =     6.76s Checking `Expect predicate `exists == 0` for object "Autoriser" Button`
+    t =     6.76s     Checking existence of `"Autoriser" Button`
+    t =     6.79s     Capturing element debug description
+    t =     6.79s         Requesting snapshot of accessibility hierarchy for app with pid 21806
+    t =     6.84s         Find: Descendants matching type Alert
+    t =     6.84s         Find: Descendants matching type Button
+    t =     6.84s         Find: Elements matching predicate '"Autoriser" IN identifiers'
+    t =     6.85s         Requesting snapshot of accessibility hierarchy for app with pid 21806
+    t =     6.89s         Find: Descendants matching type Alert
+    t =     6.89s         Find: Descendants matching type Button
+    t =     6.89s         Requesting snapshot of accessibility hierarchy for app with pid 21806
+    t =     6.95s         Find: Descendants matching type Alert
+    t =     6.96s         Requesting snapshot of accessibility hierarchy for app with pid 21806
+    t =     7.67s Checking `Expect predicate `exists == 0` for object "Autoriser" Button`
+    t =     7.67s     Checking existence of `"Autoriser" Button`
+    t =     7.71s     Capturing element debug description
+    t =     7.71s         Requesting snapshot of accessibility hierarchy for app with pid 21806
+    t =     7.77s         Find: Descendants matching type Alert
+    t =     7.78s         Find: Descendants matching type Button
+    t =     7.78s         Find: Elements matching predicate '"Autoriser" IN identifiers'
+    t =     7.79s         Requesting snapshot of accessibility hierarchy for app with pid 21806
+    t =     7.84s         Find: Descendants matching type Alert
+    t =     7.84s         Find: Descendants matching type Button
+    t =     7.85s         Requesting snapshot of accessibility hierarchy for app with pid 21806
+    t =     7.90s         Find: Descendants matching type Alert
+    t =     7.90s         Requesting snapshot of accessibility hierarchy for app with pid 21806
+    t =     8.68s Checking `Expect predicate `exists == 0` for object "Autoriser" Button`
+    t =     8.68s     Checking existence of `"Autoriser" Button`
+    t =     8.72s     Capturing element debug description
+    t =     8.72s         Requesting snapshot of accessibility hierarchy for app with pid 21806
+    t =     8.77s         Find: Descendants matching type Alert
+    t =     8.78s         Find: Descendants matching type Button
+    t =     8.78s         Find: Elements matching predicate '"Autoriser" IN identifiers'
+    t =     8.78s         Requesting snapshot of accessibility hierarchy for app with pid 21806
+    t =     8.84s         Find: Descendants matching type Alert
+    t =     8.84s         Find: Descendants matching type Button
+    t =     8.85s         Requesting snapshot of accessibility hierarchy for app with pid 21806
+    t =     8.91s         Find: Descendants matching type Alert
+    t =     8.92s         Requesting snapshot of accessibility hierarchy for app with pid 21806
+    t =     8.96s Checking existence of `"Autoriser" Button`
+    t =     9.08s Tap "Autoriser" Button
+    t =     9.09s     Wait for com.apple.springboard to idle
+    t =     9.13s     Find the "Autoriser" Button
+    t =     9.19s     Check for interrupting elements affecting "Autoriser" Button
+    t =     9.28s     Synthesize event
+    t =     9.59s     Wait for com.apple.springboard to idle
+    t =    11.13s Checking `Expect predicate `exists == 0` for object "Autoriser" Button`
+    t =    11.13s     Checking existence of `"Autoriser" Button`
+    t =    11.16s Tear Down
+Test Case '-[HalcyaUITests.NotificationsUITests testAutoriserLesNotifications]' passed (11.246 seconds).
+Test Suite 'NotificationsUITests' passed at 2026-11-29 02:52:45.723.
+	 Executed 1 test, with 0 failures (0 unexpected) in 11.246 (11.253) seconds
+Test Suite 'HalcyaUITests.xctest' passed at 2026-11-29 02:52:45.724.
+	 Executed 1 test, with 0 failures (0 unexpected) in 11.246 (11.255) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 02:52:45.726.
+	 Executed 1 test, with 0 failures (0 unexpected) in 11.246 (11.258) seconds
+2026-11-29 02:52:46.322 xcodebuild[53841:143313] [MT] IDETestOperationsObserverDebug: 24.914 elapsed -- Testing started completed.
+2026-11-29 02:52:46.322 xcodebuild[53841:143313] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-29 02:52:46.322 xcodebuild[53841:143313] [MT] IDETestOperationsObserverDebug: 24.914 sec, +24.914 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/HalcyaUITests-cojgontikexeeyfsphpsaafazpop/Logs/Test/Test-HalcyaUITests-2026.11.29_02-52-17-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
