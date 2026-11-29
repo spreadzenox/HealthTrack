@@ -1,0 +1,60 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/_temp/dd-tests/Build/Products/HalcyaUITests_iphonesimulator26.5-arm64-x86_64.xctestrun -destination id=9A69A419-485F-4D52-958E-41462990C38C "-only-testing:HalcyaUITests/SanteUITests/testAccepterLaFeuilleSante"
+
+2026-11-29 17:51:51.175 xcodebuild[31858:92861] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-11-29 17:51:51.192 xcodebuild[31858:92861] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:9A69A419-485F-4D52-958E-41462990C38C, OS:26.2, name:iPhone 16e }
+{ platform:iOS Simulator, arch:x86_64, id:9A69A419-485F-4D52-958E-41462990C38C, OS:26.2, name:iPhone 16e }
+2026-11-29 17:51:53.938 xcodebuild[31858:92861] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-11-29 17:51:59.248590+0000 HalcyaUITests-Runner[32611:94576] [Default] Running tests...
+2026-11-29 17:51:59.313169+0000 HalcyaUITests-Runner[32611:94710] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-11-29 17:51:59.356664+0000 HalcyaUITests-Runner[32611:94710] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-29 17:52:06.201.
+Test Suite 'HalcyaUITests.xctest' started at 2026-11-29 17:52:06.204.
+Test Suite 'SanteUITests' started at 2026-11-29 17:52:06.204.
+Test Case '-[HalcyaUITests.SanteUITests testAccepterLaFeuilleSante]' started.
+    t =     0.00s Start Test at 2026-11-29 17:52:06.206
+    t =     0.65s Set Up
+    t =     0.65s Open fr.jpesquet.sante
+    t =     0.65s     Activate fr.jpesquet.sante
+    t =     0.73s         Wait for fr.jpesquet.sante to idle
+    t =     0.91s Waiting 30.0s for Any (First Match) to exist
+    t =     1.96s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     1.96s         Checking existence of `Any (First Match)`
+    t =     2.23s Checking existence of `Any (First Match)`
+    t =     2.30s Tap Any (First Match)
+    t =     2.30s     Wait for fr.jpesquet.sante to idle
+    t =     2.30s     Find the Any (First Match)
+    t =     2.37s     Check for interrupting elements affecting "Tout activer" StaticText
+    t =     2.45s     Synthesize event
+    t =     2.89s     Wait for fr.jpesquet.sante to idle
+    t =     3.92s Checking `Expect predicate `isEnabled == 1` for object "Autoriser" Button`
+    t =     3.92s     Find the "Autoriser" Button
+    t =     4.00s Tap "UIA.Health.Allow.Button" Button
+    t =     4.00s     Wait for fr.jpesquet.sante to idle
+    t =     4.00s     Find the "UIA.Health.Allow.Button" Button
+    t =     4.06s     Check for interrupting elements affecting "UIA.Health.Allow.Button" Button
+    t =     4.11s     Synthesize event
+    t =     4.40s     Wait for fr.jpesquet.sante to idle
+    t =     5.46s Checking `Expect predicate `exists == 0` for object "UIA.Health.Allow.Button" Button`
+    t =     5.46s     Checking existence of `"UIA.Health.Allow.Button" Button`
+    t =     5.48s Tear Down
+Test Case '-[HalcyaUITests.SanteUITests testAccepterLaFeuilleSante]' passed (5.542 seconds).
+Test Suite 'SanteUITests' passed at 2026-11-29 17:52:11.748.
+	 Executed 1 test, with 0 failures (0 unexpected) in 5.542 (5.544) seconds
+Test Suite 'HalcyaUITests.xctest' passed at 2026-11-29 17:52:11.748.
+	 Executed 1 test, with 0 failures (0 unexpected) in 5.542 (5.545) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 17:52:11.749.
+	 Executed 1 test, with 0 failures (0 unexpected) in 5.542 (5.547) seconds
+2026-11-29 17:52:12.277 xcodebuild[31858:92861] [MT] IDETestOperationsObserverDebug: 18.332 elapsed -- Testing started completed.
+2026-11-29 17:52:12.278 xcodebuild[31858:92861] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-29 17:52:12.278 xcodebuild[31858:92861] [MT] IDETestOperationsObserverDebug: 18.332 sec, +18.332 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/HalcyaUITests-btqxypfvzipqqodxnahruwmimudr/Logs/Test/Test-HalcyaUITests-2026.11.29_17-51-51-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
