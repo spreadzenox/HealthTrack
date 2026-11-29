@@ -1203,9 +1203,11 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - [x] **PERSONAS-OUTIL-8** (**fait le 29/11 08:30**, outil) : « 390 non lues » chez la persona iPhone J14 ; l'outil
       marquait vue la dernière note du dossier, une note Android absente de la liste iPhone. `latestSeenFor`
       (`personaData.mjs`) prend la dernière note de la variante jouée ; test vu rouge puis vert ; persona relancée.
-    - [ ] **POLISH-SAUVEGARDE-COMPTE** (petit) : Réglages › Sauvegarde dit « 61 entrées et votre profil » après deux
+    - [x] **POLISH-SAUVEGARDE-COMPTE** (petit) : Réglages › Sauvegarde dit « 61 entrées et votre profil » après deux
       saisies au jour 1 (`Data.jsx`, `entryCount` compte les mesures importées). Écrire les notes et les mesures à
-      part (« 2 notes, 59 mesures importées et votre profil ») ; test d'abord, capture Play.
+      part (« 2 notes, 59 mesures importées et votre profil ») ; test d'abord, capture Play. **Fait le 29/11 09:30** :
+      `countUserNotes` (index `source` : `app`, `app_*` sauf `app_context`, `manual`, `note`, `food_photo`,
+      `cigarette_app`) ; démo : « 396 notes, 1 453 mesures importées et votre profil ».
     - [ ] **POLISH-DIGESTION-AVANT-SOIR** (petit, à confronter à `journee.SPEC.md` l. 70) : Ma journée › « Votre
       digestion ce soir · À partir de 18 h » ne réagit pas avant l'heure ; une gêne du matin ne se note que par la
       bulle de l'Accueil ou le bouton du bas. Sous la ligne en attente, un lien « Noter un moment » vers la même

@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-29",
+  "kind": "correctif",
+  "variants": ["play", "sideload"],
+  "title": "Sauvegarde : vos notes et vos mesures comptées à part",
+  "items": [
+    "Réglages › Sauvegarde dit ce que contiendra le fichier, par exemple « 2 notes, 59 mesures importées et votre profil », au lieu d’un seul nombre qui mêlait vos saisies et ce que vos montres envoient."
+  ]
+}

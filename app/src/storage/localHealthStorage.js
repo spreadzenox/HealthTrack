@@ -439,6 +439,47 @@ export async function countEntries({ type, since, until } = {}) {
   })
 }
 
+/** Sources des saisies de la personne hors préfixe `app` (le fuseau horaire `app_context` est noté seul par l'app). */
+const NOTE_SOURCES = ['manual', 'note', 'food_photo', 'cigarette_app']
+
+/**
+ * Vrai pour une entrée notée par la personne (repas, bien-être, ventre, poids saisi…), faux pour une mesure reçue
+ * (Health Connect ou Santé, montre, téléphone, lecture du visage, météo) et pour le fuseau horaire (POLISH-SAUVEGARDE-COMPTE).
+ * @param {string | undefined} source
+ */
+export function isUserNoteSource(source) {
+  if (typeof source !== 'string' || source === 'app_context') return false
+  return source === 'app' || source.startsWith('app_') || NOTE_SOURCES.includes(source)
+}
+
+/**
+ * Nombre d'entrées notées par la personne (`isUserNoteSource`), compté par l'index `source` sans rien désérialiser.
+ * @returns {Promise<number>}
+ */
+export async function countUserNotes() {
+  if (isExampleMode()) return exampleEntries().filter((e) => isUserNoteSource(e.source)).length
+  const db = await openDB()
+  const ranges = [
+    IDBKeyRange.only('app'),
+    IDBKeyRange.bound('app_', 'app_\uffff'),
+    ...NOTE_SOURCES.map((s) => IDBKeyRange.only(s)),
+    IDBKeyRange.only('app_context'),
+  ]
+  return new Promise((resolve, reject) => {
+    const index = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).index('source')
+    const counts = []
+    let pending = ranges.length
+    ranges.forEach((range, i) => {
+      const req = index.count(range)
+      req.onerror = () => reject(req.error)
+      req.onsuccess = () => {
+        counts[i] = req.result
+        if (--pending === 0) resolve(Math.max(0, counts.slice(0, -1).reduce((a, b) => a + b, 0) - counts.at(-1)))
+      }
+    })
+  })
+}
+
 /** Séries lues dans les agrégats : « type » (toutes ses entrées) ou « type:sous-type ». */
 const AGGREGATED = new Set(DENSE_SERIES.map((s) => s.key))
 

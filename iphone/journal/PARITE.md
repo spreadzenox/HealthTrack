@@ -16,6 +16,7 @@ recompte ligne par ligne (l'ancien total, 48 %, datait du 31/10 et ne suivait pl
 sans objet (Android #612). 10/11 : ligne « Cycle » ajoutée (✅, décision « Ok cycle ») : 31 sur 46, toujours 67 %.
 13/11 : ligne « Taille du texte du système » ajoutée (✅, #499) : 32 sur 47, **68 %**. 13/11 11:00 : « Test fermé » ❌ → ✅ (TestFlight externe en
 place depuis le 9/11, ligne oubliée) ; « Anti-abus » ❌ → 🟡 : 33 sur 47, **70 %**.
+29/11 09:30 : POLISH-SAUVEGARDE-COMPTE (notes et mesures comptées à part dans Sauvegarde, `pages/Data.jsx`) : code partagé, aucun correctif iPhone ; note de Nouveautés appstore ; parité inchangée (70 %).
 29/11 06:30 : POLISH-PISTE-VERROU (« N pistes repérées » au-dessus des pistes floutées, `pages/Recommendations.jsx`) : code partagé, aucun correctif iPhone ; note de Nouveautés appstore ; parité inchangée (70 %).
 28/11 04:30 : REFONTE-6c-6 (« Je teste » dans le détail d'une famille, `pages/Recommendations.jsx`) : code partagé, aucun correctif iPhone ; parité inchangée (70 %).
 27/11 12:30 : POLISH-PAYWALL-JOURNAL (« Toujours gratuit » de la page Premium, `pages/Premium.jsx`) dans le code partagé, aucun correctif iPhone ; parité inchangée (70 %).
