@@ -14,7 +14,7 @@ import LineIcon from '../../components/LineIcon'
 import BubbleIcon from './BubbleIcon'
 import ScrollBanner from './ScrollBanner'
 import { homeBubbles, habitQuestion, poppedMessage, bubblesLeftText, orbitWorld, stillProject, BUBBLE_RADIUS, GIFT_SPOT } from './bubbles'
-import { dayMood, MOOD_TOP } from './mood'
+import { dayMood, hardDay, MOOD_TOP } from './mood'
 import { isExampleMode } from '../../storage/exampleMode'
 import { islandFlowers, flowerForBus, flowersForBus } from './flowers'
 import { firstWeek, openGift, markReadySeen, giftText, digestionCountdown, GIFTS, WEEK_DAYS, digestionMilestone,
@@ -41,6 +41,10 @@ const MIN_BUBBLE_PX = 64
 const FIREFLY_PX = 44
 
 const MOOD_PHRASES = ['est tranquille', 'est de bonne humeur', 'est content', 'est ravi', 'est rayonnant']
+// Jour difficile (dernière note « Bof » ou « Difficile ») : réconfortant, jamais de bonne humeur (brief § 8)
+const moodPhrase = (mood) => (mood.calm ? 'est près de vous' : MOOD_PHRASES[mood.level])
+// Ce que la scène reçoit : un jour difficile, Pilou garde son expression tranquille
+const moodValue = (mood) => (mood.calm ? 0 : mood.level / MOOD_TOP)
 
 // La scène 3D du lot SCÈNE (CONTRAT.md § 2), montée ici avec les bulles dans son `overlay` ; éteinte par son
 // interrupteur, l'îlot dessiné ci-dessous la remplace.
@@ -320,7 +324,7 @@ export default function CompanionHome({ entries, askGut = false, habits = [], we
   const at = now || new Date()
   const list = homeBubbles(entries, { now: at, askGut, habits })
   // L'exemple de la visite guidée calcule son cran sans l'écrire : la vraie jauge du jour n'en garde rien (POLISH-SIM-142)
-  const mood = dayMood(list.done, list.total, { now: at, storage: isExampleMode() ? null : undefined })
+  const mood = dayMood(list.done, list.total, { now: at, storage: isExampleMode() ? null : undefined, hard: hardDay(entries, at) })
   const flowers = islandFlowers(entries, at)
   const flowerKey = flowers.today.map((f) => f.id).join('|')
   // `weekTick` relit la semaine après l'ouverture d'un cadeau
@@ -369,15 +373,15 @@ export default function CompanionHome({ entries, askGut = false, habits = [], we
   useEffect(() => {
     const before = moodBefore.current
     moodBefore.current = mood.level
-    const payload = { value: mood.level / MOOD_TOP, word: mood.word, done: list.done, planned: list.total }
-    if (before == null) {
+    const payload = { value: moodValue(mood), word: mood.word, done: list.done, planned: list.total }
+    if (before == null || mood.level <= before) {
+      // première lecture, ou le mot change sans que la jauge monte (une note basse, puis une meilleure)
       bus.emit(EVENTS.MOOD_CHANGED, payload)
       return undefined
     }
-    if (mood.level <= before) return undefined
     const t = setTimeout(() => bus.emit(EVENTS.MOOD_CHANGED, payload), reduced ? 0 : MOOD_DELAY_MS)
     return () => clearTimeout(t)
-  }, [mood.level]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [mood.level, mood.calm]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Les fleurs : l'état complet à l'ouverture, puis une fleur qui pousse pour chaque geste (620 ms après)
   const flowerIds = useRef(null)
@@ -457,7 +461,7 @@ export default function CompanionHome({ entries, askGut = false, habits = [], we
   }, [week?.state]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const label = message || (night ? NIGHT_LABEL(name)
-    : `${name} ${MOOD_PHRASES[mood.level]} · ${bubblesLeftText(list.remaining)}`)
+    : `${name} ${moodPhrase(mood)} · ${bubblesLeftText(list.remaining)}`)
   const overlay = (stage) => (
     <BubblesLayer stage={stage} bubbles={list.bubbles} heldRef={heldRef} reduced={reduced || Boolean(stage?.reducedMotion)}
       night={night} onPress={press} popping={popping} positionsRef={positionsRef} />
@@ -499,13 +503,13 @@ export default function CompanionHome({ entries, askGut = false, habits = [], we
       <div className={`cmp-stage${reduced ? ' is-reduced' : ''}`} ref={stageRef}
         onPointerDown={hold} onPointerUp={release} onPointerCancel={release} onPointerLeave={release}>
         {use3d ? (
-          <CompanionScene height={320} name={name} mood={mood.level / MOOD_TOP} label={label}
+          <CompanionScene height={320} name={name} mood={moodValue(mood)} label={label}
             overlay={(stage) => <>{overlay(stage)}{giftBubble}</>} />
         ) : still}
       </div>
       {!use3d && <p className="cmp-island-label">{label}</p>}
       <ScrollBanner targetRef={stageRef} reduced={reduced}
-        title={night ? NIGHT_LABEL(name) : `${name} ${MOOD_PHRASES[mood.level]}`}
+        title={night ? NIGHT_LABEL(name) : `${name} ${moodPhrase(mood)}`}
         sub={bubblesLeftText(list.remaining)} dots={list.bubbles} />
       <p className="visually-hidden" role="status">{message}</p>
 

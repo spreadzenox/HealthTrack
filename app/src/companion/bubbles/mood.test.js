@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { moodLevel, dayMood, MOOD_WORDS, moodFill } from './mood'
+import { moodLevel, dayMood, MOOD_WORDS, moodFill, hardDay, MOOD_HARD_WORD } from './mood'
 
 const mem = () => {
   const m = new Map()
@@ -34,5 +34,35 @@ describe('humeur du jour', () => {
   it('la jauge garde un peu de couleur au plancher', () => {
     expect(moodFill(0)).toBeGreaterThan(0)
     expect(moodFill(4)).toBe(1)
+  })
+})
+
+describe('jour difficile (brief § 8 : Pilou réconfortant, jamais « de bonne humeur » après une note basse)', () => {
+  const note = (score, h, day = 16) => ({ type: 'wellbeing', source: 'app_wellbeing', at: D(h, day).toISOString(), payload: { score } })
+
+  it('la dernière note du jour « Bof » ou « Difficile » fait un jour difficile', () => {
+    expect(hardDay([note(1.25, 9)], D(10))).toBe(true) // « Bof » (2 sur 5)
+    expect(hardDay([note(0, 9)], D(10))).toBe(true) // « Difficile »
+    expect(hardDay([note(2.5, 9)], D(10))).toBe(false) // « Correct »
+    expect(hardDay([note(0, 8), note(5, 9)], D(10))).toBe(false) // la plus récente compte
+    expect(hardDay([note(0, 9, 15)], D(10))).toBe(false) // hier ne compte pas
+    expect(hardDay([], D(10))).toBe(false)
+  })
+
+  it('une lecture du visage ne fait pas un jour difficile', () => {
+    expect(hardDay([{ type: 'wellbeing', source: 'face_auto', at: D(9).toISOString(), payload: { score: 0 } }], D(10))).toBe(false)
+  })
+
+  it('la jauge monte toujours, mais le mot dit « Près de vous » et Pilou reste au calme', () => {
+    const storage = mem()
+    const m = dayMood(1, 5, { now: D(10), storage, hard: true })
+    expect(m.level).toBe(1)
+    expect(m.word).toBe(MOOD_HARD_WORD)
+    expect(m.word).toBe('Près de vous')
+    expect(m.calm).toBe(true)
+    // sans geste, le plancher reste « Tranquille »
+    expect(dayMood(0, 5, { now: D(9, 17), storage: mem(), hard: true }).word).toBe('Tranquille')
+    // une meilleure note plus tard : la jauge garde son cran et retrouve son mot
+    expect(dayMood(2, 5, { now: D(11), storage }).word).toBe(MOOD_WORDS[2])
   })
 })
