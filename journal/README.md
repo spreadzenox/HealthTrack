@@ -31,10 +31,11 @@ d'ici là, ne l'envoyez pas : la routine le réécrit avec la nouvelle date.
 **Ensuite, 1 minute (P51)** : la Sécurité des données Google déclare maintenant « Infos de santé » pour la photo des
 selles, comme Apple. Actions → « Play — sécurité des données » → Run workflow (main).
 
-**⏱️ Heures de Mac de S48 (relevé partiel, 23/11 → 28/11 08:40) : 46,6 h, environ 8,5 h par jour** (23/11 8,6 h ;
-24/11 10,4 h ; 25/11 7,4 h ; 26/11 6,9 h ; 27/11 8,6 h ; 28/11 4,6 h à 08:40). Builds de PR 40,9 h, builds du soir et
-TestFlight 5,5 h. Moins de la moitié de S47, toujours près de trois fois la cible de 3 h : la décision ci-dessous
-reste ouverte.
+**⏱️ Heures de Mac de S48 (relevé du dimanche 29/11 à 07:00) : 57,3 h, environ 8,9 h par jour du 23 au 28/11**
+(23/11 8,6 h ; 24/11 10,4 h ; 25/11 7,4 h ; 26/11 6,9 h ; 27/11 8,6 h ; **28/11 11,4 h**, le plus haut de la semaine ;
+29/11 4,0 h à 07:00). Builds de PR 50,6 h (182 jobs), builds du soir et TestFlight 6,6 h, lancement manuel 0,1 h.
+Moins de la moitié de S47, toujours près de trois fois la cible de 3 h : la décision ci-dessous reste ouverte. Le
+relevé se refait en 20 s avec [`outils/heures-mac.sh`](outils/heures-mac.sh) (bilan complet de S48 lundi).
 
 **⚠️ Heures de Mac de la semaine S47 (bilan complet, 16 → 22/11) : 147,6 h, environ 21 h par jour pour une cible
 de 3 h.** Par jour : 16/11 52,3 h (sprint de la refonte, plusieurs PR en parallèle) ; 17/11 40,7 h ; 18/11 3,1 h
@@ -76,6 +77,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 29/11 07:30 — [Heures de Mac de S48](runs/2026-11-29-0730-heures-mac-s48.md) | 📓 | Relevé du dimanche : 57,3 h de Mac cette semaine (environ 8,9 h par jour pour une cible de 3 h), dont 50,6 h de builds de PR ; samedi 28/11 a été le jour le plus chargé (11,4 h). Le relevé est maintenant un script de 20 s. Aucun build iPhone lancé. Rien à faire de votre côté |
 | 29/11 06:30 — [Les pistes floutées se comptent](runs/2026-11-29-0630-pistes-verrouillees.md) | 🔧 | Sans abonnement, le détail du bien-être ou du confort digestif disait seulement « Débloquer » sous une barre floue ; il dit maintenant « 1 piste repérée pour votre bien-être. », sans la nommer (Android et iPhone). Rien à faire de votre côté |
 | 29/11 05:30 — [Fin de Gold offert vérifiée](runs/2026-11-29-0530-p44-3-fin-gold.md) | 🔧 | P44-3 : ce que lira chaque testeur autour du 2/12, vu en captures (« Gold offert jusqu'au 2 déc. », puis « Gold est prolongé » pour qui a analysé un repas, « Le test est terminé. Merci ! » pour les autres). Un défaut de l'outil de captures corrigé (la carte de prolongation n'y apparaissait pas) ; l'outil ne relance plus de build iPhone. Le 2/12 au matin, la routine inscrit les testeurs actifs. Rien à faire de votre côté |
 | 29/11 04:30 — [Personas iPhone sur iOS, 1381.1381 expirée](runs/2026-11-29-0430-personas-ios.md) | 🧪 | Outil des personas : avec la configuration iPhone, l'app se croit sur iOS (« Santé » et non « Health Connect »), pour des constats plus justes ; aucune minute de Mac. iPhone : 1400.1400 validée chez les testeurs, 1381.1381 expirée. Rien à faire de votre côté |
