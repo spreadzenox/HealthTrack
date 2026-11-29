@@ -1,0 +1,50 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/_temp/dd-tests/Build/Products/HalcyaUITests_iphonesimulator26.5-arm64-x86_64.xctestrun -destination id=9A69A419-485F-4D52-958E-41462990C38C "-only-testing:HalcyaUITests/NotificationsUITests/testAutoriserLesNotifications"
+
+2026-11-29 23:51:35.060 xcodebuild[32559:94433] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-11-29 23:51:35.084 xcodebuild[32559:94433] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:9A69A419-485F-4D52-958E-41462990C38C, OS:26.2, name:iPhone 16e }
+{ platform:iOS Simulator, arch:x86_64, id:9A69A419-485F-4D52-958E-41462990C38C, OS:26.2, name:iPhone 16e }
+2026-11-29 23:51:35.392 xcodebuild[32559:94433] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-11-29 23:51:36.707388+0000 HalcyaUITests-Runner[33095:95743] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-29 23:51:37.293.
+Test Suite 'HalcyaUITests.xctest' started at 2026-11-29 23:51:37.294.
+Test Suite 'NotificationsUITests' started at 2026-11-29 23:51:37.294.
+Test Case '-[HalcyaUITests.NotificationsUITests testAutoriserLesNotifications]' started.
+    t =     0.00s Start Test at 2026-11-29 23:51:37.296
+    t =     0.02s Set Up
+    t =     0.02s Open fr.jpesquet.sante
+    t =     0.02s     Activate fr.jpesquet.sante
+    t =     0.03s         Wait for fr.jpesquet.sante to idle
+    t =     0.03s Waiting 20.0s for "Autoriser" Button to exist
+    t =     1.06s     Checking `Expect predicate `existsNoRetry == 1` for object "Autoriser" Button`
+    t =     1.06s         Checking existence of `"Autoriser" Button`
+    t =     1.15s Checking existence of `"Autoriser" Button`
+    t =     1.17s Tap "Autoriser" Button
+    t =     1.17s     Wait for com.apple.springboard to idle
+    t =     1.18s     Find the "Autoriser" Button
+    t =     1.20s     Check for interrupting elements affecting "Autoriser" Button
+    t =     1.24s     Synthesize event
+    t =     1.54s     Wait for com.apple.springboard to idle
+    t =     2.83s Checking `Expect predicate `exists == 0` for object "Autoriser" Button`
+    t =     2.83s     Checking existence of `"Autoriser" Button`
+    t =     2.86s Tear Down
+Test Case '-[HalcyaUITests.NotificationsUITests testAutoriserLesNotifications]' passed (2.913 seconds).
+Test Suite 'NotificationsUITests' passed at 2026-11-29 23:51:40.209.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.913 (2.915) seconds
+Test Suite 'HalcyaUITests.xctest' passed at 2026-11-29 23:51:40.210.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.913 (2.916) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 23:51:40.210.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.913 (2.917) seconds
+2026-11-29 23:51:40.650 xcodebuild[32559:94433] [MT] IDETestOperationsObserverDebug: 5.253 elapsed -- Testing started completed.
+2026-11-29 23:51:40.650 xcodebuild[32559:94433] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-29 23:51:40.650 xcodebuild[32559:94433] [MT] IDETestOperationsObserverDebug: 5.253 sec, +5.253 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/HalcyaUITests-aiojlxxzahygcwhiibdpxplfwjem/Logs/Test/Test-HalcyaUITests-2026.11.29_23-51-35-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
