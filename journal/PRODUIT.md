@@ -341,7 +341,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 | P2 | Modifier l'activité de l'auto-entreprise | b puis c (signature) | [`missions/P2.md`](missions/P2.md) | quand il l'aura décidé |
 | P37 | ✅ **répondue le 14/11 vers 16:50** (« P37 oui confirmé ») : `GOLD_INSTALLS=5e4a69f72ffb` au relais (GOLD-a3-2, 14/11 17:35) ; reste GOLD-a3-3 côté routine. Empreinte de l'installation (GOLD-a3) | téléphone | — | fait |
 | P1 | Installer la version GitHub (sideload) à la main | téléphone, ni (a) ni (b) | — | facultatif |
-| P44 | ✅ **répondue le 14/11 vers 16:50** (« P44 oui ») : à livrer par la routine avant le 02/12 (étapes P44-1 à P44-3 du BACKLOG) | — | — | — |
+| P44 | ✅ **répondue le 14/11 vers 16:50** (« P44 oui ») : P44-1 et P44-3 faits (P44-3 vérifié en captures le 29/11 05:30) ; reste P44-2b, l'inscription des testeurs actifs le 02/12 au matin | — | — | — |
 | P25, P31 | Questions (réponse dans une consigne) | rien à automatiser | — | — |
 | P13 (W-8BEN), P26, P5, P6, P12 | Fiscal, médiateur (reporté), juriste, budget pub, recrutement | c | — | dates déjà notées ci-dessous |
 | P41 | Inviter les testeurs | fait le 08/11 (ne plus rappeler) | — | — |

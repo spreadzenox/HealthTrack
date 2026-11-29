@@ -739,9 +739,12 @@ async function main() {
         if (!localStorage.getItem('halcya_launch_extended')) localStorage.setItem('halcya_launch_last_until', iso)
       }, new Date(Date.now() - 86_400_000).toISOString())
     }
-    // Abonnement (variante play) : jamais d'appel au vrai relais ; état factice choisi par --subscription
+    // Abonnement (variante play) : jamais d'appel au vrai relais ; état factice choisi par --subscription.
+    // Dates comptées depuis un instant fixe : le relais réel sert la même date à chaque vérification, et la carte
+    // « Gold offert jusqu'au … » (P44-3b) disparaît si la date change de quelques millisecondes entre deux appels.
+    const relayT0 = Date.now()
     await context.route('**/v1/subscription/verify', (route) => {
-      const inDays = (n) => new Date(Date.now() + n * 86_400_000).toISOString()
+      const inDays = (n) => new Date(relayT0 + n * 86_400_000).toISOString()
       // Période de lancement : la vraie date du relais (relay/src/launch-period.json, iosUntil pour l'iPhone) tant
       // qu'elle est à venir, pour que les captures montrent la date que verront les testeurs ; sinon J+20.
       const ios = route.request().headers()['x-platform'] === 'ios'
