@@ -55,6 +55,7 @@
  *                                          libre, refonte étape 4) ; avec --day-done, leurs réponses du jour aussi ;
  *                                          --habits=history : « Méditation » répondue chaque jour noté (Objectifs, 4b)
  *   npm run visual -- --empty --routes=/nutrition --first-meal  # un seul repas, noté aujourd'hui (POLISH-SIM-97)
+ *   npm run visual -- --routes=/ma-journee --first-meal  # … et la feuille « Votre repère du jour » (R29-REPAS-CALORIES)
  *   npm run visual -- --routes=/tendances --cycle --click="Jour > Jour précédent"  # règles d'hier : ligne « Règles » (CYCLE-1b, 7a)
  *   npm run visual -- --routes=/ --calibration  # notes de bien-être d'hier seulement : calibration de départ
  *                                          en cours (BE-BIAIS-2, 1 jour sur 3, note du jour demandée)
@@ -614,6 +615,10 @@ async function main() {
     if (startAt) {
       await context.clock.install({ time: startAt })
       await context.clock.resume()
+    }
+    if (args['day-done']) {
+      // La feuille du repère (R29-REPAS-CALORIES) s'ouvre au premier repas : déjà vue, pour voir la journée finie.
+      await context.addInitScript(() => localStorage.setItem('healthtrack_calorie_offer_seen', '1'))
     }
     if (args['usage-days'] != null) {
       const { key, value } = usageDaysStorage(args['usage-days'])

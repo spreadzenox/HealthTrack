@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-30",
+  "kind": "amélioration",
+  "variants": ["play", "sideload"],
+  "title": "Un repère de calories proposé au premier repas",
+  "items": [
+    "Au premier repas noté, Halcya propose un repère de calories d’après votre profil et vos pas, réglable par 50 kcal. Sans profil, elle demande votre sexe, votre âge, votre taille et votre poids, ou un nombre directement.",
+    "« Ne pas compter les calories » reste possible d’un geste."
+  ]
+}

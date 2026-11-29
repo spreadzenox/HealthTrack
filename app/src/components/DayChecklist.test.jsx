@@ -36,6 +36,20 @@ describe('DayChecklist (refonte étape 3)', () => {
     expect(screen.getByText('Encore 1 chose aujourd’hui')).toBeInTheDocument()
   })
 
+  it('premier repas sans repère : la feuille « Votre repère du jour » s’ouvre une fois', async () => {
+    localStorage.clear()
+    const { unmount } = show({ entries: [meal(8, 'Tartines')], now: EVENING })
+    expect(screen.getByRole('dialog', { name: 'Votre repère du jour' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Ne pas compter les calories' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    expect(screen.getByRole('group', { name: 'Repas' })).toBeInTheDocument()
+    unmount()
+    localStorage.removeItem('healthtrack_calorie_goal')
+    show({ entries: [meal(8, 'Tartines')], now: EVENING })
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    localStorage.clear()
+  })
+
   describe('avec un repère (R29-REPAS-CALORIES)', () => {
     beforeEach(() => localStorage.setItem('healthtrack_calorie_goal', JSON.stringify({ enabled: true, targetKcal: 2000 })))
     afterEach(() => localStorage.clear())
