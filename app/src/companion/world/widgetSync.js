@@ -5,7 +5,7 @@
  * iPhone : pas encore de widget (WidgetKit), voir journal/sprint/LOT-MONDE.md ; ces appels n'y font rien.
  */
 import { registerPlugin } from '@capacitor/core'
-import { dayChecklist, mealSlotPhrase } from '../../services/dayChecklist'
+import { dayChecklist } from '../../services/dayChecklist'
 import { localDateKey } from '../../services/analysisEngine'
 import { worldDayKey } from './daylight.js'
 import { loadWorldContext, worldContextForDay, resetWorldContextCache } from './context.js'
@@ -21,17 +21,12 @@ export function pilouWidgetPlugin() {
   return cap?.isNativePlatform?.() && cap.getPlatform?.() === 'android' ? NativePilouWidget : null
 }
 
-const TASK_LABELS = { meals: 'Repas', wellbeing: 'Bien-être', gut: 'Digestion' }
+const TASK_LABELS = { calories: 'Calories du jour', wellbeing: 'Bien-être', gut: 'Digestion' }
 
 const labelOf = (task) => (task.habit ? task.habit.label : TASK_LABELS[task.id]) || null
 
-/**
- * Libellés d'une ligne : un par repas (« Repas de midi »), pour que le compte du widget baisse à chaque repas noté,
- * comme « Encore … choses » de Ma journée (POLISH-SIM-168). `all` : tous les créneaux, sinon ceux qui restent.
- */
-const labelsOf = (task, all) => (task.id === 'meals'
-  ? task.slots.filter((s) => all || !s.filled).map((s) => mealSlotPhrase(s.id))
-  : [labelOf(task)]).filter(Boolean)
+/** Libellés d'une ligne ; les calories comptent pour une, et sortent du compte quand on ne les compte pas. */
+const labelsOf = (task) => (task.optional ? [] : [labelOf(task)]).filter(Boolean)
 
 /**
  * État du widget pour le jour en cours : les mêmes lignes que la checklist de Ma journée (repas, bien-être,
@@ -39,8 +34,8 @@ const labelsOf = (task, all) => (task.id === 'meals'
  */
 export function widgetDayState(entries, { now = new Date(), askGut = false, habits = [], context = {}, name = 'Pilou' } = {}) {
   const list = dayChecklist(entries, { now, askGut, habits })
-  const planned = list.tasks.flatMap((t) => labelsOf(t, true))
-  const remaining = list.tasks.filter((t) => !t.done).flatMap((t) => labelsOf(t, false))
+  const planned = list.tasks.flatMap((t) => labelsOf(t))
+  const remaining = list.tasks.filter((t) => !t.done).flatMap((t) => labelsOf(t))
   const today = localDateKey(now.toISOString())
   const meals = (entries || []).filter((e) => e?.type === 'food' && e.at && localDateKey(e.at) === today)
   const lastMeal = meals.reduce((max, e) => (max == null || e.at > max ? e.at : max), null)

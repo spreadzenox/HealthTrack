@@ -14,6 +14,7 @@
 import { getBodySettings, setBodySettings, sanitizeBodySettings } from '../settings/bodySettings'
 import { getHiddenLinks, setHiddenLinks, sanitizeHiddenLinks } from '../settings/hiddenLinks'
 import { getHabits, setHabits, sanitizeHabits } from '../settings/habits'
+import { storedCalorieGoal, setCalorieGoal, sanitizeCalorieGoal } from '../settings/calorieGoal'
 import { companionBackup, restoreCompanion, sanitizeCompanionBackup } from '../companion/life/companionState'
 import { bumpDataRevision } from './dataRevision'
 import { exampleEntries, isExampleMode, readExample, waitForRealData } from './exampleMode'
@@ -720,6 +721,9 @@ export async function exportToJson() {
   if (hiddenLinks.length > 0) backup.hiddenLinks = hiddenLinks
   const habits = getHabits()
   if (habits.length > 0) backup.habits = habits
+  // R29-REPAS-CALORIES : compter ou non, et le repère (absent tant que rien n'est choisi)
+  const calorieGoal = storedCalorieGoal()
+  if (calorieGoal) backup.calorieGoal = calorieGoal
   // Lot VIE : le nom du compagnon et les moments déjà vécus (rencontre, jour 7), pour ne pas les rejouer
   const companion = companionBackup()
   if (companion) backup.companion = companion
@@ -808,9 +812,10 @@ export function parseBackup(json) {
   const profile = Object.keys(cleanProfile).length > 0 ? cleanProfile : null
   const hiddenLinks = Array.isArray(data) ? [] : sanitizeHiddenLinks(data.hiddenLinks)
   const habits = Array.isArray(data) ? [] : sanitizeHabits(data.habits)
+  const calorieGoal = !Array.isArray(data) && data.calorieGoal && typeof data.calorieGoal === 'object' ? data.calorieGoal : null
   const companion = Array.isArray(data) ? null : sanitizeCompanionBackup(data.companion)
   const pilou = Array.isArray(data) ? null : sanitizeFiche(data.pilou)
-  return { entries, invalid: raw.length - entries.length, exportedAt, firstAt, lastAt, byType, profile, hiddenLinks, habits, companion, pilou }
+  return { entries, invalid: raw.length - entries.length, exportedAt, firstAt, lastAt, byType, profile, hiddenLinks, habits, calorieGoal, companion, pilou }
 }
 
 /**
@@ -851,7 +856,7 @@ async function restorePilou(pilou, merge) {
  */
 export async function importFromJson(json, opts = {}) {
   await waitForRealData()
-  const { entries, invalid, profile, hiddenLinks, habits, companion, pilou } = parseBackup(json)
+  const { entries, invalid, profile, hiddenLinks, habits, calorieGoal, companion, pilou } = parseBackup(json)
   if (entries.length === 0) return { imported: 0, skipped: 0, invalid, profileRestored: false }
 
   const db = await openDB()
@@ -891,6 +896,8 @@ export async function importFromJson(json, opts = {}) {
       if (hiddenLinks.length > 0) setHiddenLinks(opts.merge ? [...getHiddenLinks(), ...hiddenLinks] : hiddenLinks)
       // Habitudes suivies (refonte étape 4), même règle ; l'habitude libre de l'appareil prime à l'ajout
       if (habits.length > 0) setHabits(opts.merge ? [...getHabits(), ...habits] : habits)
+      // Calories du jour : remplacer → le réglage du fichier ; ajouter → celui de l'appareil prime s'il existe
+      if (calorieGoal && (!opts.merge || !storedCalorieGoal())) setCalorieGoal(sanitizeCalorieGoal(calorieGoal))
       // Compagnon (lot VIE) : ce qui est vécu sur ce téléphone prime ; ancien fichier : rien ne change
       restoreCompanion(companion)
       const profileRestored = restoreProfile(profile, opts.merge)

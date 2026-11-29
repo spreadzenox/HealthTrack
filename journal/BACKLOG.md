@@ -34,7 +34,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
 > est pas facilement accessible et l'ajout d'un repas et la lecture par IA renvoit vers l'ancienne page innaccessible
 > maintenant qui est moche est pas assez épurée voilà quelques remarques »
 
-- [ ] **R29-REPAS-CALORIES** : « Repas 0 sur 3 » gêne qui mange plus ou moins de trois repas ; le propriétaire
+- [~] **R29-REPAS-CALORIES** : « Repas 0 sur 3 » gêne qui mange plus ou moins de trois repas ; le propriétaire
   préfère un **objectif quotidien de calories** (« daily quest ») à la place du compte de repas. Change ce que Ma
   journée demande : maquette d'abord (mode polish). **Décision du propriétaire du 29/11 vers 15:35 : « oui, calories à
   la place de PROP-SIM-21 »** — PROP-SIM-21 (repas facultatifs) n'est pas retenue ; la quête du jour devient un
@@ -45,6 +45,15 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   par `computeDailyEnergyKcal` (profil de Données, pas), réglable par 50 kcal ; faite à 90 % du repère, rien de
   signalé au-delà ; compte pour une chose ; case « Compter mes calories » dans Paramètres (décochée : repas sans
   chiffre, hors du compte). Prochain run de code : l'implémenter (code partagé, iPhone dans le même run).
+  *Run du 29/11 22:30 (PR à finir), 1re partie* : `services/dayChecklist.js` (`caloriesTask` : tâche `calories` à la
+  place de `meals`, une seule chose, faite à 90 % du repère, au premier repas sans repère, `optional` quand on ne
+  compte pas), `settings/calorieGoal.js` (compter ou non, repère arrondi à 50, borné 1 000 à 4 500, dans l'export et
+  l'import), carte `CaloriesLine` de `DayChecklist.jsx` (total, barre, repas et kcal, « grammes à préciser »,
+  « Photographier » et « Décrire », « Choisir mon repère »), bulle de l'Accueil (« 1 240 kcal », remplie vers le
+  repère), widget (une ligne « Calories du jour »), points du bandeau, Paramètres › « Calories du jour »
+  (`CalorieGoalSetting`, « Proposer un repère » par `computeDailyEnergyKcal` du profil). Reste (2e partie) : la feuille
+  du repère proposée une fois au premier repas (sexe, âge, taille, poids si le profil manque), la bulle « Repas » de
+  l'Accueil qui ouvre l'appareil photo d'emblée (R29-REPAS-TEXTE), une persona « Prendre soin de soi, maigrir » J14.
 - [x] **R29-NOTIF-IOS** : sur iPhone, la demande d'autorisation des notifications n'apparaît pas toujours. Vérifier
   quand et comment elle est demandée, la rendre systématique au bon moment.
   *Run du 29/11 19:30 (PR à finir)* : la question n'était posée qu'au geste qui allume un rappel (note du soir, bilan

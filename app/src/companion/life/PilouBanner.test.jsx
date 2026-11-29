@@ -6,7 +6,7 @@ import { saveCompanion, setCompanionName } from './companionState'
 const day = '2026-11-16'
 const NOON = new Date(2026, 10, 16, 12, 0)
 const at = (h) => new Date(2026, 10, 16, h, 0).toISOString()
-const tasks = [{ id: 'meals', done: false }, { id: 'wellbeing', done: false }]
+const tasks = [{ id: 'calories', done: false }, { id: 'wellbeing', done: false }]
 
 beforeEach(() => {
   localStorage.clear()
@@ -27,19 +27,18 @@ describe('PilouBanner', () => {
     expect(container.querySelector('.pilou-figure')).toHaveAttribute('aria-hidden', 'true')
   })
 
-  it('un point par chose du compte : un par repas, plein quand il est noté (POLISH-SIM-168)', () => {
-    const slots = [{ id: 'morning', filled: true }, { id: 'noon', filled: false }, { id: 'evening', filled: false }]
-    const { container } = show([], { tasks: [{ id: 'meals', done: false, slots, count: 1 }, { id: 'wellbeing', done: false }], remaining: 3 })
-    expect(screen.getByText('Encore 3 choses aujourd’hui')).toBeInTheDocument()
-    expect(container.querySelectorAll('.day-dot')).toHaveLength(4)
-    expect(container.querySelectorAll('.day-dot.is-todo')).toHaveLength(3)
+  it('un point par chose du compte, les calories pour une ; hors du compte quand on ne les compte pas', () => {
+    const { container, unmount } = show([], { tasks: [{ id: 'calories', done: false }, { id: 'wellbeing', done: false }], remaining: 2 })
+    expect(container.querySelectorAll('.day-dot')).toHaveLength(2)
+    unmount()
+    const other = show([], { tasks: [{ id: 'calories', done: false, optional: true }, { id: 'wellbeing', done: false }], remaining: 1 })
+    expect(other.container.querySelectorAll('.day-dot')).toHaveLength(1)
   })
 
   it('les points se remplissent de gauche à droite, quel que soit l’ordre des saisies (POLISH-RONDS-ORDRE)', () => {
-    const slots = [{ id: 'morning', filled: false }, { id: 'noon', filled: false }, { id: 'evening', filled: false }]
-    const { container } = show([], { tasks: [{ id: 'meals', done: false, slots, count: 0 }, { id: 'wellbeing', done: true }], remaining: 3 })
+    const { container } = show([], { tasks: [{ id: 'calories', done: false }, { id: 'wellbeing', done: true }], remaining: 1 })
     const dots = [...container.querySelectorAll('.day-dot')].map((d) => d.classList.contains('is-todo'))
-    expect(dots).toEqual([false, true, true, true])
+    expect(dots).toEqual([false, true])
   })
 
   it('un repas noté le nourrit, avec son nom', () => {

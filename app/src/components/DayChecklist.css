@@ -372,3 +372,71 @@
   font-weight: 700;
   cursor: pointer;
 }
+
+/* R29-REPAS-CALORIES : la carte « Calories du jour » (maquette journal/maquettes/calories-du-jour/) */
+.day-kcal-bar {
+  height: 10px;
+  margin: 2px 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--tone-track);
+  overflow: hidden;
+}
+
+.day-kcal-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--tone-label);
+}
+
+.day-kcal-meals {
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.day-kcal-meal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap-min);
+  color: inherit;
+  text-decoration: none;
+}
+
+.day-kcal-meal-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.day-kcal-meal-kcal {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.day-kcal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.day-kcal-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--tap-min);
+  border: 2px solid var(--tone-label);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--tone-text);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}

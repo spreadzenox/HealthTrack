@@ -1,11 +1,11 @@
 /**
  * La checklist de « Ma journée » (refonte « Compagnon », étape 3 ; brief § 4, specs/journee.SPEC.md § 1, 2 et 8) :
- * seulement ce qui se note à la main. Repas (trois cercles Matin, Midi, Soir ; un cercle vide ouvre l'appareil
- * photo), bien-être (« Noter »), digestion le soir (seulement avec l'objectif digestion). Une ligne part quand
+ * seulement ce qui se note à la main. Calories du jour (repas notés), bien-être (« Noter »), digestion le soir (seulement avec l'objectif digestion). Une ligne part quand
  * c'est fait ; tout fait : « Plus rien à faire ». « Déjà noté (n) » rouvre les saisies du jour pour les modifier, notes
  * digestives d'un moment comprises (POLISH-SIM-123 : « Noté à 08:35 : Gêne » sous la ligne du soir).
  * Étape 4 : une ligne miel par habitude suivie, « Oui » et « Non » de même poids (on note, on ne juge pas).
- * Aucune calorie ici, aucun compteur de jours manqués (brief § 5).
+ * Aucun compteur de jours manqués (brief § 5). R29-REPAS-CALORIES (décision du propriétaire du 29/11) : les
+ * calories du jour remplacent les cercles Matin, Midi, Soir (« Compter mes calories » dans Paramètres).
  * Étape 11 (lot VIE) : la bannière de Pilou remplace « Encore N choses » et répond à chaque saisie ; la fin de
  * journée est la sienne (fête sobre, ou le calme du soir à partir de 21 h).
  * POLISH-SIM-152 : une habitude répondue reste à sa place (« Noté ») tant qu'il en reste à répondre, pour que la
@@ -33,43 +33,70 @@ import './DayChecklist.css'
 export const LEAVE_MS = 700
 
 const TASKS = {
-  meals: { title: 'Repas', tone: 'peach' },
+  calories: { title: 'Calories du jour', tone: 'peach' },
   wellbeing: { title: 'Bien-être', tone: 'mint' },
   gut: { title: 'Votre digestion ce soir', tone: 'peach' },
 }
 
 /** Titre et couleur d'une tâche ; une habitude porte son nom et le miel (brief § 6). */
-const metaOf = (t) => (t.habit ? { title: t.habit.label, tone: 'honey' } : TASKS[t.id])
+const metaOf = (t) => (t.habit ? { title: t.habit.label, tone: 'honey' }
+  : t.id === 'calories' && !t.counting ? { title: 'Repas', tone: 'peach' } : TASKS[t.id])
 
 const hhmm = (iso) => new Date(iso).toLocaleTimeString(appLocale(), { hour: '2-digit', minute: '2-digit' })
 const remainingText = (n) => `Encore ${n} ${n > 1 ? 'choses' : 'chose'} aujourd’hui`
 
-function MealsLine({ task }) {
+const kcalText = (n) => `${Math.round(n).toLocaleString(appLocale())}\u00a0kcal`
+
+/**
+ * R29-REPAS-CALORIES (décision du 29/11) : « Calories du jour » à la place des trois cercles. Le total, une barre vers
+ * le repère (sans couleur ni message au-delà : règle 6), les repas notés avec leurs kcal, puis « Photographier » et
+ * « Décrire ». Un repas aux grammes inconnus dit « grammes à préciser ». Sans calories comptées : les repas seuls.
+ */
+function CaloriesLine({ task }) {
   const tab = useCurrentTab()
+  const { counting, kcal, target } = task
+  const fill = target ? Math.min(1, kcal / target) : 0
   return (
     <>
       <div className="day-line-head">
-        <span className="day-line-title">Repas</span>
-        <span className="day-line-count">{task.count} sur {task.slots.length}</span>
+        <span className="day-line-title">{counting ? 'Calories du jour' : 'Repas'}</span>
+        {counting && (
+          <span className="day-line-count" data-testid="day-kcal-total">
+            {target ? `${kcalText(kcal)} sur ${kcalText(target)}` : kcalText(kcal)}
+          </span>
+        )}
       </div>
-      <div className="day-meal-slots">
-        {task.slots.map((s) => (s.filled ? (
-          <Link key={s.id} to="/food" state={{ tab }} className="day-meal-slot is-filled" aria-label={`${s.label} : noté`}>
-            <span className="day-meal-circle"><LineIcon name="check" size={22} /></span>
-            <span className="day-meal-label">{s.label}</span>
-          </Link>
-        ) : (
-          <MealPhotoButton key={s.id} className="day-meal-slot" slot={s.id} ariaLabel={`${s.label} : photographier le repas`}>
-            <span className="day-meal-circle"><LineIcon name="camera" size={22} /></span>
-            <span className="day-meal-label">{s.label}</span>
-          </MealPhotoButton>
-        )))}
+      {counting && target && (
+        <div className="day-kcal-bar" role="progressbar" aria-label="Calories du jour" aria-valuemin={0}
+          aria-valuemax={target} aria-valuenow={Math.min(kcal, target)}>
+          <span style={{ width: `${fill * 100}%` }} />
+        </div>
+      )}
+      {task.meals.length > 0 && (
+        <ul className="day-kcal-meals">
+          {task.meals.map(({ entry, kcal: k, uncounted }) => (
+            <li key={entry.id ?? entry.at}>
+              <Link to="/food" state={{ tab }} className="day-kcal-meal">
+                <span className="day-noted-time mono">{hhmm(entry.at)}</span>
+                <span className="day-kcal-meal-name">{mealTitle(entry)}</span>
+                {counting && (
+                  <span className="day-kcal-meal-kcal">{uncounted ? 'grammes à préciser' : k > 0 ? kcalText(k) : ''}</span>
+                )}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="day-kcal-actions">
+        <MealPhotoButton className="day-kcal-action" ariaLabel="Photographier un repas">
+          <LineIcon name="camera" size={20} /> Photographier
+        </MealPhotoButton>
+        {/* R29-REPAS-TEXTE : un repas sans photo se note d'ici, sans passer par l'appareil photo */}
+        <Link to={MEAL_ADD_PATH} state={{ describeMeal: true, tab }} className="day-kcal-action">Décrire</Link>
       </div>
-      {/* R29-REPAS-TEXTE : un repas sans photo se note d'ici, sans passer par l'appareil photo */}
-      <div className="day-meals-links">
-        <Link to={MEAL_ADD_PATH} state={{ describeMeal: true, tab }} className="day-meals-link">Décrire un repas</Link>
-        <Link to="/food" state={{ tab }} className="day-meals-link">Vos repas</Link>
-      </div>
+      {counting && !target && (
+        <Link to="/settings#calories" className="day-meals-link">Choisir mon repère</Link>
+      )}
     </>
   )
 }
@@ -174,7 +201,7 @@ export default function DayChecklist({ entries, askGut = false, habits = [], now
               </div>
             ) : (
               <>
-                {t.id === 'meals' && <MealsLine task={t} />}
+                {t.id === 'calories' && <CaloriesLine task={t} />}
                 {t.id === 'wellbeing' && <NoteLine title="Bien-être" onNote={() => onWellbeing()} />}
                 {t.habit && <HabitLine habit={t.habit} onAnswer={onHabit} />}
                 {t.id === 'gut' && (

@@ -34,11 +34,17 @@ export function homeBubbles(entries, { now = new Date(), askGut = false, habits 
   const bubbles = []
   for (const t of list.tasks) {
     if (t.done) continue
-    if (t.id === 'meals') {
-      const label = `Repas ${t.count}/${t.slots.length}`
+    // « Compter mes calories » décoché : la bulle Repas reste jusqu'au premier repas, hors du compte
+    if (t.optional && t.meals?.length) continue
+    if (t.id === 'calories') {
+      // R29-REPAS-CALORIES : le total du jour dans la bulle, remplie vers le repère ; sans chiffre, « Repas »
+      const label = t.counting && t.kcal > 0 ? `${t.kcal.toLocaleString('fr-FR')}\u00a0kcal` : 'Repas'
       bubbles.push({
-        id: 'meals', kind: 'meal', label, tone: 'peach', theme: 'peche', icon: 'meal', fill: t.count, total: t.slots.length,
-        ariaLabel: `Repas, ${t.count} sur ${t.slots.length}, touchez pour photographier le repas`,
+        id: 'calories', kind: 'meal', label, tone: 'peach', theme: 'peche', icon: 'meal',
+        fill: t.target ? Math.min(t.kcal, t.target) : 0, total: t.target || 1,
+        ariaLabel: t.counting && t.kcal > 0
+          ? `Calories du jour, ${label}, touchez pour photographier un repas`
+          : 'Repas, touchez pour photographier un repas',
       })
     } else if (t.id === 'wellbeing') {
       bubbles.push({ id: 'wellbeing', kind: 'wellbeing', label: 'Bien-être', tone: 'mint', theme: 'menthe', icon: 'smile',
@@ -53,11 +59,12 @@ export function homeBubbles(entries, { now = new Date(), askGut = false, habits 
         ariaLabel: `${t.habit.label}, à faire, touchez pour noter` })
     }
   }
-  // Gestes : chaque repas compte, comme chaque ligne faite (humeur du jour, fleurs)
-  const meals = list.tasks.find((t) => t.id === 'meals')
-  const total = list.tasks.reduce((n, t) => n + (t.id === 'meals' ? t.slots.length : 1), 0)
-  const done = list.tasks.reduce((n, t) => n + (t.id === 'meals' ? t.count : t.done ? 1 : 0), 0)
-  return { bubbles, remaining: list.remaining, allDone: list.allDone, total, done, mealsCount: meals?.count ?? 0 }
+  // Gestes : chaque ligne du compte faite (humeur du jour, fleurs) ; les calories comptent pour une
+  const counted = list.tasks.filter((t) => !t.optional)
+  const meals = list.tasks.find((t) => t.id === 'calories')
+  const total = counted.length
+  const done = counted.filter((t) => t.done).length
+  return { bubbles, remaining: list.remaining, allDone: list.allDone, total, done, mealsCount: meals?.meals.length ?? 0 }
 }
 
 /** Texte bref après un éclatement (ile.SPEC § 3, 2 s). */

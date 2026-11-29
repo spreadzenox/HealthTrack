@@ -6,6 +6,8 @@
 import { localDateKey } from './analysisEngine'
 import { GUT_TYPE, GUT_EVENING_FROM_HOUR, GUT_LEVELS, gutEveningCheck, isGutDayNote } from './today'
 import { habitAnswers } from './habits'
+import { mealKcalExact, mealUncounted } from './mealEditing'
+import { getCalorieGoal, CALORIE_DONE_RATIO } from '../settings/calorieGoal'
 
 /**
  * Les trois cercles de la ligne Repas ; un repas remplit celui de son heure, ou celui qu'on a touché pour le noter
@@ -68,24 +70,34 @@ export const mealSlotPhrase = (slotId) => slotById(slotId)?.phrase ?? null
 
 /**
  * @param {object[]} entries  entrées récentes (toutes dates)
- * @param {{ now?: Date, askGut?: boolean, habits?: { id: string, label: string }[] }} [opts]
+ * R29-REPAS-CALORIES (décision du 29/11) : la ligne « Calories du jour » remplace les trois cercles Matin, Midi, Soir.
+ * Elle compte pour une chose ; faite à 90 % du repère, ou au premier repas sans repère. « Compter mes calories »
+ * décoché : les repas du jour sans chiffre, hors du compte (`optional`).
+ *
+ * @param {object[]} entries  entrées récentes (toutes dates)
+ * @param {{ now?: Date, askGut?: boolean, habits?: { id: string, label: string }[],
+ *   calories?: { enabled: boolean, targetKcal: number|null } }} [opts]
  * @returns {{ tasks: object[], remaining: number, allDone: boolean, noted: { kind: string, entry: object }[] }}
- *   `remaining` : choses à faire, un repas manquant comptant pour une (la ligne Repas peut en valoir trois).
  */
-export function dayChecklist(entries, { now = new Date(), askGut = false, habits = [] } = {}) {
+export function caloriesTask(meals, { enabled = true, targetKcal = null } = {}) {
+  const rows = meals.map((entry) => {
+    const items = entry.payload?.items
+    return { entry, kcal: Math.round(mealKcalExact(items)), uncounted: mealUncounted(items).length > 0 }
+  })
+  const kcal = Math.round(meals.reduce((sum, m) => sum + mealKcalExact(m.payload?.items), 0))
+  const target = enabled ? targetKcal : null
+  const done = enabled && (target ? kcal >= target * CALORIE_DONE_RATIO : rows.length > 0)
+  return { id: 'calories', counting: enabled, optional: !enabled, done, kcal, target, meals: rows }
+}
+
+export function dayChecklist(entries, { now = new Date(), askGut = false, habits = [], calories = getCalorieGoal() } = {}) {
   const today = localDateKey(now.toISOString())
   const ofToday = (entries || []).filter((e) => e?.at && localDateKey(e.at) === today)
   const meals = ofToday.filter((e) => e.type === 'food').sort((a, b) => (a.at < b.at ? -1 : 1))
-  const slots = MEAL_SLOTS.map((s) => ({
-    id: s.id,
-    label: s.label,
-    filled: meals.some((m) => mealSlotOfEntry(m) === s.id),
-  }))
-  const count = slots.filter((s) => s.filled).length
   const wellbeing = ofToday.filter((e) => e.type === 'wellbeing').sort((a, b) => (a.at < b.at ? 1 : -1))[0] ?? null
 
   const tasks = [
-    { id: 'meals', done: count === slots.length, slots, count },
+    caloriesTask(meals, calories),
     { id: 'wellbeing', done: Boolean(wellbeing), entry: wellbeing },
   ]
   // POLISH-SIM-123 : une note digestive d'un moment (« Gêne » à 08:35) n'est pas le bilan du soir, mais elle se voit :
@@ -121,7 +133,6 @@ export function dayChecklist(entries, { now = new Date(), askGut = false, habits
   ].sort((a, b) => (a.entry.at < b.entry.at ? -1 : 1))
   // Une habitude n'a pas d'heure (rangée à midi) : après les saisies horodatées, dans l'ordre de la liste
   noted.push(...habitTasks.filter((t) => t.entry).map((t) => ({ kind: 'habit', entry: t.entry, habit: t.habit })))
-  // POLISH-SIM-168 : chaque repas compte pour une chose, sinon « Encore 3 choses » ne bouge pas quand on en note un
-  const remaining = tasks.reduce((n, t) => (t.done ? n : n + (t.id === 'meals' ? t.slots.length - t.count : 1)), 0)
+  const remaining = tasks.filter((t) => !t.done && !t.optional).length
   return { tasks, remaining, allDone: remaining === 0, noted }
 }

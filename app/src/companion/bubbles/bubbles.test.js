@@ -10,26 +10,40 @@ const READ = { id: 'reading', label: 'Lecture' }
 describe('homeBubbles', () => {
   it('une bulle par chose à noter aujourd’hui, sans le ventre hors objectif digestion', () => {
     const r = homeBubbles([], { now: NOW, habits: [MED] })
-    expect(r.bubbles.map((b) => b.id)).toEqual(['meals', 'wellbeing', 'habit:meditation'])
+    expect(r.bubbles.map((b) => b.id)).toEqual(['calories', 'wellbeing', 'habit:meditation'])
     expect(r.bubbles.find((b) => b.id === 'gut')).toBeUndefined()
-    expect(r.total).toBe(5)
+    expect(r.total).toBe(3)
     expect(r.done).toBe(0)
   })
 
-  it('compte ce qui reste comme Ma journée : chaque repas manquant compte (POLISH-SIM-174)', () => {
+  it('compte ce qui reste comme Ma journée : les calories comptent pour une (R29-REPAS-CALORIES)', () => {
+    localStorage.setItem('healthtrack_calorie_goal', JSON.stringify({ enabled: true, targetKcal: 2000 }))
     const r = homeBubbles([{ type: 'food', at: at(8) }], { now: NOW, habits: [MED] })
     expect(r.bubbles).toHaveLength(3)
-    expect(r.remaining).toBe(4)
+    expect(r.remaining).toBe(3)
+    localStorage.clear()
   })
 
-  it('le repas se remplit par tiers et la bulle part à 3 sur 3', () => {
-    const one = homeBubbles([{ type: 'food', at: at(8) }], { now: NOW })
-    const meals = one.bubbles.find((b) => b.id === 'meals')
-    expect(meals.label).toBe('Repas 1/3')
-    expect(meals.fill).toBe(1)
-    const all = homeBubbles([{ type: 'food', at: at(8) }, { type: 'food', at: at(12) }, { type: 'food', at: at(13, 0) },
-      { type: 'food', at: at(19) }], { now: new Date(2026, 10, 16, 20) })
-    expect(all.bubbles.find((b) => b.id === 'meals')).toBeUndefined()
+  it('la bulle dit le total du jour et se remplit vers le repère ; sans repère, elle part au premier repas', () => {
+    localStorage.setItem('healthtrack_calorie_goal', JSON.stringify({ enabled: true, targetKcal: 2000 }))
+    const food = { type: 'food', at: at(8), payload: { items: [{ ingredient: 'Abondance', quantity_g: 100 }] } }
+    const one = homeBubbles([food], { now: NOW })
+    const meals = one.bubbles.find((b) => b.id === 'calories')
+    expect(meals.label).toMatch(/^\d+\u00a0kcal$/)
+    expect(meals.total).toBe(2000)
+    expect(meals.fill).toBeGreaterThan(0)
+    expect(homeBubbles([], { now: NOW }).bubbles[0].label).toBe('Repas')
+    localStorage.clear()
+    expect(homeBubbles([food], { now: NOW }).bubbles.find((b) => b.id === 'calories')).toBeUndefined()
+  })
+
+  it('« Compter mes calories » décoché : la bulle Repas reste jusqu’au premier repas, hors du compte', () => {
+    localStorage.setItem('healthtrack_calorie_goal', JSON.stringify({ enabled: false }))
+    const empty = homeBubbles([], { now: NOW })
+    expect(empty.bubbles.map((b) => b.id)).toEqual(['calories', 'wellbeing'])
+    expect(empty.total).toBe(1)
+    expect(homeBubbles([{ type: 'food', at: at(8) }], { now: NOW }).bubbles.map((b) => b.id)).toEqual(['wellbeing'])
+    localStorage.clear()
   })
 
   it('« Non » fait partir la bulle comme « Oui »', () => {

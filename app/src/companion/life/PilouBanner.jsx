@@ -23,14 +23,12 @@ const MEDITATE_THEN_MS = 2900
  *   now?: Date }} props
  */
 /**
- * Un point par chose du compte : un par repas (cercle de la ligne Repas), un par autre ligne (POLISH-SIM-168).
- * Les points faits viennent d'abord, comme une jauge : noter son bien-être avant le premier repas remplit le
- * premier point, pas le quatrième (POLISH-RONDS-ORDRE, personas du 28/11).
+ * Un point par chose du compte (les calories du jour comptent pour une, R29-REPAS-CALORIES ; hors du compte quand on
+ * ne les compte pas). Les points faits viennent d'abord, comme une jauge : noter son bien-être avant le premier repas
+ * remplit le premier point (POLISH-RONDS-ORDRE, personas du 28/11).
  */
 const dotsOf = (tasks) => {
-  const dots = tasks.flatMap((t) => (t.id === 'meals' && t.slots
-    ? t.slots.map((s) => ({ id: `meals:${s.id}`, done: s.filled }))
-    : [{ id: t.id, done: t.done }]))
+  const dots = tasks.filter((t) => !t.optional).map((t) => ({ id: t.id, done: t.done }))
   return [...dots.filter((d) => d.done), ...dots.filter((d) => !d.done)]
 }
 
