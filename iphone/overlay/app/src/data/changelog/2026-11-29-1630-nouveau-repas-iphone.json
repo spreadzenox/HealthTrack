@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-29",
+  "kind": "amélioration",
+  "variants": ["appstore"],
+  "title": "Un écran à part pour ajouter un repas",
+  "items": [
+    "La photo d’un repas, sa description ou « Refaire » s’ouvrent sur l’écran « Nouveau repas », sans la liste des repas passés. « Terminé » vous ramène là où vous étiez.",
+    "« Décrire sans photo » est à côté de la photo, et Ma journée propose « Décrire un repas » sous les repas."
+  ]
+}

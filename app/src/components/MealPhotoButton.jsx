@@ -19,6 +19,9 @@ import { useCurrentTab } from './tabs'
  */
 const HINT_MS = 8000
 
+/** Écran « Nouveau repas » (R29-REPAS-ANCIENNE-PAGE) : la photo prise ou la description y mènent. */
+export const MEAL_ADD_PATH = '/repas/nouveau'
+
 export default function MealPhotoButton({ className, children, theme, ariaLabel, slot }) {
   const id = `meal-photo-${useId().replace(/:/g, '')}`
   const navigate = useNavigate()
@@ -50,7 +53,7 @@ export default function MealPhotoButton({ className, children, theme, ariaLabel,
     if (!f) { setMissed(true); return }
     setMissed(false)
     setPendingMealPhoto(f)
-    navigate('/food', { state: { ...(slot ? { mealSlot: slot } : {}), tab } })
+    navigate(MEAL_ADD_PATH, { state: { ...(slot ? { mealSlot: slot } : {}), tab } })
   }
   return (
     <>
@@ -60,7 +63,7 @@ export default function MealPhotoButton({ className, children, theme, ariaLabel,
       {missed && createPortal(
         <div className="meal-photo-missed" role="status">
           <span>Aucune photo prise.</span>
-          <Link to="/food" state={{ describeMeal: true, ...(slot ? { mealSlot: slot } : {}), tab }} className="meal-photo-missed-link">Décrire le repas</Link>
+          <Link to={MEAL_ADD_PATH} state={{ describeMeal: true, ...(slot ? { mealSlot: slot } : {}), tab }} className="meal-photo-missed-link">Décrire le repas</Link>
           <button type="button" className="meal-photo-missed-close" aria-label="Fermer" onClick={() => setMissed(false)}>
             <LineIcon name="close" size={18} />
           </button>

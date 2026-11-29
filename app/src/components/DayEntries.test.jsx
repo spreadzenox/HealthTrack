@@ -142,7 +142,7 @@ describe('DayEntries : « Vos saisies » d’un jour passé (refonte, étape 7a)
     expect(screen.getByRole('button', { name: 'Modifier ce repas' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Supprimer ce repas' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Refaire ce repas' }))
-    expect(navigateMock).toHaveBeenCalledWith('/food', { state: { redoMeal: { dish: 'Salade', items: [{ name: 'Tomate, crue', grams: 100 }] } } })
+    expect(navigateMock).toHaveBeenCalledWith('/repas/nouveau', { state: { redoMeal: { dish: 'Salade', items: [{ name: 'Tomate, crue', grams: 100 }] } } })
   })
 
   it('une séance venue de la montre est listée avec sa source, sans geste', async () => {

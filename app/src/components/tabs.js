@@ -11,7 +11,7 @@ export const TABS = [
   { to: '/', label: 'Accueil', icon: 'home', exact: ['/', '/agir'] },
   { to: '/ma-journee', label: 'Ma journée', icon: 'day', paths: ['/ma-journee'] },
   { to: '/recommendations', label: 'Objectifs', icon: 'goals', paths: ['/recommendations', '/reintroduction', '/agir/essai'] },
-  { to: '/tendances', label: 'Données', icon: 'data', paths: ['/tendances', '/nutrition', '/food', '/bien-etre'] },
+  { to: '/tendances', label: 'Données', icon: 'data', paths: ['/tendances', '/nutrition', '/food', '/repas', '/bien-etre'] },
 ]
 
 /** Adresse de l'onglet allumé sur `pathname` (null sur une page de réglages). */

@@ -593,3 +593,56 @@
   font-size: 0.9rem;
   color: var(--text-muted);
 }
+
+/* R29-REPAS-ANCIENNE-PAGE : écran « Nouveau repas », le seul geste en cours, un retour en haut à gauche. */
+.meal-add-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.meal-add-head .page-title {
+  margin: 0;
+}
+
+.meal-add-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -10px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.meal-add-back svg {
+  transform: rotate(90deg);
+}
+
+/* Trois choix l'un sous l'autre, pleine largeur, sans cadre : la description vaut la photo (R29-REPAS-TEXTE). */
+.upload-zone.meal-add-choices {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.meal-add-choices .upload-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.meal-add-choices .upload-btn {
+  width: 100%;
+  min-height: 52px;
+  justify-content: center;
+}
+
+.meal-add-done {
+  margin-top: 16px;
+}

@@ -6,7 +6,7 @@
  */
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import MealPhotoButton from './MealPhotoButton'
+import MealPhotoButton, { MEAL_ADD_PATH } from './MealPhotoButton'
 import LineIcon from './LineIcon'
 import { useCurrentTab } from './tabs'
 import './AddStrip.css'
@@ -95,7 +95,7 @@ export default function AddStrip({
       {open === 'other' && (
         <Sheet title="Autre chose" onClose={close}>
           <div className="add-sheet-list">
-            <Link to="/food" state={{ describeMeal: true, tab }} className="add-sheet-item">
+            <Link to={MEAL_ADD_PATH} state={{ describeMeal: true, tab }} className="add-sheet-item">
               <LineIcon name="pen" size={20} />
               Décrire un repas
             </Link>

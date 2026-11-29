@@ -170,6 +170,12 @@
   color: var(--tone-label);
 }
 
+.day-meals-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
 .day-meals-link {
   display: flex;
   align-items: center;
