@@ -51,10 +51,19 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   `FaceResumeNotice`), mais `src/playFaceUnlock/AndroidManifest.xml` retire ce récepteur : en play, aucun avis. Piste :
   un récepteur play limité à la mise à jour et au redémarrage, qui ne fait que poster « Touchez pour reprendre la
   lecture » (aucun service démarré, aucune tâche horaire) ; `distribution.android.test.js` et PLAY-CONFORMITE § 1 bis.
-- [ ] **R29-REPAS-TEXTE** : l'ajout d'un repas **par description** (au lieu d'une photo) est difficile à trouver.
-  Le rendre accessible dès l'entrée « Repas ».
-- [ ] **R29-REPAS-ANCIENNE-PAGE** : l'ajout d'un repas et la lecture par IA renvoient vers **l'ancienne page**, devenue
+- [~] **R29-REPAS-TEXTE** : l'ajout d'un repas **par description** (au lieu d'une photo) est difficile à trouver.
+  Le rendre accessible dès l'entrée « Repas ». *Run du 29/11 16:30 (PR à finir)* : « Décrire sans photo » à égalité avec
+  la photo sur l'écran « Nouveau repas », et « Décrire un repas » sous les cercles Matin/Midi/Soir de Ma journée. Reste :
+  la bulle « Repas » de l'Accueil ouvre toujours l'appareil photo d'emblée (la description vient si on le ferme sans
+  photo) ; à revoir avec R29-REPAS-CALORIES, qui change ce bloc de Ma journée.
+- [~] **R29-REPAS-ANCIENNE-PAGE** : l'ajout d'un repas et la lecture par IA renvoient vers **l'ancienne page**, devenue
   inaccessible autrement, jugée « moche » et pas assez épurée. La remplacer par un écran dans le style de la refonte.
+  *Run du 29/11 16:30 (PR à finir)* : nouvel écran `/repas/nouveau` (`Food` en mode `add`) : flèche de retour, titre
+  « Nouveau repas », trois choix pleine largeur sans cadre, « Refaire un repas », puis seulement le geste en cours
+  (aperçu, analyse, ingrédients) ; « Terminé » ramène d'où l'on vient. Photo de l'Accueil, de Ma journée, « Décrire un
+  repas » et « Refaire » y mènent. Reste (run suivant) : `/food` (« Vos repas », depuis Nutrition) garde l'ancienne zone
+  d'ajout et les onglets de l'ancien Journal : la remplacer par un bouton « Ajouter un repas » vers le nouvel écran, et
+  épurer les cartes de résultat de l'analyse (encadré « Analyse IA · une estimation », texte d'avertissement).
 
 ## 🍏 Avertissement Apple du 28/11 (relayé par l'orchestrateur à la demande du propriétaire)
 

@@ -199,6 +199,7 @@ const DEFAULT_ROUTES = [
   ['/ma-journee', 'ma-journee'],
   ['/tendances', 'tendances'],
   ['/food', 'food'],
+  ['/repas/nouveau', 'repas-nouveau'],
   ['/nutrition', 'nutrition'],
   ['/data', 'data'],
   ['/connectors', 'connectors'],

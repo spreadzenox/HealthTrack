@@ -68,7 +68,13 @@ function MealRow({ e, onRedo, onEdit, onDeleted }) {
   )
 }
 
-export default function Food() {
+/**
+ * R29-REPAS-ANCIENNE-PAGE (retours du propriétaire du 29/11) : `add` = l'écran « Nouveau repas » (/repas/nouveau),
+ * où mènent la photo prise depuis l'Accueil ou Ma journée, « Décrire un repas » et « Refaire ». Il ne montre que le
+ * geste en cours : ni onglets de l'ancien Journal, ni liste des repas passés ; « Terminé » ramène d'où l'on vient.
+ * Sans geste en cours, trois choix : photo, galerie, décrire (R29-REPAS-TEXTE : la description à égalité de la photo).
+ */
+export default function Food({ add = false }) {
   const [disclosure, askConsent] = useDisclosure()
   // FODMAP par sous-groupe sur les cartes repas : seulement quand le ventre fait partie de l'objectif (POL-4)
   const [showFodmap] = useState(() => gutCardMode() !== 'hide')
@@ -90,6 +96,8 @@ export default function Food() {
   const [quickSaved, setQuickSaved] = useState(false)
   const cameraInputRef = useRef(null)
   const galleryInputRef = useRef(null)
+  const navigate = useNavigate()
+  const goBack = () => (window.history.length > 1 ? navigate(-1) : navigate('/ma-journee'))
 
   const loadRecent = async () => {
     try {
@@ -125,7 +133,6 @@ export default function Food() {
   const keepTab = (state) => (state?.tab ? { tab: state.tab } : null)
   // « Refaire » depuis le tableau de bord : le repas arrive dans l'état de navigation, consommé une seule fois
   const location = useLocation()
-  const navigate = useNavigate()
   const redoFromNav = location.state?.redoMeal
   useEffect(() => {
     if (!redoFromNav) return
@@ -264,11 +271,23 @@ export default function Food() {
   return (
     <section className="food-page">
       {disclosure}
-      <JournalTabs />
-      <h2 className="page-title">Vos repas</h2>
+      {add ? (
+        <div className="meal-add-head">
+          <button type="button" className="meal-add-back" onClick={goBack} aria-label="Retour">
+            <LineIcon name="chevron" size={22} />
+          </button>
+          <h2 className="page-title">Nouveau repas</h2>
+        </div>
+      ) : (
+        <>
+          <JournalTabs />
+          <h2 className="page-title">Vos repas</h2>
+        </>
+      )}
 
       <div
-        className="upload-zone"
+        hidden={add && Boolean(preview || quickMeal || quickSaved)}
+        className={`upload-zone${add ? ' meal-add-choices' : ''}`}
         onDrop={onDrop}
         onDragOver={onDragOver}
         onDragLeave={onDragLeave}
@@ -309,13 +328,13 @@ export default function Food() {
               onClick={() => startQuickMeal()}
               aria-label="Décrire ou saisir sans photo"
             >
-              <LineIcon name="pen" /> Décrire
+              <LineIcon name="pen" /> {add ? 'Décrire sans photo' : 'Décrire'}
             </button>
           )}
         </div>
       </div>
 
-      {!quickMeal && habits.length > 0 && (
+      {!quickMeal && !(add && (preview || quickSaved)) && habits.length > 0 && (
         <div className="meal-habits">
           {/* POLISH-SIM-111 : un repas noté une fois y figure déjà (refaire un repas récent) */}
           <h3 className="section-title">Refaire un repas</h3>
@@ -358,6 +377,11 @@ export default function Food() {
       )}
 
       {quickSaved && !quickMeal && <p className="saved-msg quick-saved" role="status">✓ Repas enregistré</p>}
+      {add && quickSaved && !quickMeal && (
+        <div className="actions meal-add-done">
+          <button type="button" className="btn" onClick={goBack}>Terminé</button>
+        </div>
+      )}
 
       {preview && (
         <div className="preview-wrap">
@@ -440,15 +464,19 @@ export default function Food() {
                 {saving ? 'Enregistrement…' : 'Enregistrer ce repas'}
               </button>
             )}
-            <button type="button" className="btn btn-secondary" onClick={reset}>
-              Nouvelle photo
-            </button>
+            {add && savedId ? (
+              <button type="button" className="btn" onClick={goBack}>Terminé</button>
+            ) : (
+              <button type="button" className="btn btn-secondary" onClick={reset}>
+                Nouvelle photo
+              </button>
+            )}
           </div>
         </section>
       )}
 
-      <h3 className="section-title">Derniers repas enregistrés</h3>
-      {recentMeals.length === 0 ? (
+      {!add && <h3 className="section-title">Derniers repas enregistrés</h3>}
+      {add ? null : recentMeals.length === 0 ? (
         <MealsEmpty inputId="camera-upload" />
       ) : (
         <>

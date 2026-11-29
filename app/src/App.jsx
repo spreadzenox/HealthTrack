@@ -57,6 +57,8 @@ export default function App() {
             <Route path="ma-journee" element={<Dashboard key="day" view="day" />} />
             <Route path="tendances" element={<Trends />} />
             <Route path="food" element={<Food />} />
+            {/* R29-REPAS-ANCIENNE-PAGE : l'ajout d'un repas (photo, description, refaire) sur un écran à lui */}
+            <Route path="repas/nouveau" element={<Food key="add" add />} />
             <Route path="nutrition" element={<Nutrition />} />
             <Route path="data" element={<Data />} />
             <Route path="connectors" element={<Connectors />} />

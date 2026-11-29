@@ -28,6 +28,7 @@ import Ordinal from './Ordinal'
 import { CYCLE_SOURCE, SYMPTOM_LABELS, cycleLineParts } from '../services/cycle'
 import { readCycle } from '../services/cycleRead'
 import PeriodSheet from './PeriodSheet'
+import { MEAL_ADD_PATH } from './MealPhotoButton'
 import { HABIT_TYPE, habitAnswers } from '../services/habits'
 import './TodayCards.css'
 
@@ -495,7 +496,7 @@ export default function DayEntries({ dateKey, read = listEntries }) {
   const [editingWellbeing, setEditingWellbeing] = useState(null)
   const [editingMealId, setEditingMealId] = useState(null)
   const navigate = useNavigate()
-  const redoMeal = useCallback((meal) => navigate('/food', { state: { redoMeal: meal } }), [navigate])
+  const redoMeal = useCallback((meal) => navigate(MEAL_ADD_PATH, { state: { redoMeal: meal } }), [navigate])
   // kcal des repas : table Ciqual chargée à la demande, liste recalculée à son arrivée
   const nutritionTable = useNutritionTable()
   useEffect(() => {

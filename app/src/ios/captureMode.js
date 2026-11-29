@@ -14,7 +14,7 @@ const SEEDED_KEY = 'halcya_ios_capture_seeded'
 
 // Les mêmes pages que `npm run visual` d'Android (scripts/visual/visual-check.mjs, DEFAULT_ROUTES), sauf /bienvenue et
 // /montre (montre Huawei en direct : aucun lien vers cette page sur iPhone)
-export const ROUTES = ['/', '/ma-journee', '/tendances', '/food', '/nutrition', '/data', '/connectors', '/recommendations',
+export const ROUTES = ['/', '/ma-journee', '/tendances', '/food', '/repas/nouveau', '/nutrition', '/data', '/connectors', '/recommendations',
   '/recommendations/bien-etre', '/recommendations/ventre', '/agir', '/settings', '/plus', '/nouveautes', '/premium', '/bien-etre', '/reintroduction', '/licences']
 export const DARK_ROUTES = ['/', '/ma-journee', '/tendances', '/recommendations']
 // États vides : onboarding fini, base vide (installation neuve sans source branchée ; `npm run visual -- --empty`

@@ -18,7 +18,7 @@ import { GUT_EVENING_FROM_HOUR, gutLevelLabel } from '../services/today'
 import { mealTitle } from '../services/mealEditing'
 import { scoreToChoice } from '../services/mood/wellbeingScale'
 import { appLocale } from '../i18n/locale.js'
-import MealPhotoButton from './MealPhotoButton'
+import MealPhotoButton, { MEAL_ADD_PATH } from './MealPhotoButton'
 import LineIcon from './LineIcon'
 import { useCurrentTab } from './tabs'
 import PilouBanner from '../companion/life/PilouBanner'
@@ -65,7 +65,11 @@ function MealsLine({ task }) {
           </MealPhotoButton>
         )))}
       </div>
-      <Link to="/food" state={{ tab }} className="day-meals-link">Vos repas</Link>
+      {/* R29-REPAS-TEXTE : un repas sans photo se note d'ici, sans passer par l'appareil photo */}
+      <div className="day-meals-links">
+        <Link to={MEAL_ADD_PATH} state={{ describeMeal: true, tab }} className="day-meals-link">Décrire un repas</Link>
+        <Link to="/food" state={{ tab }} className="day-meals-link">Vos repas</Link>
+      </div>
     </>
   )
 }

@@ -50,7 +50,7 @@ describe('AddStrip (nouvel écran Aujourd’hui du 07/11) : le seul endroit pour
     expect(screen.queryByRole('button', { name: '+ 1 cigarette' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Autre chose' }))
     const dialog = screen.getByRole('dialog', { name: 'Autre chose' })
-    expect(within(dialog).getByRole('link', { name: /Décrire un repas/ })).toHaveAttribute('href', '/food')
+    expect(within(dialog).getByRole('link', { name: /Décrire un repas/ })).toHaveAttribute('href', '/repas/nouveau')
   })
 
   it('POLISH-SIM-42 : « Autre chose » ne note pas de cigarette d\'un toucher, il propose de compter ses cigarettes', () => {
@@ -73,7 +73,7 @@ describe('AddStrip (nouvel écran Aujourd’hui du 07/11) : le seul endroit pour
       <MemoryRouter initialEntries={['/ma-journee']}>
         <Routes>
           <Route path="/ma-journee" element={<AddStrip onWellbeing={() => {}} />} />
-          <Route path="/food" element={<FoodProbe />} />
+          <Route path="/repas/nouveau" element={<FoodProbe />} />
         </Routes>
       </MemoryRouter>,
     )
