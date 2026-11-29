@@ -42,7 +42,7 @@ import { createRequire } from 'node:module'
 import { execSync } from 'node:child_process'
 import { generateDemoEntries } from '../visual/demoData.mjs'
 import { gotoRoute } from '../visual/navigate.mjs'
-import { personaEntries, legacyLastSeen, legacyOnboarding, legacyTrial, freshOnboarding } from './personaData.mjs'
+import { personaEntries, latestSeenFor, legacyLastSeen, legacyOnboarding, legacyTrial, freshOnboarding } from './personaData.mjs'
 import { buildIndex, fakeMealFromDescription, DEFAULT_MEAL } from './fakeMeal.mjs'
 
 const APP_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
@@ -121,7 +121,12 @@ context.on('page', (pg) => pg.on('pageerror', (e) => console.log('Erreur JS :', 
 // --dark : le thème de l'app est un réglage (clair par défaut), pas le schéma du téléphone (POLISH-SIM-81b)
 if (args.dark) await context.addInitScript(() => { localStorage.setItem('healthtrack_theme', 'dark') })
 const changeIds = readdirSync(join(APP_DIR, 'src/data/changelog')).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, '')).sort()
-const latestId = legacy ? legacyLastSeen(changeIds) : changeIds.at(-1)
+const store = args.store === 'appstore' ? 'appstore' : args.sideload ? 'sideload' : 'play'
+const changeNotes = changeIds.map((id) => {
+  const { variants } = JSON.parse(readFileSync(join(APP_DIR, 'src/data/changelog', `${id}.json`), 'utf8'))
+  return { id, variants }
+})
+const latestId = legacy ? legacyLastSeen(changeIds) : latestSeenFor(changeNotes, store)
 // Jour 1 : premier lancement, l'onboarding s'ouvre ; sinon il a été fait le jour de l'installation.
 // Au jour 1, les 30 jours importés sont déjà dans la base : sans marque, l'app y verrait quelqu'un qui a déjà des
 // données (`needsOnboarding` → « existing ») et sauterait l'accueil (artefact des J1 du 08/11). On marque donc
