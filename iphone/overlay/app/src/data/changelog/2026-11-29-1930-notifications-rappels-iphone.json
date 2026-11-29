@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-29",
+  "kind": "correctif",
+  "variants": ["appstore"],
+  "title": "Rappels : l’autorisation demandée",
+  "items": [
+    "Un rappel allumé sans que l’iPhone ait jamais demandé l’autorisation des notifications restait muet. À l’ouverture, Halcya pose maintenant la question une fois. Un refus n’est jamais redemandé."
+  ]
+}

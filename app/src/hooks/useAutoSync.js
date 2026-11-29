@@ -19,6 +19,7 @@ import { readFaceOnOpen } from '../services/faceAppOpen'
 import { importPendingEveningNotes, syncEveningNote } from '../services/eveningNote'
 import { importPendingGutEvenings, syncGutEvening } from '../services/gutEvening'
 import { syncPortionReminder } from '../services/fodmapReminder'
+import { ensureReminderNotifications } from '../services/reminderNotifications'
 
 /**
  * Call inside any component that should trigger an auto-sync on mount.
@@ -60,10 +61,14 @@ export function useAutoSync() {
     // transmises au natif (pas de notification un soir déjà noté).
     // Bilan du ventre du soir (I170) : même boîte native, même chemin, seulement avec la carte ventre.
     const evening = () => {
-      importPendingEveningNotes().finally(() => syncEveningNote())
-      importPendingGutEvenings().finally(() => syncGutEvening())
-      // Réintroduction guidée (7b-2) : rappels des portions restantes recalculés (aucun pour une portion déjà notée).
-      syncPortionReminder()
+      const synced = [
+        importPendingEveningNotes().finally(() => syncEveningNote()),
+        importPendingGutEvenings().finally(() => syncGutEvening()),
+        // Réintroduction guidée (7b-2) : rappels des portions restantes recalculés (aucun pour une portion déjà notée).
+        syncPortionReminder(),
+      ]
+      // iPhone : un rappel allumé que iOS n'a jamais autorisé fait poser sa question, une fois (R29-NOTIF-IOS).
+      Promise.allSettled(synced).then(() => ensureReminderNotifications())
     }
     evening()
     // Montre Huawei en direct : au plus toutes les 30 min, seulement si HealthTrack a sa clé.
