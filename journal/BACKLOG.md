@@ -1143,6 +1143,18 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       deux ». `personaData.mjs` donne à ces configurations une plage `inBed` par nuit de la démo, source « iPhone »
       (PERSONAS.md config. 2) ; Android seul reste sans nuit. 2 tests vus rouges puis verts ; capture iPhone seul J45 :
       « Sommeil · 8 h 03 par nuit », comparé. Outil seulement (pas de build iPhone : chemin exclu).
+    - [x] **PERSONAS-OUTIL-6 — L'app se croit sur iOS avec `--store=appstore`** (fait le 29/11 04:30) :
+      `persona-browse.mjs` pose `window.CapacitorCustomPlatform = { name: 'ios' }` avant le chargement :
+      `Capacitor.getPlatform()` rend `ios` (« Santé » au lieu de « Health Connect », `isIos()` des connecteurs,
+      chemins de `snapshot.js`, `phoneUsageSync.js`). Les plugins natifs restent absents (repli web de Capacitor) :
+      Santé reste « pas sur ce téléphone », pas de lecture du visage. `--platform=web` garde l'ancien comportement.
+      Les erreurs JS de la page s'écrivent dans la sortie de l'outil. Vérifié sur 9 écrans (Accueil, Objectifs, Ma
+      journée, Réglages, Sources au J14 ; accueil en 4 temps au J1) : rendu identique, aucune erreur nouvelle (la seule,
+      « localStorage … Access is denied », existe déjà sans l'option : page vide avant la navigation). Outil seulement
+      (chemin exclu du build iPhone), 39 tests de l'outil verts.
+    - [ ] **PERSONAS-OUTIL-7** (candidate) : un faux greffon Santé dans l'outil (`CapacitorCustomPlatform.plugins`
+      ou `__HT_*`), accès accordé, pour que l'accueil et Sources d'une persona iPhone montrent la carte Santé comme
+      sur le téléphone. À faire si une persona iPhone bute encore sur « Santé n'est pas sur ce téléphone ».
     - Écartés dans la synthèse : Health Connect dans la version web ; heure de « Midi » (voulue) ; jalons 7, 14,
       28 jours ; point « auj. » partiel ; objectif poids (hors brief).
   - **Passage des personas du 28/11 20:30** (run « idées », [`synthèse`](simulations/2026-11-28-2030-synthese.md) ;

@@ -32,6 +32,11 @@ testeur qui avait la version d'avant la refonte « Compagnon » : accueil fini d
 Nouveautés lues jusqu'au 14/11, un essai d'Agir en cours (jour 4 sur 10), aucune habitude. Exemple :
 `npm run persona -- --day=45 --equipment=watch --goals=sport,cycle --legacy --port=7811 --out=<dossier>`.
 
+**iPhone (PERSONAS-OUTIL-6, 29/11)** : avec `--store=appstore`, l'app se croit sur iOS (« Santé », chemins propres à
+l'iPhone) ; les plugins natifs restent absents, donc Santé dit « pas sur ce téléphone » et le visage est éteint : ces
+deux constats sont des artefacts de l'outil. `--platform=web` rend l'ancien comportement. Les erreurs JS de la page
+s'écrivent dans la sortie de l'outil : à relire avant la synthèse.
+
 **Objectif et saisie (POLISH-SIM-7 et 9, 09/11 ; PERSONAS-OUTIL-1, 23/11)** : `--goals=` donne les objectifs de la
 persona pour un jour > 1 (`gut`, `cycle`, `stress`, `sport`, `care`, `all` ; au jour 1 l'agent les choisit lui-même).
 Sans `--legacy`, l'outil écrit l'accueil de la refonte (`goalsVersion: 2`) : bien-être toujours, plus confort

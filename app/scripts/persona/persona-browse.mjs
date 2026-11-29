@@ -18,7 +18,9 @@
  *     [--source=Zepp]         app qui écrit dans Health Connect, selon le téléphone ou la montre tirés (Pixel : « Google Fit » ;
  *                             Amazfit : Zepp ; Xiaomi : Mi Fitness) ; défaut selon --equipment (Samsung Health, Fitbit…)
  *     [--store=appstore]      configuration iPhone : build de l'App Store, mesures venues de Santé (« iPhone »,
- *                             « Apple Watch », jamais Samsung Health ; PERSONAS-OUTIL-3). L'écran garde l'apparence web
+ *                             « Apple Watch », jamais Samsung Health ; PERSONAS-OUTIL-3). L'écran garde l'apparence web ;
+ *                             l'app se croit sur iOS (« Santé », PERSONAS-OUTIL-6), sans plugins natifs
+ *     [--platform=web]        avec --store=appstore : plateforme web comme avant le 29/11
  *
  * Gestes (GET, réponse JSON { shot, url } ; la capture est un PNG à lire) :
  *   /start                     capture de l'écran actuel
@@ -109,6 +111,13 @@ await context.addInitScript(() => {
     queryPurchases: async () => ({ purchases: [] }), addListener: async () => ({ remove() {} }),
   }
 })
+// iPhone : l'app se croit sur iOS (plateforme personnalisée de Capacitor), comme sur le vrai téléphone : « Santé » au
+// lieu de « Health Connect », chemins propres à l'iPhone (PERSONAS-OUTIL-6). Les plugins natifs restent absents
+// (Santé « pas sur ce téléphone », pas de lecture du visage) ; --platform=web garde l'ancien comportement
+const iosPlatform = args.store === 'appstore' && args.platform !== 'web'
+if (iosPlatform) await context.addInitScript(() => { window.CapacitorCustomPlatform = { name: 'ios', plugins: {} } })
+// Erreurs JS de l'app dans la sortie de l'outil (l'agent ne les voit pas ; la routine les relit)
+context.on('page', (pg) => pg.on('pageerror', (e) => console.log('Erreur JS :', String(e).slice(0, 300))))
 // --dark : le thème de l'app est un réglage (clair par défaut), pas le schéma du téléphone (POLISH-SIM-81b)
 if (args.dark) await context.addInitScript(() => { localStorage.setItem('healthtrack_theme', 'dark') })
 const changeIds = readdirSync(join(APP_DIR, 'src/data/changelog')).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, '')).sort()

@@ -51,7 +51,7 @@ En attendant, ce run-ci n'a lancé aucun build iPhone (journal seulement).
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v927** (#1275, 26/11 03:35 UTC, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101363** (version du 26/11) partie le 27/11 à 04:34 UTC (cron de 23:45, parti avec 4 h 50 de retard) | **1381.1381** (build du 27/11 au soir) chez « Testeurs Halcya », soumise à l'examen bêta le 28/11 03:38 UTC et validée, 1362.1362 expirée le 28/11 06:31 UTC ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission ; build du soir et TestFlight à 21:20 (même retard) |
+| Dernière version | release **v927** (#1275, 26/11 03:35 UTC, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101363** (version du 26/11) partie le 27/11 à 04:34 UTC (cron de 23:45, parti avec 4 h 50 de retard) | **1400.1400** (build du 28/11 au soir) chez « Testeurs Halcya », soumise à l'examen bêta le 29/11 02:33 UTC et validée, 1381.1381 expirée le 29/11 03:39 UTC ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission ; build du soir et TestFlight à 21:20 (même retard) |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -76,6 +76,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 29/11 04:30 — [Personas iPhone sur iOS, 1381.1381 expirée](runs/2026-11-29-0430-personas-ios.md) | 🧪 | Outil des personas : avec la configuration iPhone, l'app se croit sur iOS (« Santé » et non « Health Connect »), pour des constats plus justes ; aucune minute de Mac. iPhone : 1400.1400 validée chez les testeurs, 1381.1381 expirée. Rien à faire de votre côté |
 | 29/11 03:30 — [Widget mergé, build Mac sauté pour le journal seul](runs/2026-11-29-0330-ci-eco-journal.md) | 🔧 | Fin de la PR du widget (#1342) : vérifications refaites, capture iPhone relue, mergée ; dans l'Alpha de ce soir. iPhone : build 1400.1400 soumise à l'examen bêta des testeurs. En coulisses (CI-ECO-JOURNAL) : sur une PR, un push qui ne change que le journal ne relance plus une heure de Mac. Rien à faire de votre côté |
 | 29/11 02:30 — [Le widget ne fait plus la fête un jour difficile](runs/2026-11-29-0230-widget-jour-difficile.md) | 🔧 | Sur Android, le widget de l'écran d'accueil montrait Pilou en fête dès que tout était noté, même juste après « Difficile » ; il reste calme ce jour-là, comme l'Accueil. Mergée au run de 03:30 (#1342). Rien à faire de votre côté |
 | 29/11 01:30 — [Pilou près de vous mergé](runs/2026-11-29-0130-merge-pilou-jour-difficile.md) | 🔧 | Fin de la PR du run de 00:30 : vérifications refaites, captures Android et iPhone relues, mergée. Après une note « Bof » ou « Difficile », Pilou dit « Près de vous » ; dans la build de cette nuit. Rien à faire de votre côté |
