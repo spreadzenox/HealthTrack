@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-29",
+  "kind": "correctif",
+  "variants": ["play"],
+  "title": "Lecture au déverrouillage après une mise à jour",
+  "items": [
+    "Une mise à jour de l’app arrête la lecture au déverrouillage. Une notification le dit maintenant : touchez « Reprendre » pour la relancer."
+  ]
+}

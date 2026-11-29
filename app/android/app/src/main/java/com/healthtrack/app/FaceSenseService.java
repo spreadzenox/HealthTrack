@@ -239,10 +239,8 @@ public class FaceSenseService extends Service {
         String action = intent == null ? null : intent.getAction();
         if (ACTION_STOP.equals(action)) {
             prefs(this).edit().putBoolean(runPref(), false).apply();
-            if (BuildConfig.FACE_KEEPALIVE) {
-                FaceResumeNotice.cancel(this);
-                FaceResumeJob.cancel(this);
-            }
+            FaceResumeNotice.cancel(this); // « Arrêter » de l'avis « Reprendre », aussi en play (R29-BG-MAJ)
+            if (BuildConfig.FACE_KEEPALIVE) FaceResumeJob.cancel(this);
             stopSelf();
             return START_NOT_STICKY;
         }

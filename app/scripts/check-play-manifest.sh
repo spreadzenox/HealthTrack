@@ -58,8 +58,9 @@ check() {
 }
 
 # Aperçu play avec l'interrupteur POL-1 allumé (-PfaceUnlockPlay=true -PplayPreview=true, après assemblePlayDebug) :
-# service caméra et FOREGROUND_SERVICE_CAMERA présents ; ni relance (FaceResumeJob / Receiver), ni exemption de
-# batterie, ni REQUEST_INSTALL_PACKAGES, ni écriture Health Connect ; Play Billing gardé.
+# service caméra, FOREGROUND_SERVICE_CAMERA et l'avis de reprise après mise à jour (FaceResumeReceiver, R29-BG-MAJ)
+# présents ; ni vérification horaire (FaceResumeJob), ni exemption de batterie, ni REQUEST_INSTALL_PACKAGES, ni
+# écriture Health Connect ; Play Billing gardé.
 # --face-unlock-play : mêmes règles sur l'AAB play signé du brouillon P28 (-PfaceUnlockPlay=true, bundlePlayRelease,
 # identifiant fr.jpesquet.sante ; workflow « Play — brouillon P28 »).
 check_face_unlock_preview() {
@@ -67,10 +68,11 @@ check_face_unlock_preview() {
   m="$(manifest_for "$variant")"
   if [ -z "$m" ]; then echo "::error::Manifeste fusionné introuvable pour $variant"; exit 1; fi
   grep -q "package=\"$app_id\"" "$m" || { echo "::error::aperçu : identifiant $app_id attendu"; fail=1; }
-  for needle in '.FaceSenseService"' 'android.permission.FOREGROUND_SERVICE_CAMERA' 'com.android.vending.BILLING'; do
+  for needle in '.FaceSenseService"' 'android.permission.FOREGROUND_SERVICE_CAMERA' 'com.android.vending.BILLING' \
+      '.FaceResumeReceiver"'; do
     grep -qF "$needle" "$m" || { echo "::error::aperçu : $needle manquant ($m)"; fail=1; }
   done
-  for needle in '.FaceResumeJob"' '.FaceResumeReceiver"' 'android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS' \
+  for needle in '.FaceResumeJob"' 'android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS' \
       'android.permission.REQUEST_INSTALL_PACKAGES' 'android.permission.health.WRITE_'; do
     if grep -qF "$needle" "$m"; then echo "::error::aperçu : $needle ne doit pas y être ($m)"; fail=1; fi
   done

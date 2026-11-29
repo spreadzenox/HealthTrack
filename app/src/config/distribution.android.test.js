@@ -91,7 +91,7 @@ describe('variantes Android play / sideload', () => {
     }
   })
 
-  it('POL-1 : le manifeste play « lecture au déverrouillage » ne diffère que par le service caméra', () => {
+  it('POL-1 : le manifeste play « lecture au déverrouillage » ne diffère que par le service caméra et l’avis de reprise', () => {
     const strip = (xml) => xml.replace(/<!--[\s\S]*?-->/g, '').split('\n').map((l) => l.trim()).filter(Boolean)
     const off = strip(read('src/play/AndroidManifest.xml'))
     const on = strip(read('src/playFaceUnlock/AndroidManifest.xml'))
@@ -99,12 +99,14 @@ describe('variantes Android play / sideload', () => {
       '<service android:name="com.healthtrack.app.FaceSenseService" tools:node="remove" />',
       '<uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />',
       '<uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" tools:node="remove" />',
+      // R29-BG-MAJ : après une mise à jour, l'avis « Reprendre » (aucun service démarré)
+      '<receiver android:name="com.healthtrack.app.FaceResumeReceiver" tools:node="remove" />',
     ]
     expect(off.filter((l) => !kept.includes(l))).toEqual(on)
     for (const l of kept) expect(off).toContain(l)
-    // relance et exemption de batterie restent retirées
+    // vérification horaire et exemption de batterie restent retirées
     expect(on).toContain('<service android:name="com.healthtrack.app.FaceResumeJob" tools:node="remove" />')
-    expect(on).toContain('<receiver android:name="com.healthtrack.app.FaceResumeReceiver" tools:node="remove" />')
+    expect(on.join('\n')).not.toMatch(/FaceResumeReceiver/)
     expect(on).toContain('<uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />')
     expect(read('build.gradle')).toMatch(/if \(faceUnlockPlay\) play \{ manifest\.srcFile 'src\/playFaceUnlock\/AndroidManifest\.xml' \}/)
   })
@@ -121,6 +123,18 @@ describe('variantes Android play / sideload', () => {
     expect(service).toMatch(/ACTION_STOP\.equals\(action\)\) \{\s*prefs\(this\)\.edit\(\)\.putBoolean\(runPref\(\), false\)/)
     expect(service).toMatch(/\.addAction\(0, "Arrêter", stop\)/)
     expect(service).toMatch(/BuildConfig\.FACE_KEEPALIVE \? NotificationManager\.IMPORTANCE_MIN : NotificationManager\.IMPORTANCE_LOW/)
+  })
+
+  it('R29-BG-MAJ : en play, le récepteur de mise à jour ne fait que prévenir (aucun service, aucune vérification horaire)', () => {
+    const receiver = read('src/main/java/com/healthtrack/app/FaceResumeReceiver.java')
+    const notice = read('src/main/java/com/healthtrack/app/FaceResumeNotice.java')
+    // l'interrupteur suivi est celui de la variante (« unlock » en play, « enabled » en sideload)
+    expect(receiver).toMatch(/getBoolean\(FaceSenseService\.runPref\(\), false\)/)
+    expect(receiver).toMatch(/if \(BuildConfig\.FACE_KEEPALIVE\) FaceResumeJob\.ensureScheduled\(app\)/)
+    expect(receiver).not.toMatch(/startService|startForegroundService/)
+    expect(notice).not.toMatch(/getBoolean\("enabled"/)
+    // « Reprendre » rouvre l'app, seule autorisée à relancer le service caméra
+    expect(notice).toMatch(/PendingIntent\.getActivity\(context, 2, resume/)
   })
 
   it('POL-PLAY-10 : R8 sur la release (variante play seule), règles étroites pour les modèles du visage', () => {

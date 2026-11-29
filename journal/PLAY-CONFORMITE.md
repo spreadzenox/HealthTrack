@@ -87,6 +87,12 @@ de l'app (bien plus de lectures par jour). L'option B (lecture à l'ouverture) r
    `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, ni guide Shizuku / ADB.
 5. Sideload inchangée.
 
+**29/11 (R29-BG-MAJ)** : une mise à jour de l'app arrête le service et Android interdit de le relancer depuis
+l'arrière-plan. Le manifeste `playFaceUnlock` garde donc `FaceResumeReceiver` (`MY_PACKAGE_REPLACED`,
+`BOOT_COMPLETED`) : il ne démarre aucun service et ne programme aucune tâche, il poste seulement « Lecture du visage
+arrêtée · Reprendre » (canal bas, sans son), dont le geste rouvre l'app ; c'est la « notification de reprise » du point 4
+ci-dessous. Toujours retirés en play : la vérification horaire (`FaceResumeJob`) et l'exemption de batterie.
+
 **État au 25/10 02:30 (POL-1a)** : interrupteur `-PfaceUnlockPlay=true` (défaut coupé) dans `build.gradle` ;
 allumé, il choisit `src/playFaceUnlock/AndroidManifest.xml` (service caméra gardé, relance et exemption retirées) et
 `BuildConfig.FACE_UNLOCK` ; `FACE_KEEPALIVE` reste faux en play. L'APK d'aperçu (`-PplayPreview=true`,

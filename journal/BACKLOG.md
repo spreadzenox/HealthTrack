@@ -44,13 +44,20 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
 - [ ] **R29-NOTIF-PLUS** : envoyer **un peu plus** de rappels (noter sa journée, etc.), y compris après une longue
   période sans ouvrir l'app. À concilier avec la méta-leçon A6 (rappels rares, jamais culpabilisants) : le
   propriétaire demande d'augmenter la fréquence ; proposer un rythme précis.
-- [ ] **R29-BG-MAJ** : sur Android, après une **mise à jour automatique** de l'app, la lecture en arrière-plan au
+- [x] **R29-BG-MAJ** : sur Android, après une **mise à jour automatique** de l'app, la lecture en arrière-plan au
   déverrouillage se désactive, donc plus de notification. La relancer d'elle-même après mise à jour (ou alerter).
   *Diagnostic du run du 29/11 15:30* : Android coupe toujours le service caméra à la mise à jour et interdit de le
   relancer depuis l'arrière-plan. La sideload prévient (`FaceResumeReceiver` sur `MY_PACKAGE_REPLACED` →
   `FaceResumeNotice`), mais `src/playFaceUnlock/AndroidManifest.xml` retire ce récepteur : en play, aucun avis. Piste :
   un récepteur play limité à la mise à jour et au redémarrage, qui ne fait que poster « Touchez pour reprendre la
   lecture » (aucun service démarré, aucune tâche horaire) ; `distribution.android.test.js` et PLAY-CONFORMITE § 1 bis.
+  *Run du 29/11 18:30 (#1357, mergée)* : `playFaceUnlock/AndroidManifest.xml` garde `FaceResumeReceiver` (seule différence
+  ajoutée avec `src/play`, vérifiée par `distribution.android.test.js` et `check-play-manifest.sh`) ; le récepteur suit
+  l'interrupteur de la variante (`runPref()` : « unlock » en play) et ne programme la vérification horaire qu'en
+  sideload (`FACE_KEEPALIVE`). L'avis dit la cause (« Arrêtée par la mise à jour. Touchez « Reprendre » pour la
+  relancer. », redémarrage, ou pause d'Android) ; « Arrêter » de l'avis et l'arrêt dans l'app le retirent aussi en play.
+  À vérifier par le propriétaire à la prochaine mise à jour de l'Alpha. Sans objet sur iPhone (pas de lecture au
+  déverrouillage).
 - [~] **R29-REPAS-TEXTE** : l'ajout d'un repas **par description** (au lieu d'une photo) est difficile à trouver.
   Le rendre accessible dès l'entrée « Repas ». *Run du 29/11 16:30 (PR à finir)* : « Décrire sans photo » à égalité avec
   la photo sur l'écran « Nouveau repas », et « Décrire un repas » sous les cercles Matin/Midi/Soir de Ma journée. Reste :

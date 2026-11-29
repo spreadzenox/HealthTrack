@@ -44,4 +44,20 @@ public final class FaceResume {
         }
         return null;
     }
+
+    /** Texte court de la notification : une mise à jour se dit telle quelle (R29-BG-MAJ). */
+    public static String shortText(String trigger) {
+        if (TRIGGER_UPDATE.equals(trigger)) return "Arrêtée par la mise à jour. Touchez « Reprendre » pour la relancer.";
+        return "Android l'a mise en pause. Touchez « Reprendre » pour la relancer.";
+    }
+
+    /** Texte déplié de la notification. */
+    public static String longText(String trigger, String appName) {
+        String cause = TRIGGER_UPDATE.equals(trigger)
+                ? "La mise à jour de " + appName + " a arrêté la lecture du visage."
+                : TRIGGER_BOOT.equals(trigger)
+                        ? "Le redémarrage du téléphone a arrêté la lecture du visage."
+                        : "Android a mis la lecture du visage en pause, souvent pour économiser la batterie.";
+        return cause + " Touchez « Reprendre » : " + appName + " s'ouvre et la relance.";
+    }
 }
