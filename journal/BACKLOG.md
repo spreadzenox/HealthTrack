@@ -1177,7 +1177,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       la nuit : « dort »). Le jour de Pilou suivant, `hard` ne compte plus (même jour seulement). Tests vus rouges puis
       verts : `widget.test.js`, `widgetSync.test.js`, `PilouWidgetRuleTest` (JUnit lancé à la main, 8 verts). iPhone :
       pas de widget (WidgetKit), rien à faire.
-    - [ ] **CI-ECO-JOURNAL** (29/11 01:30) : sur une PR, sauter le build iOS sur simulateur quand seuls `journal/` ont
+    - [x] **CI-ECO-JOURNAL** (29/11 01:30 ; FAIT le 29/11 03:30, `iphone/scripts/pr-changed.sh`) : sur une PR, sauter le build iOS sur simulateur quand seuls `journal/` ont
       changé depuis le dernier build vert de la même PR (aujourd'hui le job « Code iOS changé » dit `oui` hors cron ;
       un compte rendu poussé en fin de PR relance ~25 min de Mac). Aucun check rendu facultatif : le build vert du
       code identique reste exigé.

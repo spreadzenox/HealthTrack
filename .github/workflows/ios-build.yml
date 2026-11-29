@@ -60,7 +60,7 @@ jobs:
         working-directory: iphone/upstream/app
         run: npm run lint
 
-  # Build du soir sur main : sauté si rien de concerné n'a changé depuis le dernier build réussi
+  # Build du soir sur main, ou nouveau push sur une PR : sauté si rien de concerné n'a changé depuis le dernier build réussi
   quotidien:
     name: Code iOS changé depuis le dernier build ?
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
@@ -73,23 +73,32 @@ jobs:
       changed: ${{ steps.diff.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
-        if: github.event_name == 'schedule'
+        if: github.event_name != 'workflow_dispatch'
         with:
           fetch-depth: 0
           filter: blob:none
+      # PR (CI-ECO-JOURNAL, 29/11) : comparée au dernier build iOS réussi de la même PR, pour qu'un compte rendu poussé
+      # en fin de PR (journal/ seul) ne relance pas une heure de Mac ; soir : comparé au dernier build réussi de main
       - id: diff
-        working-directory: ${{ github.workspace }} # sans checkout (PR), le dossier iphone/ n'existe pas
+        working-directory: ${{ github.workspace }}
         env:
           GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" != schedule ]; then echo "changed=oui" >> "$GITHUB_OUTPUT"; exit 0; fi
-          iphone/scripts/main-changed.sh ios-build.yml ":(top)iphone" ":(top)app" ":(top)relay" ":(top).github/workflows/ios-build.yml" \
-            ":(top,exclude)app/android" ":(top,exclude)app/store" ":(top,exclude,glob)app/**/*.md" ":(top,exclude)iphone/journal" \
-            ":(top,exclude,glob)iphone/**/*.md" ":(top,exclude)iphone/store" ":(top,exclude)iphone/site" ":(top,exclude)iphone/fusion"
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then echo "changed=oui" >> "$GITHUB_OUTPUT"; exit 0; fi
+          SPEC=(":(top)iphone" ":(top)app" ":(top)relay" ":(top).github/workflows/ios-build.yml"
+            ":(top,exclude)app/android" ":(top,exclude)app/store" ":(top,exclude,glob)app/**/*.md" ":(top,exclude)iphone/journal"
+            ":(top,exclude,glob)iphone/**/*.md" ":(top,exclude)iphone/store" ":(top,exclude)iphone/site" ":(top,exclude)iphone/fusion")
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            iphone/scripts/pr-changed.sh ios-build.yml "Build iOS (simulateur) et captures" "${SPEC[@]}"
+          else
+            iphone/scripts/main-changed.sh ios-build.yml "${SPEC[@]}"
+          fi
 
   ios:
     name: Build iOS (simulateur) et captures
-    # Brouillon : pas de build macOS (il part au passage en « prête ») ; soir sans changement : sauté
+    # Brouillon : pas de build macOS (il part au passage en « prête ») ; soir ou push de PR sans changement : sauté
     needs: quotidien
     if: needs.quotidien.outputs.changed == 'oui'
     runs-on: macos-latest

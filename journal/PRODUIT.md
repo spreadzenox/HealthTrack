@@ -137,6 +137,7 @@ corrélation ≠ causalité) et D6 (science personnelle, normes — FODMAP compr
 
 ## 2. Jalons (ordre de livraison conseillé) et état
 
+> 29/11 03:30 : #1342 (widget) mergée ; CI-ECO-JOURNAL : sur une PR, le build macOS est sauté quand rien de concerné n'a changé depuis le dernier build iOS réussi de la même PR (journal seul). Prochain : restes de la refonte ou FUSION-3.
 > 29/11 02:30 : POLISH-WIDGET-JOUR-DIFFICILE : le widget Android ne fait plus la fête juste après une note « Bof » ou « Difficile » (même règle que l'Accueil). Prochain : finir la PR (build iOS), puis les restes de la refonte ou FUSION-3.
 > 29/11 00:30 : polish de la refonte, POLISH-PILOU-JOUR-DIFFICILE (brief § 8) : après une note « Bof » ou « Difficile », la jauge de Pilou dit « Près de vous » et Pilou garde un air calme. Prochain : finir la PR (build iOS), puis les restes de la refonte ou FUSION-3.
 > 21/11 16:30 : captures de la fiche App Store de la refonte (iPhone 6,9" et iPad 13") regardées et envoyées avec la fiche sur la version 893 (run 44919753451) ; rien soumis. Prochain : rattacher la build du soir validée, puis « 👉 PI2 prête » (22/11).
