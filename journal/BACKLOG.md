@@ -23,6 +23,33 @@ données », local-first :
 
 Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`** (numéros I1…).
 
+## 🗣️ Retours du propriétaire du 29/11 vers 14:40 (relayés par l'orchestrateur) — à traiter par les runs de code
+
+> Mot pour mot : « petite remarque si les gens veulent mnger + ou - de trois repas par jour c'est embêttant je pense
+> que le mieux ce serait de mettre un nombre de calorie en daily quest 🙂 les notifications sont un peu buggés sur
+> iphone je crois (demande d'autorisation pas systématique), il faudrait envoyer un peu plus de notifications pour les
+> rappels de note etc ... et même en cas de non utilisation pendant longtemps pareil. De plus lors de la mise à jour
+> automatique de l'app la lecture en arrière plan au déverouillage se desactive sur android c'est chiant parceque ça
+> génère pas de notification, de plus la feature qui permet d'ajouter un repas par descriptino plutot que par photo
+> est pas facilement accessible et l'ajout d'un repas et la lecture par IA renvoit vers l'ancienne page innaccessible
+> maintenant qui est moche est pas assez épurée voilà quelques remarques »
+
+- [ ] **R29-REPAS-CALORIES** : « Repas 0 sur 3 » gêne qui mange plus ou moins de trois repas ; le propriétaire
+  préfère un **objectif quotidien de calories** (« daily quest ») à la place du compte de repas. Change ce que Ma
+  journée demande : maquette d'abord (mode polish), à rapprocher de PROP-SIM-21 (repas facultatifs), à laquelle le
+  propriétaire n'a pas répondu A / B / non.
+- [ ] **R29-NOTIF-IOS** : sur iPhone, la demande d'autorisation des notifications n'apparaît pas toujours. Vérifier
+  quand et comment elle est demandée, la rendre systématique au bon moment.
+- [ ] **R29-NOTIF-PLUS** : envoyer **un peu plus** de rappels (noter sa journée, etc.), y compris après une longue
+  période sans ouvrir l'app. À concilier avec la méta-leçon A6 (rappels rares, jamais culpabilisants) : le
+  propriétaire demande d'augmenter la fréquence ; proposer un rythme précis.
+- [ ] **R29-BG-MAJ** : sur Android, après une **mise à jour automatique** de l'app, la lecture en arrière-plan au
+  déverrouillage se désactive, donc plus de notification. La relancer d'elle-même après mise à jour (ou alerter).
+- [ ] **R29-REPAS-TEXTE** : l'ajout d'un repas **par description** (au lieu d'une photo) est difficile à trouver.
+  Le rendre accessible dès l'entrée « Repas ».
+- [ ] **R29-REPAS-ANCIENNE-PAGE** : l'ajout d'un repas et la lecture par IA renvoient vers **l'ancienne page**, devenue
+  inaccessible autrement, jugée « moche » et pas assez épurée. La remplacer par un écran dans le style de la refonte.
+
 ## 🍏 Avertissement Apple du 28/11 (relayé par l'orchestrateur à la demande du propriétaire)
 
 - [ ] **INFRA-XCODE27** : courriel App Store Connect sur le build 1381.1381 (version 893), **ITMS-90725** : app compilée
