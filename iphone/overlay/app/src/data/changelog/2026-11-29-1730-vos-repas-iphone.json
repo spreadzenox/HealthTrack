@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-29",
+  "kind": "amélioration",
+  "variants": ["appstore"],
+  "title": "« Vos repas » plus simple",
+  "items": [
+    "« Vos repas » n’a plus qu’un bouton « Ajouter un repas », qui ouvre l’écran « Nouveau repas ». « Refaire » sur un repas passé y mène aussi."
+  ]
+}
