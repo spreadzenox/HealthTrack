@@ -93,7 +93,8 @@ export function autoTiles({ watch, health = null, on = {}, available = {} }) {
 /** Temps 4 : ce qui se note à la main chaque jour, hors habitudes (la digestion seulement avec son objectif). */
 export function dailyNotes(gut) {
   return [
-    { id: 'meals', label: 'Repas', detail: 'en photo, 3 par jour', tone: 'peach' },
+    // R29-REPAS-CALORIES : plus « 3 par jour » (Ma journée compte les calories) ; R29-REPAS-TEXTE : le texte aussi
+    { id: 'meals', label: 'Repas', detail: 'en photo ou en quelques mots', tone: 'peach' },
     { id: 'wellbeing', label: 'Bien-être', detail: 'une note rapide', tone: 'mint' },
     gut && { id: 'gut', label: 'Digestion', detail: 'le soir', tone: 'peach' },
   ].filter(Boolean)

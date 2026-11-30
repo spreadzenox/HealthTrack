@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-30",
+  "kind": "amélioration",
+  "variants": ["appstore"],
+  "title": "L’accueil suit « Calories du jour »",
+  "items": [
+    "À la fin de l’accueil, la ligne « Repas » ne dit plus « 3 par jour » : un repas se note en photo ou en quelques mots."
+  ]
+}

@@ -87,7 +87,8 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
      compteur de jours manqués (méta-leçon A6, brief § 5).
   4. Chacun se coupe dans Paramètres › Rappels. Aucune donnée ne sort : rappels programmés sur le téléphone.
   Prochain run de code après R29-REPAS-CALORIES, sauf objection du propriétaire (« NOTIF-PLUS : … »).
-  *Run du 30/11 02:30 (PR à finir)* : (1) fait pour l'accueil : au temps 4 (« Ce que vous noterez chaque jour »),
+  *#1364 mergée au run du 30/11 03:30* (tous les checks verts, build iPhone compris ; captures relues des deux côtés).
+  *Run du 30/11 02:30* : (1) fait pour l'accueil : au temps 4 (« Ce que vous noterez chaque jour »),
   carte « Un rappel le soir ? » (« Activer » / « Plus tard »), seulement là où le téléphone sait programmer la note
   du soir et si elle est éteinte ; « Activer » passe par `setEveningNoteEnabled` (question des notifications d'Android
   13+ et d'iOS), refus dit avec le chemin des réglages du système ; choix gardé dans l'accueil (`evening` : on, later,
@@ -113,7 +114,9 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   Le rendre accessible dès l'entrée « Repas ». *Run du 29/11 16:30 (PR à finir)* : « Décrire sans photo » à égalité avec
   la photo sur l'écran « Nouveau repas », et « Décrire un repas » sous les cercles Matin/Midi/Soir de Ma journée. Reste :
   la bulle « Repas » de l'Accueil ouvre toujours l'appareil photo d'emblée (la description vient si on le ferme sans
-  photo) ; à revoir avec R29-REPAS-CALORIES, qui change ce bloc de Ma journée.
+  photo) ; à revoir avec R29-REPAS-CALORIES, qui change ce bloc de Ma journée. *Run du 30/11 03:30 (PR à finir)* : le
+  temps 4 de l'accueil dit « Repas · en photo ou en quelques mots » (avant : « en photo, 3 par jour », faux depuis
+  « Calories du jour » ; `dailyNotes` de `onboardingFlow.js`).
 - [~] **R29-REPAS-ANCIENNE-PAGE** : l'ajout d'un repas et la lecture par IA renvoient vers **l'ancienne page**, devenue
   inaccessible autrement, jugée « moche » et pas assez épurée. La remplacer par un écran dans le style de la refonte.
   *Run du 29/11 16:30 (PR à finir)* : nouvel écran `/repas/nouveau` (`Food` en mode `add`) : flèche de retour, titre
