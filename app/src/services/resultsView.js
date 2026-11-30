@@ -91,6 +91,16 @@ export function resultsView(outcome) {
   return { state: 'results', pistes, weigh, weighNothingNet, flipped, nextLock, lookOnly, compared }
 }
 
+/**
+ * POLISH-SIM-179 : les pistes que la page Agir propose d'essayer (hors FODMAP, qui ont la réintroduction, et hors
+ * facteur déjà en essai ou gardé en habitude). Seule source de la page Agir et de la carte Agir de l'Accueil.
+ */
+export function proposedPistes(results, busyKeys = new Set()) {
+  return ['wellbeing', 'digestion'].flatMap((outcome) => (resultsView(results?.outcomes?.[outcome]).pistes ?? [])
+    .filter((f) => !f.key.startsWith('fodmap_') && !busyKeys.has(f.key))
+    .map((factor) => ({ outcome, factor })))
+}
+
 /** Titres courts des pistes, pour l'Accueil et Agir (résumé mémorisé, pistesSummary.js). */
 export function pistesTitles(results) {
   const titles = (id) => resultsView(results?.outcomes?.[id]).pistes?.map((f) => f.label) ?? []

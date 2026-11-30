@@ -79,17 +79,17 @@ describe('TrendsDayDetail, « Ce qui a pu jouer ce jour-là » (POLISH-SIM-71)',
     expect(region()).toHaveTextContent('Rien de marquant ce jour-là parmi ce que Halcya compare.')
   })
 
-  it('note basse et seulement des « + » : dit que rien ne l’explique', () => {
+  it('POLISH-SIM-180 : note basse et seulement des « + » : rien ne va avec une note plus basse, sans se contredire', () => {
     render(<TrendsDayDetail face={null} contributions={[c('steps', 0.39), c('sleepMinutes', 0.11)]} outcome="wellbeing" value={1.4} />)
-    expect(region()).toHaveTextContent('Rien de ce que Halcya compare n’explique cette note basse.')
+    expect(region()).toHaveTextContent('Rien de ce que Halcya compare ne va avec une note plus basse ce jour-là.')
   })
 
   it('note basse avec un « − » affiché, ou note ordinaire : pas de phrase en plus', () => {
     const { unmount } = render(<TrendsDayDetail face={null} contributions={[c('steps', 0.39), c('sleepMinutes', -0.3)]} outcome="wellbeing" value={1.4} />)
-    expect(region().textContent).not.toMatch(/explique|marquant/)
+    expect(region().textContent).not.toMatch(/explique|marquant|plus basse/)
     unmount()
     render(<TrendsDayDetail face={null} contributions={[c('steps', 0.39)]} outcome="wellbeing" value={3.6} />)
-    expect(region().textContent).not.toMatch(/explique|marquant/)
+    expect(region().textContent).not.toMatch(/explique|marquant|plus basse/)
   })
 
   it('POLISH-SIM-161 : bien-être et confort digestif affichés, chacun dit ce qui a pu jouer sur lui', () => {

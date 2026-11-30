@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**⛔ 30/11 : les merges sont bloqués.** Depuis 10:30, les permissions de la session de la routine refusent le merge des PR « [Auto] » (4 refus : 10:30, 11:30, 13:30, 14:30 ; [#1371](https://github.com/spreadzenox/HealthTrack/pull/1371), verte, attend). Autorisez ce merge pour la routine, ou mergez #1371 à la main.
+
 **👉 Prochaine action du propriétaire (18/11) : recruter au moins 8 testeurs de plus (viser 11 de plus, 15 au total).**
 Le tableau de bord Play compte **4 inscrits sur 12** (dernier relevé connu) ; l'accès à la production viendra 14 jours
 après le 12ᵉ. **Tout est prêt** dans [`INVITATION-TESTEURS.md` § 0](INVITATION-TESTEURS.md) : un message aux 4
@@ -72,6 +74,12 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 30/11 15:30 — [#1371, merge refusé une 5e fois](runs/2026-11-30-1530-merge-refuse-quinquies.md) | 🔀⛔ | Cinquième refus du merge par les permissions de la session ; rien contourné, pas de nouvelle PR. #1371 est verte et à jour : à merger à la main, ou autoriser le merge pour la routine. |
+| 30/11 14:30 — [#1371, merge refusé une 4e fois](runs/2026-11-30-1430-merge-refuse-quater.md) | 🔀⛔ | Quatrième refus du merge par les permissions de la session ; rien contourné, pas de nouvelle PR. #1371 est verte et à jour : à merger à la main, ou autoriser le merge pour la routine. |
+| 30/11 13:30 — [#1371, merge refusé une 3e fois](runs/2026-11-30-1330-merge-refuse-ter.md) | 🔀⛔ | Troisième refus du merge par les permissions de la session (10:30, 11:30, 13:30) ; rien contourné, pas de nouvelle PR. #1371 est verte et à jour : à merger à la main, ou autoriser le merge pour la routine. |
+| 30/11 09:30 — [Carte Agir juste, Tendances › Jour sans contradiction](runs/2026-11-30-0930-agir-une-source.md) | 🔧 | La carte Agir de l'Accueil compte les pistes que la page Agir propose (elle disait « Aucune piste à tester » : son résumé n'était plus écrit depuis la refonte). Tendances › Jour, après une note basse : « Rien de ce que Halcya compare ne va avec une note plus basse ce jour-là. » Android et iPhone. PR prête, merge au run suivant après le build iPhone. |
+| 30/11 11:30 — [#1371, merge refusé à nouveau](runs/2026-11-30-1130-merge-refuse-bis.md) | 🔀⛔ | Deuxième refus du merge par les permissions de la session ; rien contourné, pas de nouvelle PR. La routine ne peut plus livrer tant que le merge des PR « [Auto] » n'est pas autorisé. |
+| 30/11 10:30 — [#1371 prête, merge refusé](runs/2026-11-30-1030-merge-agir-bloque.md) | 🔀⛔ | La PR de la carte Agir (run de 09:30) est verte partout, captures relues des deux côtés ; le merge a été refusé par les permissions de la session, rien n'est contourné : le run suivant la merge. Reste noté : avant la première analyse, la carte dit encore « Aucune piste ». |
 | 30/11 08:30 — [Personas du matin](runs/2026-11-30-0830-personas-matin.md) | 💡🔀 | « Tout mesurer » (jour 1, iPhone + Apple Watch) et « Stressé et pressé » (jour 14, Android) : l'Accueil dit « Aucune piste à tester » quand Agir en propose une, Tendances › Jour se contredit, la jauge de Pilou monte après une note basse ; 6 étapes de polissage au BACKLOG. #1369 (rappels après 3, 7 et 14 jours sans venir) : émulateur relancé, captures relues des deux côtés. |
 | 30/11 07:30 — [Rappels après une absence](runs/2026-11-30-0730-rappels-absence.md) | 🔧 | 3e partie de « plus de rappels » : note du soir éteinte, un rappel discret vers 19 h après 3, 7 et 14 jours sans ouvrir l'app, puis plus rien (« Pilou garde votre place. ») ; il se coupe dans Paramètres › Rappels. Android et iPhone. PR prête, merge au run suivant après le build iPhone. |
 | 30/11 06:30 — [Test iPhone du rappel de 13 h 30 réparé](runs/2026-11-30-0630-test-ios-midi.md) | 🔀🔧 | Le build iPhone de la PR du rappel de 13 h 30 (run de 05:30) échouait sur deux tests mal rangés : déplacés, build iPhone vert, captures relues des deux côtés, PR mergée. iPhone : la version du 29/11 (1424.1424) est chez les testeurs, l'ancienne (1400.1400) expirée. Android : l'Alpha du 29/11 (101425) est partie cette nuit. |
