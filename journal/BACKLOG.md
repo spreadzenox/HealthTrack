@@ -1360,6 +1360,28 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - [ ] **INFRA-HC-BUSY** (29/11 12:30) : l'émulateur API 36 a échoué sur main (db07bb3) avec `SQLITE_BUSY` dans
       Health Connect (`canWriteAndReadSteps`), comme le 05/11 (`canWriteAndReadHeartRate`) ; reverdi par relance. À la
       3ᵉ fois : dans `HealthConnectTest`, réessayer une fois l'écriture sur `SQLiteDatabaseLockedException`.
+    - [ ] **POLISH-SIM-179 — Accueil › Agir dit « Aucune piste à tester » quand Agir en propose une** (30/11 08:30,
+      Stressé et pressé J14, [synthèse](simulations/2026-11-30-0830-synthese.md)) : la carte lit le résumé
+      `healthtrack_pistes_summary` (`homeActIdle`, `Dashboard.jsx` l. 160), la page Agir l'analyse en cache
+      (`getAnalysis('analysisResults')`, « Faire au moins 8 200 pas »). Spec : une seule source pour les deux ; la
+      carte dit « 1 piste à tester » dès qu'Agir en propose. Test d'abord (résumé absent, analyse en cache présente).
+    - [ ] **POLISH-SIM-180 — Tendances › Jour se contredit** (30/11, même persona) : « La veille, plus de pas que
+      d'habitude +0,40 pt » puis « Rien de ce que Halcya compare n'explique cette note basse ». Spec : quand seuls des
+      facteurs favorables sont listés, la phrase dit « Rien de ce que Halcya compare ne va avec une note plus basse
+      ce jour-là. » (ou disparaît) ; le 2,1 lissé reste (POLISH-NOTE-TOUJOURS).
+    - [ ] **POLISH-SIM-181 — « Humeur de Pilou » monte après une note de 2/5** (30/11, même persona) : lue comme la
+      forme de la personne. À trancher avec le brief (§ 5, vie de Pilou) avant tout code : libellé qui dit ce qu'elle
+      suit (la présence), ou jauge immobile le temps de la bulle qui suit une note basse.
+    - [ ] **POLISH-SIM-182 — Cible de l'essai « 8 200 pas » contre « 6 327 d'habitude + 1 500 »** (30/11, même
+      persona) : lire comment la cible est calculée (fenêtre de l'habitude, arrondi) ; même habitude partout, ou la
+      cible dit son calcul. Petit : la progression du jour sur la carte de l'essai de l'Accueil.
+    - [ ] **POLISH-SIM-127c — « 169 pas, d'habitude 6 431 par jour » à 8 h 30, encore lu comme un retard** (30/11,
+      Tout mesurer J1 ; 127 fait le 20/11) : « 169 jusqu'ici », ou l'habitude à la même heure si la série horaire existe.
+    - [ ] **POLISH-SIM-183 — Accueil de départ, météo « Position indisponible »** (30/11, Tout mesurer J1) : renvoie à
+      Sources alors que le champ ville y existe ; le proposer sur place.
+    - Aussi relevé le 30/11 : Tendances « + » ne propose que Pas, VFC et Cœur au repos (4ᵉ persona qui cherche des
+      courbes : renforce « go courbes », en attente) ; « Calories du jour 0 kcal » en tête de Ma journée chez qui ne
+      note jamais de repas (à voir avec R29-REPAS-CALORIES : la case « Compter mes calories » par défaut).
     - À préparer en proposition (prochain run « idées ») : **PROP-SIM-22 candidate**, une seule échéance par objectif
       à l'écran (« 7 », « 14 », « 28 jours », « 5 jours avec une gêne », « 1 jour noté » relevés par les deux
       personas ; 3ᵉ et 4ᵉ de la semaine, seuil fixé le 28/11).
