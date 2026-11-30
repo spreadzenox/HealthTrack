@@ -37,6 +37,13 @@ public final class EveningNote {
     public static final String QUIET_ASKED = "asked_today";
     public static final String QUIET_LATE = "late";
 
+    /**
+     * Rappel de midi (R29-NOTIF-PLUS 2) : à 13:30, seulement les jours où la note du soir est allumée et si rien n'est
+     * noté ce jour-là (repas ou bien-être). Au plus deux rappels par jour avec celui du soir ; jamais un reproche.
+     */
+    public static final int MIDDAY_MINUTE = 13 * 60 + 30;
+    public static final String QUIET_MIDDAY_OFF = "midday_off";
+
     private EveningNote() {}
 
     /** Minute du jour ramenée dans la soirée ; valeur absurde → 21 h. */
@@ -62,9 +69,35 @@ public final class EveningNote {
         return null;
     }
 
+    /**
+     * Rappel de midi : null (on rappelle) ou la raison de se taire.
+     *
+     * @param enabled        la note du soir est allumée
+     * @param midday         le rappel de midi n'a pas été coupé
+     * @param entryDay       jour de la dernière saisie connue (repas ou bien-être)
+     * @param middayAskedDay jour du dernier rappel de midi posté
+     */
+    public static String decideMidday(boolean enabled, boolean midday, String entryDay, String middayAskedDay,
+                                      String today, int nowMinute) {
+        if (!enabled) return QUIET_DISABLED;
+        if (!midday) return QUIET_MIDDAY_OFF;
+        if (today.equals(entryDay)) return QUIET_NOTED;
+        if (today.equals(middayAskedDay)) return QUIET_ASKED;
+        if (nowMinute - MIDDAY_MINUTE > LATE_AFTER_MIN) return QUIET_LATE;
+        return null;
+    }
+
+    /** Prochain rappel de midi (ms), 13:30 heure locale. */
+    public static long nextMiddayAt(long nowMs, ZoneId zone) {
+        return nextAtMinute(nowMs, zone, MIDDAY_MINUTE);
+    }
+
     /** Prochaine échéance (ms) : aujourd'hui à l'heure prévue si elle est encore à venir, sinon demain. */
     public static long nextAt(long nowMs, ZoneId zone, int minuteOfDay) {
-        int m = clampMinute(minuteOfDay);
+        return nextAtMinute(nowMs, zone, clampMinute(minuteOfDay));
+    }
+
+    private static long nextAtMinute(long nowMs, ZoneId zone, int m) {
         ZonedDateTime now = Instant.ofEpochMilli(nowMs).atZone(zone);
         LocalTime time = LocalTime.of(m / 60, m % 60);
         // heure locale (pas « minuit + n heures ») : 21 h reste 21 h le jour du changement d'heure

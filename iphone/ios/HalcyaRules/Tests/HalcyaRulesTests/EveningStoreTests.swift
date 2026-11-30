@@ -107,4 +107,16 @@ final class EveningStoreTests: XCTestCase {
         XCTAssertEqual(note.inbox().count, 0)
         XCTAssertEqual(note.answers, 0)
     }
+
+    func testMidi_allumeParDefautCoupeAPartEtMuetUnJourDejaSaisi() {
+        let store = EveningStore(defaults: Memory(), kind: .note)
+        store.configure(enabled: true, minuteOfDay: nil, noteDay: nil)
+        XCTAssertTrue(store.midday)
+        XCTAssertEqual(store.middayPlan(now: date(28, 9), calendar: paris).first, date(28, 13, 30))
+        store.configure(enabled: nil, minuteOfDay: nil, noteDay: nil, entryDay: "2026-10-28")
+        XCTAssertEqual(store.middayPlan(now: date(28, 9), calendar: paris).first, date(29, 13, 30))
+        store.configure(enabled: nil, minuteOfDay: nil, noteDay: nil, midday: false)
+        XCTAssertEqual(store.middayPlan(now: date(28, 9), calendar: paris), [])
+        XCTAssertTrue(store.enabled)
+    }
 }

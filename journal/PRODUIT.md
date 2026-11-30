@@ -137,6 +137,7 @@ corrélation ≠ causalité) et D6 (science personnelle, normes — FODMAP compr
 
 ## 2. Jalons (ordre de livraison conseillé) et état
 
+> 30/11 05:30 : R29-NOTIF-PLUS (2) codé : rappel de 13:30 si rien n'est noté (repas ou bien-être), seulement avec la note du soir allumée, coupable dans Paramètres › Rappels ; Android (Java), app et iPhone (Swift) dans la même PR. Prochain : finir la PR (build iOS), puis (3) rappels d'absence.
 > 30/11 04:30 : #1365 (ligne « Repas » du temps 4 de l'accueil) mergée après relecture des captures Android et iPhone. iPhone : build 1424.1424 (version du 29/11) ajoutée à « Testeurs Halcya » et soumise à l'examen bêta. Prochain : R29-NOTIF-PLUS (2) rappel de 13:30, en natif ; expirer 1400.1400 une fois 1424 validée.
 > 30/11 03:30 : #1364 (R29-NOTIF-PLUS, 1re partie) mergée après relecture des captures Android et iPhone. Polish du temps 4 de l'accueil : « Repas · en photo ou en quelques mots » au lieu de « en photo, 3 par jour » (PR à finir). Prochain : R29-NOTIF-PLUS (2) rappel de 13:30, en natif.
 > 30/11 02:30 : R29-NOTIF-PLUS (1) : la note du soir proposée à la fin de l'accueil (« Un rappel le soir ? », « Activer » / « Plus tard », jamais précochée). Prochain : finir la PR (build iOS), puis (2) rappel de 13:30 et (3) rappels d'absence, en natif.

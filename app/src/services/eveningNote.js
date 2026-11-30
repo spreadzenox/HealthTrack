@@ -206,7 +206,29 @@ export function setEveningNoteMinute(minute, storage = globalThis.localStorage) 
 async function learned({ list, now, storage }) {
   const since = new Date(now.getTime() - LEARN_DAYS * 86_400_000).toISOString()
   const notes = await list({ type: 'wellbeing', since, limit: 500 })
-  return { minuteOfDay: getEveningNoteMinute(storage) ?? eveningNoteMinute(notes, now), noteDay: latestNoteDay(notes) }
+  const noteDay = latestNoteDay(notes)
+  // Rappel de midi (R29-NOTIF-PLUS 2) : muet un jour où un repas ou une note est déjà saisi.
+  let mealDay = null
+  try {
+    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString()
+    const meals = await list({ type: 'meal', since: startOfToday, limit: 1 })
+    mealDay = latestNoteDay((meals || []).filter((e) => e?.type === 'meal'))
+  } catch {
+    /* le jour de la dernière note suffit */
+  }
+  const entryDay = [noteDay, mealDay].filter(Boolean).sort().pop() ?? null
+  return { minuteOfDay: getEveningNoteMinute(storage) ?? eveningNoteMinute(notes, now), noteDay, entryDay }
+}
+
+/** Coupe ou rallume le rappel de midi (il ne sonne que les jours où la note du soir est allumée). Rend l'état natif. */
+export async function setEveningMiddayEnabled(midday, { plugin = eveningNotePlugin() } = {}) {
+  if (!plugin?.configure) return false
+  try {
+    const status = await plugin.configure({ midday: !!midday })
+    return status?.midday !== false
+  } catch {
+    return !midday
+  }
 }
 
 /**
@@ -280,5 +302,9 @@ export function eveningNoteDiagnostic(s) {
     lastCheck: s.check ?? null,
     lastCheckAt: iso(s.checkAt),
     lastError: s.lastError ?? null,
+    midday: s.midday !== false,
+    middayNextAt: iso(s.middayNextAt),
+    middayAsked: s.middayAsked ?? 0,
+    middayLastCheck: s.middayCheck ?? null,
   }
 }

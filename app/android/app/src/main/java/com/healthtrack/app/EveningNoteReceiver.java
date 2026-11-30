@@ -12,6 +12,7 @@ public class EveningNoteReceiver extends BroadcastReceiver {
         String action = intent == null ? null : intent.getAction();
         Context app = context.getApplicationContext();
         if (EveningNoteNotice.ACTION_ALARM.equals(action)) EveningNoteNotice.onAlarm(app);
+        else if (EveningNoteNotice.ACTION_MIDDAY.equals(action)) EveningNoteNotice.onMidday(app);
         else if (EveningNoteNotice.ACTION_ANSWER.equals(action))
             EveningNoteNotice.answer(app, intent.getIntExtra(EveningNoteNotice.EXTRA_SCORE, -1));
         else if (GutEveningNotice.ACTION_ALARM.equals(action)) GutEveningNotice.onAlarm(app);

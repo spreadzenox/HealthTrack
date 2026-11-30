@@ -103,4 +103,20 @@ final class EveningNoteRuleTests: XCTestCase {
         XCTAssertNil(EveningNoteRule.record(score: 6, at: at))
         XCTAssertNil(EveningNoteRule.record(score: -1, at: at))
     }
+
+    func testMidi_a13h30SansLeJourDejaNote() {
+        let plan = EveningRule.middayPlan(enabled: true, midday: true, entryDay: "2026-10-28", now: date(2026, 10, 28, 9),
+                                          calendar: paris, days: 2)
+        XCTAssertEqual(plan, [date(2026, 10, 29, 13, 30), date(2026, 10, 30, 13, 30)])
+        let fresh = EveningRule.middayPlan(enabled: true, midday: true, entryDay: nil, now: date(2026, 10, 28, 9),
+                                           calendar: paris, days: 1)
+        XCTAssertEqual(fresh, [date(2026, 10, 28, 13, 30)])
+    }
+
+    func testMidi_seulementAvecLaNoteDuSoirEtSiPasCoupe() {
+        XCTAssertEqual(EveningRule.middayPlan(enabled: false, midday: true, entryDay: nil, now: date(2026, 10, 28, 9),
+                                              calendar: paris), [])
+        XCTAssertEqual(EveningRule.middayPlan(enabled: true, midday: false, entryDay: nil, now: date(2026, 10, 28, 9),
+                                              calendar: paris), [])
+    }
 }

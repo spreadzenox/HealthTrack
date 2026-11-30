@@ -32,6 +32,8 @@ final class EveningNoteNotice {
     static final String PREFS = "evening_note";
     static final String ACTION_ALARM = "com.healthtrack.app.evening.ALARM";
     static final String ACTION_ANSWER = "com.healthtrack.app.evening.ANSWER";
+    /** Rappel de midi (R29-NOTIF-PLUS 2), même canal discret que le soir. */
+    static final String ACTION_MIDDAY = "com.healthtrack.app.evening.MIDDAY";
     static final String EXTRA_SCORE = "score";
     static final int INBOX_MAX = 60;
     /** Une notification oubliée disparaît d'elle-même avant le lendemain. */
@@ -63,11 +65,30 @@ final class EveningNoteNotice {
         return PendingIntent.getBroadcast(context, 1, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
-    /** (Re)programme l'alarme du prochain soir, ou l'annule si la note du soir est éteinte. */
+    private static PendingIntent middayIntent(Context context) {
+        Intent i = new Intent(context, EveningNoteReceiver.class).setAction(ACTION_MIDDAY);
+        return PendingIntent.getBroadcast(context, 2, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    }
+
+    /** Le rappel de midi suit la note du soir ; il se coupe à part (Paramètres › Rappels). */
+    static boolean middayOn(SharedPreferences p) {
+        return p.getBoolean("enabled", false) && p.getBoolean("midday", true);
+    }
+
+    /** (Re)programme les alarmes du prochain soir et de midi, ou les annule si la note du soir est éteinte. */
     static void arm(Context context) {
         SharedPreferences p = prefs(context);
         AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return;
+        PendingIntent midday = middayIntent(context);
+        if (middayOn(p)) {
+            long at = EveningNote.nextMiddayAt(System.currentTimeMillis(), ZoneId.systemDefault());
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, midday);
+            p.edit().putLong("middayNextAt", at).apply();
+        } else {
+            am.cancel(midday);
+            p.edit().putLong("middayNextAt", 0).apply();
+        }
         PendingIntent pi = alarmIntent(context);
         if (!p.getBoolean("enabled", false)) {
             am.cancel(pi);
@@ -97,6 +118,54 @@ final class EveningNoteNotice {
         arm(context);
         return quiet;
     }
+
+    /** Alarme de midi : rappelle si rien n'est noté aujourd'hui, puis programme le lendemain. */
+    static String onMidday(Context context) {
+        SharedPreferences p = prefs(context);
+        long now = System.currentTimeMillis();
+        ZoneId zone = ZoneId.systemDefault();
+        String today = EveningNote.dayKey(now, zone);
+        String quiet = EveningNote.decideMidday(p.getBoolean("enabled", false), p.getBoolean("midday", true),
+                p.getString("entryDay", null), p.getString("middayAskedDay", null), today,
+                EveningNote.minuteOfDay(now, zone));
+        // une note donnée depuis la notification (pas encore importée par l'app) compte aussi
+        if (quiet == null && today.equals(p.getString("noteDay", null))) quiet = EveningNote.QUIET_NOTED;
+        if (quiet == null && !postMidday(context)) quiet = "notifications_off";
+        SharedPreferences.Editor e = p.edit().putLong("middayCheckAt", now)
+                .putString("middayCheck", quiet == null ? "asked" : quiet);
+        if (quiet == null) e.putString("middayAskedDay", today).putInt("middayAsked", p.getInt("middayAsked", 0) + 1);
+        e.apply();
+        arm(context);
+        return quiet;
+    }
+
+    private static boolean postMidday(Context context) {
+        try {
+            NotificationManager nm = channel(context);
+            if (nm == null) return false;
+            Intent open = new Intent(context, MainActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            PendingIntent tap = PendingIntent.getActivity(context, 5, open,
+                    PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+            nm.notify(NOTIFICATION_ID, new NotificationCompat.Builder(context, CHANNEL)
+                    .setSmallIcon(R.drawable.ic_stat_healthtrack)
+                    .setContentTitle(MIDDAY_TITLE)
+                    .setContentText(MIDDAY_TEXT)
+                    .setLargeIcon(PilouNotice.evening(context))
+                    .setPriority(NotificationCompat.PRIORITY_LOW)
+                    .setOnlyAlertOnce(true)
+                    .setAutoCancel(true)
+                    .setTimeoutAfter(TIMEOUT_MS)
+                    .setContentIntent(tap)
+                    .build());
+            return true;
+        } catch (RuntimeException e) {
+            return false; // notification facultative
+        }
+    }
+
+    static final String MIDDAY_TITLE = "Une note de 10 secondes ?";
+    static final String MIDDAY_TEXT = "Un repas ou votre bien-être, depuis l’app.";
 
     private static RemoteViews buttons(Context context, int layout) {
         RemoteViews v = new RemoteViews(context.getPackageName(), layout);
