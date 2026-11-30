@@ -116,7 +116,8 @@ export function ContributionBars({ items }) {
 const WEIGH_ON = { wellbeing: 'Sur votre bien-être, en points sur 5.', digestion: 'Sur votre confort digestif, en points sur 5.' }
 const WEIGH_NOTE = {
   none: `Rien de marquant ce jour-là parmi ce que ${APP_NAME} compare.`,
-  unexplained: `Rien de ce que ${APP_NAME} compare n’explique cette note basse.`,
+  // POLISH-SIM-180 : les « + » listés ne se contredisent pas avec la phrase (ils n'expliquent pas une note basse)
+  unexplained: `Rien de ce que ${APP_NAME} compare ne va avec une note plus basse ce jour-là.`,
 }
 
 /**

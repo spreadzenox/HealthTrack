@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { resultsView, pistesTitles } from './resultsView'
+import { resultsView, pistesTitles, proposedPistes } from './resultsView'
 
 const f = (key, effect, { actionable = true, net = true, horizon = 'short', label = key } = {}) => ({
   key, label, theme: 'sleep', actionable, outcome: 'wellbeing', horizon, effect, low: effect - 0.1, high: effect + 0.1, net,
@@ -86,5 +86,15 @@ describe('Analyses sur le contrat (ORG-4, ORG-6)', () => {
   it('résumé pour l’Accueil et Agir', () => {
     const r = { outcomes: { wellbeing: { status: 'ready', horizons: { short: h('short', 'ready', [f('sleep', 0.4, { label: 'Sommeil' })]) } }, digestion: { status: 'ready', horizons: { short: h('short', 'ready', [f('fodmap_fructans', -0.4, { label: 'Fructanes' })]) } } } }
     expect(pistesTitles(r)).toEqual({ gut: ['Fructanes → digestion'], levers: ['Sommeil'] })
+  })
+
+  it('POLISH-SIM-179 : les pistes proposées par Agir, hors FODMAP et hors facteur déjà en essai', () => {
+    const r = { outcomes: {
+      wellbeing: { status: 'ready', horizons: { short: h('short', 'ready', [f('steps', 0.4), f('sleep', 0.3)]) } },
+      digestion: { status: 'ready', horizons: { short: h('short', 'ready', [f('fodmap_fructans', -0.4)]) } },
+    } }
+    expect(proposedPistes(r).map((p) => [p.outcome, p.factor.key])).toEqual([['wellbeing', 'steps'], ['wellbeing', 'sleep']])
+    expect(proposedPistes(r, new Set(['steps'])).map((p) => p.factor.key)).toEqual(['sleep'])
+    expect(proposedPistes(null)).toEqual([])
   })
 })

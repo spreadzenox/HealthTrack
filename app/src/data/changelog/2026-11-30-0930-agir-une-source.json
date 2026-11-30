@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-30",
+  "kind": "correctif",
+  "variants": ["play", "sideload"],
+  "title": "La carte Agir de l’Accueil dit juste",
+  "items": [
+    "Elle compte les pistes que la page Agir propose, au lieu de dire « Aucune piste à tester ».",
+    "Tendances › Jour : après une note basse, la phrase ne contredit plus les facteurs listés."
+  ]
+}

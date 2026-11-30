@@ -176,12 +176,19 @@ describe('UPG-1 : l’essai en cours sur la carte Agir de l’Accueil', () => {
 
   it('sans essai en cours, le sous-titre dit l’état de la page Agir (POLISH-SIM-167)', () => {
     expect(homeActIdle([], null)).toBe('Aucune piste à tester pour l’instant')
-    expect(homeActIdle([], { gut: [], levers: [] })).toBe('Aucune piste à tester pour l’instant')
     expect(homeActIdle([row(1, { ...ten, removedAt: '2026-11-03' })], null)).toBe('Aucune piste à tester pour l’instant')
-    expect(homeActIdle([], { gut: [], levers: ['Dormir plus'] })).toBe('1 piste à tester')
-    expect(homeActIdle([], { gut: ['Oignon → digestion'], levers: ['Dormir plus', 'Marcher'] })).toBe('3 pistes à tester')
     // un essai fini ou une habitude gardée : la page n'est pas vide
-    expect(homeActIdle([row(1, ten)], null)).toBe('Vérifier une piste par un essai')
+    expect(homeActIdle([row(1, ten)], null, new Date(2026, 10, 20))).toBe('Vérifier une piste par un essai')
+  })
+
+  it('POLISH-SIM-179 : les pistes viennent de l’analyse que montre Agir, pas d’un ancien résumé', () => {
+    const fac = (key) => ({ key, label: key, theme: 'activity', actionable: true, outcome: 'wellbeing', horizon: 'short', effect: 0.4, low: 0.3, high: 0.5, net: true, usualChange: { amount: 2000, unit: 'pas', text: '2 000 pas de plus' }, perUnit: 0.0002, center: 6000, days: 30 })
+    const results = (...keys) => ({ outcomes: { wellbeing: { status: 'ready', horizons: { short: { id: 'short', label: 'short', window: '', status: 'ready', daysHave: 30, daysNeeded: 14, factors: keys.map(fac) } } } } })
+    localStorage.setItem('healthtrack_pistes_summary', JSON.stringify({ gut: [], levers: [] }))
+    expect(homeActIdle([], results('steps'))).toBe('1 piste à tester')
+    expect(homeActIdle([], results('steps', 'screen_minutes'))).toBe('2 pistes à tester')
+    // la piste du sommeil déjà en essai (en cours) n'est plus proposée, comme sur la page Agir
+    expect(homeActIdle([row(1, ten)], results('steps', 'sleepMinutes'), new Date(2026, 10, 4, 10))).toBe('1 piste à tester')
   })
 
   it('un jour « avec » : la consigne et le jour ; il ouvre la page de l’essai', () => {

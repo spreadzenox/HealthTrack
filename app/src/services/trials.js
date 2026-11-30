@@ -19,6 +19,7 @@ import { formatDuration } from '../utils/format'
 import { appLocale } from '../i18n/locale.js'
 import { AUTO_LATE_SCREEN_MIN } from './behaviorTags'
 import { LATE_END_H } from './phoneUsage'
+import { proposedPistes } from './resultsView'
 
 export const TRIAL_TYPE = 'trial'
 export const TRIAL_SOURCE = 'app_trial'
@@ -334,13 +335,21 @@ export function homeTrial(rows, now = new Date(), { outcome = null } = {}) {
   }
 }
 
+/** Facteurs déjà occupés : un essai pas fini ou une habitude gardée (la page Agir ne les propose plus). */
+export function busyTrialKeys(rows, now = new Date()) {
+  return new Set((rows ?? [])
+    .filter((e) => e?.type === TRIAL_TYPE && e.payload?.factor && !e.payload.removedAt)
+    .filter((e) => e.payload.kept || !trialStatus(e.payload, { now }).done)
+    .map((e) => e.payload.factor.key))
+}
+
 /**
  * POLISH-SIM-167 : sous-titre de la carte Agir de l'Accueil sans essai en cours. Il dit ce que la page Agir montrera
- * (brief § 4 : « Agir : 3 pistes à tester ») au lieu de promettre un essai quand il n'y a rien. `pistes` : le résumé
- * mémorisé par Analyses (readPistesSummary), sans aucun calcul de plus.
+ * (brief § 4 : « Agir : 3 pistes à tester ») au lieu de promettre un essai quand il n'y a rien. POLISH-SIM-179 : les
+ * pistes viennent de la même analyse que la page Agir (`results` : dernier résultat connu, aucun calcul de plus).
  */
-export function homeActIdle(rows, pistes) {
-  const n = (pistes?.gut?.length ?? 0) + (pistes?.levers?.length ?? 0)
+export function homeActIdle(rows, results, now = new Date()) {
+  const n = proposedPistes(results, busyTrialKeys(rows, now)).length
   if (n) return n === 1 ? '1 piste à tester' : `${n} pistes à tester`
   const anyTrial = (rows ?? []).some((e) => e?.type === TRIAL_TYPE && !e.payload?.removedAt)
   return anyTrial ? 'Vérifier une piste par un essai' : 'Aucune piste à tester pour l’instant'

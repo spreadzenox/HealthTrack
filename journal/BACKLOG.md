@@ -1360,15 +1360,24 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - [ ] **INFRA-HC-BUSY** (29/11 12:30) : l'émulateur API 36 a échoué sur main (db07bb3) avec `SQLITE_BUSY` dans
       Health Connect (`canWriteAndReadSteps`), comme le 05/11 (`canWriteAndReadHeartRate`) ; reverdi par relance. À la
       3ᵉ fois : dans `HealthConnectTest`, réessayer une fois l'écriture sur `SQLiteDatabaseLockedException`.
-    - [ ] **POLISH-SIM-179 — Accueil › Agir dit « Aucune piste à tester » quand Agir en propose une** (30/11 08:30,
+    - [x] **POLISH-SIM-179 — Accueil › Agir dit « Aucune piste à tester » quand Agir en propose une** (30/11 08:30,
       Stressé et pressé J14, [synthèse](simulations/2026-11-30-0830-synthese.md)) : la carte lit le résumé
       `healthtrack_pistes_summary` (`homeActIdle`, `Dashboard.jsx` l. 160), la page Agir l'analyse en cache
       (`getAnalysis('analysisResults')`, « Faire au moins 8 200 pas »). Spec : une seule source pour les deux ; la
       carte dit « 1 piste à tester » dès qu'Agir en propose. Test d'abord (résumé absent, analyse en cache présente).
-    - [ ] **POLISH-SIM-180 — Tendances › Jour se contredit** (30/11, même persona) : « La veille, plus de pas que
+      **Fait le 30/11 09:30** : cause, `rememberPistesSummary` n'était plus appelé par aucun écran depuis la refonte
+      (résumé jamais écrit). `proposedPistes(results, busyKeys)` (`resultsView.js`) est la liste unique de la page Agir
+      et de la carte ; l'Accueil lit le dernier résultat connu (`lastAnalysis`, aucun calcul) ; `busyTrialKeys` retire
+      les facteurs déjà en essai ou gardés. Reste : les propositions FODMAP d'Agir (`actSections`) et `DigestBlock`
+      lisent encore ce résumé mort → POLISH-PISTES-RESUME ci-dessous.
+    - [ ] **POLISH-PISTES-RESUME** (30/11 09:30) : `readPistesSummary` n'est plus alimenté ; `actSections` (réintroduction
+      proposée par les analyses) et `DigestBlock` le lisent encore. Spec : les faire lire `pistesTitles(lastAnalysis(...))`
+      ou retirer le résumé (clé gardée dans `deleteAllData`). Test d'abord.
+    - [x] **POLISH-SIM-180 — Tendances › Jour se contredit** (30/11, même persona) : « La veille, plus de pas que
       d'habitude +0,40 pt » puis « Rien de ce que Halcya compare n'explique cette note basse ». Spec : quand seuls des
       facteurs favorables sont listés, la phrase dit « Rien de ce que Halcya compare ne va avec une note plus basse
-      ce jour-là. » (ou disparaît) ; le 2,1 lissé reste (POLISH-NOTE-TOUJOURS).
+      ce jour-là. » (ou disparaît) ; le 2,1 lissé reste (POLISH-NOTE-TOUJOURS). **Fait le 30/11 09:30** (phrase de la
+      spec, `TrendsDayDetail.jsx`).
     - [ ] **POLISH-SIM-181 — « Humeur de Pilou » monte après une note de 2/5** (30/11, même persona) : lue comme la
       forme de la personne. À trancher avec le brief (§ 5, vie de Pilou) avant tout code : libellé qui dit ce qu'elle
       suit (la présence), ou jauge immobile le temps de la bulle qui suit une note basse.
