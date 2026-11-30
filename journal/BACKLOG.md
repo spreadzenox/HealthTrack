@@ -54,7 +54,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   (`CalorieGoalSetting`, « Proposer un repère » par `computeDailyEnergyKcal` du profil). Reste (2e partie) : la feuille
   du repère proposée une fois au premier repas (sexe, âge, taille, poids si le profil manque), la bulle « Repas » de
   l'Accueil qui ouvre l'appareil photo d'emblée (R29-REPAS-TEXTE), une persona « Prendre soin de soi, maigrir » J14.
-  *Run du 30/11 00:30, 2e partie (PR à finir)* : `CalorieTargetSheet.jsx` (+ tests), ouverte par `DayChecklist.jsx` une
+  *Run du 30/11 00:30, 2e partie (#1362 mergée au run de 01:30)* : `CalorieTargetSheet.jsx` (+ tests), ouverte par `DayChecklist.jsx` une
   fois (`shouldOfferCalorieTarget` / `healthtrack_calorie_offer_seen` dans `settings/calorieGoal.js`, hors export) au
   premier repas noté quand on compte sans repère : repère par `computeDailyEnergyKcal` si le profil est complet, − et +
   par 50, « C'est mon repère » ; sans profil, le formulaire du profil de Données (`ProfileForm`, exporté de
