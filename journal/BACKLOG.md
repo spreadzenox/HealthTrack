@@ -1389,6 +1389,13 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - [ ] **POLISH-SIM-181 — « Humeur de Pilou » monte après une note de 2/5** (30/11, même persona) : lue comme la
       forme de la personne. À trancher avec le brief (§ 5, vie de Pilou) avant tout code : libellé qui dit ce qu'elle
       suit (la présence), ou jauge immobile le temps de la bulle qui suit une note basse.
+      **Tranché le 30/11 20:30 (run « idées », brief § 5 et § 8, `specs/personnage.SPEC.md` § 9)** : le mot « Près de
+      vous » est déjà là (POLISH-PILOU-JOUR-DIFFICILE), c'est le remplissage qui monte qui se lit comme la forme. La
+      spec dit « Jour difficile : Réconfortant, puis Tranquille » : la jauge ne bouge pas sur la note « Bof » ou
+      « Difficile » elle-même (elle ne redescend jamais non plus) ; les autres gestes du jour la font monter comme
+      avant. Spec du run de code : `dayMood(..., { hard })` ne compte pas la note de bien-être basse dans `done`
+      (même cran qu'avant elle), le mot reste « Près de vous », la bulle éclate pareil (« Oui » et « Non » comptent).
+      Test d'abord ; captures Accueil après une note de 2 (Android et iPhone).
     - [x] **POLISH-SIM-182 — Cible de l'essai « 8 200 pas » contre « 6 327 d'habitude + 1 500 »** (30/11, même
       persona) : lire comment la cible est calculée (fenêtre de l'habitude, arrondi) ; même habitude partout, ou la
       cible dit son calcul. **Fait le 30/11 19:30** : la cible partait de la moyenne de la fenêtre d'analyse
@@ -1404,9 +1411,10 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - Aussi relevé le 30/11 : Tendances « + » ne propose que Pas, VFC et Cœur au repos (4ᵉ persona qui cherche des
       courbes : renforce « go courbes », en attente) ; « Calories du jour 0 kcal » en tête de Ma journée chez qui ne
       note jamais de repas (à voir avec R29-REPAS-CALORIES : la case « Compter mes calories » par défaut).
-    - À préparer en proposition (prochain run « idées ») : **PROP-SIM-22 candidate**, une seule échéance par objectif
-      à l'écran (« 7 », « 14 », « 28 jours », « 5 jours avec une gêne », « 1 jour noté » relevés par les deux
-      personas ; 3ᵉ et 4ᵉ de la semaine, seuil fixé le 28/11).
+    - **Proposition PROP-SIM-22** (**maquette du 30/11 20:30**, [`maquettes/une-echeance/`](maquettes/une-echeance/README.md)) :
+      une seule échéance par objectif à l'écran, la prochaine (« Premier score dans N jours notés », puis « Vos pistes
+      dans N jours notés ») ; l'étiquette digestion de l'île attend la fin de la première semaine ; toutes les étapes
+      derrière « Comment c'est calculé ». Aucun seuil changé. En attente de la réponse « PROP-SIM-22 oui / non ».
     - [x] **POLISH-NOTE-TOUJOURS** (29/11 13:30, vérifié puis codé) : « Douleur (1) » contre 2,4 est voulu (estimation
       lissée, la note est en losange à 1 et la ligne du jour le dit). Mais les losanges ne se traçaient que si
       l'estimation s'écartait d'au moins 0,25 : en démo, 4 losanges pour 6 jours notés en Semaine (« Gêne » à 3,1 sans
