@@ -1,27 +1,43 @@
 /**
  * Paramètres › « Calories du jour » (R29-REPAS-CALORIES, décision du propriétaire du 29/11) : compter ou non, et le
- * repère de la personne, réglable par 50 kcal. « Proposer » part du profil de Données (métabolisme de base et pas),
- * présenté comme un point de départ, jamais comme une recommandation (règle 6). Décoché : Ma journée montre les repas
- * sans chiffre, hors de ce qui reste à faire.
+ * repère de la personne, réglable par 50 kcal. « Proposer » part du profil de Données, présenté comme un point de
+ * départ, jamais comme une recommandation (règle 6). Sans profil rempli, « Proposer » demande d'abord le profil (même
+ * formulaire que « Votre repère de calories ») ; un repère posé se recalcule d'après le profil rempli plus tard
+ * (POLISH-SIM-184). Décoché : Ma journée montre les repas sans chiffre, hors de ce qui reste à faire.
  */
 import { useState } from 'react'
-import { getCalorieGoal, setCalorieGoal, roundCalorieTarget, CALORIE_STEP, MIN_CALORIE_TARGET, MAX_CALORIE_TARGET } from '../settings/calorieGoal'
+import {
+  getCalorieGoal, setCalorieGoal, roundCalorieTarget, profileComplete, DEFAULT_CALORIE_TARGET, CALORIE_STEP, MIN_CALORIE_TARGET, MAX_CALORIE_TARGET,
+} from '../settings/calorieGoal'
 import { getBodyProfile } from '../services/bodyProfile'
 import { computeDailyEnergyKcal } from '../services/nutrientReferenceIntakes'
+import { ProfileForm } from './BodyProfileCard'
 import { appLocale } from '../i18n/locale.js'
 
 const fr = (n) => n.toLocaleString(appLocale())
 
 export default function CalorieGoalSetting() {
   const [goal, setGoal] = useState(() => getCalorieGoal())
+  const [askProfile, setAskProfile] = useState(null)
   const save = (patch) => setGoal(setCalorieGoal(patch))
-  const step = (delta) => save({ targetKcal: (goal.targetKcal ?? 2000) + delta })
+  const step = (delta) => save({ targetKcal: (goal.targetKcal ?? DEFAULT_CALORIE_TARGET) + delta })
   const propose = async () => {
     try {
-      save({ targetKcal: roundCalorieTarget(computeDailyEnergyKcal(await getBodyProfile())) })
+      const profile = await getBodyProfile()
+      if (!profileComplete(profile)) {
+        setAskProfile(profile)
+        return
+      }
+      setAskProfile(null)
+      save({ targetKcal: roundCalorieTarget(computeDailyEnergyKcal(profile)) ?? DEFAULT_CALORIE_TARGET })
     } catch {
-      save({ targetKcal: 2000 })
+      setAskProfile(null)
+      save({ targetKcal: DEFAULT_CALORIE_TARGET })
     }
+  }
+  const chooseNumber = () => {
+    setAskProfile(null)
+    if (!goal.targetKcal) save({ targetKcal: DEFAULT_CALORIE_TARGET })
   }
 
   return (
@@ -33,20 +49,28 @@ export default function CalorieGoalSetting() {
       </label>
       {goal.enabled && (
         <>
-          {goal.targetKcal ? (
-            <div className="calorie-goal-row" role="group" aria-label="Mon repère">
-              <button type="button" className="calorie-goal-step" aria-label={`Moins ${CALORIE_STEP} kcal`}
-                disabled={goal.targetKcal <= MIN_CALORIE_TARGET} onClick={() => step(-CALORIE_STEP)}>−</button>
-              <span className="calorie-goal-value" data-testid="calorie-goal-value">{fr(goal.targetKcal)}&nbsp;kcal</span>
-              <button type="button" className="calorie-goal-step" aria-label={`Plus ${CALORIE_STEP} kcal`}
-                disabled={goal.targetKcal >= MAX_CALORIE_TARGET} onClick={() => step(CALORIE_STEP)}>+</button>
-            </div>
+          {askProfile ? (
+            <>
+              <p className="hint">Pour l’estimer : votre sexe, votre âge, votre taille et votre poids.</p>
+              <ProfileForm profile={askProfile} onSaved={propose} onCancel={chooseNumber} cancelLabel="Choisir un nombre" />
+            </>
+          ) : goal.targetKcal ? (
+            <>
+              <div className="calorie-goal-row" role="group" aria-label="Mon repère">
+                <button type="button" className="calorie-goal-step" aria-label={`Moins ${CALORIE_STEP} kcal`}
+                  disabled={goal.targetKcal <= MIN_CALORIE_TARGET} onClick={() => step(-CALORIE_STEP)}>−</button>
+                <span className="calorie-goal-value" data-testid="calorie-goal-value">{fr(goal.targetKcal)}&nbsp;kcal</span>
+                <button type="button" className="calorie-goal-step" aria-label={`Plus ${CALORIE_STEP} kcal`}
+                  disabled={goal.targetKcal >= MAX_CALORIE_TARGET} onClick={() => step(CALORIE_STEP)}>+</button>
+              </div>
+              <button type="button" className="calorie-goal-recompute" onClick={propose}>Recalculer d’après mon profil</button>
+            </>
           ) : (
             <button type="button" className="btn btn-secondary" onClick={propose}>Proposer un repère</button>
           )}
           <p className="hint">
-            Ma journée additionne les calories de vos repas. Le repère part de votre profil et de vos pas : changez-le
-            comme vous voulez. Rien n’est signalé au-delà.
+            Ma journée additionne les calories de vos repas. Le repère part de votre profil : changez-le comme vous
+            voulez. Rien n’est signalé au-delà.
           </p>
         </>
       )}
