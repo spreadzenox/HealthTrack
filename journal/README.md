@@ -9,7 +9,7 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
-**⛔ 30/11 17:30 : merge de nouveau refusé.** [#1371](https://github.com/spreadzenox/HealthTrack/pull/1371) a été mergée à 16:30 (release **v995**), mais le merge de [#1372](https://github.com/spreadzenox/HealthTrack/pull/1372) (verte, à jour, captures Android et iPhone regardées) est refusé à 17:30 par les permissions de la session de la routine. Mergez #1372 à la main, ou autorisez durablement `gh api -X PUT repos/spreadzenox/HealthTrack/pulls/<n>/merge` pour la routine.
+**⛔ 30/11 18:30 : merge toujours refusé.** [#1371](https://github.com/spreadzenox/HealthTrack/pull/1371) a été mergée à 16:30 (release **v995**), mais le merge de [#1372](https://github.com/spreadzenox/HealthTrack/pull/1372) (verte, à jour, captures Android et iPhone regardées) est refusé à 17:30 puis à 18:30 par les permissions de la session de la routine. Mergez #1372 à la main avant 23:45 (pour l'Alpha et TestFlight du soir), ou autorisez durablement `gh api -X PUT repos/spreadzenox/HealthTrack/pulls/<n>/merge` pour la routine.
 
 **👉 Prochaine action du propriétaire (18/11) : recruter au moins 8 testeurs de plus (viser 11 de plus, 15 au total).**
 Le tableau de bord Play compte **4 inscrits sur 12** (dernier relevé connu) ; l'accès à la production viendra 14 jours
@@ -74,6 +74,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 30/11 18:30 — [#1372, merge refusé une 2e fois](runs/2026-11-30-1830-merge-refuse-1372-bis.md) | 🔀⛔ | #1372 toujours verte et à jour ; merge refusé de nouveau par les permissions de la session, rien contourné, pas de nouvelle PR. À merger à la main avant 23:45, ou autoriser le merge pour la routine. |
 | 30/11 17:30 — [#1372, merge refusé](runs/2026-11-30-1730-merge-refuse-1372.md) | 🔀⛔ | #1372 verte et à jour, captures iPhone (Accueil, Agir, Ma journée) regardées ; merge refusé par les permissions de la session, rien contourné. À merger à la main, ou autoriser le merge pour la routine. |
 | 30/11 16:30 — [#1371 mergée ; pistes à une seule source](runs/2026-11-30-1630-pistes-une-source.md) | 🔀🔧 | #1371 mergée (v995). Puis POLISH-PISTES-RESUME : Agir, la carte Digestion de Ma journée et la carte Agir de l'Accueil lisent le dernier résultat d'analyse connu ; avant tout calcul, la carte Agir ne dit plus « Aucune piste à tester ». Android et iPhone (code partagé). PR en brouillon, à finir au run suivant après le build iPhone. |
 | 30/11 15:30 — [#1371, merge refusé une 5e fois](runs/2026-11-30-1530-merge-refuse-quinquies.md) | 🔀⛔ | Cinquième refus du merge par les permissions de la session ; rien contourné, pas de nouvelle PR. #1371 est verte et à jour : à merger à la main, ou autoriser le merge pour la routine. |
