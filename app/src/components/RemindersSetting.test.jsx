@@ -40,3 +40,25 @@ describe('RemindersSetting — rappel de 13 h 30 (R29-NOTIF-PLUS 2)', () => {
     await waitFor(() => expect(screen.queryByLabelText('Rappel à 13 h 30')).toBeNull())
   })
 })
+
+describe('RemindersSetting — rappels d’absence (R29-NOTIF-PLUS 3)', () => {
+  it('montrés quand la note du soir est éteinte, allumés par défaut, et se coupent seuls', async () => {
+    const plugin = fakePlugin({ enabled: false, minuteOfDay: 21 * 60, midday: true })
+    render(<RemindersSetting />)
+    await screen.findByLabelText('Après quelques jours sans venir')
+    const toggle = box('Après quelques jours sans venir')
+    expect(toggle.checked).toBe(true)
+    expect(screen.getByText(/3, 7 et 14 jours/)).toBeTruthy()
+    fireEvent.click(toggle)
+    await waitFor(() => expect(plugin.configure).toHaveBeenCalledWith({ absence: false }))
+    await waitFor(() => expect(box('Après quelques jours sans venir').checked).toBe(false))
+    expect(plugin.requestNotifications).not.toHaveBeenCalled()
+  })
+
+  it('cachés quand la note du soir est allumée (elle rappelle déjà chaque soir)', async () => {
+    fakePlugin({ enabled: true, minuteOfDay: 21 * 60, midday: true, absence: true })
+    render(<RemindersSetting />)
+    await screen.findByLabelText('Rappel à 13 h 30')
+    expect(screen.queryByLabelText('Après quelques jours sans venir')).toBeNull()
+  })
+})

@@ -13,6 +13,7 @@ import { listEntries, upsertEntries } from '../storage/localHealthStorage'
 import { localDateKey } from './wellbeingSeries'
 import { choiceToScore } from './mood/wellbeingScale'
 import { missingOnIos } from '../ios/nativePlugins.js'
+import { companionNameNow } from '../companion/bubbles/name.js'
 
 export const DEFAULT_MINUTE = 21 * 60
 const EARLIEST_MINUTE = 18 * 60
@@ -217,7 +218,22 @@ async function learned({ list, now, storage }) {
     /* le jour de la dernière note suffit */
   }
   const entryDay = [noteDay, mealDay].filter(Boolean).sort().pop() ?? null
-  return { minuteOfDay: getEveningNoteMinute(storage) ?? eveningNoteMinute(notes, now), noteDay, entryDay }
+  // Rappels d'absence (R29-NOTIF-PLUS 3) : leur titre porte le nom choisi pour le compagnon.
+  return { minuteOfDay: getEveningNoteMinute(storage) ?? eveningNoteMinute(notes, now), noteDay, entryDay, companion: companionNameNow() }
+}
+
+/**
+ * Coupe ou rallume les rappels d'absence (3, 7 et 14 jours sans ouvrir l'app, puis plus rien ; seulement quand la
+ * note du soir est éteinte). Allumés par défaut, sans demander l'autorisation des notifications. Rend l'état natif.
+ */
+export async function setEveningAbsenceEnabled(absence, { plugin = eveningNotePlugin() } = {}) {
+  if (!plugin?.configure) return false
+  try {
+    const status = await plugin.configure({ absence: !!absence })
+    return status?.absence !== false
+  } catch {
+    return !absence
+  }
 }
 
 /** Coupe ou rallume le rappel de midi (il ne sonne que les jours où la note du soir est allumée). Rend l'état natif. */
@@ -306,5 +322,9 @@ export function eveningNoteDiagnostic(s) {
     middayNextAt: iso(s.middayNextAt),
     middayAsked: s.middayAsked ?? 0,
     middayLastCheck: s.middayCheck ?? null,
+    absence: s.absence !== false,
+    absenceNextAt: iso(s.absenceNextAt),
+    absenceAsked: s.absenceAsked ?? 0,
+    absenceLastCheck: s.absenceCheck ?? null,
   }
 }

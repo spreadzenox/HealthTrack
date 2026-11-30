@@ -44,6 +44,30 @@ public enum EveningRule {
         return daily(at: middayMinute, skipping: entryDay, now: now, calendar: calendar, days: days)
     }
 
+    /// Rappels d'absence (R29-NOTIF-PLUS 3, `mood/EveningNote.java` › `absencePlan`) : 3, 7 et 14 jours après
+    /// l'ouverture de l'app, à 19:00 heure locale, puis plus rien ; reprogrammés (donc annulés) à chaque ouverture.
+    /// Seulement quand la note du soir est éteinte (elle rappelle déjà chaque soir) et si la personne ne les a pas
+    /// coupés. Aucun compteur de jours manqués.
+    public static let absenceDays = [3, 7, 14]
+    public static let absenceMinute = 19 * 60
+    public static let nameMax = 24
+
+    public static func absencePlan(enabled: Bool, absence: Bool, now: Date, calendar: Calendar) -> [Date] {
+        guard !enabled, absence else { return [] }
+        let today = calendar.startOfDay(for: now)
+        return absenceDays.compactMap { offset in
+            guard let day = calendar.date(byAdding: .day, value: offset, to: today) else { return nil }
+            return calendar.date(bySettingHour: absenceMinute / 60, minute: absenceMinute % 60, second: 0, of: day)
+        }
+    }
+
+    /// Titre du rappel d'absence, avec le nom choisi pour le compagnon (« Pilou » sinon), comme Android.
+    public static func absenceTitle(_ name: String?) -> String {
+        var n = (name ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        if n.isEmpty { n = "Pilou" }
+        return String(n.prefix(nameMax)) + " garde votre place."
+    }
+
     private static func daily(at minute: Int, skipping doneDay: String?, now: Date, calendar: Calendar,
                               days: Int) -> [Date] {
         guard days > 0 else { return [] }

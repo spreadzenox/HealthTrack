@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-30",
+  "kind": "nouveau",
+  "variants": ["appstore"],
+  "title": "Un rappel après quelques jours sans venir",
+  "items": [
+    "Si vous n’ouvrez pas l’app pendant 3 jours, un rappel discret vers 19 h. Puis à 7 et 14 jours, et plus rien ensuite.",
+    "Seulement si la note du soir est éteinte. Ils se coupent dans Paramètres › Rappels."
+  ]
+}

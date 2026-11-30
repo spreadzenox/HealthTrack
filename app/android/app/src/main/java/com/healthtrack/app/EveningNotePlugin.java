@@ -52,10 +52,17 @@ public class EveningNotePlugin extends Plugin {
         ret.put("middayNextAt", p.getLong("middayNextAt", 0));
         ret.put("middayAsked", p.getInt("middayAsked", 0));
         ret.put("middayCheck", p.getString("middayCheck", null));
+        ret.put("absence", p.getBoolean("absence", true));
+        ret.put("absenceNextAt", p.getLong("absenceNextAt", 0));
+        ret.put("absenceAsked", p.getInt("absenceAsked", 0));
+        ret.put("absenceCheck", p.getString("absenceCheck", null));
         return ret;
     }
 
-    /** { enabled, minuteOfDay, noteDay, midday, entryDay } → reprogramme les alarmes ; rend le nouvel état. */
+    /**
+     * { enabled, minuteOfDay, noteDay, midday, entryDay, absence, companion } → reprogramme les alarmes ; rend le
+     * nouvel état. Appelé à chaque ouverture de l'app : c'est aussi l'heure d'où partent les rappels d'absence.
+     */
     @PluginMethod
     public void configure(PluginCall call) {
         Context context = getContext();
@@ -74,6 +81,11 @@ public class EveningNotePlugin extends Plugin {
         if (midday != null) e.putBoolean("midday", midday);
         String entryDay = call.getString("entryDay");
         if (entryDay != null && entryDay.matches("\\d{4}-\\d{2}-\\d{2}")) e.putString("entryDay", entryDay);
+        Boolean absence = call.getBoolean("absence");
+        if (absence != null) e.putBoolean("absence", absence);
+        String companion = call.getString("companion");
+        if (companion != null && !companion.trim().isEmpty()) e.putString("companion", companion.trim());
+        e.putLong("openedAt", System.currentTimeMillis());
         e.apply();
         EveningNoteNotice.arm(context);
         if (Boolean.FALSE.equals(enabled)) EveningNoteNotice.cancel(context);

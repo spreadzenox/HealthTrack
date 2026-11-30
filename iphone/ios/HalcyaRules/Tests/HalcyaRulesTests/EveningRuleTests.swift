@@ -80,6 +80,26 @@ final class EveningRuleTests: XCTestCase {
         XCTAssertEqual(fresh, [date(2026, 10, 28, 13, 30)])
     }
 
+    func testAbsence_a3_7_14JoursA19hPuisPlusRien() {
+        let plan = EveningRule.absencePlan(enabled: false, absence: true, now: date(2026, 10, 20, 22, 40), calendar: paris)
+        XCTAssertEqual(plan.map { EveningRule.dayKey($0, calendar: paris) }, ["2026-10-23", "2026-10-27", "2026-11-03"])
+        // changement d'heure du 25/10 : toujours 19:00 heure locale
+        XCTAssertEqual(plan.map { paris.component(.hour, from: $0) }, [19, 19, 19])
+    }
+
+    func testAbsence_seulementNoteDuSoirEteinteEtSiPasCoupe() {
+        XCTAssertEqual(EveningRule.absencePlan(enabled: true, absence: true, now: date(2026, 10, 20, 9), calendar: paris), [])
+        XCTAssertEqual(EveningRule.absencePlan(enabled: false, absence: false, now: date(2026, 10, 20, 9), calendar: paris), [])
+    }
+
+    func testAbsence_titreAvecLeNomDuCompagnon() {
+        XCTAssertEqual(EveningRule.absenceTitle(nil), "Pilou garde votre place.")
+        XCTAssertEqual(EveningRule.absenceTitle("  "), "Pilou garde votre place.")
+        XCTAssertEqual(EveningRule.absenceTitle(" Noisette "), "Noisette garde votre place.")
+        XCTAssertEqual(EveningRule.absenceTitle(String(repeating: "x", count: 40)),
+                       String(repeating: "x", count: 24) + " garde votre place.")
+    }
+
     func testMidi_seulementAvecLaNoteDuSoirEtSiPasCoupe() {
         XCTAssertEqual(EveningRule.middayPlan(enabled: false, midday: true, entryDay: nil, now: date(2026, 10, 28, 9),
                                               calendar: paris), [])

@@ -74,6 +74,18 @@ public final class EveningStore {
         set { defaults.set(newValue, forKey: key("entryDay")) }
     }
 
+    /// Rappels d'absence (note du soir seulement) : allumés tant que la personne ne les a pas coupés.
+    public private(set) var absence: Bool {
+        get { defaults.object(forKey: key("absence")) as? Bool ?? true }
+        set { defaults.set(newValue, forKey: key("absence")) }
+    }
+
+    /// Nom choisi pour le compagnon (titre du rappel d'absence), nil tant que l'app ne l'a pas transmis.
+    public private(set) var companion: String? {
+        get { defaults.object(forKey: key("companion")) as? String }
+        set { defaults.set(newValue, forKey: key("companion")) }
+    }
+
     public private(set) var answers: Int {
         get { defaults.object(forKey: key("answers")) as? Int ?? 0 }
         set { defaults.set(newValue, forKey: key("answers")) }
@@ -88,8 +100,12 @@ public final class EveningStore {
     /// État effectif reçu de l'app : allumé ou non, heure apprise (ramenée dans la soirée), jour du dernier bilan
     /// (le plus récent des deux : un bilan donné depuis la notification n'est peut-être pas encore importé).
     public func configure(enabled: Bool?, minuteOfDay: Int?, noteDay: String?, midday: Bool? = nil,
-                          entryDay: String? = nil) {
+                          entryDay: String? = nil, absence: Bool? = nil, companion: String? = nil) {
         if let enabled { self.enabled = enabled }
+        if let absence { self.absence = absence }
+        if let companion, !companion.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            self.companion = companion.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
         if let midday { self.midday = midday }
         if let entryDay, Self.isDay(entryDay) { self.entryDay = entryDay }
         if let minuteOfDay { self.minuteOfDay = EveningRule.clampMinute(minuteOfDay, fallback: kind.defaultMinute) }
@@ -107,6 +123,11 @@ public final class EveningStore {
     public func middayPlan(now: Date, calendar: Calendar) -> [Date] {
         let done = [entryDay, noteDay].compactMap { $0 }.max()
         return EveningRule.middayPlan(enabled: enabled, midday: midday, entryDay: done, now: now, calendar: calendar)
+    }
+
+    /// Rappels d'absence à programmer, comptés depuis maintenant (`configure` vient de chaque ouverture de l'app).
+    public func absencePlan(now: Date, calendar: Calendar) -> [Date] {
+        EveningRule.absencePlan(enabled: enabled, absence: absence, now: now, calendar: calendar)
     }
 
     /// Soirs à programmer d'avance (voir `EveningRule.plan`).

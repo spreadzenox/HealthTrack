@@ -32,12 +32,14 @@ public class EveningPlugin: CAPPlugin {
         evening.status { call.resolve($0) }
     }
 
-    /// { enabled, minuteOfDay, noteDay, midday, entryDay } → reprogramme les soirs (et midi) ; rend le nouvel état.
+    /// { enabled, minuteOfDay, noteDay, midday, entryDay, absence, companion } → reprogramme les soirs (et midi, et
+    /// les rappels d'absence comptés depuis cette ouverture) ; rend le nouvel état.
     @objc func configure(_ call: CAPPluginCall) {
         let evening = self.evening
         evening.store.configure(enabled: call.getBool("enabled"), minuteOfDay: call.getInt("minuteOfDay"),
                                 noteDay: call.getString("noteDay"), midday: call.getBool("midday"),
-                                entryDay: call.getString("entryDay"))
+                                entryDay: call.getString("entryDay"), absence: call.getBool("absence"),
+                                companion: call.getString("companion"))
         evening.reschedule {
             evening.status { call.resolve($0) }
         }
@@ -143,6 +145,8 @@ final class EveningNotifications {
     private let hasMidday: Bool
     static let middayTitle = "Une note de 10 secondes ?"
     static let middayBody = "Un repas ou votre bien-être, depuis l’app."
+    /// Rappels d'absence (R29-NOTIF-PLUS 3) : mêmes mots qu'Android (`EveningNoteNotice.ABSENCE_TEXT`).
+    static let absenceBody = "Une note de 10 secondes ?"
 
     private init(kind: EveningKind, category: String, title: String, body: String, actions: [(String, String)],
                  midday: Bool) {
@@ -184,6 +188,16 @@ final class EveningNotifications {
         return content
     }
 
+    /// Rappel d'absence : un toucher ouvre l'app, discret comme le soir.
+    func absenceContent() -> UNMutableNotificationContent {
+        let content = UNMutableNotificationContent()
+        content.title = EveningRule.absenceTitle(store.companion)
+        content.body = Self.absenceBody
+        content.interruptionLevel = .passive
+        content.attachments = PilouNotice.attachments("pilou_pose_soir")
+        return content
+    }
+
     /// Retire les soirs programmés, puis programme ceux de `store.plan` (rien si éteint), et les midis de la note.
     func reschedule(_ done: @escaping () -> Void) {
         let center = UNUserNotificationCenter.current()
@@ -205,6 +219,13 @@ final class EveningNotifications {
                 let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
                 let id = requestPrefix + "midi-" + EveningRule.dayKey(date, calendar: calendar)
                 center.add(UNNotificationRequest(identifier: id, content: middayContent(), trigger: trigger))
+            }
+            // rappels d'absence, même préfixe : `configure` vient de chaque ouverture, qui les repousse donc d'autant
+            for (n, date) in (hasMidday ? store.absencePlan(now: Date(), calendar: calendar) : []).enumerated() {
+                let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+                let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
+                let id = requestPrefix + "absence-\(EveningRule.absenceDays[n])"
+                center.add(UNNotificationRequest(identifier: id, content: absenceContent(), trigger: trigger))
             }
             done()
         }
@@ -230,6 +251,7 @@ final class EveningNotifications {
                 "answers": store.answers,
                 "noteDay": store.noteDay ?? NSNull(),
                 "midday": store.midday,
+                "absence": store.absence,
             ])
         }
     }
