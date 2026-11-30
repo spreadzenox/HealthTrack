@@ -114,7 +114,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   Le rendre accessible dès l'entrée « Repas ». *Run du 29/11 16:30 (PR à finir)* : « Décrire sans photo » à égalité avec
   la photo sur l'écran « Nouveau repas », et « Décrire un repas » sous les cercles Matin/Midi/Soir de Ma journée. Reste :
   la bulle « Repas » de l'Accueil ouvre toujours l'appareil photo d'emblée (la description vient si on le ferme sans
-  photo) ; à revoir avec R29-REPAS-CALORIES, qui change ce bloc de Ma journée. *Run du 30/11 03:30 (PR à finir)* : le
+  photo) ; à revoir avec R29-REPAS-CALORIES, qui change ce bloc de Ma journée. *#1365 mergée au run du 30/11 04:30* (checks verts, build iPhone compris ; captures relues). *Run du 30/11 03:30* : le
   temps 4 de l'accueil dit « Repas · en photo ou en quelques mots » (avant : « en photo, 3 par jour », faux depuis
   « Calories du jour » ; `dailyNotes` de `onboardingFlow.js`).
 - [~] **R29-REPAS-ANCIENNE-PAGE** : l'ajout d'un repas et la lecture par IA renvoient vers **l'ancienne page**, devenue
