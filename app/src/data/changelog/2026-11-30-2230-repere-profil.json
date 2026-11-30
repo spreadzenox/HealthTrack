@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-30",
+  "kind": "correctif",
+  "variants": ["play", "sideload"],
+  "title": "Un repère de calories qui part de vous",
+  "items": [
+    "Dans Paramètres, « Proposer un repère » vous demande d’abord votre sexe, votre âge, votre taille et votre poids s’ils manquent, au lieu de partir de valeurs par défaut.",
+    "Un repère déjà choisi peut être recalculé d’après votre profil."
+  ]
+}

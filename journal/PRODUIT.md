@@ -436,6 +436,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **30/11 22:30** — #1375 mergée ; **POLISH-SIM-184** (🔧, code partagé) : dans Paramètres, « Proposer un repère » sans profil rempli demande d'abord sexe, âge, taille et poids (ou un nombre) ; lien « Recalculer d'après mon profil » ; texte sans « et de vos pas ». Test d'abord ; PR en brouillon.
 - **30/11 16:30** — #1371 mergée (6e essai, cette fois autorisé) ; **POLISH-PISTES-RESUME** (🔧, code partagé) : Agir, la carte Digestion et la carte Agir de l'Accueil lisent toutes le dernier résultat d'analyse connu (`knownPistes`) ; l'ancien résumé de localStorage est retiré. Tests d'abord ; PR en brouillon.
 - **30/11 21:30** — **POLISH-SIM-185** (🔧, code partagé) : une seule feuille à la fois dans Ma journée ; la feuille du repère de calories attend que « Ma digestion » ou le bien-être soit fermé, et s'intitule « Votre repère de calories ». Test d'abord ; PR en brouillon.
 - **30/11 20:30** — Run « idées » : #1373 mergée (v997) ; personas « Prendre soin de soi » J1 (iPhone + Apple Watch) et « Ventre, sans technique » J1 (Android seul) : POLISH-SIM-184 à 186 au BACKLOG ; POLISH-SIM-181 tranché avec le brief ; proposition **PROP-SIM-22** (une seule échéance par objectif, maquette `maquettes/une-echeance/`), en attente du propriétaire.
