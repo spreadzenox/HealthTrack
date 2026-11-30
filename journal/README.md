@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**✅ 30/11 23:30 : #1376 mergée** (POLISH-SIM-184) : dans Paramètres › Calories du jour, « Proposer un repère » demande d'abord votre profil s'il manque (ou « Choisir un nombre »), au lieu de partir de valeurs par défaut. Avec #1375, elle part dans l'Alpha et la build TestFlight du soir (crons de 21:20 et 23:45 pas encore partis à 23:45, retard habituel de GitHub).
+
 **🔧 30/11 22:30 : #1375 mergée** (la feuille du repère de calories ne s'ouvre plus derrière « Ma digestion ») : elle part avec l'Alpha et la build TestFlight du soir. **POLISH-SIM-184 en PR** : dans Paramètres, « Proposer un repère » demande d'abord votre profil s'il manque, au lieu de partir de valeurs par défaut ; merge au run suivant, après le build iPhone.
 
 **✅ 30/11 20:30 : #1373 mergée** (release **v997**) : la cible d'un essai part de l'habitude de l'Accueil. Elle partira avec l'Alpha et la build TestFlight du soir. **Nouveau à décider : PROP-SIM-22** (une seule échéance par objectif, plus bas).
@@ -77,6 +79,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 30/11 23:30 — [#1376 mergée](runs/2026-11-30-2330-merge-1376.md) | 🔀 | Captures de Paramètres regardées (iPhone `captures/pr-1376`, Android `--empty --click="Proposer un repère"`) : formulaire du profil sous « Compter mes calories », aucune erreur JS. #1376 mergée (squash, sans attribution). Pas de nouvelle étape : fin de soirée, envois du soir à venir. |
 | 30/11 22:30 — [#1375 mergée ; repère d'après le profil](runs/2026-11-30-2230-repere-profil.md) | 🔀🔧 | #1375 mergée après les captures des deux côtés. POLISH-SIM-184 : sans profil rempli, « Proposer un repère » (Paramètres) ouvre d'abord le formulaire du profil ou « Choisir un nombre » ; lien « Recalculer d'après mon profil » ; texte sans « et de vos pas ». Android et iPhone (code partagé). PR en brouillon, prête après le build iPhone. |
 | 30/11 21:30 — [Une feuille à la fois](runs/2026-11-30-2130-une-feuille.md) | 🔧 | POLISH-SIM-185 : dans Ma journée, la feuille « Votre repère de calories » (nouveau titre) attend que « Ma digestion » ou le bien-être soit fermé au lieu de rester dessous. Android et iPhone (code partagé). PR #1375, prête : merge au run suivant après le build iPhone. |
 | 30/11 20:30 — [Personas du soir ; #1373 mergée ; maquette PROP-SIM-22](runs/2026-11-30-2030-personas-soir.md) | 💡🔀 | #1373 mergée (v997). « Prendre soin de soi » J1 (iPhone + Apple Watch) et « Ventre, sans technique » J1 (Android) : repère de calories proposé sans profil, deux feuilles l'une sur l'autre, jargon FODMAP sous un repas (POLISH-SIM-184 à 186). POLISH-SIM-181 tranché avec le brief. Maquette PROP-SIM-22 (une seule échéance par objectif). |
