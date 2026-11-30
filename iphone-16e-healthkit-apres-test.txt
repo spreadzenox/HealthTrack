@@ -1,0 +1,109 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/_temp/dd-tests/Build/Products/HalcyaUITests_iphonesimulator26.5-arm64-x86_64.xctestrun -destination id=9A69A419-485F-4D52-958E-41462990C38C "-only-testing:HalcyaUITests/SanteUITests/testAccepterLaFeuilleSante"
+
+2026-11-30 02:00:32.972 xcodebuild[48645:133459] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-11-30 02:00:33.001 xcodebuild[48645:133459] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:9A69A419-485F-4D52-958E-41462990C38C, OS:26.2, name:iPhone 16e }
+{ platform:iOS Simulator, arch:x86_64, id:9A69A419-485F-4D52-958E-41462990C38C, OS:26.2, name:iPhone 16e }
+2026-11-30 02:00:36.519 xcodebuild[48645:133459] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-11-30 02:00:42.178329+0000 HalcyaUITests-Runner[48893:134216] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-30 02:00:49.971.
+Test Suite 'HalcyaUITests.xctest' started at 2026-11-30 02:00:49.973.
+Test Suite 'SanteUITests' started at 2026-11-30 02:00:49.973.
+Test Case '-[HalcyaUITests.SanteUITests testAccepterLaFeuilleSante]' started.
+    t =     0.00s Start Test at 2026-11-30 02:00:49.976
+    t =     0.95s Set Up
+    t =     0.95s Open fr.jpesquet.sante
+    t =     0.95s     Activate fr.jpesquet.sante
+    t =     1.05s         Wait for fr.jpesquet.sante to idle
+    t =     1.19s Waiting 30.0s for Any (First Match) to exist
+    t =     2.25s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     2.25s         Checking existence of `Any (First Match)`
+    t =     2.79s Checking existence of `Any (First Match)`
+    t =     2.94s Tap Any (First Match)
+    t =     2.94s     Wait for fr.jpesquet.sante to idle
+    t =     2.95s     Find the Any (First Match)
+    t =     3.08s     Check for interrupting elements affecting "Tout activer" StaticText
+    t =     3.26s     Synthesize event
+    t =     3.72s     Wait for fr.jpesquet.sante to idle
+    t =     4.77s Checking `Expect predicate `isEnabled == 1` for object "Autoriser" Button`
+    t =     4.77s     Find the "Autoriser" Button
+    t =     4.84s     Capturing element debug description
+    t =     4.96s         Requesting snapshot of accessibility hierarchy for app with pid 26393
+    t =     5.07s         Find: Descendants matching type Button
+    t =     5.07s         Find: Elements matching predicate '"Autoriser" IN identifiers'
+    t =     5.07s         Requesting snapshot of accessibility hierarchy for app with pid 26393
+    t =     5.15s         Find: Descendants matching type Button
+    t =     5.15s         Requesting snapshot of accessibility hierarchy for app with pid 26393
+    t =     5.77s Checking `Expect predicate `isEnabled == 1` for object "Autoriser" Button`
+    t =     5.77s     Find the "UIA.Health.Allow.Button" Button
+    t =     5.83s     Capturing element debug description
+    t =     5.91s         Requesting snapshot of accessibility hierarchy for app with pid 26393
+    t =     5.98s         Find: Descendants matching type Button
+    t =     5.99s         Find: Elements matching predicate '"Autoriser" IN identifiers'
+    t =     5.99s         Requesting snapshot of accessibility hierarchy for app with pid 26393
+    t =     6.07s         Find: Descendants matching type Button
+    t =     6.08s         Requesting snapshot of accessibility hierarchy for app with pid 26393
+    t =     6.78s Checking `Expect predicate `isEnabled == 1` for object "Autoriser" Button`
+    t =     6.78s     Find the "UIA.Health.Allow.Button" Button
+    t =     6.85s     Capturing element debug description
+    t =     6.92s         Requesting snapshot of accessibility hierarchy for app with pid 26393
+    t =     7.00s         Find: Descendants matching type Button
+    t =     7.00s         Find: Elements matching predicate '"Autoriser" IN identifiers'
+    t =     7.00s         Requesting snapshot of accessibility hierarchy for app with pid 26393
+    t =     7.07s         Find: Descendants matching type Button
+    t =     7.08s         Requesting snapshot of accessibility hierarchy for app with pid 26393
+    t =     7.80s Checking `Expect predicate `isEnabled == 1` for object "Autoriser" Button`
+    t =     7.80s     Find the "UIA.Health.Allow.Button" Button
+    t =     7.86s     Capturing element debug description
+    t =     7.95s         Requesting snapshot of accessibility hierarchy for app with pid 26393
+    t =     8.03s         Find: Descendants matching type Button
+    t =     8.03s         Find: Elements matching predicate '"Autoriser" IN identifiers'
+    t =     8.03s         Requesting snapshot of accessibility hierarchy for app with pid 26393
+    t =     8.11s         Find: Descendants matching type Button
+    t =     8.11s         Requesting snapshot of accessibility hierarchy for app with pid 26393
+    t =     8.73s Checking `Expect predicate `isEnabled == 1` for object "Autoriser" Button`
+    t =     8.73s     Find the "UIA.Health.Allow.Button" Button
+    t =     8.82s     Capturing element debug description
+    t =     8.94s         Requesting snapshot of accessibility hierarchy for app with pid 26393
+    t =     9.04s         Find: Descendants matching type Button
+    t =     9.04s         Find: Elements matching predicate '"Autoriser" IN identifiers'
+    t =     9.04s         Requesting snapshot of accessibility hierarchy for app with pid 26393
+    t =     9.04s         Requesting snapshot of accessibility hierarchy for app with pid 26393
+    t =     9.05s Checking existence of `"Tout activer" StaticText`
+    t =     9.25s Tap "Tout activer" StaticText
+    t =     9.25s     Wait for fr.jpesquet.sante to idle
+    t =     9.25s     Find the "Tout activer" StaticText
+    t =     9.31s     Check for interrupting elements affecting "Tout activer" StaticText
+    t =     9.38s     Synthesize event
+    t =     9.67s     Wait for fr.jpesquet.sante to idle
+    t =    10.74s Checking `Expect predicate `isEnabled == 1` for object "UIA.Health.Allow.Button" Button`
+    t =    10.74s     Find the "UIA.Health.Allow.Button" Button
+    t =    10.83s Tap "UIA.Health.Allow.Button" Button
+    t =    10.83s     Wait for fr.jpesquet.sante to idle
+    t =    10.84s     Find the "UIA.Health.Allow.Button" Button
+    t =    10.90s     Check for interrupting elements affecting "UIA.Health.Allow.Button" Button
+    t =    10.94s     Synthesize event
+    t =    11.23s     Wait for fr.jpesquet.sante to idle
+    t =    12.32s Checking `Expect predicate `exists == 0` for object "UIA.Health.Allow.Button" Button`
+    t =    12.32s     Checking existence of `"UIA.Health.Allow.Button" Button`
+    t =    12.35s Tear Down
+Test Case '-[HalcyaUITests.SanteUITests testAccepterLaFeuilleSante]' passed (12.422 seconds).
+Test Suite 'SanteUITests' passed at 2026-11-30 02:01:02.399.
+	 Executed 1 test, with 0 failures (0 unexpected) in 12.422 (12.426) seconds
+Test Suite 'HalcyaUITests.xctest' passed at 2026-11-30 02:01:02.399.
+	 Executed 1 test, with 0 failures (0 unexpected) in 12.422 (12.426) seconds
+Test Suite 'Selected tests' passed at 2026-11-30 02:01:02.400.
+	 Executed 1 test, with 0 failures (0 unexpected) in 12.422 (12.428) seconds
+2026-11-30 02:01:03.020 xcodebuild[48645:133459] [MT] IDETestOperationsObserverDebug: 26.491 elapsed -- Testing started completed.
+2026-11-30 02:01:03.020 xcodebuild[48645:133459] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-30 02:01:03.020 xcodebuild[48645:133459] [MT] IDETestOperationsObserverDebug: 26.491 sec, +26.491 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/HalcyaUITests-auhudtnoprtldnewtrorewtieurq/Logs/Test/Test-HalcyaUITests-2026.11.30_02-00-33-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
