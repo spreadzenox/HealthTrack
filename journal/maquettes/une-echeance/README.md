@@ -8,7 +8,7 @@
 
 | 1. Accueil, 1ʳᵉ semaine | 2. Objectifs | 2. Sombre | 3. Confort digestif | 4. Comment c'est calculé |
 |---|---|---|---|---|
-| ![](1-accueil.jpg) | ![](2-objectifs.jpg) | ![](2-objectifs-sombre.jpg) | ![](3-digestion.jpg) | ![](4-calcul.jpg) |
+| ![](1-accueil.png) | ![](2-objectifs.png) | ![](2-objectifs-sombre.png) | ![](3-digestion.png) | ![](4-calcul.png) |
 
 ## Le problème
 Quatre personas en une semaine (« Ventre sans technique » J1 et « Ventre et données » J14 le 29/11, « Tout mesurer »

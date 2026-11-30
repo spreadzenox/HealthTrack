@@ -16,7 +16,7 @@ for (const [name, qs] of shots) {
   const page = await browser.newPage({ viewport: { width: 412, height: 851 }, deviceScaleFactor: 2 })
   await page.goto(`${url}?${qs}`)
   await page.evaluate(() => document.fonts.ready)
-  await page.screenshot({ path: path.join(dir, `${name}.jpg`), type: 'jpeg', quality: 80 })
+  await page.screenshot({ path: path.join(dir, `${name}.png`) })
   await page.close()
 }
 await browser.close()
