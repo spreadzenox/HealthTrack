@@ -823,3 +823,36 @@
   width: auto;
   padding: 0 20px;
 }
+
+/* R29-NOTIF-PLUS (1) : la note du soir proposée à la fin de l'accueil */
+.onb-reminder {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: var(--radius-choice);
+  background: var(--mint-bg);
+  color: var(--text);
+}
+
+.onb-reminder-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.onb-reminder-text {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.onb-reminder-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.onb-reminder-actions .btn {
+  flex: 1 1 0;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+}

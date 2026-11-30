@@ -57,6 +57,7 @@ import { useEntitlement } from '../hooks/useEntitlement'
 import { STATUS_LABEL, measureStatuses } from '../devices/deviceCapabilities'
 import { lastLaunchDay } from '../services/entitlement'
 import { monoDigits } from '../utils/monoDigits'
+import { eveningNotePlugin, getEveningNoteStatus, setEveningNoteEnabled } from '../services/eveningNote'
 
 // Version iOS (HealthTrack-iOS) : l'iPhone importe 6 mois de l'app Santé (IOS_FIRST_IMPORT_DAYS), Android 30 jours
 const IMPORT_SPAN = FEATURES.iosStore ? '6 derniers mois' : '30 derniers jours'
@@ -785,6 +786,67 @@ function NotesStep({ gut, habits, onHabits }) {
   )
 }
 
+/**
+ * R29-NOTIF-PLUS (1) : la note du soir proposée à la fin de l'accueil, jamais précochée (« Activer » / « Plus tard »).
+ * Seulement là où le téléphone sait la programmer et si elle n'est pas déjà allumée. Sur iPhone, c'est aussi là que
+ * vient la question des notifications d'iOS. Ne bloque jamais « C’est parti ! ».
+ */
+function EveningOffer({ choice, onChoice }) {
+  const [shown, setShown] = useState(false)
+  const [busy, setBusy] = useState(false)
+  useEffect(() => {
+    if (choice || !eveningNotePlugin()) return undefined
+    let alive = true
+    getEveningNoteStatus().then((s) => alive && setShown(!!s && !s.enabled))
+    return () => {
+      alive = false
+    }
+  }, [choice])
+  if (!choice && !shown) return null
+
+  const activate = async () => {
+    setBusy(true)
+    try {
+      const r = await setEveningNoteEnabled(true)
+      onChoice(r.enabled && r.notifications ? 'on' : 'blocked')
+    } catch {
+      onChoice('blocked')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <section className="onb-reminder" aria-label="Rappel du soir" data-tone="mint">
+      <h2 className="onb-reminder-title">Un rappel le soir ?</h2>
+      {!choice && (
+        <>
+          <p className="onb-reminder-text">Une notification vers 21 h pour noter votre journée, puis à votre heure habituelle.</p>
+          <div className="onb-reminder-actions">
+            <button type="button" className="btn btn-primary" onClick={activate} disabled={busy}>
+              Activer
+            </button>
+            <button type="button" className="btn btn-secondary" onClick={() => onChoice('later')} disabled={busy}>
+              Plus tard
+            </button>
+          </div>
+        </>
+      )}
+      {choice === 'on' && <p className="onb-reminder-text">Rappel du soir activé.</p>}
+      {choice === 'later' && (
+        <p className="onb-reminder-text">Vous pourrez l’activer dans {IN_APP_SETTINGS} › Rappels.</p>
+      )}
+      {choice === 'blocked' && (
+        <p className="onb-reminder-text">
+          {FEATURES.iosStore
+            ? `Notifications refusées : autorisez-les dans Réglages › Notifications › ${APP_NAME}.`
+            : `Notifications refusées : autorisez-les pour ${APP_NAME} dans les réglages Android.`}
+        </p>
+      )}
+    </section>
+  )
+}
+
 /* ───────────────────────── Gold (ACC-9) ───────────────────────── */
 
 function LaunchStep({ until }) {
@@ -941,6 +1003,7 @@ export default function Onboarding() {
           </AutoStep>
         )}
         {step === 'notes' && <NotesStep gut={gut} habits={habits} onHabits={chooseHabits} />}
+        {step === 'notes' && <EveningOffer choice={state.evening} onChoice={(evening) => update({ evening })} />}
         {step === 'face' && (
           <FaceStep
             face={state.face}

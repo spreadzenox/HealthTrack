@@ -137,6 +137,7 @@ corrélation ≠ causalité) et D6 (science personnelle, normes — FODMAP compr
 
 ## 2. Jalons (ordre de livraison conseillé) et état
 
+> 30/11 02:30 : R29-NOTIF-PLUS (1) : la note du soir proposée à la fin de l'accueil (« Un rappel le soir ? », « Activer » / « Plus tard », jamais précochée). Prochain : finir la PR (build iOS), puis (2) rappel de 13:30 et (3) rappels d'absence, en natif.
 > 30/11 01:30 : #1362 (R29-REPAS-CALORIES, 2e partie) mergée après relecture des captures Android et iPhone. Reste de R29-REPAS-CALORIES : R29-REPAS-TEXTE (bulle « Repas » de l'Accueil) et une persona « Prendre soin de soi, maigrir » J14. Prochain : R29-NOTIF-PLUS.
 > 30/11 00:30 : S48 archivée (62,4 h de Mac). R29-REPAS-CALORIES, 2e partie : feuille « Votre repère du jour » ouverte une fois au premier repas noté sans repère (profil et pas, ou formulaire du profil, ou un nombre ; « Ne pas compter les calories » à égalité). Prochain : finir la PR (build iOS), puis R29-NOTIF-PLUS.
 > 29/11 23:30 : #1360 (R29-REPAS-CALORIES, 1re partie) mergée, release v989 ; captures Android et iPhone relues. Prochain : 2e partie (feuille du repère au premier repas), puis R29-NOTIF-PLUS.

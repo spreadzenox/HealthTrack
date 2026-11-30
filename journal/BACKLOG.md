@@ -72,7 +72,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   à chaque ouverture). Reste, avec R29-NOTIF-PLUS : un nouvel utilisateur n'a aucun rappel allumé par défaut, donc
   aucune question ; proposer les rappels au bon moment (fin de l'accueil ou première note) avec le rythme.
   *#1358 mergée au run du 29/11 20:30* (tous les checks verts, build iPhone compris). La suite vit dans R29-NOTIF-PLUS.
-- [ ] **R29-NOTIF-PLUS** : envoyer **un peu plus** de rappels (noter sa journée, etc.), y compris après une longue
+- [~] **R29-NOTIF-PLUS** : envoyer **un peu plus** de rappels (noter sa journée, etc.), y compris après une longue
   période sans ouvrir l'app. À concilier avec la méta-leçon A6 (rappels rares, jamais culpabilisants) : le
   propriétaire demande d'augmenter la fréquence ; proposer un rythme précis.
   *Rythme proposé au run « idées » du 29/11 20:30* (aucun nouvel écran : une ligne de l'accueil et des réglages ;
@@ -87,6 +87,14 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
      compteur de jours manqués (méta-leçon A6, brief § 5).
   4. Chacun se coupe dans Paramètres › Rappels. Aucune donnée ne sort : rappels programmés sur le téléphone.
   Prochain run de code après R29-REPAS-CALORIES, sauf objection du propriétaire (« NOTIF-PLUS : … »).
+  *Run du 30/11 02:30 (PR à finir)* : (1) fait pour l'accueil : au temps 4 (« Ce que vous noterez chaque jour »),
+  carte « Un rappel le soir ? » (« Activer » / « Plus tard »), seulement là où le téléphone sait programmer la note
+  du soir et si elle est éteinte ; « Activer » passe par `setEveningNoteEnabled` (question des notifications d'Android
+  13+ et d'iOS), refus dit avec le chemin des réglages du système ; choix gardé dans l'accueil (`evening` : on, later,
+  blocked) ; « C'est parti ! » jamais bloqué. Tests `Onboarding.reminder.test.jsx`, visuel `--routes=/bienvenue
+  --onboarding=notes --evening-note=off`. La note de bien-être propose déjà « Recevoir un rappel » avant de noter
+  (WellbeingPrompt) : la reproposition « une fois à la première note » est donc couverte. Restent (2) le rappel de
+  13:30 et (3) les rappels d'absence J+3, J+7, J+14 : du natif des deux côtés (Java et Swift), un run chacun.
 - [x] **R29-BG-MAJ** : sur Android, après une **mise à jour automatique** de l'app, la lecture en arrière-plan au
   déverrouillage se désactive, donc plus de notification. La relancer d'elle-même après mise à jour (ou alerter).
   *Diagnostic du run du 29/11 15:30* : Android coupe toujours le service caméra à la mise à jour et interdit de le
