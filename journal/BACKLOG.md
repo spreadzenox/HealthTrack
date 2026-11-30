@@ -1373,6 +1373,10 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - [ ] **POLISH-PISTES-RESUME** (30/11 09:30) : `readPistesSummary` n'est plus alimenté ; `actSections` (réintroduction
       proposée par les analyses) et `DigestBlock` le lisent encore. Spec : les faire lire `pistesTitles(lastAnalysis(...))`
       ou retirer le résumé (clé gardée dans `deleteAllData`). Test d'abord.
+      Ajout du 30/11 10:30 : avant tout calcul de l'analyse (`lastAnalysis('analysisResults')` vaut `null`, installation
+      neuve ou cache vidé), la carte Agir de l'Accueil dit encore « Aucune piste à tester pour l’instant » (capture
+      `npm run visual`, Accueil vu avant Agir). Spec : sans résultat connu, `homeActIdle` rend « Vérifier une piste par
+      un essai » au lieu d'affirmer qu'il n'y en a aucune. Test d'abord.
     - [x] **POLISH-SIM-180 — Tendances › Jour se contredit** (30/11, même persona) : « La veille, plus de pas que
       d'habitude +0,40 pt » puis « Rien de ce que Halcya compare n'explique cette note basse ». Spec : quand seuls des
       facteurs favorables sont listés, la phrase dit « Rien de ce que Halcya compare ne va avec une note plus basse
