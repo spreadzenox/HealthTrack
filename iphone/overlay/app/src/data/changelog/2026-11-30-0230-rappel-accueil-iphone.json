@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-30",
+  "kind": "amélioration",
+  "variants": ["appstore"],
+  "title": "Le rappel du soir proposé dès l’accueil",
+  "items": [
+    "À la fin de l’accueil, Halcya propose un rappel le soir pour noter votre journée : « Activer » ou « Plus tard ».",
+    "Il se coupe à tout moment dans Réglages de l’app › Rappels."
+  ]
+}
