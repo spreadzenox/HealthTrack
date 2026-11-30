@@ -9,7 +9,7 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
-**⛔ 30/11 : les merges sont bloqués.** Depuis 10:30, les permissions de la session de la routine refusent le merge des PR « [Auto] » ([#1371](https://github.com/spreadzenox/HealthTrack/pull/1371), verte, attend). Autorisez ce merge pour la routine, ou mergez #1371 à la main.
+**⛔ 30/11 : les merges sont bloqués.** Depuis 10:30, les permissions de la session de la routine refusent le merge des PR « [Auto] » (4 refus : 10:30, 11:30, 13:30, 14:30 ; [#1371](https://github.com/spreadzenox/HealthTrack/pull/1371), verte, attend). Autorisez ce merge pour la routine, ou mergez #1371 à la main.
 
 **👉 Prochaine action du propriétaire (18/11) : recruter au moins 8 testeurs de plus (viser 11 de plus, 15 au total).**
 Le tableau de bord Play compte **4 inscrits sur 12** (dernier relevé connu) ; l'accès à la production viendra 14 jours
@@ -74,6 +74,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 30/11 14:30 — [#1371, merge refusé une 4e fois](runs/2026-11-30-1430-merge-refuse-quater.md) | 🔀⛔ | Quatrième refus du merge par les permissions de la session ; rien contourné, pas de nouvelle PR. #1371 est verte et à jour : à merger à la main, ou autoriser le merge pour la routine. |
 | 30/11 13:30 — [#1371, merge refusé une 3e fois](runs/2026-11-30-1330-merge-refuse-ter.md) | 🔀⛔ | Troisième refus du merge par les permissions de la session (10:30, 11:30, 13:30) ; rien contourné, pas de nouvelle PR. #1371 est verte et à jour : à merger à la main, ou autoriser le merge pour la routine. |
 | 30/11 09:30 — [Carte Agir juste, Tendances › Jour sans contradiction](runs/2026-11-30-0930-agir-une-source.md) | 🔧 | La carte Agir de l'Accueil compte les pistes que la page Agir propose (elle disait « Aucune piste à tester » : son résumé n'était plus écrit depuis la refonte). Tendances › Jour, après une note basse : « Rien de ce que Halcya compare ne va avec une note plus basse ce jour-là. » Android et iPhone. PR prête, merge au run suivant après le build iPhone. |
 | 30/11 11:30 — [#1371, merge refusé à nouveau](runs/2026-11-30-1130-merge-refuse-bis.md) | 🔀⛔ | Deuxième refus du merge par les permissions de la session ; rien contourné, pas de nouvelle PR. La routine ne peut plus livrer tant que le merge des PR « [Auto] » n'est pas autorisé. |
