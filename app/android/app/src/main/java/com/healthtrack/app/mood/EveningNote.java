@@ -44,7 +44,63 @@ public final class EveningNote {
     public static final int MIDDAY_MINUTE = 13 * 60 + 30;
     public static final String QUIET_MIDDAY_OFF = "midday_off";
 
+    /**
+     * Rappels d'absence (R29-NOTIF-PLUS 3) : 3, 7 et 14 jours après la dernière ouverture de l'app, à 19:00, puis plus
+     * rien ; reprogrammés à chaque ouverture (donc annulés). Seulement quand la note du soir est éteinte : elle
+     * rappelle déjà chaque soir, et l'on reste à deux rappels par jour au plus. Aucun compteur de jours manqués.
+     */
+    public static final int[] ABSENCE_DAYS = {3, 7, 14};
+    public static final int ABSENCE_MINUTE = 19 * 60;
+    public static final String QUIET_EVENING_ON = "evening_on";
+    public static final String QUIET_ABSENCE_OFF = "absence_off";
+    public static final String QUIET_NOT_DUE = "not_due";
+    public static final int NAME_MAX = 24;
+
     private EveningNote() {}
+
+    /** Rappels d'absence prévus (ms), jour de l'ouverture + 3, 7 et 14 jours, à 19:00 heure locale. */
+    public static long[] absencePlan(long openedAtMs, ZoneId zone) {
+        LocalDate opened = Instant.ofEpochMilli(openedAtMs).atZone(zone).toLocalDate();
+        LocalTime time = LocalTime.of(ABSENCE_MINUTE / 60, ABSENCE_MINUTE % 60);
+        long[] out = new long[ABSENCE_DAYS.length];
+        for (int k = 0; k < ABSENCE_DAYS.length; k++)
+            out[k] = opened.plusDays(ABSENCE_DAYS[k]).atTime(time).atZone(zone).toInstant().toEpochMilli();
+        return out;
+    }
+
+    /** Prochain rappel d'absence (ms) encore à venir, ou 0 s'il n'en reste aucun (ou jamais ouverte). */
+    public static long nextAbsenceAt(long openedAtMs, long nowMs, ZoneId zone) {
+        if (openedAtMs <= 0) return 0;
+        for (long at : absencePlan(openedAtMs, zone)) if (at > nowMs + 30_000) return at;
+        return 0;
+    }
+
+    /**
+     * Rappel d'absence : null (on rappelle) ou la raison de se taire.
+     *
+     * @param enabled    la note du soir est allumée (elle suffit alors)
+     * @param absence    le rappel d'absence n'a pas été coupé
+     * @param openedAtMs dernière ouverture de l'app (0 : inconnue)
+     */
+    public static String decideAbsence(boolean enabled, boolean absence, long openedAtMs, long nowMs, ZoneId zone) {
+        if (enabled) return QUIET_EVENING_ON;
+        if (!absence) return QUIET_ABSENCE_OFF;
+        if (openedAtMs <= 0) return QUIET_NOT_DUE;
+        String today = dayKey(nowMs, zone);
+        boolean due = false;
+        for (long at : absencePlan(openedAtMs, zone)) if (today.equals(dayKey(at, zone))) due = true;
+        if (!due) return QUIET_NOT_DUE;
+        if (minuteOfDay(nowMs, zone) - ABSENCE_MINUTE > LATE_AFTER_MIN) return QUIET_LATE;
+        return null;
+    }
+
+    /** Titre du rappel d'absence, avec le nom choisi pour le compagnon (« Pilou » sinon). */
+    public static String absenceTitle(String name) {
+        String n = name == null ? "" : name.trim();
+        if (n.isEmpty()) n = "Pilou";
+        if (n.length() > NAME_MAX) n = n.substring(0, NAME_MAX);
+        return n + " garde votre place.";
+    }
 
     /** Minute du jour ramenée dans la soirée ; valeur absurde → 21 h. */
     public static int clampMinute(int minuteOfDay) {

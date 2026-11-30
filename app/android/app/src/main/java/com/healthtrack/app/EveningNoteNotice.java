@@ -34,6 +34,8 @@ final class EveningNoteNotice {
     static final String ACTION_ANSWER = "com.healthtrack.app.evening.ANSWER";
     /** Rappel de midi (R29-NOTIF-PLUS 2), même canal discret que le soir. */
     static final String ACTION_MIDDAY = "com.healthtrack.app.evening.MIDDAY";
+    /** Rappels d'absence (R29-NOTIF-PLUS 3), même canal discret. */
+    static final String ACTION_ABSENCE = "com.healthtrack.app.evening.ABSENCE";
     static final String EXTRA_SCORE = "score";
     static final int INBOX_MAX = 60;
     /** Une notification oubliée disparaît d'elle-même avant le lendemain. */
@@ -70,16 +72,36 @@ final class EveningNoteNotice {
         return PendingIntent.getBroadcast(context, 2, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
+    private static PendingIntent absenceIntent(Context context) {
+        Intent i = new Intent(context, EveningNoteReceiver.class).setAction(ACTION_ABSENCE);
+        return PendingIntent.getBroadcast(context, 3, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    }
+
+    /** Le rappel d'absence vaut quand la note du soir est éteinte ; allumé tant qu'il n'est pas coupé. */
+    static boolean absenceOn(SharedPreferences p) {
+        return !p.getBoolean("enabled", false) && p.getBoolean("absence", true);
+    }
+
     /** Le rappel de midi suit la note du soir ; il se coupe à part (Paramètres › Rappels). */
     static boolean middayOn(SharedPreferences p) {
         return p.getBoolean("enabled", false) && p.getBoolean("midday", true);
     }
 
-    /** (Re)programme les alarmes du prochain soir et de midi, ou les annule si la note du soir est éteinte. */
+    /**
+     * (Re)programme les alarmes du prochain soir et de midi, ou les annule si la note du soir est éteinte ; et le
+     * prochain rappel d'absence (compté depuis la dernière ouverture) quand elle l'est.
+     */
     static void arm(Context context) {
         SharedPreferences p = prefs(context);
         AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return;
+        PendingIntent absence = absenceIntent(context);
+        long absenceAt = absenceOn(p)
+                ? EveningNote.nextAbsenceAt(p.getLong("openedAt", 0), System.currentTimeMillis(), ZoneId.systemDefault())
+                : 0;
+        if (absenceAt > 0) am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, absenceAt, absence);
+        else am.cancel(absence);
+        p.edit().putLong("absenceNextAt", absenceAt).apply();
         PendingIntent midday = middayIntent(context);
         if (middayOn(p)) {
             long at = EveningNote.nextMiddayAt(System.currentTimeMillis(), ZoneId.systemDefault());
@@ -139,18 +161,44 @@ final class EveningNoteNotice {
         return quiet;
     }
 
+    /** Alarme d'absence : rappelle si c'est le jour prévu, puis programme le suivant (ou plus rien après 14 jours). */
+    static String onAbsence(Context context) {
+        SharedPreferences p = prefs(context);
+        long now = System.currentTimeMillis();
+        String quiet = EveningNote.decideAbsence(p.getBoolean("enabled", false), p.getBoolean("absence", true),
+                p.getLong("openedAt", 0), now, ZoneId.systemDefault());
+        if (quiet == null && !postAbsence(context, p.getString("companion", null))) quiet = "notifications_off";
+        SharedPreferences.Editor e = p.edit().putLong("absenceCheckAt", now)
+                .putString("absenceCheck", quiet == null ? "asked" : quiet);
+        if (quiet == null) e.putInt("absenceAsked", p.getInt("absenceAsked", 0) + 1);
+        e.apply();
+        arm(context);
+        return quiet;
+    }
+
+    private static boolean postAbsence(Context context, String companion) {
+        return postOpen(context, EveningNote.absenceTitle(companion), ABSENCE_TEXT, 6);
+    }
+
+    static final String ABSENCE_TEXT = "Une note de 10 secondes ?";
+
     private static boolean postMidday(Context context) {
+        return postOpen(context, MIDDAY_TITLE, MIDDAY_TEXT, 5);
+    }
+
+    /** Notification discrète qui ouvre l'app au toucher (midi, absence) ; même identifiant que le soir. */
+    private static boolean postOpen(Context context, String title, String text, int requestCode) {
         try {
             NotificationManager nm = channel(context);
             if (nm == null) return false;
             Intent open = new Intent(context, MainActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            PendingIntent tap = PendingIntent.getActivity(context, 5, open,
+            PendingIntent tap = PendingIntent.getActivity(context, requestCode, open,
                     PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
             nm.notify(NOTIFICATION_ID, new NotificationCompat.Builder(context, CHANNEL)
                     .setSmallIcon(R.drawable.ic_stat_healthtrack)
-                    .setContentTitle(MIDDAY_TITLE)
-                    .setContentText(MIDDAY_TEXT)
+                    .setContentTitle(title)
+                    .setContentText(text)
                     .setLargeIcon(PilouNotice.evening(context))
                     .setPriority(NotificationCompat.PRIORITY_LOW)
                     .setOnlyAlertOnce(true)

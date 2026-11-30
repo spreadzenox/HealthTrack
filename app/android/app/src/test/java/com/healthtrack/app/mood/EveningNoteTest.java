@@ -116,4 +116,50 @@ public class EveningNoteTest {
         // pas ramenée dans la soirée comme l'heure de la note du soir
         assertEquals(paris(2026, 10, 25, 13, 30), EveningNote.nextMiddayAt(paris(2026, 10, 24, 20, 0), PARIS));
     }
+
+    @Test
+    public void absence_a3_7_14JoursA19hLocale() {
+        long opened = paris(2026, 10, 20, 22, 40);
+        long[] plan = EveningNote.absencePlan(opened, PARIS);
+        assertEquals(paris(2026, 10, 23, 19, 0), plan[0]);
+        assertEquals(paris(2026, 10, 27, 19, 0), plan[1]); // après le changement d'heure du 25/10 : toujours 19:00
+        assertEquals(paris(2026, 11, 3, 19, 0), plan[2]);
+        assertEquals(3, plan.length);
+    }
+
+    @Test
+    public void absence_prochaineEcheancePuisPlusRien() {
+        long opened = paris(2026, 10, 20, 9, 0);
+        assertEquals(paris(2026, 10, 23, 19, 0), EveningNote.nextAbsenceAt(opened, paris(2026, 10, 20, 9, 0), PARIS));
+        assertEquals(paris(2026, 10, 27, 19, 0), EveningNote.nextAbsenceAt(opened, paris(2026, 10, 23, 19, 0), PARIS));
+        assertEquals(paris(2026, 11, 3, 19, 0), EveningNote.nextAbsenceAt(opened, paris(2026, 10, 28, 8, 0), PARIS));
+        assertEquals(0, EveningNote.nextAbsenceAt(opened, paris(2026, 11, 3, 19, 0), PARIS));
+        assertEquals(0, EveningNote.nextAbsenceAt(0, paris(2026, 11, 3, 19, 0), PARIS));
+    }
+
+    @Test
+    public void absence_leJourPrevuSeulementEtNoteDuSoirEteinte() {
+        long opened = paris(2026, 10, 20, 9, 0);
+        assertNull(EveningNote.decideAbsence(false, true, opened, paris(2026, 10, 23, 19, 2), PARIS));
+        assertNull(EveningNote.decideAbsence(false, true, opened, paris(2026, 11, 3, 21, 0), PARIS));
+        assertEquals(EveningNote.QUIET_EVENING_ON,
+                EveningNote.decideAbsence(true, true, opened, paris(2026, 10, 23, 19, 0), PARIS));
+        assertEquals(EveningNote.QUIET_ABSENCE_OFF,
+                EveningNote.decideAbsence(false, false, opened, paris(2026, 10, 23, 19, 0), PARIS));
+        assertEquals(EveningNote.QUIET_NOT_DUE,
+                EveningNote.decideAbsence(false, true, opened, paris(2026, 10, 24, 19, 0), PARIS));
+        assertEquals(EveningNote.QUIET_NOT_DUE,
+                EveningNote.decideAbsence(false, true, 0, paris(2026, 10, 23, 19, 0), PARIS));
+        assertEquals(EveningNote.QUIET_LATE,
+                EveningNote.decideAbsence(false, true, opened, paris(2026, 10, 23, 21, 1), PARIS));
+    }
+
+    @Test
+    public void absence_titreAvecLeNomDuCompagnon() {
+        assertEquals("Pilou garde votre place.", EveningNote.absenceTitle(null));
+        assertEquals("Pilou garde votre place.", EveningNote.absenceTitle("   "));
+        assertEquals("Noisette garde votre place.", EveningNote.absenceTitle(" Noisette "));
+        assertEquals(EveningNote.NAME_MAX + " garde votre place.".length(),
+                EveningNote.absenceTitle("x".repeat(40)).length());
+    }
 }

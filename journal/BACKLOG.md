@@ -107,6 +107,19 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   `EveningStore.midday` / `entryDay` (XCTest), midis programmés d'avance avec les soirs dans `EveningPlugins.swift`
   (retirés et reprogrammés ensemble, donc annulés dès qu'on note). Texte : « Une note de 10 secondes ? » / « Un repas
   ou votre bien-être, depuis l'app. ». Reste (3) rappels d'absence.
+  *Run du 30/11 07:30* : (3) codé (PR « [Auto] » en brouillon puis prête ; merge au run suivant après le build
+  iPhone). Rappels à J+3, J+7 et J+14 de la dernière ouverture, à 19:00 heure locale, puis plus rien ; reprogrammés à
+  chaque ouverture (`configure`, appelé par `syncEveningNote` à chaque ouverture et retour dans l'app). **Seulement
+  quand la note du soir est éteinte** (elle rappelle déjà chaque soir : on reste à 2 rappels par jour au plus) ;
+  **allumés par défaut**, sans demander l'autorisation des notifications (muets si elle n'est pas donnée).
+  Titre « <nom du compagnon> garde votre place. », texte « Une note de 10 secondes ? » ; le toucher ouvre l'app.
+  Android : `mood/EveningNote.absencePlan` / `nextAbsenceAt` / `decideAbsence` / `absenceTitle` (JUnit, 17 verts),
+  alarme `ACTION_ABSENCE` dans `EveningNoteNotice` (même canal discret, même identifiant), reprogrammée au
+  redémarrage même note du soir éteinte. App : `configure` reçoit `companion` ; `setEveningAbsenceEnabled` ; ligne
+  « Après quelques jours sans venir » dans Paramètres › Rappels, montrée quand la note du soir est éteinte ;
+  diagnostic `absence*`. iPhone : `EveningRule.absencePlan` / `absenceTitle`, `EveningStore.absence` / `companion`
+  (XCTest), programmés d'avance avec les soirs (même préfixe, donc retirés et reprogrammés à chaque ouverture).
+  À essayer sur téléphone : note du soir éteinte, ne pas ouvrir l'app 3 jours ; un rappel vers 19 h.
 - [x] **R29-BG-MAJ** : sur Android, après une **mise à jour automatique** de l'app, la lecture en arrière-plan au
   déverrouillage se désactive, donc plus de notification. La relancer d'elle-même après mise à jour (ou alerter).
   *Diagnostic du run du 29/11 15:30* : Android coupe toujours le service caméra à la mise à jour et interdit de le

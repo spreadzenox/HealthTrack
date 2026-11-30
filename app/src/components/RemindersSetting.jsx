@@ -1,6 +1,7 @@
 /**
  * Réglages › Rappels (POLISH-SIM-114) : les rappels déjà offerts ailleurs, regroupés là où l'on cherche à être peu
- * dérangé. Le rappel de 13 h 30 (R29-NOTIF-PLUS 2) suit la note du soir et ne se règle qu'ici. Sinon : la note de bien-être du soir (proposée dans la fenêtre de note), le bilan digestif
+ * dérangé. Le rappel de 13 h 30 (R29-NOTIF-PLUS 2) suit la note du soir et ne se règle qu'ici ; les rappels
+ * d'absence (R29-NOTIF-PLUS 3) valent quand elle est éteinte et ne se règlent qu'ici aussi. Sinon : la note de bien-être du soir (proposée dans la fenêtre de note), le bilan digestif
  * du soir (carte ventre) et la portion du jour d'une réintroduction (page Réintroduction) gardent leurs interrupteurs
  * et leurs préférences ; ce bloc ne fait que les montrer ensemble. Rien n'apparaît là où le téléphone ne sait pas
  * programmer de rappel (navigateur, plugin absent sur iPhone).
@@ -14,6 +15,7 @@ import {
   formatMinute,
   getEveningNoteStatus,
   isEveningNoteEnabled,
+  setEveningAbsenceEnabled,
   setEveningMiddayEnabled,
   setEveningNoteEnabled,
 } from '../services/eveningNote'
@@ -44,6 +46,7 @@ function EveningNoteRow() {
   const [on, setOn] = useState(() => isEveningNoteEnabled())
   const [minute, setMinute] = useState(null)
   const [midday, setMidday] = useState(true)
+  const [absence, setAbsence] = useState(true)
   const [hint, setHint] = useState(null)
 
   useEffect(() => {
@@ -53,6 +56,7 @@ function EveningNoteRow() {
       setOn(!!s.enabled)
       setMinute(s.minuteOfDay ?? null)
       setMidday(s.midday !== false)
+      setAbsence(s.absence !== false)
     })
     return () => {
       alive = false
@@ -80,6 +84,12 @@ function EveningNoteRow() {
     setMidday(await setEveningMiddayEnabled(next))
   }
 
+  const toggleAbsence = async () => {
+    const next = !absence
+    setAbsence(next)
+    setAbsence(await setEveningAbsenceEnabled(next))
+  }
+
   return (
     <>
       <ToggleRow label="Note de bien-être, le soir" checked={on} onChange={toggle} />
@@ -89,6 +99,12 @@ function EveningNoteRow() {
         <>
           <ToggleRow label="Rappel à 13 h 30" checked={midday} onChange={toggleMidday} />
           <p className="hint">Seulement si rien n’est noté ce jour-là, ni repas ni bien-être.</p>
+        </>
+      )}
+      {!on && (
+        <>
+          <ToggleRow label="Après quelques jours sans venir" checked={absence} onChange={toggleAbsence} />
+          <p className="hint">Après 3, 7 et 14 jours sans ouvrir l’app, puis plus rien.</p>
         </>
       )}
     </>

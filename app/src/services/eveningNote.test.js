@@ -12,6 +12,7 @@ import {
   eveningNoteDiagnostic,
   getEveningNoteMinute,
   setEveningNoteMinute,
+  setEveningAbsenceEnabled,
   setEveningMiddayEnabled,
 } from './eveningNote'
 
@@ -127,7 +128,7 @@ describe('syncEveningNote', () => {
     const storage = memoryStorage()
     const list = vi.fn(async () => notes)
     const status = await syncEveningNote({ plugin, list, now: NOW, storage })
-    expect(plugin.configure).toHaveBeenCalledWith({ minuteOfDay: 22 * 60 + 10, noteDay: '2026-10-18', entryDay: '2026-10-18' })
+    expect(plugin.configure).toHaveBeenCalledWith({ minuteOfDay: 22 * 60 + 10, noteDay: '2026-10-18', entryDay: '2026-10-18', companion: 'Pilou' })
     expect(list).toHaveBeenCalledWith(expect.objectContaining({ type: 'wellbeing' }))
     expect(status.enabled).toBe(true)
     expect(isEveningNoteEnabled(storage)).toBe(true)
@@ -158,6 +159,22 @@ describe('rappel de midi (R29-NOTIF-PLUS 2)', () => {
 
   it('rien hors de l’app', async () => {
     expect(await setEveningMiddayEnabled(true, { plugin: null })).toBe(false)
+  })
+})
+
+describe('rappels d’absence (R29-NOTIF-PLUS 3)', () => {
+  it('se coupent et se rallument seuls', async () => {
+    const plugin = { configure: vi.fn(async (o) => ({ enabled: false, absence: o.absence })) }
+    expect(await setEveningAbsenceEnabled(false, { plugin })).toBe(false)
+    expect(plugin.configure).toHaveBeenLastCalledWith({ absence: false })
+    expect(await setEveningAbsenceEnabled(true, { plugin })).toBe(true)
+    expect(await setEveningAbsenceEnabled(true, { plugin: null })).toBe(false)
+  })
+
+  it('chaque ouverture transmet le nom du compagnon (titre du rappel)', async () => {
+    const plugin = { configure: vi.fn(async (o) => ({ enabled: false, ...o })) }
+    await syncEveningNote({ plugin, list: async () => [], now: new Date(2026, 9, 19, 12, 0), storage: memoryStorage() })
+    expect(plugin.configure).toHaveBeenCalledWith(expect.objectContaining({ companion: 'Pilou' }))
   })
 })
 
@@ -230,6 +247,7 @@ describe('affichage et diagnostic', () => {
       enabled: true, time: '21 h 10', nextAt: '2026-10-19T19:10:00.000Z', notifications: true, pending: 1,
       asked: 3, answers: 2, lastAskedDay: '2026-10-18', lastCheck: 'asked', lastCheckAt: '2026-10-18T19:12:00.000Z',
       lastError: null, midday: true, middayNextAt: null, middayAsked: 0, middayLastCheck: null,
+      absence: true, absenceNextAt: null, absenceAsked: 0, absenceLastCheck: null,
     })
     expect(JSON.stringify(d)).not.toMatch(/score/)
     expect(eveningNoteDiagnostic(null)).toBeNull()

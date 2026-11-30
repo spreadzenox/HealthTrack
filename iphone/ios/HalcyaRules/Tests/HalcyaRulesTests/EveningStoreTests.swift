@@ -119,4 +119,19 @@ final class EveningStoreTests: XCTestCase {
         XCTAssertEqual(store.middayPlan(now: date(28, 9), calendar: paris), [])
         XCTAssertTrue(store.enabled)
     }
+
+    func testAbsence_allumeeParDefautNoteDuSoirEteinteEtNomGarde() {
+        let store = EveningStore(defaults: Memory(), kind: .note)
+        XCTAssertTrue(store.absence)
+        XCTAssertEqual(store.absencePlan(now: date(20, 9), calendar: paris).first, date(23, 19))
+        store.configure(enabled: nil, minuteOfDay: nil, noteDay: nil, companion: " Noisette ")
+        XCTAssertEqual(store.companion, "Noisette")
+        store.configure(enabled: nil, minuteOfDay: nil, noteDay: nil, companion: "  ")
+        XCTAssertEqual(store.companion, "Noisette")
+        store.configure(enabled: true, minuteOfDay: nil, noteDay: nil)
+        XCTAssertEqual(store.absencePlan(now: date(20, 9), calendar: paris), [])
+        store.configure(enabled: false, minuteOfDay: nil, noteDay: nil, absence: false)
+        XCTAssertFalse(store.absence)
+        XCTAssertEqual(store.absencePlan(now: date(20, 9), calendar: paris), [])
+    }
 }
