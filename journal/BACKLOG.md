@@ -107,8 +107,8 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   `EveningStore.midday` / `entryDay` (XCTest), midis programmés d'avance avec les soirs dans `EveningPlugins.swift`
   (retirés et reprogrammés ensemble, donc annulés dès qu'on note). Texte : « Une note de 10 secondes ? » / « Un repas
   ou votre bien-être, depuis l'app. ». Reste (3) rappels d'absence.
-  *Run du 30/11 07:30* : (3) codé (PR « [Auto] » en brouillon puis prête ; merge au run suivant après le build
-  iPhone). Rappels à J+3, J+7 et J+14 de la dernière ouverture, à 19:00 heure locale, puis plus rien ; reprogrammés à
+  *Run du 30/11 07:30* : (3) codé ; **#1369 mergée au run du 30/11 08:30** (c0afe76 ; tous les checks verts, build
+  iPhone compris, émulateur API 35 relancé ; captures relues des deux côtés). Rappels à J+3, J+7 et J+14 de la dernière ouverture, à 19:00 heure locale, puis plus rien ; reprogrammés à
   chaque ouverture (`configure`, appelé par `syncEveningNote` à chaque ouverture et retour dans l'app). **Seulement
   quand la note du soir est éteinte** (elle rappelle déjà chaque soir : on reste à 2 rappels par jour au plus) ;
   **allumés par défaut**, sans demander l'autorisation des notifications (muets si elle n'est pas donnée).
