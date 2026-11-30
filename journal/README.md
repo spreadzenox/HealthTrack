@@ -44,7 +44,7 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v992** (#1365, 30/11 03:36 UTC) ; test interne à chaque merge ; Alpha : **101363** (version du 26/11) partie le 27/11 à 04:34 UTC (cron de 23:45, parti avec 4 h 50 de retard) | **1424.1424** (build du 29/11 au soir) ajoutée à « Testeurs Halcya » et soumise à l'examen bêta le 30/11 03:37 UTC ; **1400.1400** chez les testeurs en attendant (1381.1381 expirée le 29/11) ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission ; build du soir et TestFlight à 21:20 (même retard) |
+| Dernière version | release **v992** (#1365, 30/11 03:36 UTC) ; test interne à chaque merge ; Alpha : **101425** (version du 29/11, avec #1364) partie le 30/11 à 03:43 UTC (cron de 23:45, parti avec 4 h de retard), en examen chez Google | **1424.1424** (build du 29/11 au soir) validée par Apple et chez « Testeurs Halcya » ; **1400.1400** expirée le 30/11 ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission ; build du soir et TestFlight à 21:20 (même retard) |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -72,6 +72,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 30/11 06:30 — [Test iPhone du rappel de 13 h 30 réparé](runs/2026-11-30-0630-test-ios-midi.md) | 🔀🔧 | Le build iPhone de la PR du rappel de 13 h 30 (run de 05:30) échouait sur deux tests mal rangés : déplacés, build relancé, merge dès qu'il est vert. iPhone : la version du 29/11 (1424.1424) est chez les testeurs, l'ancienne (1400.1400) expirée. Android : l'Alpha du 29/11 (101425) est partie cette nuit. |
 | 30/11 04:30 — [#1365 mergée, TestFlight 1424 en examen](runs/2026-11-30-0430-merge-repas.md) | 🔀 | La fin de l'accueil dit « Repas · en photo ou en quelques mots » (Android et iPhone) : vérifications refaites, captures relues des deux côtés, PR mergée. iPhone : la build 1424.1424 (version du 29/11) est ajoutée au groupe « Testeurs Halcya » et soumise à l'examen bêta d'Apple. |
 | 30/11 03:30 — [#1364 mergée, ligne « Repas » de l'accueil](runs/2026-11-30-0330-merge-rappel.md) | 🔀🔧 | « Un rappel le soir ? » est dans l'accueil (Android et iPhone) : vérifications refaites, captures relues des deux côtés, PR mergée. Au passage, la ligne « Repas » de la fin de l'accueil dit « en photo ou en quelques mots » au lieu de « 3 par jour » ; PR prête, merge au run suivant. |
 | 30/11 02:30 — [Rappel du soir proposé à l'accueil](runs/2026-11-30-0230-rappel-accueil.md) | 🔧 | 1re partie de « plus de rappels » : à la fin de l'accueil, une carte « Un rappel le soir ? » propose la note du soir (« Activer » / « Plus tard », jamais précochée ; sur iPhone, c'est là qu'iOS pose sa question). PR prête, merge au run suivant après le build iPhone. |
