@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette — une seule échéance par objectif (PROP-SIM-22)</title>
+<!--
+  Maquette statique d'une PROPOSITION (PROP-SIM-22, run « idées » du 30/11 20:30) : rien n'est codé dans l'app sans
+  l'accord du propriétaire. Données synthétiques : objectifs « Mon bien-être » et « Confort digestif », jour 3,
+  2 jours notés.
+  Paramètres : ?state=accueil|objectifs|digestion|calcul  ?theme=dark
+  Rendu : node journal/maquettes/une-echeance/render.mjs (depuis la racine du dépôt, app/ installé).
+-->
+<link rel="stylesheet" href="../../../app/src/theme/tokens.css">
+<style>
+  @font-face { font-family: 'Nunito Variable'; font-weight: 200 1000;
+    src: url('../../../app/node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2') format('woff2'); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); }
+  .screen { width: 412px; min-height: 851px; margin: 0 auto; padding: 0 var(--gutter) 90px; position: relative; }
+  .brand { display: flex; justify-content: space-between; align-items: center; height: 60px; font-weight: 800; font-size: 19px; }
+  .brand .logo { display: inline-block; width: 30px; height: 30px; border-radius: 9px; background: var(--color-ink);
+    vertical-align: middle; margin-right: 8px; }
+  .gear { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--color-ink); opacity: .8; }
+  h1 { font-size: 24px; font-weight: 800; margin: 4px 0 14px; }
+  .date { font-size: 22px; font-weight: 800; margin: 6px 0 10px; }
+  .island { height: 300px; border-radius: 26px; background: linear-gradient(#ffd9c4, #ffe9dc); position: relative; margin-bottom: 14px; }
+  [data-theme='dark'] .island { background: linear-gradient(#3a2c2a, #2b2322); }
+  .island .pilou { position: absolute; left: 50%; top: 70px; width: 110px; height: 130px; margin-left: -55px; border-radius: 50% 50% 45% 45%;
+    background: radial-gradient(circle at 50% 65%, #fbeed6 0 30%, #78cdb4 31% 100%); }
+  .island .rock { position: absolute; left: 60px; right: 60px; top: 190px; height: 70px; border-radius: 50%; background: #b98a5c; }
+  .island .tag { position: absolute; left: 14px; bottom: 14px; background: var(--color-surface); border-radius: 12px; padding: 7px 11px;
+    font-size: 13px; font-weight: 700; }
+  .week { background: var(--color-surface); border-radius: 22px; padding: 14px 16px; margin-bottom: 14px; }
+  .week b { display: block; font-size: 16px; }
+  .week small { display: block; color: var(--color-ink-2); font-size: 14px; margin-top: 6px; }
+  .dots { margin-top: 10px; }
+  .dots i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--color-brand); margin-right: 6px; }
+  .dots i.f { background: var(--color-brand); }
+  .gone { border: 2px dashed var(--rose-label); border-radius: 14px; padding: 8px 12px; font-size: 13px; color: var(--color-ink-2);
+    margin-bottom: 14px; text-decoration: line-through; }
+  .note { font-size: 12px; color: var(--rose-label); font-weight: 700; margin: -8px 0 14px 4px; }
+  .obj { border-radius: 22px; padding: 16px 18px; margin-bottom: 12px; }
+  .obj.mint { background: var(--mint-bg); color: var(--mint-text); }
+  .obj.peach { background: var(--peach-bg); color: var(--peach-text); }
+  .obj h2 { margin: 0; font-size: 18px; font-weight: 800; }
+  .obj .next { font-size: 15px; margin-top: 8px; line-height: 1.4; }
+  .obj .next b { font-size: 26px; }
+  .bar { height: 8px; border-radius: 4px; background: rgba(0,0,0,.08); margin-top: 10px; overflow: hidden; }
+  [data-theme='dark'] .bar { background: rgba(255,255,255,.12); }
+  .bar i { display: block; height: 100%; border-radius: 4px; background: currentColor; opacity: .7; }
+  .how { display: inline-block; margin-top: 10px; font-size: 14px; text-decoration: underline; font-weight: 700; }
+  .btn { display: block; text-align: center; border-radius: 16px; padding: 13px; font-weight: 800; margin-top: 14px;
+    background: var(--color-brand); color: var(--color-on-brand); }
+  .new { outline: 2.5px dashed var(--rose-label); outline-offset: 5px; }
+  .sheet-bg { position: absolute; inset: 0; background: rgba(0,0,0,.35); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--color-bg); border-radius: 26px 26px 0 0; padding: 22px 22px 30px; }
+  .sheet h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
+  .sheet p { margin: 0 0 14px; color: var(--color-ink-2); font-size: 14px; line-height: 1.45; }
+  .step { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--color-border); font-size: 15px; }
+  .step .d { flex: none; width: 70px; font-weight: 800; font-family: var(--font-mono); font-size: 14px; }
+  .step.now .d { color: var(--color-brand); }
+  .step small { display: block; color: var(--color-ink-2); font-size: 13px; }
+  .nav { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: var(--color-bg);
+    border-top: 1px solid var(--color-border); display: flex; }
+  .nav div { flex: 1; text-align: center; font-size: 11px; padding-top: 36px; color: var(--color-ink-2); position: relative; }
+  .nav div::before { content: ''; position: absolute; left: 50%; top: 10px; width: 22px; height: 22px; margin-left: -11px; border-radius: 7px;
+    border: 2px solid currentColor; opacity: .7; }
+  .nav .on { color: var(--color-brand); font-weight: 800; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<script>
+  const q = new URLSearchParams(location.search)
+  if (q.get('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark')
+</script>
+
+<!-- 1. Accueil : une seule échéance (celle de la barre de la semaine) -->
+<div class="screen" data-state="accueil">
+  <div class="brand"><span><span class="logo"></span>Halcya</span><span class="gear"></span></div>
+  <div class="date">Mercredi 2 décembre</div>
+  <div class="island"><div class="pilou"></div><div class="rock"></div>
+    <div class="tag gone" style="position:absolute;left:14px;bottom:14px;margin:0">Confort digestif : premier score dans 12 jours.</div></div>
+  <div class="note">Retiré la première semaine : la barre ci-dessous suffit. Il revient après la première semaine, seul compte à rebours de l’île.</div>
+  <div class="week new"><b>Jour 3 sur 7 avant vos premiers résultats</b>
+    <small>Notez votre journée ce soir.</small>
+    <div class="dots"><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="nav"><div class="on">Accueil</div><div>Ma journée</div><div>Objectifs</div><div>Données</div></div>
+</div>
+
+<!-- 2. Objectifs : la prochaine étape seulement, même phrase pour les deux objectifs -->
+<div class="screen" data-state="objectifs">
+  <div class="brand"><span><span class="logo"></span>Halcya</span><span class="gear"></span></div>
+  <h1>Objectifs</h1>
+  <div class="obj mint new"><h2>Mon bien-être</h2>
+    <div class="next">Premier score dans <b class="mono">5</b> jours notés</div>
+    <div class="bar"><i style="width:29%"></i></div>
+    <span class="how">Comment c'est calculé</span></div>
+  <div class="obj peach new"><h2>Confort digestif</h2>
+    <div class="next">Premier score dans <b class="mono">12</b> jours notés</div>
+    <div class="bar"><i style="width:14%"></i></div>
+    <span class="how">Comment c'est calculé</span></div>
+  <div class="note" style="margin-top:6px">Avant : « vos pistes après 14 », « 28ᵉ jour », « dont 5 avec une gêne » sur le même écran.</div>
+  <div class="nav"><div>Accueil</div><div>Ma journée</div><div class="on">Objectifs</div><div>Données</div></div>
+</div>
+
+<!-- 3. Objectifs › Confort digestif : une phrase, le reste derrière le lien -->
+<div class="screen" data-state="digestion">
+  <div class="brand"><span><span class="logo"></span>Halcya</span><span class="gear"></span></div>
+  <h1>Confort digestif</h1>
+  <div class="obj peach new"><h2>Votre premier score</h2>
+    <div class="next">dans <b class="mono">12</b> jours notés, pas forcément d'affilée</div>
+    <div class="bar"><i style="width:14%"></i></div>
+    <span class="how">Comment c'est calculé</span>
+    <span class="btn">Noter ma digestion</span></div>
+  <div class="note">Avant : « 2 sur 28 jours notés » + « Premier score au 14e jour noté, pistes au 28e » + « Il faut aussi 5 jours avec une gêne ».</div>
+  <div class="nav"><div>Accueil</div><div>Ma journée</div><div class="on">Objectifs</div><div>Données</div></div>
+</div>
+
+<!-- 4. « Comment c'est calculé » : toutes les étapes, pour qui veut creuser -->
+<div class="screen" data-state="calcul">
+  <div class="brand"><span><span class="logo"></span>Halcya</span><span class="gear"></span></div>
+  <h1>Confort digestif</h1>
+  <div class="obj peach"><h2>Votre premier score</h2>
+    <div class="next">dans <b class="mono">12</b> jours notés</div></div>
+  <div class="sheet-bg"></div>
+  <div class="sheet new">
+    <h3>Les étapes du confort digestif</h3>
+    <p>Chaque jour où vous notez votre digestion compte, même s'il y a des trous.</p>
+    <div class="step now"><span class="d">2 / 14</span><span>Premier score<small>votre confort de la semaine, et sa tendance</small></span></div>
+    <div class="step"><span class="d">28</span><span>Premières pistes<small>ce qui va avec vos jours de gêne ; il faut au moins 5 jours avec une gêne ou une douleur</small></span></div>
+    <div class="step"><span class="d">ensuite</span><span>Vérifier une piste<small>un essai de 10 jours, dans Agir</small></span></div>
+  </div>
+</div>
+
+<script>
+  const state = q.get('state') || 'accueil'
+  document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('hidden', s.dataset.state !== state))
+</script>
+</body>
+</html>
