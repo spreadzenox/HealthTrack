@@ -3,8 +3,10 @@
  * Elle dit le fait d'avoir noté, jamais le contenu : chaque geste du jour la fait monter, « Oui » comme « Non ».
  * Plancher « Tranquille » ; elle ne redescend jamais dans la journée (une saisie annulée ne la fait pas baisser) :
  * le plus haut cran atteint est gardé pour la date du jour, sur le téléphone seulement.
- * Jour difficile (dernière note du jour « Bof » ou « Difficile », brief § 8) : la jauge monte quand même, mais son mot
- * devient « Près de vous » et Pilou reste au calme, jamais « De bonne humeur » juste après (POLISH-PILOU-JOUR-DIFFICILE).
+ * Jour difficile (dernière note du jour « Bof » ou « Difficile », brief § 8) : la note basse elle-même ne fait pas
+ * monter la jauge (même cran qu'avant elle, POLISH-SIM-181 : une jauge qui monte se lisait comme la forme de la
+ * personne), les autres gestes du jour la font monter comme avant ; son mot devient « Près de vous » et Pilou reste au
+ * calme, jamais « De bonne humeur » juste après (POLISH-PILOU-JOUR-DIFFICILE).
  */
 import { localDateKey } from '../../services/analysisEngine'
 import { scoreToChoice } from '../../services/mood/wellbeingScale'
@@ -57,7 +59,8 @@ export function dayMood(done, total, { now = new Date(), storage = globalThis.lo
   const day = localDateKey(now.toISOString())
   const saved = read(storage)
   const before = saved?.day === day && Number.isInteger(saved.level) ? saved.level : 0
-  const level = Math.max(before, moodLevel(done, total))
+  // Jour difficile : la note de bien-être (toujours faite ce jour-là) ne compte pas dans les gestes
+  const level = Math.max(before, moodLevel(hard ? done - 1 : done, total))
   if (level !== before || saved?.day !== day) {
     try {
       storage?.setItem(KEY, JSON.stringify({ day, level }))
@@ -65,6 +68,6 @@ export function dayMood(done, total, { now = new Date(), storage = globalThis.lo
       // stockage plein ou absent : la jauge reste juste pour cet affichage
     }
   }
-  const calm = hard && level > 0
+  const calm = hard && done > 0
   return { level, word: calm ? MOOD_HARD_WORD : MOOD_WORDS[level], fill: moodFill(level), rose: level > before, calm }
 }

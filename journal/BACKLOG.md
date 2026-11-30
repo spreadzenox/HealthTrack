@@ -1386,7 +1386,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       facteurs favorables sont listés, la phrase dit « Rien de ce que Halcya compare ne va avec une note plus basse
       ce jour-là. » (ou disparaît) ; le 2,1 lissé reste (POLISH-NOTE-TOUJOURS). **Fait le 30/11 09:30** (phrase de la
       spec, `TrendsDayDetail.jsx`).
-    - [ ] **POLISH-SIM-181 — « Humeur de Pilou » monte après une note de 2/5** (30/11, même persona) : lue comme la
+    - [x] **POLISH-SIM-181 — « Humeur de Pilou » monte après une note de 2/5** (30/11, même persona) : lue comme la
       forme de la personne. À trancher avec le brief (§ 5, vie de Pilou) avant tout code : libellé qui dit ce qu'elle
       suit (la présence), ou jauge immobile le temps de la bulle qui suit une note basse.
       **Tranché le 30/11 20:30 (run « idées », brief § 5 et § 8, `specs/personnage.SPEC.md` § 9)** : le mot « Près de
@@ -1396,6 +1396,10 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       avant. Spec du run de code : `dayMood(..., { hard })` ne compte pas la note de bien-être basse dans `done`
       (même cran qu'avant elle), le mot reste « Près de vous », la bulle éclate pareil (« Oui » et « Non » comptent).
       Test d'abord ; captures Accueil après une note de 2 (Android et iPhone).
+      **Fait le 01/12 00:30** : `dayMood` compte `done - 1` quand `hard` (la note basse du jour est toujours un geste
+      fait) ; le mot « Près de vous » dès qu'un geste est fait (`calm = hard && done > 0`), même au cran 0 ; jamais de
+      redescente. Tests `mood.test.js` (2 cas) et `CompanionHome.test.jsx` (cran 0 après « Difficile »). Capture Android
+      `--routes=/ --wellbeing-today=low --now=14:00` : « Près de vous », jauge au plancher. PR en brouillon.
     - [x] **POLISH-SIM-182 — Cible de l'essai « 8 200 pas » contre « 6 327 d'habitude + 1 500 »** (30/11, même
       persona) : lire comment la cible est calculée (fenêtre de l'habitude, arrondi) ; même habitude partout, ou la
       cible dit son calcul. **Fait le 30/11 19:30** : la cible partait de la moyenne de la fenêtre d'analyse

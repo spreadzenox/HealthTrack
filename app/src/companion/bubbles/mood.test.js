@@ -53,16 +53,32 @@ describe('jour difficile (brief § 8 : Pilou réconfortant, jamais « de bonne h
     expect(hardDay([{ type: 'wellbeing', source: 'face_auto', at: D(9).toISOString(), payload: { score: 0 } }], D(10))).toBe(false)
   })
 
-  it('la jauge monte toujours, mais le mot dit « Près de vous » et Pilou reste au calme', () => {
+  it('jour difficile : la note basse ne fait pas monter la jauge, le mot dit « Près de vous » (POLISH-SIM-181)', () => {
     const storage = mem()
+    // la note « Bof » est le seul geste du jour : même cran qu'avant elle, sans « vient de monter »
     const m = dayMood(1, 5, { now: D(10), storage, hard: true })
-    expect(m.level).toBe(1)
+    expect(m.level).toBe(0)
+    expect(m.rose).toBe(false)
     expect(m.word).toBe(MOOD_HARD_WORD)
     expect(m.word).toBe('Près de vous')
     expect(m.calm).toBe(true)
+    // les autres gestes du jour la font monter comme avant, le mot reste « Près de vous »
+    const n = dayMood(3, 5, { now: D(11), storage, hard: true })
+    expect(n.level).toBe(moodLevel(2, 5))
+    expect(n.rose).toBe(true)
+    expect(n.word).toBe(MOOD_HARD_WORD)
     // sans geste, le plancher reste « Tranquille »
     expect(dayMood(0, 5, { now: D(9, 17), storage: mem(), hard: true }).word).toBe('Tranquille')
-    // une meilleure note plus tard : la jauge garde son cran et retrouve son mot
-    expect(dayMood(2, 5, { now: D(11), storage }).word).toBe(MOOD_WORDS[2])
+    // une meilleure note plus tard : la jauge compte la note et retrouve son mot
+    expect(dayMood(3, 5, { now: D(12), storage }).word).toBe(MOOD_WORDS[moodLevel(3, 5)])
+  })
+
+  it('jour difficile après d\'autres gestes : la jauge garde son cran, ne redescend pas', () => {
+    const storage = mem()
+    expect(dayMood(2, 5, { now: D(9), storage }).level).toBe(moodLevel(2, 5))
+    const m = dayMood(3, 5, { now: D(10), storage, hard: true })
+    expect(m.level).toBe(moodLevel(2, 5))
+    expect(m.rose).toBe(false)
+    expect(m.word).toBe(MOOD_HARD_WORD)
   })
 })

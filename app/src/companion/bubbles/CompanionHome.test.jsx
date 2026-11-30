@@ -73,13 +73,13 @@ describe('CompanionHome — les bulles', () => {
     off()
   })
 
-  it('après une note « Difficile », la jauge monte mais dit « Près de vous » et Pilou reste au calme (brief § 8)', () => {
+  it('après une note « Difficile », la jauge ne monte pas (POLISH-SIM-181), dit « Près de vous » et Pilou reste au calme (brief § 8)', () => {
     const low = { type: 'wellbeing', source: 'app_wellbeing', at: new Date(2026, 10, 16, 13, 0).toISOString(), payload: { score: 0 } }
     const events = []
     const off = bus.on('*', (payload, type) => events.push({ type, payload }))
     renderHome({ entries: [low] })
     const meter = screen.getByRole('meter', { name: 'Humeur de Pilou' })
-    expect(meter).toHaveAttribute('aria-valuenow', '1')
+    expect(meter).toHaveAttribute('aria-valuenow', '0')
     expect(meter).toHaveAttribute('aria-valuetext', 'Près de vous')
     expect(screen.queryByText(/de bonne humeur/)).toBeNull()
     expect(screen.getByText('Pilou est près de vous · Encore 3 choses aujourd’hui')).toBeInTheDocument()
