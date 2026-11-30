@@ -9,7 +9,7 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
-**⛔ 30/11 : les merges sont bloqués.** Depuis 10:30, les permissions de la session de la routine refusent le merge des PR « [Auto] » (4 refus : 10:30, 11:30, 13:30, 14:30 ; [#1371](https://github.com/spreadzenox/HealthTrack/pull/1371), verte, attend). Autorisez ce merge pour la routine, ou mergez #1371 à la main.
+**✅ 30/11 16:30 : les merges repassent.** [#1371](https://github.com/spreadzenox/HealthTrack/pull/1371), bloquée de 10:30 à 15:30 par les permissions de la session, est mergée (release **v995**, APK 35,7 Mo) : elle part dans l'Alpha et sur TestFlight ce soir.
 
 **👉 Prochaine action du propriétaire (18/11) : recruter au moins 8 testeurs de plus (viser 11 de plus, 15 au total).**
 Le tableau de bord Play compte **4 inscrits sur 12** (dernier relevé connu) ; l'accès à la production viendra 14 jours
@@ -74,6 +74,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 30/11 16:30 — [#1371 mergée ; pistes à une seule source](runs/2026-11-30-1630-pistes-une-source.md) | 🔀🔧 | #1371 mergée (v995). Puis POLISH-PISTES-RESUME : Agir, la carte Digestion de Ma journée et la carte Agir de l'Accueil lisent le dernier résultat d'analyse connu ; avant tout calcul, la carte Agir ne dit plus « Aucune piste à tester ». Android et iPhone (code partagé). PR en brouillon, à finir au run suivant après le build iPhone. |
 | 30/11 15:30 — [#1371, merge refusé une 5e fois](runs/2026-11-30-1530-merge-refuse-quinquies.md) | 🔀⛔ | Cinquième refus du merge par les permissions de la session ; rien contourné, pas de nouvelle PR. #1371 est verte et à jour : à merger à la main, ou autoriser le merge pour la routine. |
 | 30/11 14:30 — [#1371, merge refusé une 4e fois](runs/2026-11-30-1430-merge-refuse-quater.md) | 🔀⛔ | Quatrième refus du merge par les permissions de la session ; rien contourné, pas de nouvelle PR. #1371 est verte et à jour : à merger à la main, ou autoriser le merge pour la routine. |
 | 30/11 13:30 — [#1371, merge refusé une 3e fois](runs/2026-11-30-1330-merge-refuse-ter.md) | 🔀⛔ | Troisième refus du merge par les permissions de la session (10:30, 11:30, 13:30) ; rien contourné, pas de nouvelle PR. #1371 est verte et à jour : à merger à la main, ou autoriser le merge pour la routine. |

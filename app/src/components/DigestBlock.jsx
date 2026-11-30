@@ -13,7 +13,8 @@ import { FIRST_SCORE_DAY } from '../config/firstResults'
 import { readGutNotes } from '../services/gutNotes'
 import { GUT_TYPE, gutEveningCheck, gutLevelLabel, gutNotesProgress, isGutDayNote } from '../services/today'
 import { localDateKey } from '../services/analysisEngine'
-import { readPistesSummary } from '../services/pistesSummary'
+import { knownPistes } from '../services/resultsView'
+import { lastAnalysis } from '../services/analysisRunner'
 import { computeTotalsFromItems } from '../services/nutritionKPIs'
 import { appLocale } from '../i18n/locale.js'
 import GutEveningReminder from './GutEveningReminder'
@@ -85,12 +86,12 @@ function TodayIntake({ meals }) {
 
 /**
  * @param {{ onNote: () => void, read?: () => Promise<object[]>, summary?: object | null, now?: Date }} props
- *   `summary` : résumé des pistes mémorisé par Analyses (par défaut, lu au montage).
+ *   `summary` : titres des pistes (par défaut, ceux du dernier résultat d'analyse connu, POLISH-PISTES-RESUME).
  *   `meals` : les repas du jour (entrées `food`), pour « Vos apports jusqu'ici ».
  */
 export default function DigestBlock({ onNote, read = readGutNotes, summary: summaryProp, now, meals = [] }) {
   const [entries, setEntries] = useState(null)
-  const [summary] = useState(() => (summaryProp !== undefined ? summaryProp : readPistesSummary()))
+  const [summary] = useState(() => (summaryProp !== undefined ? summaryProp : knownPistes(lastAnalysis('analysisResults'))))
   const refresh = useCallback(async () => {
     try {
       setEntries(await read())

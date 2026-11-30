@@ -101,8 +101,17 @@ export function proposedPistes(results, busyKeys = new Set()) {
     .map((factor) => ({ outcome, factor })))
 }
 
-/** Titres courts des pistes, pour l'Accueil et Agir (résumé mémorisé, pistesSummary.js). */
+/** Titres courts des pistes (gut : « Fructanes → digestion » ; levers : bien-être). */
 export function pistesTitles(results) {
   const titles = (id) => resultsView(results?.outcomes?.[id]).pistes?.map((f) => f.label) ?? []
   return { gut: titles('digestion').map((l) => `${l} → digestion`), levers: titles('wellbeing') }
+}
+
+/**
+ * POLISH-PISTES-RESUME : les titres des pistes du dernier résultat connu (`lastAnalysis` ou `getAnalysis`), ou `null`
+ * tant qu'aucune analyse n'est connue. Remplace le résumé mémorisé dans localStorage, que plus aucun écran n'écrivait
+ * de façon fiable : Agir et Ma journée lisent la même analyse qu'Analyses.
+ */
+export function knownPistes(results) {
+  return results ? pistesTitles(results) : null
 }

@@ -352,7 +352,8 @@ export function homeActIdle(rows, results, now = new Date()) {
   const n = proposedPistes(results, busyTrialKeys(rows, now)).length
   if (n) return n === 1 ? '1 piste à tester' : `${n} pistes à tester`
   const anyTrial = (rows ?? []).some((e) => e?.type === TRIAL_TYPE && !e.payload?.removedAt)
-  return anyTrial ? 'Vérifier une piste par un essai' : 'Aucune piste à tester pour l’instant'
+  // POLISH-PISTES-RESUME : sans analyse connue (installation neuve, cache vidé), on n'affirme pas qu'il n'y a rien
+  return anyTrial || !results ? 'Vérifier une piste par un essai' : 'Aucune piste à tester pour l’instant'
 }
 
 /**

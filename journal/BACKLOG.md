@@ -1370,13 +1370,17 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       et de la carte ; l'Accueil lit le dernier résultat connu (`lastAnalysis`, aucun calcul) ; `busyTrialKeys` retire
       les facteurs déjà en essai ou gardés. Reste : les propositions FODMAP d'Agir (`actSections`) et `DigestBlock`
       lisent encore ce résumé mort → POLISH-PISTES-RESUME ci-dessous.
-    - [ ] **POLISH-PISTES-RESUME** (30/11 09:30) : `readPistesSummary` n'est plus alimenté ; `actSections` (réintroduction
+    - [x] **POLISH-PISTES-RESUME** (30/11 09:30) : `readPistesSummary` n'est plus alimenté ; `actSections` (réintroduction
       proposée par les analyses) et `DigestBlock` le lisent encore. Spec : les faire lire `pistesTitles(lastAnalysis(...))`
       ou retirer le résumé (clé gardée dans `deleteAllData`). Test d'abord.
       Ajout du 30/11 10:30 : avant tout calcul de l'analyse (`lastAnalysis('analysisResults')` vaut `null`, installation
       neuve ou cache vidé), la carte Agir de l'Accueil dit encore « Aucune piste à tester pour l’instant » (capture
       `npm run visual`, Accueil vu avant Agir). Spec : sans résultat connu, `homeActIdle` rend « Vérifier une piste par
       un essai » au lieu d'affirmer qu'il n'y en a aucune. Test d'abord.
+      **Fait le 30/11 16:30** : `knownPistes(results)` (`resultsView.js`) donne les titres du dernier résultat connu, ou
+      `null` ; Agir (`actSections`) et `DigestBlock` le lisent (`getAnalysis` / `lastAnalysis`, aucun calcul de plus) ;
+      `homeActIdle` sans résultat connu : « Vérifier une piste par un essai ». `pistesSummary.js`, son test et l'écriture
+      de Recommendations retirés ; la clé reste dans `DELETED_KEYS` pour effacer les anciennes copies.
     - [x] **POLISH-SIM-180 — Tendances › Jour se contredit** (30/11, même persona) : « La veille, plus de pas que
       d'habitude +0,40 pt » puis « Rien de ce que Halcya compare n'explique cette note basse ». Spec : quand seuls des
       facteurs favorables sont listés, la phrase dit « Rien de ce que Halcya compare ne va avec une note plus basse

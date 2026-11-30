@@ -2,7 +2,6 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { render, screen, within, fireEvent, act } from '@testing-library/react'
 import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Recommendations from './Recommendations'
-import { PISTES_SUMMARY_KEY } from '../services/pistesSummary'
 import { startChallenge, defaultPlan } from '../services/fodmapChallenge'
 import { createTrial, sleepScreenPiste } from '../services/trials'
 
@@ -284,8 +283,6 @@ describe('Analyses sur le contrat de la méthode (ORG-4, ORG-6)', () => {
     expect(weigh).toContainElement(units[0])
     expect(units[0]).toHaveTextContent('pt : points de votre note de bien-être, sur 5. + : meilleur bien-être.')
     expect(document.body.textContent).not.toMatch(/cause|diagnostic/i)
-    // l'Accueil et Agir relisent les titres
-    expect(JSON.parse(localStorage.getItem(PISTES_SUMMARY_KEY)).levers).toEqual(['Sommeil', 'Pas'])
   })
 
   it('POLISH-SIM-16 : un effet plus grand que l’échelle dit « pas assez de données », sans chiffre ni barre', async () => {
