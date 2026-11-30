@@ -1420,7 +1420,8 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       jour ») ; texte « Le repère part de votre profil » sans « et de vos pas » ; une fois le repère posé, un lien
       « Recalculer d'après mon profil » (le profil rempli plus tard ne change rien aujourd'hui). Test d'abord. **Fait le 30/11
       22:30** : `CalorieGoalSetting` ouvre `ProfileForm` si `profileComplete` est faux (« Choisir un nombre » : 2 000 kcal),
-      lien « Recalculer d'après mon profil », texte « Le repère part de votre profil ». Test `CalorieGoalSetting.test.jsx`.
+      lien « Recalculer d'après mon profil », texte « Le repère part de votre profil ». Test `CalorieGoalSetting.test.jsx`. **Mergée le 30/11 23:30
+      (#1376)** après les captures de Paramètres des deux côtés.
     - [x] **POLISH-SIM-185 — Deux feuilles l'une sur l'autre** (Ventre sans technique J1, capture
       `digestion-double-fenetre.png`) : « Votre repère du jour » (premier repas, R29-REPAS-CALORIES) reste ouverte et
       « Ma digestion » s'ouvre par-dessus. Spec : une seule feuille à la fois (la nouvelle ferme ou attend la
