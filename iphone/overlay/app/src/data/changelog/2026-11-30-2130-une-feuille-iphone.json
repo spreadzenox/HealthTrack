@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-30",
+  "kind": "correctif",
+  "variants": ["appstore"],
+  "title": "Une fenêtre à la fois",
+  "items": [
+    "La fenêtre « Votre repère de calories » ne s’ouvre plus derrière une autre : elle attend que la première soit fermée.",
+    "Son titre dit maintenant qu’il s’agit des calories."
+  ]
+}
