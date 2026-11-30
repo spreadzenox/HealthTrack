@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔧 30/11 21:30 : POLISH-SIM-185 en PR** : la feuille du repère de calories ne s'ouvre plus derrière « Ma digestion » et s'intitule « Votre repère de calories » ; merge au run suivant, après le build iPhone.
+
 **✅ 30/11 20:30 : #1373 mergée** (release **v997**) : la cible d'un essai part de l'habitude de l'Accueil. Elle partira avec l'Alpha et la build TestFlight du soir. **Nouveau à décider : PROP-SIM-22** (une seule échéance par objectif, plus bas).
 
 **👉 Prochaine action du propriétaire (18/11) : recruter au moins 8 testeurs de plus (viser 11 de plus, 15 au total).**
@@ -75,6 +77,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 30/11 21:30 — [Une feuille à la fois](runs/2026-11-30-2130-une-feuille.md) | 🔧 | POLISH-SIM-185 : dans Ma journée, la feuille « Votre repère de calories » (nouveau titre) attend que « Ma digestion » ou le bien-être soit fermé au lieu de rester dessous. Android et iPhone (code partagé). PR en brouillon, prête après le build iPhone. |
 | 30/11 20:30 — [Personas du soir ; #1373 mergée ; maquette PROP-SIM-22](runs/2026-11-30-2030-personas-soir.md) | 💡🔀 | #1373 mergée (v997). « Prendre soin de soi » J1 (iPhone + Apple Watch) et « Ventre, sans technique » J1 (Android) : repère de calories proposé sans profil, deux feuilles l'une sur l'autre, jargon FODMAP sous un repas (POLISH-SIM-184 à 186). POLISH-SIM-181 tranché avec le brief. Maquette PROP-SIM-22 (une seule échéance par objectif). |
 | 30/11 19:30 — [#1372 mergée ; cible d'un essai = habitude de l'Accueil](runs/2026-11-30-1930-cible-essai.md) | 🔀🔧 | #1372 mergée (v996), le merge est de nouveau permis. Puis POLISH-SIM-182 : la cible d'un nouvel essai part de la médiane des 14 derniers jours, celle que l'Accueil affiche en « d'habitude » (6 327 + 1 500 → 7 800 pas, et non 8 200). Android et iPhone (code partagé). PR en brouillon, prête après le build iPhone. |
 | 30/11 18:30 — [#1372, merge refusé une 2e fois](runs/2026-11-30-1830-merge-refuse-1372-bis.md) | 🔀⛔ | #1372 toujours verte et à jour ; merge refusé de nouveau par les permissions de la session, rien contourné, pas de nouvelle PR. À merger à la main avant 23:45, ou autoriser le merge pour la routine. |

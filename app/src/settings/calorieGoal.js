@@ -52,7 +52,7 @@ export function setCalorieGoal(patch) {
 }
 
 /**
- * La feuille « Votre repère du jour » est proposée une seule fois, au premier repas noté sans repère (maquette
+ * La feuille « Votre repère de calories » est proposée une seule fois, au premier repas noté sans repère (maquette
  * calories-du-jour, capture 2). Fermée, acceptée ou refusée : elle ne revient plus ; le repère se règle ensuite dans
  * Paramètres › « Calories du jour ». Marque locale, hors de l'export (ce n'est pas une donnée de la personne).
  */

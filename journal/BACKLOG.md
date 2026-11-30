@@ -1419,10 +1419,13 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       seulement). Spec : sans profil rempli, « Proposer » ouvre d'abord le profil (même feuille que « Votre repère du
       jour ») ; texte « Le repère part de votre profil » sans « et de vos pas » ; une fois le repère posé, un lien
       « Recalculer d'après mon profil » (le profil rempli plus tard ne change rien aujourd'hui). Test d'abord.
-    - [ ] **POLISH-SIM-185 — Deux feuilles l'une sur l'autre** (Ventre sans technique J1, capture
+    - [x] **POLISH-SIM-185 — Deux feuilles l'une sur l'autre** (Ventre sans technique J1, capture
       `digestion-double-fenetre.png`) : « Votre repère du jour » (premier repas, R29-REPAS-CALORIES) reste ouverte et
       « Ma digestion » s'ouvre par-dessus. Spec : une seule feuille à la fois (la nouvelle ferme ou attend la
-      précédente) ; le titre dit de quoi il s'agit : « Votre repère de calories ». Test d'abord.
+      précédente) ; le titre dit de quoi il s'agit : « Votre repère de calories ». Test d'abord. **Fait le 30/11
+      21:30** : Ma journée passe `sheetOpen` (fenêtre du bandeau d'ajout ou du bien-être ouverte, y compris
+      « Ma digestion » ouverte par une bulle de l'Accueil) à la checklist ; la feuille du repère attend qu'elle se
+      ferme, sans être marquée vue. Titre « Votre repère de calories ». Test `DayChecklist.test.jsx`.
     - [ ] **POLISH-SIM-186 — Bandeau « Parfois mal digérés » d'un repas** : une fois ouvert, « fructanes, GOS,
       sorbitol », grammes et « Varney 2017 » d'emblée (3ᵉ persona « sans technique » sur le vocabulaire, avec
       PROP-SIM-20). Spec : d'abord les aliments en mots simples (« oignon, blé »), le sous-groupe et les sources dans

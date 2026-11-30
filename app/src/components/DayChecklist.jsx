@@ -135,17 +135,18 @@ function HabitLine({ habit, onAnswer }) {
 
 /**
  * @param {{ entries: object[], askGut?: boolean, habits?: { id: string, label: string }[], now?: Date,
- *   onWellbeing: (entry?: object) => void, onGut: () => void,
+ *   sheetOpen?: boolean, onWellbeing: (entry?: object) => void, onGut: () => void,
  *   onHabit?: (habit: object, done: boolean) => void, onHabitUndo?: (entry: object) => void }} props
  */
-export default function DayChecklist({ entries, askGut = false, habits = [], now, onWellbeing, onGut, onHabit, onHabitUndo }) {
+export default function DayChecklist({ entries, askGut = false, habits = [], now, sheetOpen = false, onWellbeing, onGut, onHabit, onHabitUndo }) {
   const at = now || new Date()
   const list = dayChecklist(entries, { now: at, askGut, habits })
   const [notedOpen, setNotedOpen] = useState(false)
   const tab = useCurrentTab()
   // R29-REPAS-CALORIES : au premier repas noté sans repère, la feuille du repère s'ouvre une fois.
+  // POLISH-SIM-185 : une seule feuille à la fois ; si une autre est ouverte, celle du repère attend qu'elle se ferme.
   const [, setGoalVersion] = useState(0)
-  const offerTarget = shouldOfferCalorieTarget(list.tasks.find((t) => t.id === 'calories'))
+  const offerTarget = !sheetOpen && shouldOfferCalorieTarget(list.tasks.find((t) => t.id === 'calories'))
   // Une ligne faite sous nos yeux reste le temps de dire « Noté », puis part (spec § 2). Une habitude répondue
   // attend les autres sur place (POLISH-SIM-152). Effet avant l'affichage : la ligne ne disparaît pas une image.
   const pendingBefore = useRef(null)

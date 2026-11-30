@@ -31,15 +31,24 @@ describe('DayChecklist (refonte étape 3)', () => {
     expect(screen.queryByText(/Déjà noté/)).not.toBeInTheDocument()
   })
 
+  it('POLISH-SIM-185 : une autre feuille ouverte, celle du repère attend qu’elle se ferme', () => {
+    localStorage.clear()
+    const { again } = show({ entries: [meal(8, 'Tartines')], now: EVENING, sheetOpen: true })
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    again({ sheetOpen: false })
+    expect(screen.getByRole('dialog', { name: 'Votre repère de calories' })).toBeInTheDocument()
+    localStorage.clear()
+  })
+
   it('une seule chose restante s’écrit au singulier', () => {
     show({ entries: [meal(8, 'Tartines')], now: EVENING })
     expect(screen.getByText('Encore 1 chose aujourd’hui')).toBeInTheDocument()
   })
 
-  it('premier repas sans repère : la feuille « Votre repère du jour » s’ouvre une fois', async () => {
+  it('premier repas sans repère : la feuille « Votre repère de calories » s’ouvre une fois', async () => {
     localStorage.clear()
     const { unmount } = show({ entries: [meal(8, 'Tartines')], now: EVENING })
-    expect(screen.getByRole('dialog', { name: 'Votre repère du jour' })).toBeInTheDocument()
+    expect(screen.getByRole('dialog', { name: 'Votre repère de calories' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Ne pas compter les calories' }))
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
     expect(screen.getByRole('group', { name: 'Repas' })).toBeInTheDocument()

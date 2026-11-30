@@ -1,6 +1,6 @@
 /**
- * « Votre repère du jour » (R29-REPAS-CALORIES, 2e partie ; maquette calories-du-jour, capture 2) : proposée une
- * fois, au premier repas noté sans repère. Le repère part du profil de Données et des pas (`computeDailyEnergyKcal`),
+ * « Votre repère de calories » (R29-REPAS-CALORIES, 2e partie ; maquette calories-du-jour, capture 2 ; titre
+ * précisé par POLISH-SIM-185) : proposée une fois, au premier repas noté sans repère. Le repère part du profil de Données et des pas (`computeDailyEnergyKcal`),
  * réglable par 50 kcal ; sans profil, la feuille demande sexe, âge, taille et poids (ou un nombre directement).
  * « Ne pas compter les calories » est à égalité de vue. C'est un repère de la personne, jamais une recommandation
  * (règle 6) : rien n'est signalé au-delà.
@@ -52,7 +52,7 @@ export default function CalorieTargetSheet({ onClose, loadProfile = getBodyProfi
   return (
     <div className="wellbeing-modal-backdrop" role="presentation" onClick={(e) => e.target === e.currentTarget && close()}>
       <div className="wellbeing-modal calorie-sheet" role="dialog" aria-modal="true" aria-labelledby="calorie-sheet-title">
-        <h2 id="calorie-sheet-title" className="wellbeing-modal-title">Votre repère du jour</h2>
+        <h2 id="calorie-sheet-title" className="wellbeing-modal-title">Votre repère de calories</h2>
         {askProfile && profile && (
           <>
             <p className="wellbeing-modal-desc">Pour l’estimer : votre sexe, votre âge, votre taille et votre poids.</p>

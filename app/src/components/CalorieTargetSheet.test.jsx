@@ -7,7 +7,7 @@ const known = { sex: 'manual', age: 'manual', height: 'manual', weight: 'manual'
 const full = { weightKg: 70, heightCm: 175, sex: 'M', age: 40, activity: 'moderate', origins: known }
 const empty = { weightKg: 70, heightCm: 170, activity: 'light', origins: { sex: 'default', age: 'default', height: 'default', weight: 'default', activity: 'default' } }
 
-describe('Feuille « Votre repère du jour » (R29-REPAS-CALORIES, 2e partie)', () => {
+describe('Feuille « Votre repère de calories » (R29-REPAS-CALORIES, 2e partie)', () => {
   beforeEach(() => localStorage.clear())
 
   it('s’ouvre une seule fois : au premier repas noté, si l’on compte sans repère', () => {

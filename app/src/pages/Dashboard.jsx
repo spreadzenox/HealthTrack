@@ -220,7 +220,7 @@ export default function Dashboard({ view = 'home' }) {
       {day && !error && <YesterdayHabits catchUp={catchUp} onAnswer={answerHabit} onSkip={skipCatchUp} />}
       {/* Refonte étape 3 : la checklist du jour, ce qu'il reste à noter et ce qui l'est déjà. */}
       {day && !loading && !error && (
-        <DayChecklist entries={entries} askGut={askGut} habits={habits}
+        <DayChecklist entries={entries} askGut={askGut} habits={habits} sheetOpen={addOpen != null || !!wellbeingOpen}
           onWellbeing={(entry) => { setWellbeingEntry(entry); setWellbeingOpen(true) }}
           onGut={() => setAddOpen('digestion')} onHabit={answerHabit} onHabitUndo={undoHabit} />
       )}
