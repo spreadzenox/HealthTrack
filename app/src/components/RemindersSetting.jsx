@@ -1,6 +1,6 @@
 /**
  * Réglages › Rappels (POLISH-SIM-114) : les rappels déjà offerts ailleurs, regroupés là où l'on cherche à être peu
- * dérangé. Aucun nouveau rappel : la note de bien-être du soir (proposée dans la fenêtre de note), le bilan digestif
+ * dérangé. Le rappel de 13 h 30 (R29-NOTIF-PLUS 2) suit la note du soir et ne se règle qu'ici. Sinon : la note de bien-être du soir (proposée dans la fenêtre de note), le bilan digestif
  * du soir (carte ventre) et la portion du jour d'une réintroduction (page Réintroduction) gardent leurs interrupteurs
  * et leurs préférences ; ce bloc ne fait que les montrer ensemble. Rien n'apparaît là où le téléphone ne sait pas
  * programmer de rappel (navigateur, plugin absent sur iPhone).
@@ -14,6 +14,7 @@ import {
   formatMinute,
   getEveningNoteStatus,
   isEveningNoteEnabled,
+  setEveningMiddayEnabled,
   setEveningNoteEnabled,
 } from '../services/eveningNote'
 import { gutEveningPlugin } from '../services/gutEvening'
@@ -42,6 +43,7 @@ function ToggleRow({ label, checked, onChange }) {
 function EveningNoteRow() {
   const [on, setOn] = useState(() => isEveningNoteEnabled())
   const [minute, setMinute] = useState(null)
+  const [midday, setMidday] = useState(true)
   const [hint, setHint] = useState(null)
 
   useEffect(() => {
@@ -50,6 +52,7 @@ function EveningNoteRow() {
       if (!alive || !s) return
       setOn(!!s.enabled)
       setMinute(s.minuteOfDay ?? null)
+      setMidday(s.midday !== false)
     })
     return () => {
       alive = false
@@ -71,11 +74,23 @@ function EveningNoteRow() {
     }
   }
 
+  const toggleMidday = async () => {
+    const next = !midday
+    setMidday(next)
+    setMidday(await setEveningMiddayEnabled(next))
+  }
+
   return (
     <>
       <ToggleRow label="Note de bien-être, le soir" checked={on} onChange={toggle} />
       <p className="hint">Vers {formatMinute(minute ?? DEFAULT_MINUTE)}, seulement si vous n’avez pas déjà noté.</p>
       {hint && <p className="hint" role="alert">{hint}</p>}
+      {on && (
+        <>
+          <ToggleRow label="Rappel à 13 h 30" checked={midday} onChange={toggleMidday} />
+          <p className="hint">Seulement si rien n’est noté ce jour-là, ni repas ni bien-être.</p>
+        </>
+      )}
     </>
   )
 }

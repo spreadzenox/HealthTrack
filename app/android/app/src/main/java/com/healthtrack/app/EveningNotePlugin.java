@@ -48,10 +48,14 @@ public class EveningNotePlugin extends Plugin {
         ret.put("check", p.getString("check", null));
         ret.put("checkAt", p.getLong("checkAt", 0));
         ret.put("lastError", p.getString("lastError", null));
+        ret.put("midday", p.getBoolean("midday", true));
+        ret.put("middayNextAt", p.getLong("middayNextAt", 0));
+        ret.put("middayAsked", p.getInt("middayAsked", 0));
+        ret.put("middayCheck", p.getString("middayCheck", null));
         return ret;
     }
 
-    /** { enabled, minuteOfDay, noteDay } → reprogramme l'alarme ; rend le nouvel état. */
+    /** { enabled, minuteOfDay, noteDay, midday, entryDay } → reprogramme les alarmes ; rend le nouvel état. */
     @PluginMethod
     public void configure(PluginCall call) {
         Context context = getContext();
@@ -66,6 +70,10 @@ public class EveningNotePlugin extends Plugin {
         // le plus récent des deux : une note donnée depuis la notification n'est peut-être pas encore importée
         if (noteDay != null && noteDay.matches("\\d{4}-\\d{2}-\\d{2}") && (known == null || noteDay.compareTo(known) > 0))
             e.putString("noteDay", noteDay);
+        Boolean midday = call.getBoolean("midday");
+        if (midday != null) e.putBoolean("midday", midday);
+        String entryDay = call.getString("entryDay");
+        if (entryDay != null && entryDay.matches("\\d{4}-\\d{2}-\\d{2}")) e.putString("entryDay", entryDay);
         e.apply();
         EveningNoteNotice.arm(context);
         if (Boolean.FALSE.equals(enabled)) EveningNoteNotice.cancel(context);

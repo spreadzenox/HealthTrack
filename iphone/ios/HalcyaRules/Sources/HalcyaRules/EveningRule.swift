@@ -29,8 +29,24 @@ public enum EveningRule {
     /// Rien si le rappel est éteint.
     public static func plan(enabled: Bool, doneDay: String?, minuteOfDay: Int, fallback: Int, now: Date,
                             calendar: Calendar, days: Int = plannedDays) -> [Date] {
-        guard enabled, days > 0 else { return [] }
-        let minute = clampMinute(minuteOfDay, fallback: fallback)
+        guard enabled else { return [] }
+        return daily(at: clampMinute(minuteOfDay, fallback: fallback), skipping: doneDay, now: now, calendar: calendar,
+                     days: days)
+    }
+
+    /// Rappel de midi (R29-NOTIF-PLUS 2, `mood/EveningNote.java` › `decideMidday`) : 13:30, seulement si la note du
+    /// soir est allumée et que le rappel n'est pas coupé ; pas aujourd'hui si un repas ou une note est déjà saisi.
+    public static let middayMinute = 13 * 60 + 30
+
+    public static func middayPlan(enabled: Bool, midday: Bool, entryDay: String?, now: Date, calendar: Calendar,
+                                  days: Int = plannedDays) -> [Date] {
+        guard enabled, midday else { return [] }
+        return daily(at: middayMinute, skipping: entryDay, now: now, calendar: calendar, days: days)
+    }
+
+    private static func daily(at minute: Int, skipping doneDay: String?, now: Date, calendar: Calendar,
+                              days: Int) -> [Date] {
+        guard days > 0 else { return [] }
         let today = calendar.startOfDay(for: now)
         var dates: [Date] = []
         for offset in 0...days where dates.count < days {

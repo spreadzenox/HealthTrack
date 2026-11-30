@@ -91,4 +91,29 @@ public class EveningNoteTest {
         assertTrue(EveningNote.SCALE_LEGEND.startsWith(EveningNote.MIN_SCORE + " = "));
         assertTrue(EveningNote.SCALE_LEGEND.contains(EveningNote.MAX_SCORE + " = très bien"));
     }
+
+    private static final int AT_1330 = 13 * 60 + 30;
+
+    @Test
+    public void midi_rienNote_onRappelle() {
+        assertNull(EveningNote.decideMidday(true, true, "2026-10-18", "2026-10-18", TODAY, AT_1330));
+        assertNull(EveningNote.decideMidday(true, true, null, null, TODAY, AT_1330 + 120));
+    }
+
+    @Test
+    public void midi_seulementAvecLaNoteDuSoirEtJamaisSiDejaNote() {
+        assertEquals(EveningNote.QUIET_DISABLED, EveningNote.decideMidday(false, true, null, null, TODAY, AT_1330));
+        assertEquals(EveningNote.QUIET_MIDDAY_OFF, EveningNote.decideMidday(true, false, null, null, TODAY, AT_1330));
+        assertEquals(EveningNote.QUIET_NOTED, EveningNote.decideMidday(true, true, TODAY, null, TODAY, AT_1330));
+        assertEquals(EveningNote.QUIET_ASKED, EveningNote.decideMidday(true, true, null, TODAY, TODAY, AT_1330));
+        assertEquals(EveningNote.QUIET_LATE, EveningNote.decideMidday(true, true, null, null, TODAY, AT_1330 + 121));
+    }
+
+    @Test
+    public void midi_prochaineEcheance_a13h30Locale() {
+        assertEquals(paris(2026, 10, 19, 13, 30), EveningNote.nextMiddayAt(paris(2026, 10, 19, 8, 0), PARIS));
+        assertEquals(paris(2026, 10, 20, 13, 30), EveningNote.nextMiddayAt(paris(2026, 10, 19, 13, 30), PARIS));
+        // pas ramenée dans la soirée comme l'heure de la note du soir
+        assertEquals(paris(2026, 10, 25, 13, 30), EveningNote.nextMiddayAt(paris(2026, 10, 24, 20, 0), PARIS));
+    }
 }

@@ -32,11 +32,12 @@ public class EveningPlugin: CAPPlugin {
         evening.status { call.resolve($0) }
     }
 
-    /// { enabled, minuteOfDay, noteDay } → reprogramme les soirs ; rend le nouvel état.
+    /// { enabled, minuteOfDay, noteDay, midday, entryDay } → reprogramme les soirs (et midi) ; rend le nouvel état.
     @objc func configure(_ call: CAPPluginCall) {
         let evening = self.evening
         evening.store.configure(enabled: call.getBool("enabled"), minuteOfDay: call.getInt("minuteOfDay"),
-                                noteDay: call.getString("noteDay"))
+                                noteDay: call.getString("noteDay"), midday: call.getBool("midday"),
+                                entryDay: call.getString("entryDay"))
         evening.reschedule {
             evening.status { call.resolve($0) }
         }
@@ -124,11 +125,11 @@ final class EveningNotifications {
     /// Bilan digestif : Calme / Gêne / Douleur.
     static let gut = EveningNotifications(
         kind: .gut, category: "gut-evening", title: "Et votre digestion aujourd’hui ?", body: "Dans l’ensemble, d’un geste.",
-        actions: Array(zip(GutEveningRule.levels, GutEveningRule.labels)))
+        actions: Array(zip(GutEveningRule.levels, GutEveningRule.labels)), midday: false)
     /// Note du soir : les 5 notes (1 à 5), comme les boutons d'Android (`notification_evening_note.xml`, v855).
     static let note = EveningNotifications(
         kind: .note, category: "evening-note", title: "Votre soirée ?", body: "1 = très bas, 5 = très bien",
-        actions: EveningNoteRule.scores.map { ("\($0)", "\($0)") })
+        actions: EveningNoteRule.scores.map { ("\($0)", "\($0)") }, midday: true)
     static let all = [gut, note]
 
     let category: String
@@ -138,8 +139,14 @@ final class EveningNotifications {
     private let body: String
     /// (réponse rangée, titre du bouton), dans l'ordre des boutons.
     private let actions: [(String, String)]
+    /// Rappel de 13:30 (R29-NOTIF-PLUS 2), note du soir seulement : mêmes mots qu'Android (`EveningNoteNotice`).
+    private let hasMidday: Bool
+    static let middayTitle = "Une note de 10 secondes ?"
+    static let middayBody = "Un repas ou votre bien-être, depuis l’app."
 
-    private init(kind: EveningKind, category: String, title: String, body: String, actions: [(String, String)]) {
+    private init(kind: EveningKind, category: String, title: String, body: String, actions: [(String, String)],
+                 midday: Bool) {
+        hasMidday = midday
         self.category = category
         requestPrefix = category + "-"
         store = EveningStore(defaults: UserDefaults.standard, kind: kind)
@@ -167,7 +174,17 @@ final class EveningNotifications {
         return content
     }
 
-    /// Retire les soirs programmés, puis programme ceux de `store.plan` (rien si éteint).
+    /// Rappel de midi : un toucher ouvre l'app (aucune catégorie, donc aucune réponse rangée), discret comme le soir.
+    func middayContent() -> UNMutableNotificationContent {
+        let content = UNMutableNotificationContent()
+        content.title = Self.middayTitle
+        content.body = Self.middayBody
+        content.interruptionLevel = .passive
+        content.attachments = PilouNotice.attachments("pilou_pose_soir")
+        return content
+    }
+
+    /// Retire les soirs programmés, puis programme ceux de `store.plan` (rien si éteint), et les midis de la note.
     func reschedule(_ done: @escaping () -> Void) {
         let center = UNUserNotificationCenter.current()
         center.getPendingNotificationRequests { [self] pending in
@@ -181,6 +198,13 @@ final class EveningNotifications {
                 let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
                 let id = requestPrefix + EveningRule.dayKey(date, calendar: calendar)
                 center.add(UNNotificationRequest(identifier: id, content: content(), trigger: trigger))
+            }
+            // même préfixe que les soirs : retirés et reprogrammés ensemble, muets dès qu'un repas ou une note est saisi
+            for date in hasMidday ? store.middayPlan(now: Date(), calendar: calendar) : [] {
+                let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+                let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
+                let id = requestPrefix + "midi-" + EveningRule.dayKey(date, calendar: calendar)
+                center.add(UNNotificationRequest(identifier: id, content: middayContent(), trigger: trigger))
             }
             done()
         }
@@ -205,6 +229,7 @@ final class EveningNotifications {
                 "pending": store.inbox().count,
                 "answers": store.answers,
                 "noteDay": store.noteDay ?? NSNull(),
+                "midday": store.midday,
             ])
         }
     }

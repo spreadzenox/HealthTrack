@@ -62,6 +62,18 @@ public final class EveningStore {
         set { defaults.set(newValue, forKey: key("noteDay")) }
     }
 
+    /// Rappel de midi (note du soir seulement) : allumé tant que la personne ne l'a pas coupé.
+    public private(set) var midday: Bool {
+        get { defaults.object(forKey: key("midday")) as? Bool ?? true }
+        set { defaults.set(newValue, forKey: key("midday")) }
+    }
+
+    /// Jour (AAAA-MM-JJ) de la dernière saisie connue, repas ou bien-être (`eveningNote.js` › `entryDay`).
+    public private(set) var entryDay: String? {
+        get { defaults.object(forKey: key("entryDay")) as? String }
+        set { defaults.set(newValue, forKey: key("entryDay")) }
+    }
+
     public private(set) var answers: Int {
         get { defaults.object(forKey: key("answers")) as? Int ?? 0 }
         set { defaults.set(newValue, forKey: key("answers")) }
@@ -75,13 +87,26 @@ public final class EveningStore {
 
     /// État effectif reçu de l'app : allumé ou non, heure apprise (ramenée dans la soirée), jour du dernier bilan
     /// (le plus récent des deux : un bilan donné depuis la notification n'est peut-être pas encore importé).
-    public func configure(enabled: Bool?, minuteOfDay: Int?, noteDay: String?) {
+    public func configure(enabled: Bool?, minuteOfDay: Int?, noteDay: String?, midday: Bool? = nil,
+                          entryDay: String? = nil) {
         if let enabled { self.enabled = enabled }
+        if let midday { self.midday = midday }
+        if let entryDay, Self.isDay(entryDay) { self.entryDay = entryDay }
         if let minuteOfDay { self.minuteOfDay = EveningRule.clampMinute(minuteOfDay, fallback: kind.defaultMinute) }
         if let noteDay, noteDay.range(of: #"^\d{4}-\d{2}-\d{2}$"#, options: .regularExpression) != nil,
            self.noteDay.map({ noteDay > $0 }) ?? true {
             self.noteDay = noteDay
         }
+    }
+
+    private static func isDay(_ s: String) -> Bool {
+        s.range(of: #"^\d{4}-\d{2}-\d{2}$"#, options: .regularExpression) != nil
+    }
+
+    /// Rappels de midi à programmer d'avance : une note donnée depuis la notification compte comme une saisie.
+    public func middayPlan(now: Date, calendar: Calendar) -> [Date] {
+        let done = [entryDay, noteDay].compactMap { $0 }.max()
+        return EveningRule.middayPlan(enabled: enabled, midday: midday, entryDay: done, now: now, calendar: calendar)
     }
 
     /// Soirs à programmer d'avance (voir `EveningRule.plan`).

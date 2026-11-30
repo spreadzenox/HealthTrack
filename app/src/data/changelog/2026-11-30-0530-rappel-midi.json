@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-30",
+  "kind": "nouveau",
+  "variants": ["play", "sideload"],
+  "title": "Un rappel à 13 h 30",
+  "items": [
+    "Si la note du soir est allumée et que rien n’est noté à 13 h 30, ni repas ni bien-être, un rappel discret vous le propose. Au plus deux rappels par jour.",
+    "Il se coupe seul dans Paramètres › Rappels, sans toucher à la note du soir."
+  ]
+}

@@ -96,6 +96,17 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   --onboarding=notes --evening-note=off`. La note de bien-être propose déjà « Recevoir un rappel » avant de noter
   (WellbeingPrompt) : la reproposition « une fois à la première note » est donc couverte. Restent (2) le rappel de
   13:30 et (3) les rappels d'absence J+3, J+7, J+14 : du natif des deux côtés (Java et Swift), un run chacun.
+  *Run du 30/11 05:30* : (2) codé (PR « [Auto] » en brouillon puis prête ; merge au run suivant après le build iPhone).
+  Android : `mood/EveningNote.decideMidday` et `nextMiddayAt` (13:30 heure locale ; muet si la note du soir est
+  éteinte, si le rappel est coupé, si un repas ou une note existe ce jour-là, s'il a déjà sonné, ou si l'alarme arrive
+  plus de 2 h en retard ; tests JUnit), alarme `ACTION_MIDDAY` à côté de celle du soir dans `EveningNoteNotice`
+  (même canal discret, même identifiant de notification : jamais deux à l'écran), reprogrammée au redémarrage comme
+  le soir. App : `syncEveningNote` transmet `entryDay` (dernier jour avec un repas ou une note) à chaque ouverture et
+  après chaque saisie ; `setEveningMiddayEnabled` ; ligne « Rappel à 13 h 30 » dans Paramètres › Rappels, montrée
+  seulement quand la note du soir est allumée (`RemindersSetting.test.jsx`). iPhone : `EveningRule.middayPlan` et
+  `EveningStore.midday` / `entryDay` (XCTest), midis programmés d'avance avec les soirs dans `EveningPlugins.swift`
+  (retirés et reprogrammés ensemble, donc annulés dès qu'on note). Texte : « Une note de 10 secondes ? » / « Un repas
+  ou votre bien-être, depuis l'app. ». Reste (3) rappels d'absence.
 - [x] **R29-BG-MAJ** : sur Android, après une **mise à jour automatique** de l'app, la lecture en arrière-plan au
   déverrouillage se désactive, donc plus de notification. La relancer d'elle-même après mise à jour (ou alerter).
   *Diagnostic du run du 29/11 15:30* : Android coupe toujours le service caméra à la mise à jour et interdit de le
