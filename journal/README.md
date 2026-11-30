@@ -46,7 +46,6 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| 30/11 13:30 — [#1371, merge refusé une 3e fois](runs/2026-11-30-1330-merge-refuse-ter.md) | 🔀⛔ | Troisième refus du merge par les permissions de la session (10:30, 11:30, 13:30) ; rien contourné, pas de nouvelle PR. #1371 est verte et à jour : à merger à la main, ou autoriser le merge pour la routine. |
 | Dernière version | release **v992** (#1365, 30/11 03:36 UTC) ; test interne à chaque merge ; Alpha : **101425** (version du 29/11, avec #1364) partie le 30/11 à 03:43 UTC (cron de 23:45, parti avec 4 h de retard), en examen chez Google | **1424.1424** (build du 29/11 au soir) validée par Apple et chez « Testeurs Halcya » ; **1400.1400** expirée le 30/11 ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission ; build du soir et TestFlight à 21:20 (même retard) |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
@@ -75,6 +74,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 30/11 13:30 — [#1371, merge refusé une 3e fois](runs/2026-11-30-1330-merge-refuse-ter.md) | 🔀⛔ | Troisième refus du merge par les permissions de la session (10:30, 11:30, 13:30) ; rien contourné, pas de nouvelle PR. #1371 est verte et à jour : à merger à la main, ou autoriser le merge pour la routine. |
 | 30/11 09:30 — [Carte Agir juste, Tendances › Jour sans contradiction](runs/2026-11-30-0930-agir-une-source.md) | 🔧 | La carte Agir de l'Accueil compte les pistes que la page Agir propose (elle disait « Aucune piste à tester » : son résumé n'était plus écrit depuis la refonte). Tendances › Jour, après une note basse : « Rien de ce que Halcya compare ne va avec une note plus basse ce jour-là. » Android et iPhone. PR prête, merge au run suivant après le build iPhone. |
 | 30/11 11:30 — [#1371, merge refusé à nouveau](runs/2026-11-30-1130-merge-refuse-bis.md) | 🔀⛔ | Deuxième refus du merge par les permissions de la session ; rien contourné, pas de nouvelle PR. La routine ne peut plus livrer tant que le merge des PR « [Auto] » n'est pas autorisé. |
 | 30/11 10:30 — [#1371 prête, merge refusé](runs/2026-11-30-1030-merge-agir-bloque.md) | 🔀⛔ | La PR de la carte Agir (run de 09:30) est verte partout, captures relues des deux côtés ; le merge a été refusé par les permissions de la session, rien n'est contourné : le run suivant la merge. Reste noté : avant la première analyse, la carte dit encore « Aucune piste ». |
