@@ -13,7 +13,7 @@ import { FODMAP_CHALLENGE_TYPE } from '../services/fodmapChallenge'
 import { actSections } from '../services/act'
 import { getAnalysis } from '../services/analysisRunner'
 import { knownPistes, proposedPistes, resultsView, THEME_TONE } from '../services/resultsView'
-import { bilanWords, createTrial, habitStatus, instruction, proposal, trialStatus } from '../services/trials'
+import { bilanWords, createTrial, habitStatus, instruction, proposal, trialStatus, usualOf } from '../services/trials'
 import { readTrialsData, saveNewTrial, saveTrial } from '../services/trialsData'
 import LineIcon from '../components/LineIcon'
 import TrialDots from '../components/TrialDots'
@@ -143,7 +143,8 @@ export default function Act({ read = readAct, now }) {
   // POLISH-SIM-179 : même liste que la carte Agir de l'Accueil (proposedPistes)
   const proposedTrials = proposedPistes(data.results, busyKeys).map(({ outcome: o, factor: f }) => ({
     id: `propose-${o}-${f.key}`, factor: f, tone: THEME_TONE[f.theme] ?? 'stone',
-    ...proposal(f, o),
+    // POLISH-SIM-182 : la cible part de la même habitude que l'Accueil
+    ...proposal(f, o, { usual: usualOf(f.key, td.summaries, at) }),
   }))
   const done = [
     ...ended.map((e) => {
@@ -157,7 +158,7 @@ export default function Act({ read = readAct, now }) {
     ...fodmap.done,
   ]
   const start = async (factor) => {
-    const id = await saveNewTrial(createTrial(factor, { now: at }))
+    const id = await saveNewTrial(createTrial(factor, { now: at, usual: usualOf(factor.key, td.summaries, at) }))
     navigate(`/agir/essai/${id}`, { state: { started: true } })
   }
   // POLISH-SIM-70 : avec l'objectif ventre, l'état vide parle de la digestion et ouvre son analyse (comme la barre d'onglets)

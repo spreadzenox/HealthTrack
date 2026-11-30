@@ -9,7 +9,7 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
-**⛔ 30/11 18:30 : merge toujours refusé.** [#1371](https://github.com/spreadzenox/HealthTrack/pull/1371) a été mergée à 16:30 (release **v995**), mais le merge de [#1372](https://github.com/spreadzenox/HealthTrack/pull/1372) (verte, à jour, captures Android et iPhone regardées) est refusé à 17:30 puis à 18:30 par les permissions de la session de la routine. Mergez #1372 à la main avant 23:45 (pour l'Alpha et TestFlight du soir), ou autorisez durablement `gh api -X PUT repos/spreadzenox/HealthTrack/pulls/<n>/merge` pour la routine.
+**✅ 30/11 19:30 : #1372 mergée** (release **v996**, APK 35,7 Mo) : le merge est de nouveau permis à la routine. Elle partira avec l'Alpha et la build TestFlight du soir. Nouvelle PR [#1373](https://github.com/spreadzenox/HealthTrack/pull/1373) : la cible d'un essai part de l'habitude de l'Accueil (POLISH-SIM-182).
 
 **👉 Prochaine action du propriétaire (18/11) : recruter au moins 8 testeurs de plus (viser 11 de plus, 15 au total).**
 Le tableau de bord Play compte **4 inscrits sur 12** (dernier relevé connu) ; l'accès à la production viendra 14 jours
@@ -46,7 +46,7 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v992** (#1365, 30/11 03:36 UTC) ; test interne à chaque merge ; Alpha : **101425** (version du 29/11, avec #1364) partie le 30/11 à 03:43 UTC (cron de 23:45, parti avec 4 h de retard), en examen chez Google | **1424.1424** (build du 29/11 au soir) validée par Apple et chez « Testeurs Halcya » ; **1400.1400** expirée le 30/11 ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission ; build du soir et TestFlight à 21:20 (même retard) |
+| Dernière version | release **v996** (#1372, 30/11 18:31 UTC, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101425** (version du 29/11, avec #1364) partie le 30/11 à 03:43 UTC (cron de 23:45, parti avec 4 h de retard), en examen chez Google | **1424.1424** (build du 29/11 au soir) validée par Apple et chez « Testeurs Halcya » ; **1400.1400** expirée le 30/11 ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission ; build du soir et TestFlight à 21:20 (même retard) |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -74,6 +74,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 30/11 19:30 — [#1372 mergée ; cible d'un essai = habitude de l'Accueil](runs/2026-11-30-1930-cible-essai.md) | 🔀🔧 | #1372 mergée (v996), le merge est de nouveau permis. Puis POLISH-SIM-182 : la cible d'un nouvel essai part de la médiane des 14 derniers jours, celle que l'Accueil affiche en « d'habitude » (6 327 + 1 500 → 7 800 pas, et non 8 200). Android et iPhone (code partagé). PR en brouillon, prête après le build iPhone. |
 | 30/11 18:30 — [#1372, merge refusé une 2e fois](runs/2026-11-30-1830-merge-refuse-1372-bis.md) | 🔀⛔ | #1372 toujours verte et à jour ; merge refusé de nouveau par les permissions de la session, rien contourné, pas de nouvelle PR. À merger à la main avant 23:45, ou autoriser le merge pour la routine. |
 | 30/11 17:30 — [#1372, merge refusé](runs/2026-11-30-1730-merge-refuse-1372.md) | 🔀⛔ | #1372 verte et à jour, captures iPhone (Accueil, Agir, Ma journée) regardées ; merge refusé par les permissions de la session, rien contourné. À merger à la main, ou autoriser le merge pour la routine. |
 | 30/11 16:30 — [#1371 mergée ; pistes à une seule source](runs/2026-11-30-1630-pistes-une-source.md) | 🔀🔧 | #1371 mergée (v995). Puis POLISH-PISTES-RESUME : Agir, la carte Digestion de Ma journée et la carte Agir de l'Accueil lisent le dernier résultat d'analyse connu ; avant tout calcul, la carte Agir ne dit plus « Aucune piste à tester ». Android et iPhone (code partagé). PR en brouillon, à finir au run suivant après le build iPhone. |

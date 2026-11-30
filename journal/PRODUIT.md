@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 ## 5. Historique
 
 - **30/11 16:30** — #1371 mergée (6e essai, cette fois autorisé) ; **POLISH-PISTES-RESUME** (🔧, code partagé) : Agir, la carte Digestion et la carte Agir de l'Accueil lisent toutes le dernier résultat d'analyse connu (`knownPistes`) ; l'ancien résumé de localStorage est retiré. Tests d'abord ; PR en brouillon.
+- **30/11 19:30** — #1372 mergée (v996) ; **POLISH-SIM-182** (🔧, code partagé) : la cible d'un nouvel essai part de l'habitude que l'Accueil affiche (médiane des 14 jours passés, `usualOf`), plus de la moyenne de la fenêtre d'analyse. Tests d'abord ; PR en brouillon.
 - **30/11 09:30** — **POLISH-SIM-179** et **180** (🔧, code partagé) : la carte Agir de l'Accueil compte les pistes que la page Agir propose (`proposedPistes`, une seule liste ; le résumé qu'elle lisait n'était plus écrit depuis la refonte) ; Tendances › Jour après une note basse : « Rien de ce que Halcya compare ne va avec une note plus basse ce jour-là. » Tests d'abord ; PR en brouillon.
 - **29/11 10:30** — #1349 finie (build iPhone unique, mergée). POLISH-DIGESTION-AVANT-SOIR (🔧, code partagé) : avant 18 h, « Noter un moment » sous « Votre digestion ce soir » ouvre la feuille « Ma digestion » ; PR brouillon #1350.
 - **29/11 09:30** — POLISH-SAUVEGARDE-COMPTE (🔧, code partagé) : la ligne de Sauvegarde compte à part les notes (`countUserNotes`, index `source`) et les mesures importées ; PR en brouillon.

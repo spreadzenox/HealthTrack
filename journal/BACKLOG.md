@@ -1389,9 +1389,14 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - [ ] **POLISH-SIM-181 — « Humeur de Pilou » monte après une note de 2/5** (30/11, même persona) : lue comme la
       forme de la personne. À trancher avec le brief (§ 5, vie de Pilou) avant tout code : libellé qui dit ce qu'elle
       suit (la présence), ou jauge immobile le temps de la bulle qui suit une note basse.
-    - [ ] **POLISH-SIM-182 — Cible de l'essai « 8 200 pas » contre « 6 327 d'habitude + 1 500 »** (30/11, même
+    - [x] **POLISH-SIM-182 — Cible de l'essai « 8 200 pas » contre « 6 327 d'habitude + 1 500 »** (30/11, même
       persona) : lire comment la cible est calculée (fenêtre de l'habitude, arrondi) ; même habitude partout, ou la
-      cible dit son calcul. Petit : la progression du jour sur la carte de l'essai de l'Accueil.
+      cible dit son calcul. **Fait le 30/11 19:30** : la cible partait de la moyenne de la fenêtre d'analyse
+      (`f.center`), l'Accueil montre la médiane des 14 jours passés. `usualOf(key, summaries, now)` (`trials.js`, même
+      règle que `dayDeviations.js`) ; Agir (proposition et Commencer) et Objectifs (Vérifier par un essai) en partent,
+      le centre de l'analyse reste le secours sous 7 jours de mesure. Les essais déjà commencés gardent leur cible.
+    - [ ] **POLISH-SIM-182b — Progression du jour sur la carte de l'essai de l'Accueil** (reste de 182) : « 169 / 8 200
+      pas » ; à voir avec POLISH-SIM-127c (même mot « jusqu'ici »).
     - [ ] **POLISH-SIM-127c — « 169 pas, d'habitude 6 431 par jour » à 8 h 30, encore lu comme un retard** (30/11,
       Tout mesurer J1 ; 127 fait le 20/11) : « 169 jusqu'ici », ou l'habitude à la même heure si la série horaire existe.
     - [ ] **POLISH-SIM-183 — Accueil de départ, météo « Position indisponible »** (30/11, Tout mesurer J1) : renvoie à

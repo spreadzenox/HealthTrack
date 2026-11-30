@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { createTrial, instruction, trialStatus, habitStatus, bilanWords, proposal, TRIAL_DAYS, homeTrial, homeActIdle, lanterns, pilouSays, morningLantern, withTodayLateScreen, trialOutcome, sleepOutcome, sleepScreenPiste, SLEEP_PISTE_MIN } from './trials'
+import { createTrial, instruction, trialStatus, habitStatus, bilanWords, proposal, TRIAL_DAYS, homeTrial, homeActIdle, lanterns, pilouSays, morningLantern, withTodayLateScreen, trialOutcome, sleepOutcome, sleepScreenPiste, SLEEP_PISTE_MIN, usualOf } from './trials'
 
 const sleep = { key: 'sleepMinutes', label: 'Sommeil', theme: 'sleep', outcome: 'wellbeing', effect: 0.4, center: 420, usualChange: { amount: 30, unit: 'min', text: '30 min de sommeil de plus' } }
 const START = new Date(2026, 10, 1, 9)
@@ -417,5 +417,28 @@ describe('REFONTE-6c-9 (SPEC comprendre § 6.5) : la piste « Pas d’écran apr
     const t = createTrial(sleepScreenPiste(ev(-40)), { now: START })
     expect(homeTrial([{ id: 7, type: 'trial', payload: t }], START, { outcome: 'wellbeing' })?.to).toBe('/agir/essai/7')
     expect(homeTrial([{ id: 7, type: 'trial', payload: t }], START, { outcome: 'digestion' })).toBeNull()
+  })
+})
+
+describe('POLISH-SIM-182 : la cible part de la même habitude que l’Accueil', () => {
+  const steps = { key: 'steps', label: 'Pas', theme: 'activity', outcome: 'wellbeing', effect: 0.3, center: 6683.4, usualChange: { amount: 1500, unit: 'pas', text: '1 500 pas de plus' } }
+  const now = new Date(2026, 10, 15, 8, 30)
+  const days = (vals) => new Map(vals.map((v, i) => [`2026-11-${String(14 - i).padStart(2, '0')}`, { steps: v }]))
+
+  it('médiane des 14 jours passés (aujourd’hui exclu), dès 7 jours de mesure', () => {
+    const s = days([6000, 6327, 7000, 5000, 6500, 6327, 8000])
+    s.set('2026-11-15', { steps: 169 })
+    expect(usualOf('steps', s, now)).toBe(6327)
+    expect(usualOf('steps', days([6000, 6327, 7000]), now)).toBeNull()
+    expect(usualOf('sleepMinutes', s, now)).toBeNull()
+    expect(usualOf('screen_late_minutes', s, now)).toBeNull()
+    expect(usualOf('habit_x', s, now)).toBeNull()
+  })
+
+  it('6 327 d’habitude + 1 500 → au moins 7 800 pas ; sans habitude, le centre de l’analyse', () => {
+    const usual = usualOf('steps', days([6000, 6327, 7000, 5000, 6500, 6327, 8000]), now)
+    expect(createTrial(steps, { now, usual }).threshold).toBe(7800)
+    expect(proposal(steps, 'wellbeing', { usual }).title).toBe('Faire au moins 7 800 pas')
+    expect(createTrial(steps, { now, usual: null }).threshold).toBe(8200)
   })
 })

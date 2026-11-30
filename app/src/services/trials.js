@@ -20,6 +20,7 @@ import { appLocale } from '../i18n/locale.js'
 import { AUTO_LATE_SCREEN_MIN } from './behaviorTags'
 import { LATE_END_H } from './phoneUsage'
 import { proposedPistes } from './resultsView'
+import { DEVIATION_WINDOW_DAYS, DEVIATION_MIN_PAST_DAYS } from './dayDeviations'
 
 export const TRIAL_TYPE = 'trial'
 export const TRIAL_SOURCE = 'app_trial'
@@ -69,10 +70,30 @@ const addDays = (key, n) => {
 }
 
 /**
+ * POLISH-SIM-182 : l'habitude d'où part la cible d'un essai, la même que « d'habitude » sur l'Accueil
+ * (services/dayDeviations.js) : médiane des 14 jours passés, aujourd'hui exclu, dès 7 jours de mesure. null pour un
+ * facteur non mesuré, à seuil fixe, ou sans assez de jours (la cible part alors du centre de l'analyse).
+ * @param {string} key  facteur du contrat d'Analyses
+ * @param {Map<string, object>} summaries  résumés par jour (clé AAAA-MM-JJ)
+ */
+export function usualOf(key, summaries, now = new Date()) {
+  const m = MEASURED[key]
+  if (!m || m.fixed != null || !(summaries instanceof Map)) return null
+  const today = keyOfDate(now)
+  const from = addDays(today, -DEVIATION_WINDOW_DAYS)
+  const values = [...summaries].filter(([k]) => k >= from && k < today).map(([, d]) => d?.[m.field]).filter(isNum).sort((a, b) => a - b)
+  if (values.length < DEVIATION_MIN_PAST_DAYS) return null
+  const mid = Math.floor(values.length / 2)
+  const med = values.length % 2 ? values[mid] : (values[mid - 1] + values[mid]) / 2
+  return med > 0 ? med : null
+}
+
+/**
  * Nouvel essai à partir d'une piste (facteur du contrat d'Analyses). `rng` : tirage (Math.random par défaut).
  * Sens « avec » : celui qui va avec un meilleur résultat d'après la piste (effet > 0 → plus du facteur).
+ * `usual` (POLISH-SIM-182) : l'habitude affichée ailleurs (usualOf) ; la cible en part, sinon du centre de l'analyse.
  */
-export function createTrial(factor, { now = new Date(), rng = Math.random } = {}) {
+export function createTrial(factor, { now = new Date(), rng = Math.random, usual = null } = {}) {
   const start = keyOfDate(now)
   const flags = [...Array(TRIAL_DAYS / 2).fill(true), ...Array(TRIAL_DAYS / 2).fill(false)]
   for (let i = flags.length - 1; i > 0; i -= 1) {
@@ -83,7 +104,8 @@ export function createTrial(factor, { now = new Date(), rng = Math.random } = {}
   const m = MEASURED[factor.key]
   const change = Math.abs(factor.usualChange?.amount ?? 0)
   if (m?.fixed != null) return { ...base(factor, direction, change, flags, start, now), threshold: m.fixed }
-  const threshold = m && isNum(factor.center) ? (direction === 'more' ? factor.center + change : factor.center - change) : null
+  const from = isNum(usual) ? usual : factor.center
+  const threshold = m && isNum(from) ? (direction === 'more' ? from + change : from - change) : null
   return {
     ...base(factor, direction, change, flags, start, now),
     threshold: isNum(threshold) ? Math.max(0, Math.round(threshold / (m.round ?? 1)) * (m.round ?? 1)) : null,
@@ -179,8 +201,8 @@ export function sleepScreenPiste(evenings) {
  * Carte « Proposés par vos analyses » (maquette Agir validée, POLISH-AGIR-PROPOSE) : la consigne des jours « avec »
  * de l'essai qui démarrera (« Dormir au moins 7 h 30 ») et l'effet chiffré de la piste.
  */
-export function proposal(factor, outcome = factor.outcome) {
-  const draft = createTrial({ ...factor, outcome }, { rng: () => 0 })
+export function proposal(factor, outcome = factor.outcome, { usual = null } = {}) {
+  const draft = createTrial({ ...factor, outcome }, { rng: () => 0, usual })
   const what = factor.usualChange?.text
   const effect = isNum(factor.effect) && what ? ` : ${pts(factor.effect)} point ${OUTCOME_WORDS[outcome] ?? 'de bien-être'} pour ${what}` : ''
   return {

@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-30",
+  "kind": "correctif",
+  "variants": ["play", "sideload"],
+  "title": "Cible d’un essai plus claire",
+  "items": [
+    "La cible d’un nouvel essai part de votre habitude affichée sur l’Accueil : 6 300 pas d’habitude et 1 500 de plus donnent au moins 7 800 pas."
+  ]
+}
