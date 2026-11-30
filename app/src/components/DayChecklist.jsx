@@ -21,6 +21,8 @@ import { appLocale } from '../i18n/locale.js'
 import MealPhotoButton, { MEAL_ADD_PATH } from './MealPhotoButton'
 import LineIcon from './LineIcon'
 import { useCurrentTab } from './tabs'
+import CalorieTargetSheet from './CalorieTargetSheet'
+import { shouldOfferCalorieTarget } from '../settings/calorieGoal'
 import PilouBanner from '../companion/life/PilouBanner'
 import PilouFigure from '../companion/life/PilouFigure'
 import { finishedLine } from '../companion/life/lines'
@@ -141,6 +143,9 @@ export default function DayChecklist({ entries, askGut = false, habits = [], now
   const list = dayChecklist(entries, { now: at, askGut, habits })
   const [notedOpen, setNotedOpen] = useState(false)
   const tab = useCurrentTab()
+  // R29-REPAS-CALORIES : au premier repas noté sans repère, la feuille du repère s'ouvre une fois.
+  const [, setGoalVersion] = useState(0)
+  const offerTarget = shouldOfferCalorieTarget(list.tasks.find((t) => t.id === 'calories'))
   // Une ligne faite sous nos yeux reste le temps de dire « Noté », puis part (spec § 2). Une habitude répondue
   // attend les autres sur place (POLISH-SIM-152). Effet avant l'affichage : la ligne ne disparaît pas une image.
   const pendingBefore = useRef(null)
@@ -183,6 +188,7 @@ export default function DayChecklist({ entries, askGut = false, habits = [], now
   return (
     <section className="day-checklist" aria-label="À noter aujourd’hui">
       <p className="visually-hidden" role="status">{said}</p>
+      {offerTarget && <CalorieTargetSheet onClose={() => setGoalVersion((v) => v + 1)} />}
       {!finished && (
         <PilouBanner entries={entries} tasks={list.tasks} remaining={list.allDone ? 0 : list.remaining}
           todayKey={localDateKey(at.toISOString())} now={at} />

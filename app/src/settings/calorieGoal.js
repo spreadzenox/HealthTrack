@@ -50,3 +50,39 @@ export function setCalorieGoal(patch) {
   } catch { /* stockage indisponible : rien de gardé */ }
   return next
 }
+
+/**
+ * La feuille « Votre repère du jour » est proposée une seule fois, au premier repas noté sans repère (maquette
+ * calories-du-jour, capture 2). Fermée, acceptée ou refusée : elle ne revient plus ; le repère se règle ensuite dans
+ * Paramètres › « Calories du jour ». Marque locale, hors de l'export (ce n'est pas une donnée de la personne).
+ */
+export const CALORIE_OFFER_KEY = 'healthtrack_calorie_offer_seen'
+
+export function calorieOfferSeen() {
+  try {
+    return localStorage.getItem(CALORIE_OFFER_KEY) === '1'
+  } catch {
+    return true
+  }
+}
+
+export function markCalorieOfferSeen() {
+  try {
+    localStorage.setItem(CALORIE_OFFER_KEY, '1')
+  } catch { /* ignore */ }
+}
+
+/** La feuille s'ouvre si l'on compte, sans repère, avec au moins un repas aujourd'hui, et jamais deux fois. */
+export function shouldOfferCalorieTarget(task) {
+  return Boolean(task && task.id === 'calories' && task.counting && !task.target && task.meals?.length > 0
+    && !calorieOfferSeen())
+}
+
+/** Point de départ de « Choisir un nombre » quand le profil manque. */
+export const DEFAULT_CALORIE_TARGET = 2000
+const PROFILE_KEYS = ['sex', 'age', 'height', 'weight']
+
+/** Profil complet (sexe, âge, taille, poids connus) : le repère peut partir de lui. */
+export function profileComplete(profile) {
+  return Boolean(profile && PROFILE_KEYS.every((k) => profile.origins?.[k] && profile.origins[k] !== 'default'))
+}

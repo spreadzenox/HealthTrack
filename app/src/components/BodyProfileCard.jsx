@@ -70,7 +70,7 @@ function Sourced({ value, hint }) {
   )
 }
 
-function ProfileForm({ profile, onCancel, onSaved }) {
+export function ProfileForm({ profile, onCancel, onSaved, cancelLabel = 'Annuler' }) {
   const manual = getBodySettings()
   const { origins } = profile
   const [sex, setSex] = useState(origins.sex === 'default' ? '' : profile.sex)
@@ -170,7 +170,7 @@ function ProfileForm({ profile, onCancel, onSaved }) {
       {error && <p className="nutrition-profile-error" role="alert">{error}</p>}
       <div className="nutrition-profile-actions">
         <button type="submit" className="btn" disabled={saving}>Enregistrer</button>
-        <button type="button" className="btn btn-secondary" onClick={onCancel} disabled={saving}>Annuler</button>
+        <button type="button" className="btn btn-secondary" onClick={onCancel} disabled={saving}>{cancelLabel}</button>
       </div>
     </form>
   )

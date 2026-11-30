@@ -1040,6 +1040,16 @@ label.pastel-tile { cursor: pointer; }
   opacity: 0.4;
 }
 
+.calorie-sheet-unit {
+  text-align: center;
+  margin: 0 0 14px;
+}
+
+.calorie-sheet-main {
+  width: 100%;
+  margin-top: 8px;
+}
+
 .calorie-goal-value {
   min-width: 7em;
   text-align: center;
