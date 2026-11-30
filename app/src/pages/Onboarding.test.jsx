@@ -400,7 +400,7 @@ describe('Temps 4 : « Ce que vous noterez chaque jour »', () => {
   it('sans l’objectif digestion : repas et bien-être, méditation cochée ; « Repas, bien-être et 1 habitude »', () => {
     at('notes', { goals: ['wellbeing'] })
     renderAt()
-    expect(notes()).toEqual(['Repasen photo, 3 par jour', 'Bien-êtreune note rapide'])
+    expect(notes()).toEqual(['Repasen photo ou en quelques mots', 'Bien-êtreune note rapide'])
     expect(screen.queryByText('Digestion')).toBeNull()
     expect(check('Méditation')).toBeChecked()
     for (const h of ['Étirements', 'Relaxation', 'Lecture']) expect(check(h)).not.toBeChecked()
@@ -413,7 +413,7 @@ describe('Temps 4 : « Ce que vous noterez chaque jour »', () => {
   it('avec l’objectif digestion : la ligne « Digestion · le soir » et le résumé qui la nomme ; jamais « ventre »', () => {
     at('notes', { goals: ['wellbeing', 'gut'] })
     renderAt()
-    expect(notes()).toEqual(['Repasen photo, 3 par jour', 'Bien-êtreune note rapide', 'Digestionle soir'])
+    expect(notes()).toEqual(['Repasen photo ou en quelques mots', 'Bien-êtreune note rapide', 'Digestionle soir'])
     expect(screen.getByRole('status')).toHaveTextContent('Repas, bien-être, digestion et 1 habitude · environ 1 minute')
     expect(document.body.textContent).not.toMatch(/ventre/i)
     expect(dailyNotes(false).map((n) => n.id)).toEqual(['meals', 'wellbeing'])
