@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-30",
+  "kind": "correctif",
+  "variants": ["appstore"],
+  "title": "Pistes à jour partout",
+  "items": [
+    "Agir et la carte Digestion de Ma journée lisent les mêmes pistes que vos analyses, sans attendre que vous les ouvriez.",
+    "Avant le premier calcul, la carte Agir de l’Accueil n’annonce plus « Aucune piste à tester »."
+  ]
+}

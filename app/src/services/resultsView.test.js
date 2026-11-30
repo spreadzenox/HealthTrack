@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { resultsView, pistesTitles, proposedPistes } from './resultsView'
+import { resultsView, pistesTitles, proposedPistes, knownPistes } from './resultsView'
 
 const f = (key, effect, { actionable = true, net = true, horizon = 'short', label = key } = {}) => ({
   key, label, theme: 'sleep', actionable, outcome: 'wellbeing', horizon, effect, low: effect - 0.1, high: effect + 0.1, net,
@@ -96,5 +96,13 @@ describe('Analyses sur le contrat (ORG-4, ORG-6)', () => {
     expect(proposedPistes(r).map((p) => [p.outcome, p.factor.key])).toEqual([['wellbeing', 'steps'], ['wellbeing', 'sleep']])
     expect(proposedPistes(r, new Set(['steps'])).map((p) => p.factor.key)).toEqual(['sleep'])
     expect(proposedPistes(null)).toEqual([])
+  })
+})
+
+describe('knownPistes (POLISH-PISTES-RESUME)', () => {
+  it('null sans analyse connue ; sinon les titres de l’analyse, comme Analyses', () => {
+    expect(knownPistes(null)).toBeNull()
+    expect(knownPistes(undefined)).toBeNull()
+    expect(knownPistes({ outcomes: {} })).toEqual({ gut: [], levers: [] })
   })
 })

@@ -10,10 +10,9 @@ import { listEntries } from '../storage/localHealthStorage'
 import { GUT_TYPE } from '../services/today'
 import { goalsOf, wantsGut } from '../settings/onboarding'
 import { FODMAP_CHALLENGE_TYPE } from '../services/fodmapChallenge'
-import { readPistesSummary } from '../services/pistesSummary'
 import { actSections } from '../services/act'
 import { getAnalysis } from '../services/analysisRunner'
-import { proposedPistes, resultsView, THEME_TONE } from '../services/resultsView'
+import { knownPistes, proposedPistes, resultsView, THEME_TONE } from '../services/resultsView'
 import { bilanWords, createTrial, habitStatus, instruction, proposal, trialStatus } from '../services/trials'
 import { readTrialsData, saveNewTrial, saveTrial } from '../services/trialsData'
 import LineIcon from '../components/LineIcon'
@@ -30,7 +29,7 @@ async function readAct() {
     readTrialsData(),
     getAnalysis('analysisResults').catch(() => null),
   ])
-  return { challenges, gut, wellbeing, pistes: readPistesSummary(), trialsData, results }
+  return { challenges, gut, wellbeing, pistes: knownPistes(results), trialsData, results }
 }
 
 const EMPTY_WORDS = {

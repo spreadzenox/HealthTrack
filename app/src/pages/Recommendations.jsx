@@ -32,7 +32,6 @@ import DoctorReportCard from '../components/DoctorReportCard'
 import WellbeingPrompt from '../components/WellbeingPrompt'
 import GutEveningReminder from '../components/GutEveningReminder'
 import { getAnalysis, peekAnalysis } from '../services/analysisRunner'
-import { PISTES_SUMMARY_KEY } from '../services/pistesSummary'
 import { isExampleMode } from '../storage/exampleMode'
 import { THEME_TONE, isRangeOnly, pistesTitles, resultsView } from '../services/resultsView'
 import { influenceFamilies, familyDetail, familyUsuals, familyPeriods, familyBars, eveningsText } from '../services/influenceFamilies'
@@ -75,16 +74,6 @@ const listFr = (names) => {
 const COMPARED_UP_TO = { short: 'à la veille', medium: 'à 6 jours avant', long: 'à 27 jours avant' }
 
 const pts = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toLocaleString(appLocale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`
-
-/** Mémorise les titres des pistes pour l'Accueil et Agir (sans recalcul de leur côté). */
-function rememberTitles(results) {
-  if (isExampleMode()) return
-  try {
-    localStorage.setItem(PISTES_SUMMARY_KEY, JSON.stringify({ ...pistesTitles(results), at: new Date().toISOString() }))
-  } catch {
-    /* stockage indisponible */
-  }
-}
 
 /** POLISH-SIM-82 : les niveaux notés aujourd'hui (notes au fil de l'eau et bilan du jour), dans l'ordre de l'échelle. */
 function gutLevelsToday(gutEntries, now = new Date()) {
@@ -707,7 +696,6 @@ export default function Recommendations({ view = 'wellbeing', read = () => getAn
       .then((r) => {
         if (!alive) return
         setResults(r)
-        if (r) rememberTitles(r)
       })
       .catch((e) => alive && setError(e?.message || 'Calcul impossible'))
     return () => {
