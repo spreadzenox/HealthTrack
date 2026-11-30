@@ -42,7 +42,7 @@ import { FODMAP_CHALLENGE_TYPE, FODMAP_GROUPS } from '../services/fodmapChalleng
 import DetailsToggle from '../components/DetailsToggle'
 import LineIcon from '../components/LineIcon'
 import { listEntries } from '../storage/localHealthStorage'
-import { TRIAL_DAYS, TRIAL_TYPE, createTrial, homeTrial, trialStatus, trialOutcome, sleepScreenPiste } from '../services/trials'
+import { TRIAL_DAYS, TRIAL_TYPE, createTrial, homeTrial, trialStatus, trialOutcome, sleepScreenPiste, usualOf } from '../services/trials'
 import { saveNewTrial } from '../services/trialsData'
 import { scoreToChoice } from '../services/mood/wellbeingScale'
 import { GUT_LEVELS, GUT_TYPE } from '../services/today'
@@ -786,7 +786,10 @@ export default function Recommendations({ view = 'wellbeing', read = () => getAn
     navigate(`/agir/essai/${id}`, { state: { started: true } })
   }
   const onTry = async (f) => {
-    const id = await startTrial(createTrial({ ...f, outcome }, { now: new Date() }))
+    // POLISH-SIM-182 : la cible part de la même habitude que l'Accueil (14 jours passés)
+    const now = new Date()
+    const summaries = new Map((familyDays ?? []).map((d) => [d.dateKey, d.summary]))
+    const id = await startTrial(createTrial({ ...f, outcome }, { now, usual: usualOf(f.key, summaries, now) }))
     navigate(`/agir/essai/${id}`, { state: { started: true } })
   }
 
