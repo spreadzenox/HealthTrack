@@ -6,6 +6,10 @@
   "off": false,
   "offered": {
     "until": "2026-12-27T23:00:00Z",
-    "installs": []
+    "installs": [
+      "5e4a69f72ffb",
+      "8419337c4894",
+      "b029a1141987"
+    ]
   }
 }
