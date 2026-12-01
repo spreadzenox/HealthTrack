@@ -87,7 +87,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
-| 01/12 06:30 — [#1382 mergée](runs/2026-12-01-0630-merge-1382.md) | 🔀 | #1382 mergée après les captures iPhone. Pas de nouvelle PR de code (heures de Mac). Alpha et TestFlight du 30/11 pas encore partis à 06:40. |
+| 01/12 06:30 — [#1382 mergée](runs/2026-12-01-0630-merge-1382.md) | 🔀 | #1382 mergée après les captures iPhone (release v1002, APK 35,7 Mo). Pas de nouvelle PR de code (heures de Mac). Alpha et TestFlight du 30/11 pas encore partis à 06:40. |
 | 01/12 05:30 — [#1380 mergée ; pas « jusqu'ici »](runs/2026-12-01-0530-pas-jusqu-ici.md) | 🔀🔧 | #1380 mergée (merge enfin permis). POLISH-SIM-127c : avant 21 h, les pas et l'écran de « Vos données du jour » disent « jusqu'ici · d'habitude … par jour ». Android et iPhone (code partagé). PR en brouillon. |
 | 01/12 04:30 — [Merge refusé](runs/2026-12-01-0430-merge-refuse.md) | 🔀⛔ | #1380 verte ; merge refusé par les permissions, rien contourné. |
 | 01/12 03:30 — [Merge refusé](runs/2026-12-01-0330-merge-refuse.md) | 🔀⛔ | Idem. |
