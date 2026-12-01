@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-01",
+  "kind": "correctif",
+  "variants": ["appstore"],
+  "title": "Pilou reste près de vous les jours difficiles",
+  "items": [
+    "Après une note « Bof » ou « Difficile », la jauge de Pilou ne monte plus : elle suit ce que vous notez, jamais votre forme."
+  ]
+}
