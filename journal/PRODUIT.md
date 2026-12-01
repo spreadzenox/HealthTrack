@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 ## 5. Historique
 
 - **01/12 02:30** — #1378 (**POLISH-SIM-181**) mergée ; **POLISH-SIM-183** (🔧, code partagé) : pendant l'accueil, position refusée, la ville de la météo se choisit sous la ligne Météo au lieu d'un renvoi à Sources. Test d'abord ; PR en brouillon.
+- **01/12 06:30** — #1382 (**POLISH-SIM-127c**) mergée après les captures iPhone ; pas de nouvelle PR de code (heures de Mac) ; Alpha et TestFlight du 30/11 pas encore partis à 06:40.
 - **01/12 05:30** — #1380 (**POLISH-SIM-183**) mergée au 4ᵉ essai ; **POLISH-SIM-127c** (🔧, code partagé) : les pas du matin disent « jusqu'ici » dans « Vos données du jour ». Test d'abord ; PR en brouillon.
 - **01/12 00:30** — **POLISH-SIM-181** (🔧, code partagé) : après une note « Bof » ou « Difficile », la jauge « Humeur de Pilou » ne monte plus pour cette note (même cran qu'avant elle) ; les autres gestes la font monter ; mot « Près de vous ». Test d'abord ; PR en brouillon.
 - **30/11 23:30** — #1376 (**POLISH-SIM-184**) mergée après les captures de Paramètres des deux côtés ; part avec l'Alpha et la build TestFlight du soir.
