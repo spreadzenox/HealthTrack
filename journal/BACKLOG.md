@@ -3039,7 +3039,7 @@ Ordre : (a) bascule du relais → polissage des textes « slop IA » (demande du
     événement `analyze` de type `photo` ou `text`, lisible ; une empreinte est écartée si un de ses contrôles Play
     Integrity est marqué CI, robot, réseau de test ou iPhone ; « à inscrire » = au moins un jeton accepté, les
     autres sont listées à part. Le bilan donne aussi la durée de conservation des journaux.
-  - [ ] **P44-2b** — **01/12 22:30 : 3 installations inscrites par avance** dans `offered.installs` (relevé du
+  - [ ] **P44-2b** — **01/12 23:30 : relevé frais lu** (déploiement de #1391, run 46756008736, 22:08 UTC) : les 3 mêmes installations à inscrire, déjà dans `offered.installs` et servies par le relais (`5e4a69f72ffb` 63 repas jusqu'au 01/12, `8419337c4894` 4 repas, `b029a1141987` 7 repas), 0 sans jeton accepté, 340 écartées, 604 analyses lues, conservation 30 jours. **Reste le 02/12, avant 23:00 UTC** : un dernier relevé (une installation qui analyserait son 1er repas le 02/12) ; rien à faire s'il ne change pas. — **01/12 22:30 : 3 installations inscrites par avance** dans `offered.installs` (relevé du
     déploiement du 20/11 : les 3 mêmes qu'au 14/11, 0 sans jeton accepté, 207 écartées, conservation 30 jours), car
     les merges et lancements de workflows ont été refusés par les permissions de 13:30 à 21:30 et la date limite
     est le 02/12 23:00 UTC. Le merge redéploie le relais et son bilan donne un relevé frais. **Reste le 02/12** :

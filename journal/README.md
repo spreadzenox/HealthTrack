@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**✅ 01/12 23:30 : Gold prolongé au 27/12 pour les 3 testeurs actifs, en place (#1391 mergée, relais redéployé).** Le relevé frais du déploiement (22:08 UTC) ne trouve personne d'autre : les 3 installations qui ont analysé un repas (63, 4 et 7 repas) garderont Gold après la fin de la période commune ce soir minuit ; les autres repassent en gratuit le 03/12. Un dernier relevé sera lu le 02/12 avant minuit. Pas de nouvelle PR de code ce run : la semaine en est déjà à **5,8 h de Mac par jour** (30/11 6,6 h, 01/12 5,0 h ; cible 3 h). Envois du soir (TestFlight 21:20, Alpha 23:45) pas encore partis à 23:35 (retard habituel des crons GitHub).
+
 **✅ 01/12 22:30 : les merges repassent. #1389 mergée** (quand vous décrivez un repas sans photo, « Nouveau repas » n'est plus écrit deux fois). De 13:30 à 21:30, huit runs ont vu leur merge refusé par les permissions de la session (comptes rendus dans `runs/`, rien contourné). **Gold prolongé au 27/12 (P44-2b), en PR** : les 3 installations qui ont analysé un repas pendant le test sont inscrites dès ce soir dans le relais ; le run du 02/12 ajoutera les éventuels nouveaux d'après le relevé frais, avant 23:00 UTC. Le lancement manuel de « Relais — déploiement » reste refusé ; le merge de la PR redéploie le relais de lui-même.
 
 **🔧 01/12 12:30 : #1388 mergée** (le résultat d'un repas tient en une ligne sous « Ingrédients détectés »). **L'Alpha du 30/11 est partie** à 12:15 (versionCode 101443, en examen chez Google). **Build iPhone 1444.1444 validée par Apple** et chez les testeurs ; 1424.1424 expirée (1244.1244, celle de la soumission App Store, gardée). **En PR** : quand vous décrivez un repas sans photo, « Nouveau repas » n'est plus écrit deux fois. Merge au run suivant, après le build iPhone.
@@ -101,6 +103,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 01/12 23:30 — [P44 : relevé frais, rien de plus à inscrire](runs/2026-12-01-2330-p44-releve.md) | 📝 | #1391 sur main, relais redéployé ; relevé du 01/12 22:08 UTC : les 3 mêmes installations, déjà inscrites. Heures de Mac S49 : 5,8 h/jour. Pas de code (budget Mac, restes en attente de réponses). |
 | 01/12 22:30 — [#1389 mergée ; P44-2b par avance](runs/2026-12-01-2230-p44-inscription.md) | 🔀🔧 | Les merges repassent : #1389 mergée. P44-2b : 3 empreintes du relevé du 20/11 inscrites dans `offered.installs`, test du relais adapté ; relance manuelle du déploiement refusée. Comptes rendus de 13:30 à 21:30 repris de #1390 (fermée). |
 | 01/12 13:30 → 21:30 — [Merges refusés](runs/2026-12-01-2130-merge-refuse-8.md) | 🔀⛔ | Huit runs : #1389 verte et à jour, merge refusé par les permissions, rien contourné. |
 | 01/12 12:30 — [Titre du repas décrit](runs/2026-12-01-1230-titre-repas.md) | 🔧 | #1388 mergée. Alpha 101443 partie (cron du 30/11, +11,5 h). 1444.1444 validée par Apple, 1424.1424 expirée. R29-REPAS-ANCIENNE-PAGE soldé en PR : « Nouveau repas » une seule fois sur l'écran d'un repas décrit. |
