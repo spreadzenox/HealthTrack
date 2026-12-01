@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**✅ 01/12 08:30 : #1384 mergée** (release **v1003**, APK 35,7 Mo) : sans repas noté ni repère, « Calories du jour » n'affiche plus « 0 kcal ». ⚠️ **Les crons GitHub du dépôt partent de plus en plus tard** (pas perdus : +8,8 h le 29/11, +11,7 h le 30/11 pour le résumé « Votre avis ») ; à 08:35, ni TestFlight ni l'Alpha du 30/11 au soir ne sont partis. Si vous voulez la build iPhone ce matin : Actions → « iOS — TestFlight » → Run workflow (main). **Pour l'orchestrateur** : autoriser le run de 23:30 à lancer les envois du soir quand le cron n'est pas parti (CD-CRON-RETARD, BACKLOG).
+
 **🔧 01/12 07:30 : POLISH-SIM-187 en PR** : sans repas noté ni repère, « Calories du jour » n'affiche plus « 0 kcal » dans Ma journée. ⚠️ **Aucun envoi du 30/11 au soir n'est parti** (ni TestFlight, ni Alpha, ni fiche : aucun cron GitHub depuis le 30/11 18:27, alors que GitHub se dit en bonne santé). Le lancement manuel de TestFlight a été refusé par les permissions de cette session : **si vous voulez la build iPhone ce matin**, Actions → « iOS — TestFlight » → Run workflow (main), 1 clic. L'Alpha repartira au cron de ce soir.
 
 **✅ 01/12 06:30 : #1382 mergée** : le matin, vos pas dans « Vos données du jour » disent « jusqu'ici · d'habitude … par jour ». ⚠️ L'Alpha et la build TestFlight du 30/11 au soir n'étaient pas encore parties à 06:40 (retard des crons GitHub plus long que d'habitude) : le prochain run vérifie, et lance TestFlight à la main s'il le faut.
@@ -89,6 +91,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 01/12 08:30 — [#1384 mergée ; crons en retard](runs/2026-12-01-0830-crons-en-retard.md) | 🔀💡 | #1384 mergée après la capture iPhone de Ma journée vide (release v1003, APK 35,7 Mo). Run « idées » : retard croissant des crons GitHub mesuré (jusqu'à +11,7 h), CD-CRON-RETARD au BACKLOG. Envois du 30/11 au soir toujours pas partis. |
 | 01/12 07:30 — [« 0 kcal » retiré](runs/2026-12-01-0730-zero-kcal.md) | 🔧 | POLISH-SIM-187 : sans repas ni repère, plus de « 0 kcal » sur Calories du jour. Android et iPhone (code partagé). Aucun cron parti depuis le 30/11 17:27 UTC ; lancement manuel de TestFlight refusé par les permissions. PR en brouillon. |
 | 01/12 06:30 — [#1382 mergée](runs/2026-12-01-0630-merge-1382.md) | 🔀 | #1382 mergée après les captures iPhone (release v1002, APK 35,7 Mo). Pas de nouvelle PR de code (heures de Mac). Alpha et TestFlight du 30/11 pas encore partis à 06:40. |
 | 01/12 05:30 — [#1380 mergée ; pas « jusqu'ici »](runs/2026-12-01-0530-pas-jusqu-ici.md) | 🔀🔧 | #1380 mergée (merge enfin permis). POLISH-SIM-127c : avant 21 h, les pas et l'écran de « Vos données du jour » disent « jusqu'ici · d'habitude … par jour ». Android et iPhone (code partagé). PR en brouillon. |
