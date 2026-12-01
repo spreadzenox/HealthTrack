@@ -259,12 +259,6 @@
   color: var(--text);
 }
 
-.results .provider-tag {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  margin-bottom: 12px;
-}
-
 .results .provider-details summary {
   cursor: pointer;
   display: inline-block;

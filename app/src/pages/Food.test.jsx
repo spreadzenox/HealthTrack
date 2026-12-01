@@ -271,14 +271,19 @@ describe('Food — correction avant enregistrement', () => {
     // POLISH-SIM-49 : le nom proposé par l'IA est un champ, pas un titre figé
     expect(await screen.findByLabelText('Nom')).toHaveValue('Plateau de fromages')
     expect(screen.getByRole('heading', { name: 'Ingrédients détectés' })).toBeInTheDocument()
-    // Libellé simple pour tout le monde ; le nom technique du modèle seulement dans les détails
-    expect(screen.getByText(/Analyse IA · une estimation/)).toBeInTheDocument()
+    // Libellé simple pour tout le monde ; le nom technique du modèle seulement dans les détails.
+    // R29-REPAS-ANCIENNE-PAGE : une seule ligne sous le titre (avant : étiquette + 3 lignes d'avertissement).
+    expect(screen.getByText('Estimation de l’IA : vérifiez les grammes avant d’enregistrer.')).toBeInTheDocument()
+    expect(screen.queryByText(/Analyse IA · une estimation/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/plusieurs dizaines de grammes/)).not.toBeInTheDocument()
     expect(screen.queryByText(/Source : gemini/)).not.toBeInTheDocument()
     expect(screen.getByText('Modèle : gemini-3.8-flash').closest('details')).not.toHaveAttribute('open')
     fireEvent.change(screen.getByLabelText(/Grammes de Abondance/i), { target: { value: '80' } })
     fireEvent.click(screen.getByRole('button', { name: /Supprimer Fromage lunaire/i }))
     fireEvent.click(screen.getByRole('button', { name: /Enregistrer ce repas/i }))
     await screen.findByText(/Repas enregistré/)
+    // Enregistré : plus rien à vérifier, la ligne garde seulement l'origine de l'estimation.
+    expect(screen.getByText('Estimation de l’IA.')).toBeInTheDocument()
     const { createEntry } = await import('../storage/localHealthStorage')
     expect(createEntry).toHaveBeenCalledWith({
       type: 'food',
@@ -621,6 +626,8 @@ describe('Food — décrire un repas en quelques mots', () => {
     fireEvent.click(screen.getByRole('button', { name: /Remplir avec Gemini/i }))
     expect(spy).toHaveBeenCalledWith('un morceau d’abondance', 'KEY')
     expect(await screen.findByLabelText(/Grammes de Abondance/i)).toHaveValue(30)
+    // R29-REPAS-ANCIENNE-PAGE : même ligne courte que pour une photo
+    expect(screen.getByText('Estimation de l’IA d’après votre description : vérifiez les grammes avant d’enregistrer.')).toBeInTheDocument()
     expect(screen.getByLabelText('Nom')).toHaveValue('Fromage et pain')
     fireEvent.change(screen.getByLabelText(/Grammes de Abondance/i), { target: { value: '45' } })
     fireEvent.click(screen.getByRole('button', { name: /Enregistrer ce repas/i }))

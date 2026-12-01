@@ -151,6 +151,13 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   `/repas/nouveau` (caché sans repas : « Ajouter mon premier repas » suffit), et « Refaire » d'un repas passé y mène
   aussi. Les onglets Tendances / Nutrition restent (ce sont ceux de Données). Reste : épurer les cartes de résultat de
   l'analyse (encadré « Analyse IA · une estimation », texte d'avertissement).
+  *Run du 01/12 11:30 (PR « [Auto] », merge au run suivant après le build iPhone)* : sous « Ingrédients détectés », une
+  seule ligne « Estimation de l’IA : vérifiez les grammes avant d’enregistrer. » (« Estimation de l’IA. » une fois
+  enregistré) au lieu de l'étiquette « Analyse IA · une estimation » suivie de trois lignes d'avertissement ; même
+  ligne pour un repas décrit (« … d’après votre description : … »). « détails » (nom du modèle, sideload) reste au bout
+  de la ligne. Outil : `--meal-text` joue maintenant sur `/repas/nouveau` (il échouait sur `/food` depuis le 29/11).
+  Reste vu en capture : l'écran d'un repas décrit dit deux fois « Nouveau repas » (titre de l'écran et titre du
+  formulaire).
 
 ## 🍏 Avertissement Apple du 28/11 (relayé par l'orchestrateur à la demande du propriétaire)
 
