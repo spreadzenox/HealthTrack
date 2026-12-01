@@ -436,6 +436,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **01/12 08:30** — #1384 (**POLISH-SIM-187**) mergée (release v1003) ; run « idées » : **CD-CRON-RETARD** au BACKLOG (crons GitHub en retard croissant, jusqu'à +11,7 h ; aucun envoi du 30/11 au soir parti à 07:35 UTC).
 - **01/12 02:30** — #1378 (**POLISH-SIM-181**) mergée ; **POLISH-SIM-183** (🔧, code partagé) : pendant l'accueil, position refusée, la ville de la météo se choisit sous la ligne Météo au lieu d'un renvoi à Sources. Test d'abord ; PR en brouillon.
 - **01/12 07:30** — **POLISH-SIM-187** (🔧, code partagé) : sans repas ni repère, « Calories du jour » n'affiche plus « 0 kcal ». Aucun cron GitHub parti depuis le 30/11 17:27 UTC (Alpha, TestFlight) ; lancement manuel de TestFlight refusé par les permissions de la session.
 - **01/12 06:30** — #1382 (**POLISH-SIM-127c**) mergée après les captures iPhone ; pas de nouvelle PR de code (heures de Mac) ; Alpha et TestFlight du 30/11 pas encore partis à 06:40.

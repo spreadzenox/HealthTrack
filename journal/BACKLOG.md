@@ -2618,6 +2618,14 @@ textes exacts dans [`maquettes/accueil/`](maquettes/accueil/) (`TEXTES.md`, `maq
   compter pour eux que leurs propres envois. Vérifier le premier soir (07/11 22:45 UTC) le bilan du workflow.
 - [ ] **CD-ALPHA-8** : veiller à ce que les merges du soir aient fini « Build & Release », les émulateurs et
   « Play — AAB » avant 22:45 UTC (sinon c'est la version prête précédente qui part ; la suivante part le lendemain).
+- [ ] **CD-CRON-RETARD** (relevé du 01/12 08:30) : les crons GitHub du dépôt partent de plus en plus tard, sans être
+  perdus ni désactivés (tous les workflows `active`, aucun fichier de workflow changé depuis le 30/11) : « Votre avis »
+  (05:47 UTC) parti à 14:33 le 29/11 (+8,8 h) et à 17:27 le 30/11 (+11,7 h) ; « iOS — TestFlight » (20:20 UTC) parti à
+  01:56 le 30/11 (+5,6 h) ; ceux du 30/11 au soir pas encore partis le 01/12 à 07:35 UTC. Conséquence : l'Alpha et
+  TestFlight du soir peuvent sauter un jour. Piste à décider par l'orchestrateur (la routine n'a pas le droit de lancer
+  « Play — Alpha » à la main) : autoriser le run horaire de 23:30 à lancer par `workflow_dispatch` les envois du soir
+  quand le cron n'est pas parti, ou un déclencheur externe. Le lancement manuel de TestFlight a aussi été refusé par
+  les permissions de la session à 07:30.
 - [x] ✅ 07/11 17:35 **IOS-QUOTIDIEN** (relais) : décision transmise en tête de `POUR-IOS.md` (soumission quotidienne
   de la dernière build TestFlight au groupe externe « Testeurs Halcya » et à l'examen bêta d'Apple, par la CI ; jamais
   la version de l'App Store ni la build 844.344 ; question du numéro de version constant). Suivi : `POUR-ORCHESTRATEUR.md`
