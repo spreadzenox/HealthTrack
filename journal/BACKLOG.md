@@ -2640,6 +2640,8 @@ textes exacts dans [`maquettes/accueil/`](maquettes/accueil/) (`TEXTES.md`, `maq
   « Play — Alpha » à la main) : autoriser le run horaire de 23:30 à lancer par `workflow_dispatch` les envois du soir
   quand le cron n'est pas parti, ou un déclencheur externe. Le lancement manuel de TestFlight a aussi été refusé par
   les permissions de la session à 07:30.
+  02/12 00:30 (23:35 UTC) : aucun cron parti depuis le 01/12 11:13 UTC ; « Votre avis » du 01/12 (05:47 UTC) pas
+  parti (+17,8 h), ni TestFlight (20:20 UTC) ni l'Alpha (22:45 UTC) du 01/12.
 - [x] ✅ 07/11 17:35 **IOS-QUOTIDIEN** (relais) : décision transmise en tête de `POUR-IOS.md` (soumission quotidienne
   de la dernière build TestFlight au groupe externe « Testeurs Halcya » et à l'examen bêta d'Apple, par la CI ; jamais
   la version de l'App Store ni la build 844.344 ; question du numéro de version constant). Suivi : `POUR-ORCHESTRATEUR.md`
