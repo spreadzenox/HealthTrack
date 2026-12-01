@@ -436,6 +436,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **01/12 02:30** — #1378 (**POLISH-SIM-181**) mergée ; **POLISH-SIM-183** (🔧, code partagé) : pendant l'accueil, position refusée, la ville de la météo se choisit sous la ligne Météo au lieu d'un renvoi à Sources. Test d'abord ; PR en brouillon.
 - **01/12 00:30** — **POLISH-SIM-181** (🔧, code partagé) : après une note « Bof » ou « Difficile », la jauge « Humeur de Pilou » ne monte plus pour cette note (même cran qu'avant elle) ; les autres gestes la font monter ; mot « Près de vous ». Test d'abord ; PR en brouillon.
 - **30/11 23:30** — #1376 (**POLISH-SIM-184**) mergée après les captures de Paramètres des deux côtés ; part avec l'Alpha et la build TestFlight du soir.
 - **30/11 22:30** — #1375 mergée ; **POLISH-SIM-184** (🔧, code partagé) : dans Paramètres, « Proposer un repère » sans profil rempli demande d'abord sexe, âge, taille et poids (ou un nombre) ; lien « Recalculer d'après mon profil » ; texte sans « et de vos pas ». Test d'abord ; PR en brouillon.
