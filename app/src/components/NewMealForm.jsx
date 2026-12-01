@@ -29,7 +29,7 @@ export default function NewMealForm(props) {
   )
 }
 
-function NewMealFormForm({ title, dish, initialItems, onSaved, onCancel, autoFocusDescription = false, slot = null }) {
+function NewMealFormForm({ title, dish, initialItems, onSaved, onCancel, autoFocusDescription = false, slot = null, hideTitle = false }) {
   const [items, setItems] = useState(() => itemsForEditing(initialItems))
   // FODMAP du repas en cours de saisie (N4), seulement avec l'objectif « Mon ventre »
   const [showFodmap] = useState(() => gutCardMode() !== 'hide')
@@ -132,9 +132,10 @@ function NewMealFormForm({ title, dish, initialItems, onSaved, onCancel, autoFoc
   }
 
   return (
-    <section className="new-meal" ref={ref} aria-labelledby="new-meal-title">
+    // hideTitle : l'écran porte déjà le même titre (« Nouveau repas ») ; la section reste nommée pour les lecteurs d'écran
+    <section className="new-meal" ref={ref} {...(hideTitle ? { 'aria-label': title } : { 'aria-labelledby': 'new-meal-title' })}>
       {disclosure}
-      <h3 id="new-meal-title" className="new-meal-title">{title}</h3>
+      {!hideTitle && <h3 id="new-meal-title" className="new-meal-title">{title}</h3>}
       {describable && !described && canDescribe && (
         <div className="meal-describe">
           <label htmlFor="meal-description">Décrivez votre repas</label>

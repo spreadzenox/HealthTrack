@@ -141,7 +141,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   photo) ; à revoir avec R29-REPAS-CALORIES, qui change ce bloc de Ma journée. *#1365 mergée au run du 30/11 04:30* (checks verts, build iPhone compris ; captures relues). *Run du 30/11 03:30* : le
   temps 4 de l'accueil dit « Repas · en photo ou en quelques mots » (avant : « en photo, 3 par jour », faux depuis
   « Calories du jour » ; `dailyNotes` de `onboardingFlow.js`).
-- [~] **R29-REPAS-ANCIENNE-PAGE** : l'ajout d'un repas et la lecture par IA renvoient vers **l'ancienne page**, devenue
+- [x] **R29-REPAS-ANCIENNE-PAGE** : l'ajout d'un repas et la lecture par IA renvoient vers **l'ancienne page**, devenue
   inaccessible autrement, jugée « moche » et pas assez épurée. La remplacer par un écran dans le style de la refonte.
   *Run du 29/11 16:30 (PR à finir)* : nouvel écran `/repas/nouveau` (`Food` en mode `add`) : flèche de retour, titre
   « Nouveau repas », trois choix pleine largeur sans cadre, « Refaire un repas », puis seulement le geste en cours
@@ -157,7 +157,9 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   ligne pour un repas décrit (« … d’après votre description : … »). « détails » (nom du modèle, sideload) reste au bout
   de la ligne. Outil : `--meal-text` joue maintenant sur `/repas/nouveau` (il échouait sur `/food` depuis le 29/11).
   Reste vu en capture : l'écran d'un repas décrit dit deux fois « Nouveau repas » (titre de l'écran et titre du
-  formulaire).
+  formulaire). *#1388 mergée au run du 01/12 12:30.* *Run du 01/12 12:30 (PR « [Auto] »)* : sur `/repas/nouveau`,
+  « Décrire sans photo » ouvre le formulaire sans son titre (la section garde le nom « Nouveau repas » pour les lecteurs
+  d'écran, `hideTitle` de `NewMealForm`) ; « Refaire : … » et le formulaire de « Vos repas » gardent leur titre.
 
 ## 🍏 Avertissement Apple du 28/11 (relayé par l'orchestrateur à la demande du propriétaire)
 

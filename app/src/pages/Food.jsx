@@ -31,6 +31,7 @@ import { FEATURES } from '../config/distribution'
 /** Jours de repas affichés d'emblée, puis ajoutés à chaque « Voir les jours précédents ». */
 const INITIAL_DAYS = 5
 const MORE_DAYS = 7
+const NEW_MEAL_TITLE = 'Nouveau repas'
 
 function timeOf(at) {
   return new Date(at).toLocaleTimeString(appLocale(), { hour: '2-digit', minute: '2-digit' })
@@ -121,7 +122,7 @@ export default function Food({ add = false }) {
     setEditingId(null)
     setFocusDescription(false)
     // nonce : un nouveau « Refaire » remplace le formulaire ouvert, même pour un repas au même nom
-    setQuickMeal({ title: 'Nouveau repas', items: [], ...meal, nonce: Date.now() })
+    setQuickMeal({ title: NEW_MEAL_TITLE, items: [], ...meal, nonce: Date.now() })
   }
 
   const redo = (payload) => startQuickMeal({
@@ -277,7 +278,7 @@ export default function Food({ add = false }) {
           <button type="button" className="meal-add-back" onClick={goBack} aria-label="Retour">
             <LineIcon name="chevron" size={22} />
           </button>
-          <h2 className="page-title">Nouveau repas</h2>
+          <h2 className="page-title">{NEW_MEAL_TITLE}</h2>
         </div>
       ) : (
         <>
@@ -372,6 +373,8 @@ export default function Food({ add = false }) {
         <NewMealForm
           key={quickMeal.nonce}
           title={quickMeal.title}
+          // Sur l'écran « Nouveau repas », le formulaire ne répète pas le titre de l'écran
+          hideTitle={add && quickMeal.title === NEW_MEAL_TITLE}
           dish={quickMeal.dish}
           initialItems={quickMeal.items}
           slot={quickMeal.slot}

@@ -535,8 +535,9 @@ describe('Food — saisie sans photo', () => {
     window.addEventListener('health-entries-updated', onUpdate)
     render(<BrowserRouter><Food add /></BrowserRouter>)
     fireEvent.click(screen.getByRole('button', { name: /Saisir sans photo/i }))
-    // Titre de l'écran « Nouveau repas » et titre du formulaire
-    expect(screen.getAllByRole('heading', { name: /Nouveau repas/i })).toHaveLength(2)
+    // Le titre de l'écran suffit : le formulaire ne le répète pas, mais reste nommé pour les lecteurs d'écran
+    expect(screen.getAllByRole('heading', { name: /Nouveau repas/i })).toHaveLength(1)
+    expect(screen.getByRole('region', { name: 'Nouveau repas' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Enregistrer ce repas/i })).toBeDisabled()
     fireEvent.change(screen.getByLabelText(/Ajouter un ingrédient/i), { target: { value: 'abondance' } })
     fireEvent.click(screen.getByRole('option', { name: 'Abondance' }))
