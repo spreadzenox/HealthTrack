@@ -109,10 +109,14 @@ test('période offerte : pendant la période de lancement, la date générale re
   })
 })
 
-test('configuration : GOLD_INSTALLS sans fin, liste datée du fichier ; le fichier du dépôt est lisible et ne liste encore personne', () => {
+test('configuration : GOLD_INSTALLS sans fin, liste datée du fichier ; le fichier du dépôt ne liste que des empreintes', () => {
   const file = readOfferedInstalls()
-  assert.deepEqual(file.installs, [])
+  assert.ok(file.installs.length > 0)
+  for (const fingerprint of file.installs) assert.match(fingerprint, /^[0-9a-f]{12}$/)
+  assert.equal(new Set(file.installs).size, file.installs.length)
   assert.equal(file.until, UNTIL)
-  assert.deepEqual(loadConfig({ GOLD_INSTALLS: '5e4a69f72ffb' }).offeredInstalls, { '5e4a69f72ffb': null })
+  const offered = loadConfig({ GOLD_INSTALLS: '5e4a69f72ffb' }).offeredInstalls
+  assert.equal(offered['5e4a69f72ffb'], null)
+  for (const fingerprint of file.installs.filter((f) => f !== '5e4a69f72ffb')) assert.equal(offered[fingerprint], UNTIL)
   assert.deepEqual(readOfferedInstalls('/nulle/part.json'), { until: '', installs: [] })
 })

@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**✅ 01/12 22:30 : les merges repassent. #1389 mergée** (quand vous décrivez un repas sans photo, « Nouveau repas » n'est plus écrit deux fois). De 13:30 à 21:30, huit runs ont vu leur merge refusé par les permissions de la session (comptes rendus dans `runs/`, rien contourné). **Gold prolongé au 27/12 (P44-2b), en PR** : les 3 installations qui ont analysé un repas pendant le test sont inscrites dès ce soir dans le relais ; le run du 02/12 ajoutera les éventuels nouveaux d'après le relevé frais, avant 23:00 UTC. Le lancement manuel de « Relais — déploiement » reste refusé ; le merge de la PR redéploie le relais de lui-même.
+
 **🔧 01/12 12:30 : #1388 mergée** (le résultat d'un repas tient en une ligne sous « Ingrédients détectés »). **L'Alpha du 30/11 est partie** à 12:15 (versionCode 101443, en examen chez Google). **Build iPhone 1444.1444 validée par Apple** et chez les testeurs ; 1424.1424 expirée (1244.1244, celle de la soumission App Store, gardée). **En PR** : quand vous décrivez un repas sans photo, « Nouveau repas » n'est plus écrit deux fois. Merge au run suivant, après le build iPhone.
 
 **🔧 01/12 11:30 : le résultat d'un repas est plus court (R29-REPAS-ANCIENNE-PAGE, en PR)** : après l'analyse d'une photo ou d'une description, une seule ligne sous « Ingrédients détectés » (« Estimation de l’IA : vérifiez les grammes avant d’enregistrer. ») au lieu d'une étiquette et de trois lignes d'avertissement. Merge au run suivant, après le build iPhone. L'Alpha du 30/11 n'est toujours pas partie à 10:45 UTC (CD-CRON-RETARD) ; la build iPhone 1444.1444 attend l'avis d'Apple.
@@ -99,6 +101,8 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 01/12 22:30 — [#1389 mergée ; P44-2b par avance](runs/2026-12-01-2230-p44-inscription.md) | 🔀🔧 | Les merges repassent : #1389 mergée. P44-2b : 3 empreintes du relevé du 20/11 inscrites dans `offered.installs`, test du relais adapté ; relance manuelle du déploiement refusée. Comptes rendus de 13:30 à 21:30 repris de #1390 (fermée). |
+| 01/12 13:30 → 21:30 — [Merges refusés](runs/2026-12-01-2130-merge-refuse-8.md) | 🔀⛔ | Huit runs : #1389 verte et à jour, merge refusé par les permissions, rien contourné. |
 | 01/12 12:30 — [Titre du repas décrit](runs/2026-12-01-1230-titre-repas.md) | 🔧 | #1388 mergée. Alpha 101443 partie (cron du 30/11, +11,5 h). 1444.1444 validée par Apple, 1424.1424 expirée. R29-REPAS-ANCIENNE-PAGE soldé en PR : « Nouveau repas » une seule fois sur l'écran d'un repas décrit. |
 | 01/12 11:30 — [Résultat d'un repas épuré](runs/2026-12-01-1130-resultat-repas-epure.md) | 🔧 | R29-REPAS-ANCIENNE-PAGE (reste) en PR : une seule ligne « Estimation de l’IA : vérifiez les grammes avant d’enregistrer. » sous « Ingrédients détectés », photo et description. Outil `--meal-text` réparé. Alpha du 30/11 toujours pas partie ; 1444.1444 en examen bêta. |
 | 01/12 10:30 — [#1386 mergée](runs/2026-12-01-1030-merge-1386.md) | 🔀 | #1386 (POLISH-SIM-182b) mergée après les captures iPhone de l'Accueil et d'Agir. Build TestFlight 1444.1444 ajoutée à « Testeurs Halcya » et soumise à l'examen bêta. Pas de nouvelle PR de code (heures de Mac). |
