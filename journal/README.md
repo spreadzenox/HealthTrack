@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔧 01/12 09:30 : POLISH-SIM-182b en PR** : pendant un essai sur les pas, un jour « avec », la carte de l'essai sur l'Accueil dit où vous en êtes (« Faire au moins 8 200 pas · jour avec : 462 pas jusqu’ici »). Merge au run suivant, après le build iPhone. **« iOS — TestFlight » lancé à la main** sur main (le cron du 30/11 au soir n'est jamais parti) : plus besoin de le faire vous-même. L'Alpha repartira au cron de ce soir.
+
 **✅ 01/12 08:30 : #1384 mergée** (release **v1003**, APK 35,7 Mo) : sans repas noté ni repère, « Calories du jour » n'affiche plus « 0 kcal ». ⚠️ **Les crons GitHub du dépôt partent de plus en plus tard** (pas perdus : +8,8 h le 29/11, +11,7 h le 30/11 pour le résumé « Votre avis ») ; à 08:35, ni TestFlight ni l'Alpha du 30/11 au soir ne sont partis. Si vous voulez la build iPhone ce matin : Actions → « iOS — TestFlight » → Run workflow (main). **Pour l'orchestrateur** : autoriser le run de 23:30 à lancer les envois du soir quand le cron n'est pas parti (CD-CRON-RETARD, BACKLOG).
 
 **🔧 01/12 07:30 : POLISH-SIM-187 en PR** : sans repas noté ni repère, « Calories du jour » n'affiche plus « 0 kcal » dans Ma journée. ⚠️ **Aucun envoi du 30/11 au soir n'est parti** (ni TestFlight, ni Alpha, ni fiche : aucun cron GitHub depuis le 30/11 18:27, alors que GitHub se dit en bonne santé). Le lancement manuel de TestFlight a été refusé par les permissions de cette session : **si vous voulez la build iPhone ce matin**, Actions → « iOS — TestFlight » → Run workflow (main), 1 clic. L'Alpha repartira au cron de ce soir.

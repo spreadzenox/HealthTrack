@@ -20,7 +20,7 @@ import { appLocale } from '../i18n/locale.js'
 import { AUTO_LATE_SCREEN_MIN } from './behaviorTags'
 import { LATE_END_H } from './phoneUsage'
 import { proposedPistes } from './resultsView'
-import { DEVIATION_WINDOW_DAYS, DEVIATION_MIN_PAST_DAYS } from './dayDeviations'
+import { DEVIATION_WINDOW_DAYS, DEVIATION_MIN_PAST_DAYS, CUMULATIVE_FROM_HOUR } from './dayDeviations'
 
 export const TRIAL_TYPE = 'trial'
 export const TRIAL_SOURCE = 'app_trial'
@@ -46,8 +46,8 @@ const n0 = (v) => Math.round(v).toLocaleString(appLocale())
  */
 const MEASURED = {
   sleepMinutes: { field: 'sleepMinutes', fmt: (v) => formatDuration(v), missing: 'Nous n’avons pas reçu vos données de sommeil pour hier soir.', missingOld: 'Nous n’avons pas reçu vos données de sommeil pour cette nuit-là.', more: 'Dormir au moins', less: 'Dormir moins de', round: 5 },
-  steps: { field: 'steps', fmt: (v) => `${n0(v)} pas`, missing: 'Nous n’avons pas reçu vos pas d’hier.', missingOld: 'Nous n’avons pas reçu vos pas de ce jour-là.', more: 'Faire au moins', less: 'Faire moins de', round: 100 },
-  screen_minutes: { field: 'screenMinutes', fmt: (v) => formatDuration(v), missing: 'Nous n’avons pas reçu votre temps d’écran d’hier.', missingOld: 'Nous n’avons pas reçu votre temps d’écran de ce jour-là.', more: 'Au moins', less: 'Moins de', suffix: ' d’écran', round: 5 },
+  steps: { field: 'steps', fmt: (v) => `${n0(v)} pas`, missing: 'Nous n’avons pas reçu vos pas d’hier.', missingOld: 'Nous n’avons pas reçu vos pas de ce jour-là.', more: 'Faire au moins', less: 'Faire moins de', round: 100, cumulative: true },
+  screen_minutes: { field: 'screenMinutes', fmt: (v) => formatDuration(v), missing: 'Nous n’avons pas reçu votre temps d’écran d’hier.', missingOld: 'Nous n’avons pas reçu votre temps d’écran de ce jour-là.', more: 'Au moins', less: 'Moins de', suffix: ' d’écran', round: 5, cumulative: true },
   // REFONTE-6c-7 (SPEC comprendre § 6.5 et § 7) : « Pas d'écran après 22 h ». Un soir se juge sur la mesure « écran
   // tard » de l'app (au moins AUTO_LATE_SCREEN_MIN minutes entre 22 h et 4 h), la même que les points ambre du détail
   // Sommeil et les pistes : un même objet, une seule mesure. Elle est rangée au jour du réveil (`nextDay`).
@@ -336,7 +336,20 @@ export function pilouSays(status, { started = false } = {}) {
  * entrées « trial » ; seule la date compte (la tenue n'y figure pas). Le plus avancé s'il y en a plusieurs ; null sinon.
  * `outcome` : ne garder que les essais de cet objectif (page « Votre bien-être » ou « Votre confort digestif »).
  */
-export function homeTrial(rows, now = new Date(), { outcome = null } = {}) {
+/**
+ * POLISH-SIM-182b : un jour « avec », où en est la mesure du jour (pas, écran) face à la consigne du titre :
+ * « 169 pas jusqu’ici » avant 21 h (même mot que « Vos données du jour », POLISH-SIM-127c), « 8 350 pas » le soir.
+ * null pour un facteur qui ne s'accumule pas dans la journée ou sans mesure reçue aujourd'hui.
+ */
+function todaySoFar(trial, summary, now) {
+  const m = MEASURED[trial.factor?.key]
+  const v = m?.cumulative ? summary?.[m.field] : null
+  if (!isNum(v)) return null
+  return `${m.fmt(v)}${m.suffix ?? ''}${now.getHours() < CUMULATIVE_FROM_HOUR ? ' jusqu’ici' : ''}`
+}
+
+/** `summary` : le résumé du jour que l'Accueil a déjà lu (aucune lecture de plus). */
+export function homeTrial(rows, now = new Date(), { outcome = null, summary = null } = {}) {
   // POLISH-SIM-120 : sous un objectif, ses seuls essais (un essai sans objectif noté compte pour le bien-être)
   const ofOutcome = (e) => !outcome || (trialOutcome(e.payload) === 'digestion' ? 'digestion' : 'wellbeing') === outcome
   const live = (rows ?? [])
@@ -349,10 +362,11 @@ export function homeTrial(rows, now = new Date(), { outcome = null } = {}) {
   const { e, s } = live[0]
   const withToday = Boolean(s.todayDay.with)
   const head = live.length > 1 ? `${live.length} essais en cours` : 'Essai'
+  const progress = withToday ? todaySoFar(e.payload, summary, now) : null
   return {
     to: live.length > 1 ? '/agir' : `/agir/essai/${e.id}`,
     title: instruction(e.payload, true),
-    detail: `${head} · jour ${s.dayIndex} sur ${s.total} · aujourd’hui, ${withToday ? 'jour avec' : 'jour sans'}`,
+    detail: `${head} · jour ${s.dayIndex} sur ${s.total} · ${progress ? `jour avec : ${progress}` : `aujourd’hui, ${withToday ? 'jour avec' : 'jour sans'}`}`,
     withToday,
   }
 }

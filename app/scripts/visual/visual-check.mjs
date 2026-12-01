@@ -39,6 +39,8 @@
  *                                          --trial-factor=late-screen --click="Pas d’écran" : « Pas d'écran après 22 h »,
  *                                          tenue lue dans l'écran tard du lendemain (REFONTE-6c-7) ;
  *                                          --trial-factor=sleep-screen : la même consigne, qui suit le sommeil (REFONTE-6c-9)
+ *                                          --trial-factor=steps --trial=1 --routes=/ --now=08:30 : « Faire au moins 8 200
+ *                                          pas », jour avec ; la carte de l'Accueil dit « … pas jusqu’ici » (POLISH-SIM-182b)
  *   npm run visual -- --routes=/recommendations/bien-etre/famille/sleep --screen-sleep  # nuits de 45 min plus courtes
  *                                          après un soir d'écran tard : l'écart et la carte « Une piste pour vos nuits »
  *   npm run visual -- --wellbeing-gap      # aucune note de bien-être de J-9 à J-4 (saisie interrompue)
@@ -1352,6 +1354,9 @@ async function main() {
       // --trial-factor=sleep-screen : la même consigne, proposée par le détail Sommeil, qui suit le sommeil (REFONTE-6c-9)
       const sleepScreen = args['trial-factor'] === 'sleep-screen'
       const lateScreen = args['trial-factor'] === 'late-screen' || sleepScreen
+      // --trial-factor=steps : « Faire au moins 8 200 pas » ; --trial=1 : jour avec, la carte de l'Accueil dit les pas
+      // du jour (« … pas jusqu'ici », POLISH-SIM-182b)
+      const steps = args['trial-factor'] === 'steps'
       if (habit) {
         schedule.filter((d) => d.date < key(new Date())).forEach((d, i) => entries.push({ type: 'habit', source: 'app_habit',
           at: new Date(`${d.date}T12:01:00`).toISOString(), payload: { habit: 'meditation', label: 'Méditation', done: d.with && i !== 3 } }))
@@ -1363,10 +1368,12 @@ async function main() {
             ? { key: 'screen_late_minutes', label: 'Écran après 22 h', theme: 'sleep', outcome: 'sleep', effect: -1, center: null, change: 0 }
           : lateScreen
             ? { key: 'screen_late_minutes', label: 'Écran tard (veille au soir, 22 h–4 h)', theme: 'context', outcome: 'wellbeing', effect: -0.5, center: 45, change: 30 }
+          : steps
+            ? { key: 'steps', label: 'Pas', theme: 'activity', outcome: 'wellbeing', effect: 0.3, center: 6700, change: 1500 }
           : habit
             ? { key: 'habit_meditation', label: 'Méditation', theme: 'habit', outcome: 'wellbeing', effect: 0.6, center: 0.4, change: 1 }
             : { key: 'sleepMinutes', label: 'Sommeil', theme: 'sleep', outcome: 'wellbeing', effect: 0.4, center: 420, change: 30 },
-        direction: alcohol || lateScreen ? 'less' : 'more', threshold: lateScreen ? 30 : alcohol || habit ? null : 450, schedule, answers: {}, startedAt: start.toISOString(), endedAt: null,
+        direction: alcohol || lateScreen ? 'less' : 'more', threshold: lateScreen ? 30 : steps ? 8200 : alcohol || habit ? null : 450, schedule, answers: {}, startedAt: start.toISOString(), endedAt: null,
         kept: false, removedAt: null, nudgedAt: null,
       } })
     }

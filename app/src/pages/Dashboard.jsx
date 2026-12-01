@@ -128,13 +128,12 @@ export default function Dashboard({ view = 'home' }) {
   }, [])
 
   // UPG-1 : l'essai en cours, dit sur la carte Agir (Agir n'a plus d'onglet depuis la refonte)
-  const [trial, setTrial] = useState(null)
   const [trialRows, setTrialRows] = useState(null)
   useEffect(() => {
     if (!home) return undefined
     let cancelled = false
     const load = () => listEntries({ type: TRIAL_TYPE, limit: Infinity })
-      .then((rows) => { if (!cancelled) { setTrial(homeTrial(rows)); setTrialRows(rows) } })
+      .then((rows) => { if (!cancelled) setTrialRows(rows) })
       .catch(() => {})
     load()
     window.addEventListener('health-entries-updated', load)
@@ -151,6 +150,11 @@ export default function Dashboard({ view = 'home' }) {
     markLanternShown(lit.key)
     bus.emit(EVENTS.LANTERN_LIT, { date: lit.date, at: Date.now() })
   }, [home, loading, error, trialRows, entries])
+
+  const todayKey = localDateKey(new Date().toISOString())
+  const todaySummary = days.find((d) => d.dateKey === todayKey)?.summary ?? null
+  // POLISH-SIM-182b : un jour « avec », la carte dit aussi où en est la mesure du jour (« 169 pas jusqu’ici »)
+  const trial = trialRows ? homeTrial(trialRows, new Date(), { summary: todaySummary }) : null
   const actLink = (
     <Link to={trial?.to ?? '/agir'} className="more-item home-act-link">
       <span className="more-text">
@@ -162,9 +166,6 @@ export default function Dashboard({ view = 'home' }) {
       <LineIcon name="chevron" size={20} className="more-chevron" />
     </Link>
   )
-
-  const todayKey = localDateKey(new Date().toISOString())
-  const todaySummary = days.find((d) => d.dateKey === todayKey)?.summary ?? null
   const yesterdayKey = localDateKey(new Date(Date.now() - 86_400_000).toISOString())
   const yesterdaySummary = days.find((d) => d.dateKey === yesterdayKey)?.summary ?? null
   const tiles = useMemo(() => measureTiles(todaySummary, entries, new Date(), yesterdaySummary),
