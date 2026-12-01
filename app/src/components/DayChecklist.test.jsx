@@ -21,7 +21,9 @@ describe('DayChecklist (refonte étape 3)', () => {
     const { props } = show()
     expect(screen.getByText('Encore 2 choses aujourd’hui')).toBeInTheDocument()
     const card = screen.getByRole('group', { name: 'Calories du jour' })
-    expect(within(card).getByTestId('day-kcal-total')).toHaveTextContent('0 kcal')
+    // Relevé des personas du 30/11 : « Calories du jour 0 kcal » chez qui ne note aucun repas ; sans repas ni repère, pas de total
+    expect(within(card).queryByTestId('day-kcal-total')).not.toBeInTheDocument()
+    expect(within(card).queryByText(/kcal/)).not.toBeInTheDocument()
     expect(within(card).getByRole('button', { name: 'Photographier un repas' })).toBeInTheDocument()
     expect(within(card).getByRole('link', { name: 'Décrire' })).toHaveAttribute('href', '/repas/nouveau')
     expect(within(card).getByRole('link', { name: 'Choisir mon repère' })).toHaveAttribute('href', '/settings#calories')
@@ -74,6 +76,12 @@ describe('DayChecklist (refonte étape 3)', () => {
       expect(within(card).getByRole('link', { name: /Salade.*grammes à préciser/ })).toBeInTheDocument()
       expect(within(card).queryByRole('link', { name: 'Choisir mon repère' })).not.toBeInTheDocument()
       expect(screen.getByText('Encore 2 choses aujourd’hui')).toBeInTheDocument()
+    })
+
+    it('sans repas, le total « 0 kcal sur 2 000 kcal » reste : le repère est choisi', () => {
+      show({ entries: [] })
+      const card = screen.getByRole('group', { name: 'Calories du jour' })
+      expect(within(card).getByTestId('day-kcal-total')).toHaveTextContent(/^0.kcal sur 2.000.kcal$/)
     })
 
     it('à 90 % du repère, la carte part comme une ligne faite', async () => {

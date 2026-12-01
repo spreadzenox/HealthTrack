@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔧 01/12 07:30 : POLISH-SIM-187 en PR** : sans repas noté ni repère, « Calories du jour » n'affiche plus « 0 kcal » dans Ma journée. ⚠️ **Aucun envoi du 30/11 au soir n'est parti** (ni TestFlight, ni Alpha, ni fiche : aucun cron GitHub depuis le 30/11 18:27, alors que GitHub se dit en bonne santé). Le lancement manuel de TestFlight a été refusé par les permissions de cette session : **si vous voulez la build iPhone ce matin**, Actions → « iOS — TestFlight » → Run workflow (main), 1 clic. L'Alpha repartira au cron de ce soir.
+
 **✅ 01/12 06:30 : #1382 mergée** : le matin, vos pas dans « Vos données du jour » disent « jusqu'ici · d'habitude … par jour ». ⚠️ L'Alpha et la build TestFlight du 30/11 au soir n'étaient pas encore parties à 06:40 (retard des crons GitHub plus long que d'habitude) : le prochain run vérifie, et lance TestFlight à la main s'il le faut.
 
 **🔧 01/12 05:30 : #1380 mergée** (pendant l'accueil, la ville de la météo se choisit sur place) après trois refus de merge par les permissions de la session (01:30 à 04:30). **POLISH-SIM-127c en PR** : le matin, vos pas dans « Vos données du jour » disent « jusqu'ici · d'habitude 7 181 par jour », pour ne plus se lire comme un retard. Merge au run suivant, après le build iPhone.
@@ -87,6 +89,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 01/12 07:30 — [« 0 kcal » retiré](runs/2026-12-01-0730-zero-kcal.md) | 🔧 | POLISH-SIM-187 : sans repas ni repère, plus de « 0 kcal » sur Calories du jour. Android et iPhone (code partagé). Aucun cron parti depuis le 30/11 17:27 UTC ; lancement manuel de TestFlight refusé par les permissions. PR en brouillon. |
 | 01/12 06:30 — [#1382 mergée](runs/2026-12-01-0630-merge-1382.md) | 🔀 | #1382 mergée après les captures iPhone (release v1002, APK 35,7 Mo). Pas de nouvelle PR de code (heures de Mac). Alpha et TestFlight du 30/11 pas encore partis à 06:40. |
 | 01/12 05:30 — [#1380 mergée ; pas « jusqu'ici »](runs/2026-12-01-0530-pas-jusqu-ici.md) | 🔀🔧 | #1380 mergée (merge enfin permis). POLISH-SIM-127c : avant 21 h, les pas et l'écran de « Vos données du jour » disent « jusqu'ici · d'habitude … par jour ». Android et iPhone (code partagé). PR en brouillon. |
 | 01/12 04:30 — [Merge refusé](runs/2026-12-01-0430-merge-refuse.md) | 🔀⛔ | #1380 verte ; merge refusé par les permissions, rien contourné. |
