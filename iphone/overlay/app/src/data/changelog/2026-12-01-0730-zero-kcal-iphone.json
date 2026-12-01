@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-01",
+  "kind": "correctif",
+  "variants": ["appstore"],
+  "title": "Calories du jour sans repas",
+  "items": [
+    "Tant qu’aucun repas n’est noté et qu’aucun repère n’est choisi, la carte « Calories du jour » n’affiche plus « 0 kcal »."
+  ]
+}

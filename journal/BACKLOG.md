@@ -1440,6 +1440,10 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       21:30** : Ma journée passe `sheetOpen` (fenêtre du bandeau d'ajout ou du bien-être ouverte, y compris
       « Ma digestion » ouverte par une bulle de l'Accueil) à la checklist ; la feuille du repère attend qu'elle se
       ferme, sans être marquée vue. Titre « Votre repère de calories ». Test `DayChecklist.test.jsx`.
+    - [x] **POLISH-SIM-187 — « Calories du jour 0 kcal » chez qui ne note aucun repas** (relevé du 30/11, personas) :
+      **Fait le 01/12 07:30** : sans repas du jour ni repère, l'en-tête de la carte n'affiche plus de total (`showTotal`,
+      `DayChecklist.jsx`) ; avec un repère, « 0 kcal sur 2 000 kcal » reste (choix de la personne). La case « Compter mes
+      calories » par défaut n'a pas changé. Tests `DayChecklist.test.jsx` ; capture Ma journée `--empty`.
     - [ ] **POLISH-SIM-186 — Bandeau « Parfois mal digérés » d'un repas** : une fois ouvert, « fructanes, GOS,
       sorbitol », grammes et « Varney 2017 » d'emblée (3ᵉ persona « sans technique » sur le vocabulaire, avec
       PROP-SIM-20). Spec : d'abord les aliments en mots simples (« oignon, blé »), le sous-groupe et les sources dans

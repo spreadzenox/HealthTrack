@@ -58,11 +58,13 @@ function CaloriesLine({ task }) {
   const tab = useCurrentTab()
   const { counting, kcal, target } = task
   const fill = target ? Math.min(1, kcal / target) : 0
+  // Sans repas ni repère, pas de « 0 kcal » : il se lisait comme un manque chez qui ne note pas ses repas (personas, 30/11)
+  const showTotal = counting && (target || task.meals.length > 0)
   return (
     <>
       <div className="day-line-head">
         <span className="day-line-title">{counting ? 'Calories du jour' : 'Repas'}</span>
-        {counting && (
+        {showTotal && (
           <span className="day-line-count" data-testid="day-kcal-total">
             {target ? `${kcalText(kcal)} sur ${kcalText(target)}` : kcalText(kcal)}
           </span>
