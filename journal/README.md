@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔧 01/12 05:30 : #1380 mergée** (pendant l'accueil, la ville de la météo se choisit sur place) après trois refus de merge par les permissions de la session (01:30 à 04:30). **POLISH-SIM-127c en PR** : le matin, vos pas dans « Vos données du jour » disent « jusqu'ici · d'habitude 7 181 par jour », pour ne plus se lire comme un retard. Merge au run suivant, après le build iPhone.
+
 **🔧 01/12 00:30 : POLISH-SIM-181 en PR** : après une note « Bof » ou « Difficile », la jauge « Humeur de Pilou » ne monte plus (elle se lisait comme votre forme) ; elle reste « Près de vous » et les autres gestes du jour la font monter. Merge au run suivant, après le build iPhone. Release v999 (#1376, APK 35,7 Mo) publiée ; Alpha et build TestFlight du soir pas encore parties à 00:30 (retard habituel des crons GitHub).
 
 **🔧 01/12 02:30 : #1378 mergée** (la jauge de Pilou ne monte plus sur une note « Bof » ou « Difficile ») : elle part avec l'Alpha et la build TestFlight de cette nuit (crons du soir pas encore partis à 02:35). **POLISH-SIM-183 en PR** : à l'accueil, si le téléphone ne donne pas la position, la ville de la météo se choisit sur place au lieu d'un renvoi à Sources ; merge au run suivant, après le build iPhone.
@@ -83,6 +85,9 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 01/12 05:30 — [#1380 mergée ; pas « jusqu'ici »](runs/2026-12-01-0530-pas-jusqu-ici.md) | 🔀🔧 | #1380 mergée (merge enfin permis). POLISH-SIM-127c : avant 21 h, les pas et l'écran de « Vos données du jour » disent « jusqu'ici · d'habitude … par jour ». Android et iPhone (code partagé). PR en brouillon. |
+| 01/12 04:30 — [Merge refusé](runs/2026-12-01-0430-merge-refuse.md) | 🔀⛔ | #1380 verte ; merge refusé par les permissions, rien contourné. |
+| 01/12 03:30 — [Merge refusé](runs/2026-12-01-0330-merge-refuse.md) | 🔀⛔ | Idem. |
 | 01/12 00:30 — [Jauge de Pilou, jour difficile](runs/2026-12-01-0030-jauge-jour-difficile.md) | 🔧 | POLISH-SIM-181 : la note basse du jour ne fait plus monter la jauge (même cran qu'avant elle), mot « Près de vous ». Android et iPhone (code partagé). Tests d'abord ; capture Accueil `--wellbeing-today=low`. PR en brouillon, prête après le build iPhone. |
 | 01/12 02:30 — [#1378 mergée ; ville de la météo dans l'accueil](runs/2026-12-01-0230-ville-meteo.md) | 🔀🔧 | #1378 mergée (refusée par les permissions à 01:30, acceptée cette fois). POLISH-SIM-183 : position refusée à l'accueil, « Ou choisissez une ville » sous la ligne Météo. Android et iPhone (code partagé). PR en brouillon, prête après le build iPhone. |
 | 01/12 01:30 — [#1378 prête, merge refusé](runs/2026-12-01-0130-merge-bloque.md) | 🔀⛔ | #1378 verte et à jour, captures relues des deux côtés ; merge refusé par les permissions de la session, rien contourné. |
