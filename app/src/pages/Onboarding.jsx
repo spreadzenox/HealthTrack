@@ -41,7 +41,8 @@ import { getLastSeenId, markAllSeen } from '../services/whatsNew'
 import { APP_NAME } from '../config/brand'
 import './Onboarding.css'
 import { getApproxPosition } from '../services/approxPosition'
-import { disableWeather, enableWeather, getWeatherSettings, syncWeather } from '../services/weatherSync'
+import { disableWeather, enableWeather, getWeatherSettings, searchPlaces, syncWeather } from '../services/weatherSync'
+import '../components/WeatherCard.css'
 import {
   disablePhoneUsage,
   enablePhoneUsage,
@@ -291,7 +292,19 @@ function HuaweiCard({ huawei, onHuawei }) {
 
 function WeatherRow({ weather, onWeather }) {
   const [busy, setBusy] = useState(false)
+  const [query, setQuery] = useState('')
+  const [places, setPlaces] = useState(null)
+  const [searchNote, setSearchNote] = useState(null)
   const on = weather === 'on' || (weather == null && getWeatherSettings().enabled)
+
+  const activate = (location) => {
+    enableWeather(location)
+    onWeather('on')
+    setPlaces(null)
+    setQuery('')
+    setSearchNote(null)
+    syncWeather({ force: true }).catch(() => {})
+  }
 
   const toggle = async () => {
     if (on) {
@@ -302,9 +315,7 @@ function WeatherRow({ weather, onWeather }) {
     setBusy(true)
     try {
       const pos = await getApproxPosition()
-      enableWeather({ ...pos, name: null })
-      onWeather('on')
-      syncWeather({ force: true }).catch(() => {})
+      activate({ ...pos, name: null })
     } catch {
       onWeather('unavailable')
     } finally {
@@ -312,16 +323,64 @@ function WeatherRow({ weather, onWeather }) {
     }
   }
 
+  // POLISH-SIM-183 : position refusée, la ville se choisit ici plutôt que dans Sources
+  const runSearch = async (e) => {
+    e.preventDefault()
+    setSearchNote(null)
+    try {
+      const found = await searchPlaces(query)
+      setPlaces(found)
+      if (found.length === 0) setSearchNote('Aucune ville trouvée.')
+    } catch {
+      setPlaces(null)
+      setSearchNote('Recherche impossible pour le moment.')
+    }
+  }
+
   return (
-    <div className="onb-row">
+    <div className="onb-row onb-row--wrap">
       <div className="onb-row-text">
         <span className="onb-row-title">Météo</span>
         <span className="onb-row-detail">
           votre ville, à quelques kilomètres près : le téléphone demande votre position approximative
         </span>
-        {weather === 'unavailable' && <span className="onb-row-detail">Position indisponible. Choisissez une ville dans {IN_APP_SETTINGS} › Sources.</span>}
+        {weather === 'unavailable' && <span className="onb-row-detail">Position indisponible.</span>}
       </div>
       <Switch checked={on} onChange={toggle} disabled={busy} label="Météo" />
+      {weather === 'unavailable' && (
+        <div className="onb-weather-city">
+          <form className="weather-search" onSubmit={runSearch}>
+            <label className="weather-search-label" htmlFor="onb-weather-city">Ou choisissez une ville</label>
+            <div className="weather-search-row">
+              <input
+                id="onb-weather-city"
+                type="search"
+                className="weather-search-input"
+                placeholder="ex. Lyon"
+                value={query}
+                autoComplete="off"
+                onChange={(e) => setQuery(e.target.value)}
+              />
+              <button type="submit" className="btn btn-secondary" disabled={query.trim().length < 2}>
+                Chercher
+              </button>
+            </div>
+          </form>
+          {places && places.length > 0 && (
+            <ul className="weather-places">
+              {places.map((p) => (
+                <li key={`${p.name}|${p.lat}|${p.lon}`}>
+                  <button type="button" className="weather-place" onClick={() => activate(p)}>
+                    <span className="weather-place-name">{p.name}</span>
+                    {p.detail && <span className="weather-place-detail">{p.detail}</span>}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {searchNote && <p className="onb-quiet">{searchNote}</p>}
+        </div>
+      )}
     </div>
   )
 }

@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-01",
+  "kind": "correctif",
+  "variants": ["play", "sideload"],
+  "title": "La météo sans votre position",
+  "items": [
+    "Pendant l’accueil, si le téléphone ne donne pas votre position, vous choisissez votre ville sur place pour la météo, sans aller dans Sources."
+  ]
+}

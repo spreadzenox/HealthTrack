@@ -1395,7 +1395,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       « Difficile » elle-même (elle ne redescend jamais non plus) ; les autres gestes du jour la font monter comme
       avant. Spec du run de code : `dayMood(..., { hard })` ne compte pas la note de bien-être basse dans `done`
       (même cran qu'avant elle), le mot reste « Près de vous », la bulle éclate pareil (« Oui » et « Non » comptent).
-      Test d'abord ; captures Accueil après une note de 2 (Android et iPhone).
+      Test d'abord ; captures Accueil après une note de 2 (Android et iPhone). **Mergée le 01/12 à 02:30 (#1378).**
       **Fait le 01/12 00:30** : `dayMood` compte `done - 1` quand `hard` (la note basse du jour est toujours un geste
       fait) ; le mot « Près de vous » dès qu'un geste est fait (`calm = hard && done > 0`), même au cran 0 ; jamais de
       redescente. Tests `mood.test.js` (2 cas) et `CompanionHome.test.jsx` (cran 0 après « Difficile »). Capture Android
@@ -1410,8 +1410,11 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       pas » ; à voir avec POLISH-SIM-127c (même mot « jusqu'ici »).
     - [ ] **POLISH-SIM-127c — « 169 pas, d'habitude 6 431 par jour » à 8 h 30, encore lu comme un retard** (30/11,
       Tout mesurer J1 ; 127 fait le 20/11) : « 169 jusqu'ici », ou l'habitude à la même heure si la série horaire existe.
-    - [ ] **POLISH-SIM-183 — Accueil de départ, météo « Position indisponible »** (30/11, Tout mesurer J1) : renvoie à
-      Sources alors que le champ ville y existe ; le proposer sur place.
+    - [x] **POLISH-SIM-183 — Accueil de départ, météo « Position indisponible »** (30/11, Tout mesurer J1) : renvoie à
+      Sources alors que le champ ville y existe ; le proposer sur place. **Fait le 01/12 02:30** : position refusée,
+      la ligne Météo de l'accueil (temps 2) dit « Position indisponible. » et ouvre en dessous « Ou choisissez une
+      ville » (même recherche Open-Meteo que Sources, `searchPlaces`) ; choisir une ville allume la météo. Test dans
+      `Onboarding.sources.test.jsx` ; captures avec `--onboarding=watch-city`.
     - Aussi relevé le 30/11 : Tendances « + » ne propose que Pas, VFC et Cœur au repos (4ᵉ persona qui cherche des
       courbes : renforce « go courbes », en attente) ; « Calories du jour 0 kcal » en tête de Ma journée chez qui ne
       note jamais de repas (à voir avec R29-REPAS-CALORIES : la case « Compter mes calories » par défaut).

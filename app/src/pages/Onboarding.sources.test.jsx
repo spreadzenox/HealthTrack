@@ -22,7 +22,7 @@ vi.mock('../storage/localHealthStorage', () => ({
 }))
 const geo = vi.hoisted(() => ({ getApproxPosition: vi.fn() }))
 vi.mock('../services/approxPosition', () => geo)
-const weather = vi.hoisted(() => ({ syncWeather: vi.fn() }))
+const weather = vi.hoisted(() => ({ syncWeather: vi.fn(), searchPlaces: vi.fn() }))
 vi.mock('../services/weatherSync', async (orig) => ({ ...(await orig()), ...weather }))
 
 import Onboarding from './Onboarding'
@@ -177,6 +177,24 @@ describe('Accueil, temps 2 : les sources quand on a une montre', () => {
     expect(getWeatherSettings().enabled).toBe(true)
     fireEvent.click(screen.getByRole('switch', { name: 'Météo' }))
     expect(getWeatherSettings().enabled).toBe(false)
+  })
+
+  it('position refusée : la ville se choisit sur place, sans renvoyer à Sources (POLISH-SIM-183)', async () => {
+    geo.getApproxPosition.mockRejectedValue(new Error('refus'))
+    weather.searchPlaces.mockResolvedValue([{ name: 'Lyon', detail: 'Auvergne-Rhône-Alpes, France', lat: 45.75, lon: 4.85 }])
+    renderAt()
+    fireEvent.click(screen.getByRole('switch', { name: 'Météo' }))
+    const field = await screen.findByLabelText('Ou choisissez une ville')
+    expect(screen.getByText('Position indisponible.')).toBeInTheDocument()
+    expect(screen.queryByText(/Choisissez une ville dans/)).toBeNull()
+    fireEvent.change(field, { target: { value: 'Lyon' } })
+    fireEvent.click(btn('Chercher'))
+    fireEvent.click(await screen.findByRole('button', { name: /Lyon/ }))
+    await waitFor(() => expect(screen.getByRole('switch', { name: 'Météo' })).toBeChecked())
+    expect(getWeatherSettings().enabled).toBe(true)
+    expect(getWeatherSettings().location).toMatchObject({ name: 'Lyon', lat: 45.8, lon: 4.9 })
+    expect(screen.queryByLabelText('Ou choisissez une ville')).toBeNull()
+    expect(weather.syncWeather).toHaveBeenCalled()
   })
 
   it('temps d’écran : seulement quand Android le permet', () => {

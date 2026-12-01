@@ -494,6 +494,18 @@
   background: var(--surface);
 }
 
+/* POLISH-SIM-183 : la recherche de ville passe sous la ligne Météo */
+.onb-row--wrap {
+  flex-wrap: wrap;
+}
+.onb-row--wrap > .onb-row-text {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.onb-weather-city {
+  flex-basis: 100%;
+}
+
 .onb-row-text {
   flex: 1;
   display: grid;

@@ -140,7 +140,7 @@
  *   npm run visual -- --routes=/bienvenue --click="Commencer > Continuer"  # écrans suivants de l'onboarding
  *                                          (sans --onboarding, il est noté « fait » pour que les autres pages s'affichent)
  *   npm run visual -- --routes=/bienvenue --onboarding=notes   # accueil en 4 temps (refonte, étape 5b) : goal, goal-gut,
- *                                          watch, watch-yes, watch-huawei, watch-no, auto, auto-none, auto-quiet, auto-found, notes,
+ *                                          watch, watch-yes, watch-huawei, watch-no, watch-city, auto, auto-none, auto-quiet, auto-found, notes,
  *                                          notes-gut, face (avec --face=on), premium (avec --play), tour (visite
  *                                          guidée, route /, --click="Exemple au jour 14" pour l'exemple) ; sans valeur
  *                                          avec --empty : la carte d'ouverture
@@ -812,6 +812,8 @@ async function main() {
       'watch-yes': at('watch', { watch: 'yes' }),
       'watch-huawei': at('watch', { watch: 'yes', huawei: 'pair' }),
       'watch-no': at('watch', { watch: 'no' }),
+      // Position refusée : la ville se choisit sous la ligne Météo (POLISH-SIM-183)
+      'watch-city': at('watch', { watch: 'no', weather: 'unavailable' }),
       auto: at('auto', { watch: 'yes' }),
       'auto-none': at('auto', { watch: 'no' }),
       // Rien de suivi seul : ni montre, ni Health Connect, ni météo (POLISH-SIM-133)
