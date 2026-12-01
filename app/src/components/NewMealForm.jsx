@@ -162,7 +162,7 @@ function NewMealFormForm({ title, dish, initialItems, onSaved, onCancel, autoFoc
       )}
       {described && (
         <p className="results-hint">
-          Vérifiez les quantités avant d’enregistrer : les portions sont estimées d’après votre description.
+          Estimation de l’IA d’après votre description : vérifiez les grammes avant d’enregistrer.
         </p>
       )}
       {items.length === 0 && (

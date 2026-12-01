@@ -433,8 +433,12 @@ export default function Food({ add = false }) {
       {result && !loading && (
         <section className="results" aria-labelledby="results-title">
           <h2 id="results-title">Ingrédients détectés</h2>
-          <div className="provider-tag">
-            Analyse IA · une estimation
+          {/* R29-REPAS-ANCIENNE-PAGE : une seule ligne sous le titre (avant : étiquette « Analyse IA · une estimation »
+              puis trois lignes d'avertissement qui redisaient la même chose). */}
+          <div className="results-hint">
+            {result.items?.length > 0
+              ? (savedId ? 'Estimation de l’IA.' : 'Estimation de l’IA : vérifiez les grammes avant d’enregistrer.')
+              : 'Aucun ingrédient reconnu. Ajoutez-les ci-dessous ou essayez une autre photo.'}
             {FEATURES.aiModelName && (result.model || result.provider) && (
               <details className="provider-details">
                 <summary>détails</summary>
@@ -442,18 +446,6 @@ export default function Food({ add = false }) {
               </details>
             )}
           </div>
-          {result.items?.length > 0 ? (
-            !savedId && (
-              <p className="results-hint">
-                Vérifiez les quantités avant d’enregistrer : l’estimation sur photo peut se
-                tromper de plusieurs dizaines de grammes.
-              </p>
-            )
-          ) : (
-            <p className="results-hint">
-              Aucun ingrédient reconnu. Ajoutez-les ci-dessous ou essayez une autre photo.
-            </p>
-          )}
           {result.dish && (
             <MealNameField id="photo-meal-name" value={dishName} onChange={setDishName} disabled={Boolean(savedId) || saving} />
           )}

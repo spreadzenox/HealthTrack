@@ -79,9 +79,9 @@
  *                                          # analyse photo simulée (réponse Gemini factice) sur /food
  *   npm run visual -- --routes=/ --scroll-end=.add-strip-row  # rangée horizontale défilée jusqu'au bout (GRANDE-POLICE-1)
  *   npm run visual -- --routes=/ --meal-photo-cancel  # appareil photo fermé sans photo : « Décrire le repas » (POLISH-SIM-17)
- *   npm run visual -- --routes=/food --meal-text       # repas décrit en texte, réponse Gemini factice
- *   npm run visual -- --routes=/food --meal-text=form  # formulaire de description, avant l'envoi
- *   npm run visual -- --routes=/food --meal-text --search=ail  # … recherche d'un aliment dans l'éditeur du repas
+ *   npm run visual -- --routes=/repas/nouveau --meal-text       # repas décrit en texte, réponse Gemini factice
+ *   npm run visual -- --routes=/repas/nouveau --meal-text=form  # formulaire de description, avant l'envoi
+ *   npm run visual -- --routes=/repas/nouveau --meal-text --search=ail  # … recherche d'un aliment dans l'éditeur du repas
  *   npm run visual -- --play --routes=/food --food-analysis  # variante play : relais Halcya factice, accord accepté ;
  *                                                  --ai-consent=ask : s'arrête sur la divulgation avant l'envoi (6a-2)
  *   npm run visual -- --play --routes=/premium [--billing=none]  # paywall : faux plugin Play Billing (formules
@@ -1564,7 +1564,8 @@ async function main() {
             await page.getByLabel('Nom', { exact: true }).waitFor({ timeout: 10000 }) // nom du plat modifiable (POLISH-SIM-49)
           }
         }
-        if (args['meal-text'] && path === '/food') {
+        // « Décrire sans photo » n'est plus que sur « Nouveau repas » depuis le 29/11 (R29-REPAS-ANCIENNE-PAGE)
+        if (args['meal-text'] && (path === '/food' || path === '/repas/nouveau')) {
           await page.getByRole('button', { name: /Décrire ou saisir sans photo/ }).click()
           await page.getByLabel('Décrivez votre repas').fill(MEAL_TEXT)
           if (args['meal-text'] !== 'form') {

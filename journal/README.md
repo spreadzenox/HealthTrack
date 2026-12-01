@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔧 01/12 11:30 : le résultat d'un repas est plus court (R29-REPAS-ANCIENNE-PAGE, en PR)** : après l'analyse d'une photo ou d'une description, une seule ligne sous « Ingrédients détectés » (« Estimation de l’IA : vérifiez les grammes avant d’enregistrer. ») au lieu d'une étiquette et de trois lignes d'avertissement. Merge au run suivant, après le build iPhone. L'Alpha du 30/11 n'est toujours pas partie à 10:45 UTC (CD-CRON-RETARD) ; la build iPhone 1444.1444 attend l'avis d'Apple.
+
 **✅ 01/12 10:30 : #1386 mergée** (pendant un essai sur les pas, la carte de l'essai de l'Accueil dit « jour avec : 462 pas jusqu’ici »). **Build iPhone 1444.1444** (lancée à la main à 09:40) envoyée chez Apple ; ajoutée à « Testeurs Halcya » et **soumise à l'examen bêta** d'Apple. Les crons du 30/11 au soir commencent à partir (TestFlight à 10:24, +13 h) ; l'Alpha du 30/11 n'est pas encore partie. Pas de nouvelle PR de code ce run (heures de Mac).
 
 **🔧 01/12 09:30 : POLISH-SIM-182b en PR** : pendant un essai sur les pas, un jour « avec », la carte de l'essai sur l'Accueil dit où vous en êtes (« Faire au moins 8 200 pas · jour avec : 462 pas jusqu’ici »). Merge au run suivant, après le build iPhone. **« iOS — TestFlight » lancé à la main** sur main (le cron du 30/11 au soir n'est jamais parti) : plus besoin de le faire vous-même. L'Alpha repartira au cron de ce soir.
@@ -95,6 +97,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 01/12 11:30 — [Résultat d'un repas épuré](runs/2026-12-01-1130-resultat-repas-epure.md) | 🔧 | R29-REPAS-ANCIENNE-PAGE (reste) en PR : une seule ligne « Estimation de l’IA : vérifiez les grammes avant d’enregistrer. » sous « Ingrédients détectés », photo et description. Outil `--meal-text` réparé. Alpha du 30/11 toujours pas partie ; 1444.1444 en examen bêta. |
 | 01/12 10:30 — [#1386 mergée](runs/2026-12-01-1030-merge-1386.md) | 🔀 | #1386 (POLISH-SIM-182b) mergée après les captures iPhone de l'Accueil et d'Agir. Build TestFlight 1444.1444 ajoutée à « Testeurs Halcya » et soumise à l'examen bêta. Pas de nouvelle PR de code (heures de Mac). |
 | 01/12 09:30 — [Essai : les pas du jour](runs/2026-12-01-0930-essai-pas-du-jour.md) | 🔧 | POLISH-SIM-182b : la carte de l'essai de l'Accueil dit « jour avec : 462 pas jusqu’ici ». TestFlight lancé à la main sur main. |
 | 01/12 08:30 — [#1384 mergée ; crons en retard](runs/2026-12-01-0830-crons-en-retard.md) | 🔀💡 | #1384 mergée après la capture iPhone de Ma journée vide (release v1003, APK 35,7 Mo). Run « idées » : retard croissant des crons GitHub mesuré (jusqu'à +11,7 h), CD-CRON-RETARD au BACKLOG. Envois du 30/11 au soir toujours pas partis. |
