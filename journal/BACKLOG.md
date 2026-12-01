@@ -1408,8 +1408,12 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       le centre de l'analyse reste le secours sous 7 jours de mesure. Les essais déjà commencés gardent leur cible.
     - [ ] **POLISH-SIM-182b — Progression du jour sur la carte de l'essai de l'Accueil** (reste de 182) : « 169 / 8 200
       pas » ; à voir avec POLISH-SIM-127c (même mot « jusqu'ici »).
-    - [ ] **POLISH-SIM-127c — « 169 pas, d'habitude 6 431 par jour » à 8 h 30, encore lu comme un retard** (30/11,
+    - [x] **POLISH-SIM-127c — « 169 pas, d'habitude 6 431 par jour » à 8 h 30, encore lu comme un retard** (30/11,
       Tout mesurer J1 ; 127 fait le 20/11) : « 169 jusqu'ici », ou l'habitude à la même heure si la série horaire existe.
+      **Fait le 01/12 05:30** : avant 21 h, la ligne des pas (et de l'écran) de « Vos données du jour » dit « jusqu'ici ·
+      d'habitude 6 431 par jour » (`TodayBySource`, drapeau `partial` existant) ; le soir, la comparaison reste nue.
+      Tests `TodayBySource.test.jsx` (matin et soir) ; capture Accueil `--now=08:30`. L'habitude à la même heure attend
+      une série horaire des pas (pas lue aujourd'hui sur l'Accueil : budget de lectures). Pour 182b, même mot.
     - [x] **POLISH-SIM-183 — Accueil de départ, météo « Position indisponible »** (30/11, Tout mesurer J1) : renvoie à
       Sources alors que le champ ville y existe ; le proposer sur place. **Fait le 01/12 02:30** : position refusée,
       la ligne Météo de l'accueil (temps 2) dit « Position indisponible. » et ouvre en dessous « Ou choisissez une

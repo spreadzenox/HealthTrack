@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-01",
+  "kind": "correctif",
+  "variants": ["play", "sideload"],
+  "title": "Vos pas du matin",
+  "items": [
+    "Dans « Vos données du jour », les pas comptés avant 21 h sont marqués « jusqu’ici » : ils ne se comparent pas encore à une journée entière."
+  ]
+}

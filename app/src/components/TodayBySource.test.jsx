@@ -117,6 +117,19 @@ describe('TodayBySource — « Vos données du jour » (AUJ-3)', () => {
     const row = valueEl('163').closest('li')
     await waitFor(() => expect(row).toHaveTextContent(/d’habitude 6\s?700 par jour/))
     expect(row.querySelector('.today-data-arrow')).toBeNull()
+    // POLISH-SIM-127c : le cumul du matin se dit « jusqu’ici », pour ne plus se lire comme un retard
+    expect(row.querySelector('.today-data-usual')).toHaveTextContent(/^jusqu’ici · d’habitude 6\s?700 par jour$/)
+  })
+
+  it('POLISH-SIM-127c : le soir, plus de « jusqu’ici » (la journée se compare entière)', async () => {
+    const hist = []
+    for (let d = 7; d <= 21; d++) {
+      hist.push({ type: 'steps', source: 'health_connect', at: new Date(2026, 9, d, 10).toISOString(), payload: { value: d === 21 ? 6650 : 6700 } })
+    }
+    wrap({ tiles: [{ ...tiles[2], value: '6 650' }], readNorms: async () => hist, now: new Date(2026, 9, 21, 22) })
+    const row = valueEl('6 650').closest('li')
+    await waitFor(() => expect(row).toHaveTextContent(/d’habitude 6\s?700/))
+    expect(row).not.toHaveTextContent('jusqu’ici')
   })
 
   it('VFC reprise d’hier : son « d’habitude » aussi, comparé à la nuit d’hier (POLISH-SIM-22)', async () => {
