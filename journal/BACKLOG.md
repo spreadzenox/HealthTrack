@@ -1413,7 +1413,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       **Fait le 01/12 05:30** : avant 21 h, la ligne des pas (et de l'écran) de « Vos données du jour » dit « jusqu'ici ·
       d'habitude 6 431 par jour » (`TodayBySource`, drapeau `partial` existant) ; le soir, la comparaison reste nue.
       Tests `TodayBySource.test.jsx` (matin et soir) ; capture Accueil `--now=08:30`. L'habitude à la même heure attend
-      une série horaire des pas (pas lue aujourd'hui sur l'Accueil : budget de lectures). Pour 182b, même mot.
+      une série horaire des pas (pas lue aujourd'hui sur l'Accueil : budget de lectures). Pour 182b, même mot. Mergée le 01/12 à 06:30 (#1382).
     - [x] **POLISH-SIM-183 — Accueil de départ, météo « Position indisponible »** (30/11, Tout mesurer J1) : renvoie à
       Sources alors que le champ ville y existe ; le proposer sur place. **Fait le 01/12 02:30** : position refusée,
       la ligne Météo de l'accueil (temps 2) dit « Position indisponible. » et ouvre en dessous « Ou choisissez une
