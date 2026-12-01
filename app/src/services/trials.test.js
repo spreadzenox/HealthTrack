@@ -199,6 +199,20 @@ describe('UPG-1 : l’essai en cours sur la carte Agir de l’Accueil', () => {
     })
   })
 
+  it('POLISH-SIM-182b : un jour « avec », les pas du jour face à la consigne (« jusqu’ici » avant 21 h)', () => {
+    const steps = { key: 'steps', label: 'Pas', theme: 'activity', outcome: 'wellbeing', effect: 0.3, center: 6400, usualChange: { amount: 1500 } }
+    const st = { ...createTrial(steps, { now: START, usual: 6700 }), schedule: ten.schedule }
+    expect(st.threshold).toBe(8200)
+    const morning = homeTrial([row(7, st)], new Date(2026, 10, 3, 8, 30), { summary: { steps: 169 } })
+    expect(morning).toMatchObject({ title: 'Faire au moins 8\u202f200 pas', detail: 'Essai · jour 3 sur 10 · jour avec : 169 pas jusqu’ici' })
+    expect(homeTrial([row(7, st)], new Date(2026, 10, 3, 21, 30), { summary: { steps: 8350 } }).detail)
+      .toBe('Essai · jour 3 sur 10 · jour avec : 8\u202f350 pas')
+    // pas encore de pas reçus, un jour « sans », ou un facteur qui ne s'accumule pas (sommeil) : la ligne ne change pas
+    expect(homeTrial([row(7, st)], new Date(2026, 10, 3, 8, 30), { summary: {} }).detail).toBe('Essai · jour 3 sur 10 · aujourd’hui, jour avec')
+    expect(homeTrial([row(7, st)], new Date(2026, 10, 4, 8, 30), { summary: { steps: 169 } }).detail).toBe('Essai · jour 4 sur 10 · aujourd’hui, jour sans')
+    expect(homeTrial([row(7, ten)], new Date(2026, 10, 3, 10), { summary: { sleepMinutes: 400 } }).detail).toBe('Essai · jour 3 sur 10 · aujourd’hui, jour avec')
+  })
+
   it('POLISH-SIM-120 : filtré par objectif suivi (un ancien essai sans objectif compte pour le bien-être)', () => {
     const now = new Date(2026, 10, 3, 10)
     const gut = { ...ten, factor: { ...ten.factor, outcome: 'digestion' } }

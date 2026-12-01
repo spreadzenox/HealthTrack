@@ -1406,8 +1406,13 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       (`f.center`), l'Accueil montre la médiane des 14 jours passés. `usualOf(key, summaries, now)` (`trials.js`, même
       règle que `dayDeviations.js`) ; Agir (proposition et Commencer) et Objectifs (Vérifier par un essai) en partent,
       le centre de l'analyse reste le secours sous 7 jours de mesure. Les essais déjà commencés gardent leur cible.
-    - [ ] **POLISH-SIM-182b — Progression du jour sur la carte de l'essai de l'Accueil** (reste de 182) : « 169 / 8 200
-      pas » ; à voir avec POLISH-SIM-127c (même mot « jusqu'ici »).
+    - [x] **POLISH-SIM-182b — Progression du jour sur la carte de l'essai de l'Accueil** (reste de 182) : « 169 / 8 200
+      pas » ; à voir avec POLISH-SIM-127c (même mot « jusqu'ici »). **Fait le 01/12 09:30** : un jour « avec » d'un essai
+      sur un facteur qui s'accumule (pas, temps d'écran), la carte de l'Accueil dit « Essai · jour 1 sur 10 · jour avec :
+      462 pas jusqu’ici » (avant 21 h ; le soir, le nombre seul) ; le titre garde la consigne (« Faire au moins 8 200
+      pas »). `homeTrial(…, { summary })` (`trials.js`, `cumulative` dans `MEASURED`, `CUMULATIVE_FROM_HOUR` de
+      `dayDeviations.js`), résumé du jour déjà lu par l'Accueil (aucune lecture de plus) ; sommeil, habitudes et jours
+      « sans » inchangés. Test `trials.test.js` ; capture `--trial=1 --trial-factor=steps --now=08:30` (option ajoutée).
     - [x] **POLISH-SIM-127c — « 169 pas, d'habitude 6 431 par jour » à 8 h 30, encore lu comme un retard** (30/11,
       Tout mesurer J1 ; 127 fait le 20/11) : « 169 jusqu'ici », ou l'habitude à la même heure si la série horaire existe.
       **Fait le 01/12 05:30** : avant 21 h, la ligne des pas (et de l'écran) de « Vos données du jour » dit « jusqu'ici ·
