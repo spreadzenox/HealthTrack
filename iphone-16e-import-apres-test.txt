@@ -1,0 +1,135 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/_temp/dd-tests/Build/Products/HalcyaUITests_iphonesimulator26.5-arm64-x86_64.xctestrun -destination id=9A69A419-485F-4D52-958E-41462990C38C "-only-testing:HalcyaUITests/DonneesUITests/testImporterUnFichierDepuisFichiers"
+
+2026-12-01 08:51:50.295 xcodebuild[44908:124827] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-01 08:51:50.313 xcodebuild[44908:124827] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:9A69A419-485F-4D52-958E-41462990C38C, OS:26.2, name:iPhone 16e }
+{ platform:iOS Simulator, arch:x86_64, id:9A69A419-485F-4D52-958E-41462990C38C, OS:26.2, name:iPhone 16e }
+2026-12-01 08:51:50.729 xcodebuild[44908:124827] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-01 08:51:52.570746+0000 HalcyaUITests-Runner[44917:125005] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-01 08:51:53.330.
+Test Suite 'HalcyaUITests.xctest' started at 2026-12-01 08:51:53.332.
+Test Suite 'DonneesUITests' started at 2026-12-01 08:51:53.332.
+Test Case '-[HalcyaUITests.DonneesUITests testImporterUnFichierDepuisFichiers]' started.
+    t =     0.00s Start Test at 2026-12-01 08:51:53.334
+    t =     0.03s Set Up
+    t =     0.03s Open fr.jpesquet.sante
+    t =     0.04s     Activate fr.jpesquet.sante
+    t =     0.06s         Wait for fr.jpesquet.sante to idle
+    t =     0.07s Waiting 30.0s for Any (First Match) to exist
+    t =     1.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     1.07s         Checking existence of `Any (First Match)`
+    t =     1.11s Tap Any (First Match)
+    t =     1.11s     Wait for fr.jpesquet.sante to idle
+    t =     1.12s     Find the Any (First Match)
+    t =     1.16s     Check for interrupting elements affecting "Choisir un fichier à importer" Button
+    t =     1.21s     Synthesize event
+    t =     1.52s     Wait for fr.jpesquet.sante to idle
+    t =     1.53s Waiting 2.0s for Any (First Match) to exist
+    t =     2.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     2.57s         Checking existence of `Any (First Match)`
+    t =     2.61s         Capturing element debug description
+    t =     3.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     3.54s         Checking existence of `Any (First Match)`
+    t =     3.87s         Capturing element debug description
+    t =     3.87s     Checking existence of `Any (First Match)`
+    t =     5.80s Collecting debug information to assist test failure triage
+    t =     5.80s     Requesting snapshot of accessibility hierarchy for app with pid 7692
+    t =     6.04s Waiting 2.0s for Any (First Match) to exist
+    t =     7.10s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     7.10s         Checking existence of `Any (First Match)`
+    t =     7.23s         Capturing element debug description
+    t =     8.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     8.05s         Checking existence of `Any (First Match)`
+    t =     8.16s         Capturing element debug description
+    t =     8.16s     Checking existence of `Any (First Match)`
+    t =     8.27s Collecting debug information to assist test failure triage
+    t =     8.27s     Requesting snapshot of accessibility hierarchy for app with pid 7692
+    t =     8.44s Checking existence of `"Récents" Button`
+    t =     8.53s Waiting 8.0s for Cell (First Match) to exist
+    t =     9.60s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =     9.60s         Checking existence of `Cell (First Match)`
+    t =     9.69s         Capturing element debug description
+    t =    10.54s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    10.54s         Checking existence of `Cell (First Match)`
+    t =    10.63s         Capturing element debug description
+    t =    11.55s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    11.55s         Checking existence of `Cell (First Match)`
+    t =    11.64s         Capturing element debug description
+    t =    12.61s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    12.61s         Checking existence of `Cell (First Match)`
+    t =    12.71s         Capturing element debug description
+    t =    13.54s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    13.54s         Checking existence of `Cell (First Match)`
+    t =    13.65s         Capturing element debug description
+    t =    14.54s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    14.54s         Checking existence of `Cell (First Match)`
+    t =    14.62s         Capturing element debug description
+    t =    15.61s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    15.61s         Checking existence of `Cell (First Match)`
+    t =    15.72s         Capturing element debug description
+    t =    16.54s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    16.54s         Checking existence of `Cell (First Match)`
+    t =    16.63s         Capturing element debug description
+    t =    16.63s     Checking existence of `Cell (First Match)`
+    t =    16.71s Collecting debug information to assist test failure triage
+    t =    16.71s     Requesting snapshot of accessibility hierarchy for app with pid 7692
+    t =    16.87s Waiting 3.0s for Any (First Match) to exist
+    t =    17.94s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    17.94s         Checking existence of `Any (First Match)`
+    t =    18.03s Tap Any (First Match)
+    t =    18.03s     Wait for fr.jpesquet.sante to idle
+    t =    18.04s     Find the Any (First Match)
+    t =    18.13s     Check for interrupting elements affecting "Explorer" Button
+    t =    18.24s     Synthesize event
+    t =    18.56s     Wait for fr.jpesquet.sante to idle
+    t =    18.56s Checking existence of `Cell (First Match)`
+    t =    19.53s Checking existence of `Cell (First Match)`
+    t =    19.79s Waiting 10.0s for Cell (First Match) to exist
+    t =    20.83s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    20.83s         Checking existence of `Cell (First Match)`
+    t =    20.93s Tap Cell (First Match)
+    t =    20.93s     Wait for fr.jpesquet.sante to idle
+    t =    20.93s     Find the Cell (First Match)
+    t =    21.04s     Check for interrupting elements affecting "halcya-essai-import.json, json" Cell
+    t =    21.13s     Synthesize event
+    t =    21.44s     Wait for fr.jpesquet.sante to idle
+    t =    21.45s Waiting 3.0s for "Ouvrir" Button to exist
+    t =    22.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Ouvrir" Button`
+    t =    22.47s         Checking existence of `"Ouvrir" Button`
+    t =    22.53s         Capturing element debug description
+    t =    23.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Ouvrir" Button`
+    t =    23.47s         Checking existence of `"Ouvrir" Button`
+    t =    23.52s         Capturing element debug description
+    t =    24.45s     Checking `Expect predicate `existsNoRetry == 1` for object "Ouvrir" Button`
+    t =    24.46s         Checking existence of `"Ouvrir" Button`
+    t =    24.55s         Capturing element debug description
+    t =    24.55s     Checking existence of `"Ouvrir" Button`
+    t =    24.66s Collecting debug information to assist test failure triage
+    t =    24.66s     Requesting snapshot of accessibility hierarchy for app with pid 7692
+    t =    24.80s Waiting 5.0s for Any (First Match) to exist
+    t =    25.85s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    25.85s         Checking existence of `Any (First Match)`
+    t =    25.93s Waiting 30.0s for Any (First Match) to exist
+    t =    26.96s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    26.96s         Checking existence of `Any (First Match)`
+    t =    27.02s Tear Down
+Test Case '-[HalcyaUITests.DonneesUITests testImporterUnFichierDepuisFichiers]' passed (27.129 seconds).
+Test Suite 'DonneesUITests' passed at 2026-12-01 08:52:20.463.
+	 Executed 1 test, with 0 failures (0 unexpected) in 27.129 (27.131) seconds
+Test Suite 'HalcyaUITests.xctest' passed at 2026-12-01 08:52:20.464.
+	 Executed 1 test, with 0 failures (0 unexpected) in 27.129 (27.132) seconds
+Test Suite 'Selected tests' passed at 2026-12-01 08:52:20.465.
+	 Executed 1 test, with 0 failures (0 unexpected) in 27.129 (27.135) seconds
+2026-12-01 08:52:20.977 xcodebuild[44908:124827] [MT] IDETestOperationsObserverDebug: 30.240 elapsed -- Testing started completed.
+2026-12-01 08:52:20.977 xcodebuild[44908:124827] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-01 08:52:20.977 xcodebuild[44908:124827] [MT] IDETestOperationsObserverDebug: 30.240 sec, +30.240 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/HalcyaUITests-aotvjlhheobtxxgtumxupiayypzj/Logs/Test/Test-HalcyaUITests-2026.12.01_08-51-50-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
