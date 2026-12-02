@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **02/12 08:30** — personas du matin (💡) : « Tout mesurer » J1 (Android seul) et « Stressé et pressé » J45 (Galaxy Watch) ; POLISH-SIM-188 à 192 au BACKLOG ; émulateur API 35 de main tombé deux fois (« device offline »), relancé (INFRA-EMU-OFFLINE) ; envois du soir du 01/12 toujours pas partis.
 - **02/12 03:30** — relevé (📝) : #1395 (journal du run de 02:30) mergée ; envois du soir du 01/12 toujours pas partis à 02:35 UTC (CD-CRON-RETARD) ; pas de code (budget Mac).
 - **02/12 00:30** — relevé de nuit (📝) : main vert (v1007) ; aucun cron GitHub parti depuis le 01/12 11:13 UTC (TestFlight, Alpha et « Votre avis » du 01/12 en attente, CD-CRON-RETARD) ; pas de code (budget Mac, restes en attente de réponses).
 - **01/12 08:30** — #1384 (**POLISH-SIM-187**) mergée (release v1003) ; run « idées » : **CD-CRON-RETARD** au BACKLOG (crons GitHub en retard croissant, jusqu'à +11,7 h ; aucun envoi du 30/11 au soir parti à 07:35 UTC).
