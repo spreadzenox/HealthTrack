@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**✅ 02/12 02:30 : #1394 mergée (CI-ECO-RELAIS)** : changer seulement les dates de Gold offert ou les tests du relais ne coûte plus une heure de build iPhone. main vert (Tests et émulateur). Les envois du soir du 01/12 (TestFlight, Alpha) ne sont toujours pas partis à 01:35 UTC : les crons GitHub partent avec 4 à 13 h de retard ; les runs du matin vérifient et ajoutent la build iPhone à « Testeurs Halcya ». Pas de PR de code (Mac : 5,8 h par jour cette semaine, cible 3 h).
+
 **🔧 02/12 01:30 : CI plus économe (CI-ECO-RELAIS, en PR).** Changer seulement les dates de la période de lancement (`relay/src/launch-period.json`) et les tests du relais ne relance plus une heure de build iPhone : ces fichiers ne servent qu'au relais, toujours testé par « Tests ». Le 01/12, #1391 (Gold prolongé au 27/12) aurait évité ce build. Envois du soir du 01/12 toujours pas partis à 00:30 UTC (retard des crons GitHub).
 
 **📝 02/12 00:30 : rien de neuf à livrer cette nuit.** main est vert (release **v1007**, APK 35,7 Mo). Les envois du soir du 01/12 (TestFlight 21:20, Alpha 23:45) ne sont pas encore partis à 00:35 : aucun cron GitHub n'a démarré depuis le 01/12 midi (« Votre avis » du 01/12 matin non plus). Ils partent d'habitude avec 4 à 13 h de retard ; les runs du matin vérifient. Pas de PR de code (5,8 h de Mac par jour cette semaine, cible 3 h ; les restes attendent vos réponses plus bas).
@@ -107,6 +109,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 02/12 02:30 — [Relevé](runs/2026-12-02-0230-releve.md) | 📝 | #1394 (CI-ECO-RELAIS) mergée, main vert. Envois du soir du 01/12 pas encore partis à 01:35 UTC. Pas de code (budget Mac). |
 | 02/12 01:30 — [CI-ECO-RELAIS](runs/2026-12-02-0130-ci-eco-relais.md) | 🔧 | `ios-build.yml` : plus de build iOS pour `relay/src/launch-period.json` et `relay/test/` seuls (simulation sur #1391 : sauté). PR ouverte, merge après ses checks. |
 | 02/12 00:30 — [Relevé de nuit](runs/2026-12-02-0030-releve-nuit.md) | 📝 | main vert (v1007). Envois du soir du 01/12 et « Votre avis » du 01/12 pas encore partis (aucun cron depuis 11:13 UTC). Tableau « Où en est Halcya » à jour. Pas de code (budget Mac, restes en attente de réponses). |
 | 01/12 23:30 — [P44 : relevé frais, rien de plus à inscrire](runs/2026-12-01-2330-p44-releve.md) | 📝 | #1391 sur main, relais redéployé ; relevé du 01/12 22:08 UTC : les 3 mêmes installations, déjà inscrites. Heures de Mac S49 : 5,8 h/jour. Pas de code (budget Mac, restes en attente de réponses). |
