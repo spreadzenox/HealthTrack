@@ -2643,6 +2643,8 @@ textes exacts dans [`maquettes/accueil/`](maquettes/accueil/) (`TEXTES.md`, `maq
   les permissions de la session à 07:30.
   02/12 00:30 (23:35 UTC) : aucun cron parti depuis le 01/12 11:13 UTC ; « Votre avis » du 01/12 (05:47 UTC) pas
   parti (+17,8 h), ni TestFlight (20:20 UTC) ni l'Alpha (22:45 UTC) du 01/12.
+  02/12 07:30 (06:30 UTC) : TestFlight et Alpha du 01/12 toujours pas partis (+10,2 h et +7,8 h) ; « Votre avis »
+  du 02/12 (05:47 UTC) pas parti.
   02/12 06:30 (05:30 UTC) : TestFlight et Alpha du 01/12 toujours pas partis (+9,2 h et +6,8 h) ; aucun cron depuis
   « Votre avis » (02/12 00:23 UTC).
   02/12 05:30 (04:30 UTC) : TestFlight et Alpha du 01/12 toujours pas partis (+8,2 h et +5,8 h).

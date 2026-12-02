@@ -11,6 +11,8 @@
 
 **✅ 02/12 02:30 : #1394 mergée (CI-ECO-RELAIS)** : changer seulement les dates de Gold offert ou les tests du relais ne coûte plus une heure de build iPhone. main vert (Tests et émulateur). Les envois du soir du 01/12 (TestFlight, Alpha) ne sont toujours pas partis à 01:35 UTC : les crons GitHub partent avec 4 à 13 h de retard ; les runs du matin vérifient et ajoutent la build iPhone à « Testeurs Halcya ». Pas de PR de code (Mac : 5,8 h par jour cette semaine, cible 3 h).
 
+**📝 02/12 07:30 : relevé du matin.** main vert, aucune PR « [Auto] » ouverte. Les envois du soir du 01/12 (TestFlight, Alpha) ne sont toujours pas partis à 06:30 UTC (+10 h et +8 h), ni « Votre avis » de ce matin ; les runs suivants les surveillent et ajoutent la build iPhone à « Testeurs Halcya » dès qu'Apple l'a traitée. Pas de code (réponses attendues plus bas).
+
 **📝 02/12 06:30 : relevé du matin.** main vert, aucune PR « [Auto] » ouverte. Les envois du soir du 01/12 (TestFlight, Alpha) ne sont toujours pas partis à 05:30 UTC (+9 h et +7 h) ; les runs suivants les surveillent et ajoutent la build iPhone à « Testeurs Halcya » dès qu'Apple l'a traitée. Pas de build Mac depuis 00:32 UTC. Pas de code (réponses attendues plus bas).
 
 **📝 02/12 05:30 : relevé du matin.** main vert, aucune PR « [Auto] » ouverte. Les envois du soir du 01/12 (TestFlight, Alpha) ne sont toujours pas partis à 04:30 UTC ; les runs suivants les surveillent et ajoutent la build iPhone à « Testeurs Halcya » dès qu'Apple l'a traitée. Mac : 4,1 h par jour depuis lundi. Pas de code (réponses attendues plus bas).
@@ -117,6 +119,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 02/12 07:30 — [Relevé](runs/2026-12-02-0730-releve.md) | 📝 | main vert. Envois du soir du 01/12 pas encore partis à 06:30 UTC. Pas de code (réponses attendues). |
 | 02/12 06:30 — [Relevé](runs/2026-12-02-0630-releve.md) | 📝 | main vert. Envois du soir du 01/12 pas encore partis à 05:30 UTC. Pas de build Mac depuis 00:32 UTC. Pas de code (réponses attendues). |
 | 02/12 05:30 — [Relevé](runs/2026-12-02-0530-releve.md) | 📝 | main vert. Envois du soir du 01/12 pas encore partis à 04:30 UTC. Mac : 4,1 h/jour. Pas de code (réponses attendues). |
 | 02/12 04:30 — [Relevé](runs/2026-12-02-0430-releve.md) | 📝 | main vert. Envois du soir du 01/12 pas encore partis à 03:35 UTC ; « Votre avis » du 01/12 parti à 00:23 UTC (+18,6 h). Mac : 4,1 h/jour depuis lundi. Pas de code (réponses attendues). |
