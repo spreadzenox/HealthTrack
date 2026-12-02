@@ -197,16 +197,16 @@ export function familyBars(days, now = new Date()) {
   return out
 }
 
-/** REFONTE-6c-5 : nuits mesurées qu'il faut de chaque côté pour écrire les deux moyennes (comme le bilan, SPEC § 7). */
+/** REFONTE-6c-5 : nuits mesurées qu'il faut de chaque côté pour écrire les deux chiffres (comme le bilan, SPEC § 7). */
 export const EVENING_SPLIT_MIN = 3
 
 /**
  * REFONTE-6c-5 (SPEC comprendre § 6.5 : point ambre sur les soirs d'écran, puis « deux moyennes se tracent ») : marque
- * chaque nuit dont la soirée a eu de l'écran tard (`late`, absent quand l'écran n'est pas connu) et compare la moyenne
- * des nuits qui suivent ces soirs à celle des autres nuits. « Écran tard » est la mesure qui existe déjà dans l'app
+ * chaque nuit dont la soirée a eu de l'écran tard (`late`, absent quand l'écran n'est pas connu) et compare la médiane
+ * des nuits qui suivent ces soirs à celle des autres nuits (POLISH-SIM-189 : médianes, comme l'habitude). « Écran tard » est la mesure qui existe déjà dans l'app
  * (au moins AUTO_LATE_SCREEN_MIN minutes entre 22 h et 4 h, rangées au jour du réveil comme la nuit), plutôt que les
  * « 2 h d'écran » de la maquette : un même objet, une seule mesure, et c'est ce que la piste « pas d'écran après 22 h »
- * fera changer. Les nuits estimées par le téléphone ne comptent pas dans les moyennes : elles sont déduites de l'écran
+ * fera changer. Les nuits estimées par le téléphone ne comptent pas dans les deux chiffres : elles sont déduites de l'écran
  * lui-même (lien circulaire, règle 5). Une description sur 14 nuits, jamais une preuve.
  */
 function eveningSplit(sleepDays, byKey) {
@@ -221,9 +221,10 @@ function eveningSplit(sleepDays, byKey) {
     ;(d.late ? late : other).push(d.value)
   }
   if (late.length < EVENING_SPLIT_MIN || other.length < EVENING_SPLIT_MIN) return null
-  const mean = (a) => Math.round(a.reduce((x, y) => x + y, 0) / a.length)
-  const l = mean(late)
-  const o = mean(other)
+  // POLISH-SIM-189 (Stressé J45 : « d'habitude 7 h 41 » au-dessus de deux moyennes) : la médiane de chaque groupe,
+  // comme l'habitude de l'en-tête ; une nuit coupée ou très longue ne tire plus le chiffre d'un groupe.
+  const l = Math.round(median(late))
+  const o = Math.round(median(other))
   return { late: l, other: o, lateCount: late.length, otherCount: other.length, diff: l - o }
 }
 

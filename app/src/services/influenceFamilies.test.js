@@ -203,6 +203,21 @@ describe('REFONTE-6b-2 : la valeur habituelle de chaque famille (SPEC comprendre
     expect(b.evenings).toEqual({ late: 400, other: 440, lateCount: 4, otherCount: 9, diff: -40 })
   })
 
+  it('POLISH-SIM-189 (Stressé J45) : les deux groupes de soirs en médiane, comme « d’habitude » au-dessus', () => {
+    const days = []
+    // soirs d'écran tard : 6 h 00, 6 h 40, 6 h 40, 9 h 00 (moyenne 7 h 05, médiane 6 h 40) ;
+    // autres soirs : 7 h 00 ×6, 3 h 00 (nuit coupée), 10 h 00 (moyenne 7 h 00, médiane 7 h 00)
+    const lateSleep = [360, 400, 400, 540]
+    const otherSleep = [420, 420, 420, 420, 420, 420, 180, 600]
+    for (let n = 1; n <= 12; n++) {
+      const late = n <= 4
+      days.push(day(n, { sleepMinutes: late ? lateSleep[n - 1] : otherSleep[n - 5], lateScreenMinutes: late ? 60 : 0 }))
+    }
+    days.push(day(13, { sleepMinutes: 420, lateScreenMinutes: 0 }), day(14, { sleepMinutes: 420, lateScreenMinutes: 0 }))
+    const ev = familyBars(days, now).sleep.evenings
+    expect(ev).toEqual({ late: 400, other: 420, lateCount: 4, otherCount: 10, diff: -20 })
+  })
+
   it('REFONTE-6c-5 : pas de moyennes sous 3 nuits d’un côté, ni sur une nuit estimée par le téléphone (lien circulaire)', () => {
     const days = []
     for (let n = 1; n <= 14; n++) {

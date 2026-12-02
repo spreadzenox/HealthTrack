@@ -388,8 +388,10 @@ export function homeActIdle(rows, results, now = new Date()) {
   const n = proposedPistes(results, busyTrialKeys(rows, now)).length
   if (n) return n === 1 ? '1 piste à tester' : `${n} pistes à tester`
   const anyTrial = (rows ?? []).some((e) => e?.type === TRIAL_TYPE && !e.payload?.removedAt)
-  // POLISH-PISTES-RESUME : sans analyse connue (installation neuve, cache vidé), on n'affirme pas qu'il n'y a rien
-  return anyTrial || !results ? 'Vérifier une piste par un essai' : 'Aucune piste à tester pour l’instant'
+  if (anyTrial) return 'Vérifier une piste par un essai'
+  // POLISH-PISTES-RESUME : sans analyse connue (installation neuve, cache vidé), on n'affirme pas qu'il n'y a rien ;
+  // POLISH-SIM-190 : mais on ne promet pas non plus un essai que la page Agir (« Rien en cours ») ne propose pas
+  return results ? 'Aucune piste à tester pour l’instant' : 'Pas encore de piste à essayer'
 }
 
 /**

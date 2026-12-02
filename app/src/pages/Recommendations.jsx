@@ -369,7 +369,7 @@ function FamilyBars({ bars }) {
   const max = Math.max(...bars.days.map((d) => d.value ?? 0), bars.usual ?? 0)
   if (!(max > 0)) return null
   const pct = (v) => `${Math.max(6, (v / max) * 100)}%`
-  // REFONTE-6c-5 : avec assez de nuits de chaque côté, les deux moyennes remplacent le trait de l'habitude
+  // REFONTE-6c-5 : avec assez de nuits de chaque côté, les deux médianes (POLISH-SIM-189) remplacent le trait de l’habitude
   const ev = bars.evenings
   const words = eveningsText(ev)
   return (
