@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**⛔ 02/12 17:30 : la soumission de la build iPhone 1462.1462 à l'examen bêta est refusée une 2e fois par les permissions de la session.** 👉 Geste qui débloque : onglet Actions → « TestFlight — examen bêta (soumission) » → Run workflow sur main (champ build vide), ou autoriser ce lancement pour la routine. Le cron TestFlight du 01/12 est parti avec 19 h de retard, sans rien envoyer de neuf.
+
 **⛔ 02/12 16:30 : release v1010 publiée (APK 35,7 Mo) ; build iPhone 1462.1462 envoyée à Apple, mais sa soumission à l'examen bêta a été refusée par les permissions de la session.** Rien contourné : le run suivant la relance (ou vous, onglet Actions, « TestFlight — examen bêta (soumission) » sur main), puis expire les anciennes builds.
 
 **✅ 02/12 15:30 : #1405 mergée** : dans Tendances › Jour, un jour noté sans lecture du visage qui compte montre votre note (« votre note ») au lieu de l'estimation lissée. **Build iPhone du jour lancée à la main** (le cron du 01/12 au soir n'est jamais parti) : elle embarque les corrections d'aujourd'hui et sera ajoutée à « Testeurs Halcya » dès qu'Apple l'aura traitée. L'Alpha repartira au cron de ce soir. POLISH-SIM-191 soldée sans code (les jours sans mesure sont déjà plus clairs dans les barres d'Objectifs).
@@ -137,6 +139,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 02/12 17:30 — [Soumission bêta refusée (2)](runs/2026-12-02-1730-soumission-refusee-2.md) | 📝⛔ | 2e refus du lancement de la soumission bêta de 1462.1462 ; rien contourné ; #1408 reprise ici. |
 | 02/12 16:30 — [Soumission bêta refusée](runs/2026-12-02-1630-soumission-refusee.md) | 📝⛔ | v1010 publiée ; build 1462.1462 envoyée à Apple ; lancement de la soumission bêta refusé par les permissions, rien contourné. |
 | 02/12 15:30 — [Jours notés](runs/2026-12-02-1530-jours-notes.md) | 🔀📝 | #1405 mergée (6bb51af) ; « iOS — TestFlight » lancé à la main (cron du 01/12 jamais parti) ; POLISH-SIM-191 soldée sans code ; #1406 reprise ici. |
 | 02/12 14:30 — [Merge refusé (#1405)](runs/2026-12-02-1430-merge-refuse.md) | 🔀⛔ | #1405 verte et à jour, capture iPhone lue ; merge refusé par les permissions, rien contourné, pas de nouvelle PR de code. |
