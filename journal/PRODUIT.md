@@ -137,6 +137,7 @@ corrélation ≠ causalité) et D6 (science personnelle, normes — FODMAP compr
 
 ## 2. Jalons (ordre de livraison conseillé) et état
 
+> 02/12 02:30 : CI-ECO-RELAIS mergée (#1394) : dates de la période de lancement et tests du relais seuls ne lancent plus de build iPhone de PR. Envois du soir du 01/12 (TestFlight, Alpha) pas encore partis à 01:35 UTC (CD-CRON-RETARD). Prochain : relevé P44 du 02/12 avant 23:00 UTC, puis ajout de la build du soir à « Testeurs Halcya ».
 > 30/11 07:30 : R29-NOTIF-PLUS (3) codé : rappels d'absence à 3, 7 et 14 jours sans ouvrir l'app (19:00, « Pilou garde votre place. » avec le nom choisi), seulement quand la note du soir est éteinte, allumés par défaut sans demander d'autorisation, coupables dans Paramètres › Rappels ; Android (Java), app et iPhone (Swift) dans la même PR. Prochain : finir la PR (build iOS), puis P44-2b le 02/12.
 > 30/11 05:30 : R29-NOTIF-PLUS (2) codé : rappel de 13:30 si rien n'est noté (repas ou bien-être), seulement avec la note du soir allumée, coupable dans Paramètres › Rappels ; Android (Java), app et iPhone (Swift) dans la même PR. Prochain : finir la PR (build iOS), puis (3) rappels d'absence.
 > 30/11 04:30 : #1365 (ligne « Repas » du temps 4 de l'accueil) mergée après relecture des captures Android et iPhone. iPhone : build 1424.1424 (version du 29/11) ajoutée à « Testeurs Halcya » et soumise à l'examen bêta. Prochain : R29-NOTIF-PLUS (2) rappel de 13:30, en natif ; expirer 1400.1400 une fois 1424 validée.
