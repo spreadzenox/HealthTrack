@@ -11,6 +11,8 @@
 
 **✅ 02/12 02:30 : #1394 mergée (CI-ECO-RELAIS)** : changer seulement les dates de Gold offert ou les tests du relais ne coûte plus une heure de build iPhone. main vert (Tests et émulateur). Les envois du soir du 01/12 (TestFlight, Alpha) ne sont toujours pas partis à 01:35 UTC : les crons GitHub partent avec 4 à 13 h de retard ; les runs du matin vérifient et ajoutent la build iPhone à « Testeurs Halcya ». Pas de PR de code (Mac : 5,8 h par jour cette semaine, cible 3 h).
 
+**💡 02/12 08:30 : deux personas du matin.** « Tout mesurer » (jour 1, Android seul) et « Stressé et pressé » (jour 45, Galaxy Watch) : toutes deux voient leur note du jour affichée avec un autre chiffre (2 → 2,2), la fiche Sommeil mêle médiane et moyennes, la carte Agir de l'Accueil mène à « Rien en cours » ; nouvelles étapes POLISH-SIM-188 à 192 ([synthèse](simulations/2026-12-02-0830-synthese.md)). Une 4ᵉ persona cherche le cœur et l'oxygène de sa montre dans Tendances (« go courbes », plus bas). Le test d'émulateur Android 15 de main est tombé deux fois sans changement de code (émulateur déconnecté) : relancé. Envois du soir du 01/12 toujours pas partis.
+
 **📝 02/12 07:30 : relevé du matin.** main vert, aucune PR « [Auto] » ouverte. Les envois du soir du 01/12 (TestFlight, Alpha) ne sont toujours pas partis à 06:30 UTC (+10 h et +8 h), ni « Votre avis » de ce matin ; les runs suivants les surveillent et ajoutent la build iPhone à « Testeurs Halcya » dès qu'Apple l'a traitée. Pas de code (réponses attendues plus bas).
 
 **📝 02/12 06:30 : relevé du matin.** main vert, aucune PR « [Auto] » ouverte. Les envois du soir du 01/12 (TestFlight, Alpha) ne sont toujours pas partis à 05:30 UTC (+9 h et +7 h) ; les runs suivants les surveillent et ajoutent la build iPhone à « Testeurs Halcya » dès qu'Apple l'a traitée. Pas de build Mac depuis 00:32 UTC. Pas de code (réponses attendues plus bas).
@@ -119,6 +121,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 02/12 08:30 — [Personas du matin](runs/2026-12-02-0830-personas-matin.md) | 💡 | Tout mesurer J1 et Stressé J45 : POLISH-SIM-188 à 192. Émulateur API 35 de main relancé (INFRA-EMU-OFFLINE). |
 | 02/12 07:30 — [Relevé](runs/2026-12-02-0730-releve.md) | 📝 | main vert. Envois du soir du 01/12 pas encore partis à 06:30 UTC. Pas de code (réponses attendues). |
 | 02/12 06:30 — [Relevé](runs/2026-12-02-0630-releve.md) | 📝 | main vert. Envois du soir du 01/12 pas encore partis à 05:30 UTC. Pas de build Mac depuis 00:32 UTC. Pas de code (réponses attendues). |
 | 02/12 05:30 — [Relevé](runs/2026-12-02-0530-releve.md) | 📝 | main vert. Envois du soir du 01/12 pas encore partis à 04:30 UTC. Mac : 4,1 h/jour. Pas de code (réponses attendues). |

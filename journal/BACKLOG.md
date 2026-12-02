@@ -1463,6 +1463,35 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       sorbitol », grammes et « Varney 2017 » d'emblée (3ᵉ persona « sans technique » sur le vocabulaire, avec
       PROP-SIM-20). Spec : d'abord les aliments en mots simples (« oignon, blé »), le sous-groupe et les sources dans
       un repli « Le détail ». À faire avec la réponse à PROP-SIM-20.
+    - [ ] **POLISH-SIM-188 — La note du jour s'affiche avec un autre chiffre** (02/12 08:30, 2 personas sur 2,
+      [synthèse](simulations/2026-12-02-0830-synthese.md)) : Données › Jour, note 2 → « 2,2/5 », note 4,2 → « 4,0/5 »,
+      « vous avez noté … · estimé avec les jours voisins » (`detailSource`, `trendsData.js`). Spec à confronter à TS-1
+      (et POLISH-SIM-90) : un jour noté sans lecture du visage qui compte, le chiffre du jour est la note ; l'estimation
+      lissée reste la courbe. Test d'abord (`trendsData.test.js`), captures clair et sombre.
+    - [ ] **POLISH-SIM-189 — Fiche Sommeil : médiane et moyennes mêlées** (Stressé J45, capture
+      `sommeil-ecran.png`) : « d'habitude 7 h 41 » (médiane, `usualValues`) au-dessus de « Autres soirs 7 h 19 » et
+      « Soirs avec écran 7 h 40 » (moyennes, `eveningSplit`, `influenceFamilies.js`). Spec : les deux groupes en
+      médiane comme l'habitude ; le titre dit le fait sans l'air d'un conseil (« Soirs avec écran après 22 h :
+      7 h 40 ; autres soirs : … »). Test d'abord.
+    - [ ] **POLISH-SIM-190 — Carte Agir de l'Accueil sans piste** (Stressé J45, capture `agir-vide.png`) : repli
+      « Vérifier une piste par un essai » (`Dashboard.jsx` l. 164) qui mène à « Rien en cours ». Spec : sans essai ni
+      piste, la carte dit ce qui manque (« Pas encore de piste à essayer ») ou se cache, comme `homeActIdle`. Test
+      d'abord.
+    - [ ] **POLISH-SIM-191 — « Moyenne de vos 7 derniers jours » avec 2 jours notés** (Stressé J45) : Objectifs ›
+      Bien-être, 7 barres pareilles. Spec (méta-leçon 4) : les jours estimés se distinguent des jours notés (barre
+      plus claire ou fourchette), sans texte en plus. Maquette avant le code si la carte change de structure.
+    - [ ] **POLISH-SIM-192 — Exemple de la visite** (Tout mesurer J1, capture `objectifs-digestion-fantome.png`) :
+      l'exemple d'Objectifs parle de « notes de digestion » sans l'objectif Confort digestif. Spec : l'exemple suit
+      les objectifs choisis.
+    - Relevés le 02/12 : « go courbes » (4ᵉ persona qui cherche cœur et oxygène de la montre ; « Tout mesurer » veut
+      superposer pas et calories) ; PROP-SIM-22 (6ᵉ persona sur les délais). Une persona chacun, à revoir s'ils
+      reviennent : feuille du repère de calories non fermée au premier repas (voulue), dépli « liens pas encore
+      nets » hors de l'écran, bulle de visite qui cache sa carte, confirmation de repas sans résumé, légende des
+      hachures des pistes, « 59 mesures importées » sans détail, rapport médecin proposé sans repas.
+    - [ ] **INFRA-EMU-OFFLINE** (02/12 08:30) : sur main, le job API 35 de l'émulateur est tombé deux fois de suite
+      (#1399, #1400, journal seul) : après « Rapport PDF », `adb: device offline`, puis `adb install` de la variante
+      play attend sans fin (« waiting for device ») jusqu'au délai de 30 min. Relancé une fois. À la 3ᵉ fois : dans
+      `play-cold-start.sh`, `timeout` sur `adb wait-for-device` et `adb install`, avec un `adb reconnect` entre deux.
     - Relevés encore : PROP-SIM-22 (délais : « 7 », « 14 », « 13 », « 27 », « 1 sur 28 », « 1 sur 14 » au jour 1,
       5ᵉ persona) ; PROP-SIM-19 (poids : pesée introuvable hors Données › Nutrition › profil, pas de courbe Poids
       dans Tendances alors que l'accueil la promet ; 6ᵉ « Prendre soin de soi ») ; PROP-SIM-20 (exemple du 28ᵉ jour
