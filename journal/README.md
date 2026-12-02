@@ -131,7 +131,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
-| 02/12 13:30 — [Note du jour](runs/2026-12-02-1330-note-du-jour.md) | 🔀🔧 | #1403 mergée (release v1009, APK 35,7 Mo) ; POLISH-SIM-188 (Tendances › Jour montre la note donnée) en PR avec les comptes rendus de 11:30 et 12:30 (#1404 close). |
+| 02/12 13:30 — [Note du jour](runs/2026-12-02-1330-note-du-jour.md) | 🔀🔧 | #1403 mergée (release v1009, APK 35,7 Mo) ; POLISH-SIM-188 (Tendances › Jour montre la note donnée) en PR #1405 avec les comptes rendus de 11:30 et 12:30 (#1404 close). |
 | 02/12 12:30 — [Merge refusé (2ᵉ)](runs/2026-12-02-1230-merge-refuse-2.md) | 🔀⛔ | #1403 toujours verte et à jour ; 2ᵉ refus du merge, rien contourné, pas de nouvelle PR de code. |
 | 02/12 11:30 — [Merge refusé](runs/2026-12-02-1130-merge-refuse.md) | 🔀⛔ | #1403 verte et à jour, captures lues des deux côtés ; merge refusé par les permissions, rien contourné. |
 | 02/12 10:30 — [Exemple d'Objectifs](runs/2026-12-02-1030-exemple-objectifs.md) | 🔧 | #1402 mergée ; POLISH-SIM-192 (exemple de la visite dans Objectifs) en PR. |
