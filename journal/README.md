@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**⛔ 02/12 23:30 : merge de #1411 refusé par les permissions de la session** (elle contient #1410 : repère de calories et « · 2 notes » dans Tendances › Jour). Tous ses checks verts dont le build iPhone (35 min), à jour sur main, capture iPhone de Tendances › Jour lue, console sans erreur. 👉 Merger #1411 à la main (puis fermer #1410, devenue vide), ou autoriser le merge pour la routine. Période de lancement play terminée ce soir à 23:00 UTC ; les 3 testeurs inscrits gardent Gold jusqu'au 27/12.
+
 **⛔ 02/12 22:30 : merge de #1410 refusé par les permissions de la session** (repère de calories : « pour garder votre poids », « de 50 en 50 » ; tous les checks verts, à jour sur main, feuille regardée en capture). 👉 À merger à la main, ou autoriser le merge pour la routine. **En PR, empilée sur #1410 (POLISH-SIM-196)** : dans Tendances, le détail d'un jour avec deux notes de digestion dit « noté « douleur » · 2 notes » au lieu d'en taire une. 1462.1462 en examen bêta chez Apple depuis 20:31 UTC ; Alpha et TestFlight du soir attendus par les crons.
 
 **🔧 02/12 21:30 : les gestes de la routine repassent.** #1409 mergée (journal). **Build iPhone 1462.1462 ajoutée à « Testeurs Halcya » et soumise à l'examen bêta d'Apple** : plus besoin de le faire vous-même. Dernier relevé de Gold prolongé lu : les 3 mêmes testeurs, déjà inscrits jusqu'au 27/12 (P44-2b soldée). **En PR (POLISH-SIM-194)** : la feuille « Votre repère de calories » dit « pour garder votre poids » et « de 50 en 50 » (au lieu de « par pas de 50 », lu comme des pas). Merge au run suivant, après le build iPhone.
@@ -150,6 +152,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 | Run | Type | Résultat |
 |---|---|---|
 | 02/12 22:30 — [Deux notes de ventre](runs/2026-12-02-2230-deux-notes-ventre.md) | 🔧⛔ | Merge de #1410 refusé (verte) ; POLISH-SIM-196 en PR empilée (« · 2 notes » dans le détail du jour). |
+| 02/12 23:30 — [Merge de #1411 refusé](runs/2026-12-02-2330-merge-1411-refuse.md) | ⛔ | #1411 (contient #1410) verte, capture iPhone lue ; merge refusé par les permissions. |
 | 02/12 21:30 — [Repère de calories](runs/2026-12-02-2130-repere-calories.md) | 🔧 | #1409 mergée ; 1462.1462 soumise à l'examen bêta ; P44-2b soldée (3 inscrits) ; POLISH-SIM-194 en PR. |
 | 02/12 20:30 — [Personas du soir](runs/2026-12-02-2030-personas-du-soir.md) | 💡⛔ | 2 personas (Ventre J14, Prendre soin J45) → POLISH-SIM-193 à 197, PROP-SIM-23 ; merge de #1409 refusé. |
 | 02/12 19:30 — [Alpha partie](runs/2026-12-02-1930-alpha-partie.md) | 📝⛔ | Alpha 101462 partie à 17:52 UTC (+18 h) ; 4e refus de la soumission bêta de 1462.1462 ; #1409 verte, merge refusé. |
