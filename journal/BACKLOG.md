@@ -1505,6 +1505,27 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       donc la carte fictive restait cachée et la ligne « Vos notes de digestion (14 jours) sont gardées » parlait des
       notes fictives. `gut` est relu à chaque rendu : dans l'exemple, la carte Confort digestif fictive s'affiche
       (comme à l'ouverture directe) et la ligne disparaît. Test `Objectives.test.jsx` (page ouverte, puis exemple).
+    - [ ] **POLISH-SIM-193 — Puce « Poids · dès 3 pesées » muette** (02/12 20:30, Prendre soin J45,
+      [synthèse](simulations/2026-12-02-2030-synthese.md), capture `tendances-poids-grise.png`) : Données › Tendances ›
+      « + », la puce grisée (`TrendsViewer.jsx` l. 24) ne réagit pas. Spec : toucher la puce ouvre la saisie du poids
+      existante (`BodyProfileCard`) ou dit où peser, avec « 0/3 pesées ». Test d'abord.
+    - [ ] **POLISH-SIM-194 — Repère de calories ambigu** (Prendre soin J45, `repere-calories.png`) : dire que c'est un
+      repère pour garder son poids ; « par pas de 50 » → « de 50 en 50 » (lu comme des pas). Texte seul, test SLOP.
+    - [ ] **POLISH-SIM-195 — « Encore N choses aujourd'hui » monte après une action** (Prendre soin J45,
+      `journee-calories.png`) : 1 → 2 après le réglage du repère. Reproduire d'abord ; si la ligne calories s'ajoute,
+      le dire ; sinon corriger le compte (Accueil et Ma journée identiques).
+    - [ ] **POLISH-SIM-196 — Deux notes digestives le même jour** (Ventre J14, `tendances-detail-jour.png`) : la fiche
+      du jour garde la plus marquée (`trendsDay.js` l. 66, voulu) sans dire qu'il y en a eu deux. Spec : « noté
+      « douleur » · 2 notes » ou la liste des notes du jour ; la courbe reste l'estimation (TS-1). Test d'abord.
+    - [ ] **POLISH-SIM-197 — Pilou « ravi » juste après une note « douleur »** (Ventre J14, `accueil-pilou-ravi.png`) :
+      spec à confronter au brief § 5 et aux SPEC Pilou : après une note « douleur » du jour, jamais « ravi » ; un état
+      attentif. Maquette si l'état n'existe pas.
+    - [ ] **PROP-SIM-23 — Le poids pour qui veut maigrir** (proposition, mode polish : maquette avant code, accord du
+      propriétaire) : « Noter mon poids » dans « Autre chose » et un objectif « Poids » (poids visé facultatif) ; la
+      persona « Prendre soin de soi, maigrir » n'a ni l'un ni l'autre. À trancher avec le périmètre du brief § 3.1.
+    - [ ] **PERSONAS-OUTIL-7 — Consigne complète garantie** : deux fois le 02/12, un agent est parti sans le texte du
+      brief. Un script écrit la consigne substituée (brief + persona + port + fichiers) et l'orchestration la colle
+      depuis ce fichier, vérifiée (taille, port) avant le lancement.
     - Relevés le 02/12 : « go courbes » (4ᵉ persona qui cherche cœur et oxygène de la montre ; « Tout mesurer » veut
       superposer pas et calories) ; PROP-SIM-22 (6ᵉ persona sur les délais). Une persona chacun, à revoir s'ils
       reviennent : feuille du repère de calories non fermée au premier repas (voulue), dépli « liens pas encore
