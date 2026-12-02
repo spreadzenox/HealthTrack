@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**⛔ 02/12 11:30 : #1403 prête (exemple de la visite dans Objectifs), merge refusé par les permissions de la session.** Tous ses checks sont verts et les captures des deux côtés lues ; le run suivant la merge telle quelle. Release **v1008** (#1402) publiée. Envois du soir du 01/12 toujours pas partis à 10:35 UTC.
+
 **🔧 02/12 09:30 : deux corrections des personas en PR (POLISH-SIM-189, 190).** Fiche Sommeil d'Objectifs : « Soirs avec écran après 22 h » et « Autres soirs » sont comptés comme « d'habitude » (médiane), une nuit coupée ne fausse plus le chiffre. Accueil : sans piste, la carte Agir dit « Pas encore de piste à essayer » au lieu de mener à « Rien en cours ». Un seul build iPhone pour les deux ; merge au run suivant. Envois du soir du 01/12 toujours pas partis à 08:35 UTC.
 
 **✅ 02/12 02:30 : #1394 mergée (CI-ECO-RELAIS)** : changer seulement les dates de Gold offert ou les tests du relais ne coûte plus une heure de build iPhone. main vert (Tests et émulateur). Les envois du soir du 01/12 (TestFlight, Alpha) ne sont toujours pas partis à 01:35 UTC : les crons GitHub partent avec 4 à 13 h de retard ; les runs du matin vérifient et ajoutent la build iPhone à « Testeurs Halcya ». Pas de PR de code (Mac : 5,8 h par jour cette semaine, cible 3 h).
@@ -123,6 +125,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 02/12 11:30 — [Merge refusé](runs/2026-12-02-1130-merge-refuse.md) | 🔀⛔ | #1403 verte et à jour, captures lues des deux côtés ; merge refusé par les permissions, rien contourné. |
 | 02/12 09:30 — [Sommeil et Agir](runs/2026-12-02-0930-sommeil-agir.md) | 🔧 | POLISH-SIM-189 (soirs en médiane) et 190 (carte Agir sans piste) en PR ; un build iPhone. |
 | 02/12 08:30 — [Personas du matin](runs/2026-12-02-0830-personas-matin.md) | 💡 | Tout mesurer J1 et Stressé J45 : POLISH-SIM-188 à 192. Émulateur API 35 de main relancé (INFRA-EMU-OFFLINE). |
 | 02/12 07:30 — [Relevé](runs/2026-12-02-0730-releve.md) | 📝 | main vert. Envois du soir du 01/12 pas encore partis à 06:30 UTC. Pas de code (réponses attendues). |
