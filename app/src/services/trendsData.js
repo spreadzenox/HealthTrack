@@ -203,6 +203,17 @@ export function defaultTrendsView({ asked = null, askedDay = false, available = 
 }
 
 /**
+ * POLISH-SIM-188 : chiffre d'un jour passé dans la fiche du jour. Un jour noté sans lecture du visage qui compte montre
+ * la note telle qu'elle a été donnée (« 2 », pas l'estimation lissée « 2,2 ») ; la courbe garde l'estimation lissée.
+ * Avec assez de lectures du visage, le chiffre mêle note et visage : l'estimation, la note étant dite à part.
+ */
+export function detailValue(key, { value, note = null, readings = 0, gutScore = null }) {
+  if (key === 'digestion') return gutScore != null ? gutScore : value
+  if (key === 'wellbeing' && note != null && readings < FACE_MOOD_MIN_READINGS) return note
+  return value
+}
+
+/**
  * POLISH-SIM-4 : ce que dit la ligne d'un jour passé à côté de son chiffre, pour qu'un bien-être de 3,2 à côté d'une
  * note de 3,4 se comprenne (l'estimation du jour mêle la note au visage, ou aux jours voisins quand il n'a pas de
  * lecture). Le sens de l'échelle digestive est dit sous la courbe (POLISH-SIM-54).
@@ -214,18 +225,19 @@ export function defaultTrendsView({ asked = null, askedDay = false, available = 
  * @param {{ value: number, note?: number|null, noteText?: string|null, readings?: number, gut?: string|null,
  *   gutScore?: number|null, observed?: boolean }} d
  */
-export function detailSource(key, { value, note = null, noteText = null, readings = 0, gut = null, gutScore = null, observed = false }) {
+export function detailSource(key, { value, note = null, noteText = null, readings = 0, gut = null, observed = false }) {
   // POLISH-SIM-54 : l'échelle est dite une fois sous la courbe (gloss), plus à chaque jour
   if (key === 'digestion') {
-    // POLISH-SIM-71 : « 2,0 /5, noté « douleur » » contredit l'échelle (douleur = 1) : le chiffre est une estimation
-    if (gut && gutScore != null && Math.round(value) !== gutScore) return `vous avez noté « ${gut} » (${gutScore}) · estimé avec les jours voisins`
+    // POLISH-SIM-71 : « 2,0 /5, noté « douleur » » contredisait l'échelle (douleur = 1)
+    // POLISH-SIM-188 : le chiffre d'un jour noté est la note (detailValue) ; la source le dit simplement
     return gut ? `noté « ${gut} »` : observed ? 'noté' : 'estimé'
   }
   // POLISH-VISAGE-1 : sous FACE_MOOD_MIN_READINGS lectures, le visage n'entre pas dans le chiffre du jour (le modèle
   // n'observe pas ce jour-là) : le chiffre vient des jours voisins, jamais « d'après le visage ».
   const faceCounts = readings >= FACE_MOOD_MIN_READINGS
   if (note != null) {
-    if (Math.round(value * 10) === Math.round(note * 10)) return 'votre note'
+    // POLISH-SIM-188 : sans lecture du visage qui compte, le chiffre du jour est la note elle-même (detailValue)
+    if (!faceCounts || Math.round(value * 10) === Math.round(note * 10)) return 'votre note'
     const n = noteText ?? String(Math.round(note * 10) / 10).replace('.', ',')
     return `vous avez noté ${n} · estimé avec ${faceCounts ? 'le visage' : 'les jours voisins'}`
   }

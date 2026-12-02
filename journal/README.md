@@ -9,6 +9,12 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔀 02/12 13:30 : #1403 mergée** (release **v1009**, APK 35,7 Mo) : pendant la visite, l'exemple d'Objectifs montre sa carte Confort digestif. **En PR (POLISH-SIM-188)** : dans Tendances › Jour, un jour que vous avez noté affiche votre note telle que vous l'avez donnée (« 2 », plus « 2,2 » estimé avec les jours voisins) ; la courbe garde l'estimation. Même chose pour le confort digestif (« douleur » = 1). Merge au run suivant, après le build iPhone. Envois du soir du 01/12 (TestFlight, Alpha) toujours pas partis à 12:30 UTC (+15 h et +13 h, CD-CRON-RETARD).
+
+**⛔ 02/12 12:30 : merge de #1403 refusé une 2ᵉ fois par les permissions de la session.** Rien contourné ; #1403 reste prête (checks verts, à jour sur main). Envois du soir du 01/12 toujours pas partis à 11:30 UTC.
+
+**⛔ 02/12 11:30 : #1403 prête (exemple de la visite dans Objectifs), merge refusé par les permissions de la session.** Tous ses checks sont verts et les captures des deux côtés lues ; le run suivant la merge telle quelle. Release **v1008** (#1402) publiée. Envois du soir du 01/12 toujours pas partis à 10:35 UTC.
+
 **🔧 02/12 10:30 : #1402 mergée** (fiche Sommeil en médianes, carte Agir « Pas encore de piste à essayer »), captures iPhone de l'Accueil et de la fiche Sommeil regardées. **En PR (POLISH-SIM-192)** : pendant la visite, l'exemple d'Objectifs montre sa carte Confort digestif au lieu de dire « Vos notes de digestion (14 jours) sont gardées » quand vous n'avez pas choisi cet objectif. Merge au run suivant, après le build iPhone. Envois du soir du 01/12 (TestFlight, Alpha) toujours pas partis à 09:35 UTC (CD-CRON-RETARD).
 
 **🔧 02/12 09:30 : deux corrections des personas en PR (POLISH-SIM-189, 190).** Fiche Sommeil d'Objectifs : « Soirs avec écran après 22 h » et « Autres soirs » sont comptés comme « d'habitude » (médiane), une nuit coupée ne fausse plus le chiffre. Accueil : sans piste, la carte Agir dit « Pas encore de piste à essayer » au lieu de mener à « Rien en cours ». Un seul build iPhone pour les deux ; merge au run suivant. Envois du soir du 01/12 toujours pas partis à 08:35 UTC.
@@ -125,6 +131,9 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 02/12 13:30 — [Note du jour](runs/2026-12-02-1330-note-du-jour.md) | 🔀🔧 | #1403 mergée (release v1009, APK 35,7 Mo) ; POLISH-SIM-188 (Tendances › Jour montre la note donnée) en PR #1405 avec les comptes rendus de 11:30 et 12:30 (#1404 close). |
+| 02/12 12:30 — [Merge refusé (2ᵉ)](runs/2026-12-02-1230-merge-refuse-2.md) | 🔀⛔ | #1403 toujours verte et à jour ; 2ᵉ refus du merge, rien contourné, pas de nouvelle PR de code. |
+| 02/12 11:30 — [Merge refusé](runs/2026-12-02-1130-merge-refuse.md) | 🔀⛔ | #1403 verte et à jour, captures lues des deux côtés ; merge refusé par les permissions, rien contourné. |
 | 02/12 10:30 — [Exemple d'Objectifs](runs/2026-12-02-1030-exemple-objectifs.md) | 🔧 | #1402 mergée ; POLISH-SIM-192 (exemple de la visite dans Objectifs) en PR. |
 | 02/12 09:30 — [Sommeil et Agir](runs/2026-12-02-0930-sommeil-agir.md) | 🔧 | POLISH-SIM-189 (soirs en médiane) et 190 (carte Agir sans piste) en PR ; un build iPhone. |
 | 02/12 08:30 — [Personas du matin](runs/2026-12-02-0830-personas-matin.md) | 💡 | Tout mesurer J1 et Stressé J45 : POLISH-SIM-188 à 192. Émulateur API 35 de main relancé (INFRA-EMU-OFFLINE). |

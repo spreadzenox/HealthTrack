@@ -6,7 +6,7 @@
  * jour ouvre son détail ; un jour futur montre l'attendu et sa fourchette, jamais un « attendu » sur le passé.
  */
 import { useMemo, useState } from 'react'
-import { TREND_MEASURES, buildTrendSeries, canAdd, changeMarks, detailSource, trendMeasure, unitsOf } from '../services/trendsData'
+import { TREND_MEASURES, buildTrendSeries, canAdd, changeMarks, detailSource, detailValue, trendMeasure, unitsOf } from '../services/trendsData'
 import { appLocale } from '../i18n/locale.js'
 import { trendDomain } from '../services/trendsAxis'
 import LineIcon from './LineIcon'
@@ -248,14 +248,16 @@ function DayDetail({ data, keys, date, onClose = null, extra = null, marks = [],
               </li>
             )
           }
+          // POLISH-SIM-188 : un jour noté montre la note ; la courbe garde l'estimation lissée
+          const shown = future || !m.state ? p.value : detailValue(k, { value: p.value, note: face?.note ?? null, readings: face?.readings ?? 0, gutScore: face?.gutScore ?? null })
           return (
             <li key={k} data-tone={m.tone}>
               <span className="trends-chip-dot" aria-hidden="true" />
               <span className="trends-detail-label">{m.label}</span>
               {m.unit === '/5' ? (
                 // T3-c : le chiffre en mono, « /5 » en petit texte normal (pas de grand espace de la police mono)
-                <span className="trends-detail-value"><span>{monoDigits(m.fmt(p.value).replace(/\s\/5$/, ''))}</span><span className="trends-detail-unit">/5</span></span>
-              ) : <span className="trends-detail-value">{monoDigits(m.fmt(p.value))}</span>}
+                <span className="trends-detail-value"><span>{monoDigits(m.fmt(shown).replace(/\s\/5$/, ''))}</span><span className="trends-detail-unit">/5</span></span>
+              ) : <span className="trends-detail-value">{monoDigits(m.fmt(shown))}</span>}
               {future && Number.isFinite(p.low) && (
                 <span className="trends-detail-range">{monoDigits(`${m.fmt(p.low)} à ${m.fmt(p.high)}`)}</span>
               )}
