@@ -16,6 +16,7 @@ recompte ligne par ligne (l'ancien total, 48 %, datait du 31/10 et ne suivait pl
 sans objet (Android #612). 10/11 : ligne « Cycle » ajoutée (✅, décision « Ok cycle ») : 31 sur 46, toujours 67 %.
 13/11 : ligne « Taille du texte du système » ajoutée (✅, #499) : 32 sur 47, **68 %**. 13/11 11:00 : « Test fermé » ❌ → ✅ (TestFlight externe en
 place depuis le 9/11, ligne oubliée) ; « Anti-abus » ❌ → 🟡 : 33 sur 47, **70 %**.
+02/12 13:30 : POLISH-SIM-188 (Tendances › Jour, la note donnée au lieu de l'estimation lissée, `trendsData.js`, `TrendsViewer.jsx`) : code partagé, aucun correctif iPhone ; note de Nouveautés commune. Parité inchangée : 33 sur 47, **70 %**.
 02/12 10:30 : POLISH-SIM-192 (exemple de la visite dans Objectifs, `Objectives.jsx`) : code partagé, aucun correctif iPhone ; note de Nouveautés commune. Parité inchangée : 33 sur 47, **70 %**.
 02/12 09:30 : POLISH-SIM-189 et 190 (fiche Sommeil : les deux groupes de soirs en médiane, `influenceFamilies.js` ; carte Agir de l'Accueil « Pas encore de piste à essayer » sans analyse ni essai, `trials.js`) : code partagé, aucun correctif iPhone ; note de Nouveautés commune (sans `variants`). Parité inchangée : 33 sur 47, **70 %**.
 01/12 12:30 : R29-REPAS-ANCIENNE-PAGE (fin : « Nouveau repas » une seule fois sur l'écran d'un repas décrit, `pages/Food.jsx`, `NewMealForm.jsx`) : code partagé, aucun correctif iPhone ; note de Nouveautés appstore ; parité inchangée (70 %).

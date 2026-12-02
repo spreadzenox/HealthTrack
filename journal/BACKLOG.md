@@ -1463,11 +1463,16 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       sorbitol », grammes et « Varney 2017 » d'emblée (3ᵉ persona « sans technique » sur le vocabulaire, avec
       PROP-SIM-20). Spec : d'abord les aliments en mots simples (« oignon, blé »), le sous-groupe et les sources dans
       un repli « Le détail ». À faire avec la réponse à PROP-SIM-20.
-    - [ ] **POLISH-SIM-188 — La note du jour s'affiche avec un autre chiffre** (02/12 08:30, 2 personas sur 2,
+    - [x] **POLISH-SIM-188 — La note du jour s'affiche avec un autre chiffre** (02/12 08:30, 2 personas sur 2,
       [synthèse](simulations/2026-12-02-0830-synthese.md)) : Données › Jour, note 2 → « 2,2/5 », note 4,2 → « 4,0/5 »,
       « vous avez noté … · estimé avec les jours voisins » (`detailSource`, `trendsData.js`). Spec à confronter à TS-1
       (et POLISH-SIM-90) : un jour noté sans lecture du visage qui compte, le chiffre du jour est la note ; l'estimation
       lissée reste la courbe. Test d'abord (`trendsData.test.js`), captures clair et sombre.
+      **Fait le 02/12 13:30** : `detailValue` (`trendsData.js`) donne le chiffre de la fiche du jour : bien-être noté
+      avec moins de 3 lectures du visage → la note (« 2 », la source dit « votre note ») ; avec 3 lectures ou plus,
+      l'estimation qui mêle note et visage, la note dite à part (inchangé) ; confort digestif noté → la valeur de
+      l'échelle (« douleur » = 1, « noté « douleur » ») au lieu de l'estimation des jours voisins. La courbe garde
+      l'estimation lissée (TS-1). Test `trendsData.test.js` (rouge puis vert).
     - [x] **POLISH-SIM-189 — Fiche Sommeil : médiane et moyennes mêlées** (Stressé J45, capture
       `sommeil-ecran.png`) : « d'habitude 7 h 41 » (médiane, `usualValues`) au-dessus de « Autres soirs 7 h 19 » et
       « Soirs avec écran 7 h 40 » (moyennes, `eveningSplit`, `influenceFamilies.js`). Spec : les deux groupes en
