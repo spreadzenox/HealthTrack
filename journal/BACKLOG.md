@@ -1516,9 +1516,12 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - [ ] **POLISH-SIM-195 — « Encore N choses aujourd'hui » monte après une action** (Prendre soin J45,
       `journee-calories.png`) : 1 → 2 après le réglage du repère. Reproduire d'abord ; si la ligne calories s'ajoute,
       le dire ; sinon corriger le compte (Accueil et Ma journée identiques).
-    - [ ] **POLISH-SIM-196 — Deux notes digestives le même jour** (Ventre J14, `tendances-detail-jour.png`) : la fiche
+    - [x] **POLISH-SIM-196 — Deux notes digestives le même jour** (Ventre J14, `tendances-detail-jour.png`) : la fiche
       du jour garde la plus marquée (`trendsDay.js` l. 66, voulu) sans dire qu'il y en a eu deux. Spec : « noté
       « douleur » · 2 notes » ou la liste des notes du jour ; la courbe reste l'estimation (TS-1). Test d'abord.
+      **Fait le 02/12 22:30** : `dayFaceDetail` compte les notes du jour (`gutNotes`), `detailSource` écrit
+      « noté « douleur » · 2 notes » au-delà d'une note ; chiffre et courbe inchangés. Tests `trendsDay.test.js`,
+      `trendsData.test.js` ; capture Tendances › Semaine › lundi 30/11 (« noté « calme » · 2 notes »).
     - [ ] **POLISH-SIM-197 — Pilou « ravi » juste après une note « douleur »** (Ventre J14, `accueil-pilou-ravi.png`) :
       spec à confronter au brief § 5 et aux SPEC Pilou : après une note « douleur » du jour, jamais « ravi » ; un état
       attentif. Maquette si l'état n'existe pas.

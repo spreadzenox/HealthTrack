@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **02/12 22:30** — merge de #1410 (**POLISH-SIM-194**, verte, captures lues) refusé par les permissions de la session ; **POLISH-SIM-196** (🔧, code partagé, en PR empilée sur #1410) : Tendances, le détail d'un jour dit « noté « douleur » · 2 notes » quand le jour a plusieurs notes digestives.
 - **02/12 21:30** — #1409 (journal 16:30 à 20:30) mergée ; build **1462.1462** ajoutée à « Testeurs Halcya » et soumise à l'examen bêta (workflow lancé par la routine, enfin accepté) ; **POLISH-SIM-194** (🔧, code partagé, en PR) : la feuille « Votre repère de calories » dit « pour garder votre poids » et « de 50 en 50 ».
 - **02/12 15:30** — #1405 (**POLISH-SIM-188**) mergée ; « iOS — TestFlight » lancé à la main (cron du 01/12 au soir jamais parti) ; **POLISH-SIM-191** soldée sans code (jours sans mesure déjà plus clairs ; visage ≥ 3 lectures = jour mesuré).
 - **02/12 13:30** — #1403 (**POLISH-SIM-192**) mergée (release v1009) ; **POLISH-SIM-188** (🔧, code partagé, en PR) : Tendances › Jour, un jour noté sans lecture du visage qui compte montre la note donnée (bien-être « 2 », confort digestif « douleur » = 1) ; la courbe garde l'estimation lissée.

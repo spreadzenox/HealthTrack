@@ -181,6 +181,10 @@ describe('detailSource (POLISH-SIM-4) : d’où vient le chiffre d’un jour pas
     expect(detailSource('digestion', { value: 1.04, gut: 'douleur', gutScore: 1, observed: true })).toBe('noté « douleur »')
     expect(detailSource('digestion', { value: 3, gut: 'gêne', gutScore: 3, observed: true })).toBe('noté « gêne »')
   })
+  it('POLISH-SIM-196 : plusieurs notes digestives le même jour se comptent à côté de la plus marquée', () => {
+    expect(detailSource('digestion', { value: 1, gut: 'douleur', gutScore: 1, gutNotes: 2, observed: true })).toBe('noté « douleur » · 2 notes')
+    expect(detailSource('digestion', { value: 3, gut: 'gêne', gutScore: 3, gutNotes: 1, observed: true })).toBe('noté « gêne »')
+  })
 })
 
 describe('detailValue (POLISH-SIM-188) : un jour noté montre la note, la courbe garde l’estimation lissée', () => {

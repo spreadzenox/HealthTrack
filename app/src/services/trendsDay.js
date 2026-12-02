@@ -90,6 +90,8 @@ export function dayFaceDetail(entries, dateKey) {
     gut: gutLevel ? gutLevelLabel(gutLevel).toLowerCase() : null,
     // POLISH-SIM-71 : la note de ce niveau (douleur = 1), pour dire quand le chiffre du jour s'en écarte
     gutScore: gutLevel ? GUT_SCORE[gutLevel] : null,
+    // POLISH-SIM-196 : le nombre de notes digestives du jour, pour dire qu'il y en a eu plusieurs
+    gutNotes: gutLevels.filter((l) => l in GUT_SCORE).length,
     note: lastNote ? toDisplay(lastNote.payload.score) : null,
     // POLISH-SIM-90, UPG-6 : la note écrite comme dans « Vos saisies » (« 3 » pour un choix de 1 à 5, « 2,6 » pour
     // une note de l'ancienne échelle), pour que la fiche du jour ne la contredise pas
