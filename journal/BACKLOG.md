@@ -1505,6 +1505,27 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       donc la carte fictive restait cachée et la ligne « Vos notes de digestion (14 jours) sont gardées » parlait des
       notes fictives. `gut` est relu à chaque rendu : dans l'exemple, la carte Confort digestif fictive s'affiche
       (comme à l'ouverture directe) et la ligne disparaît. Test `Objectives.test.jsx` (page ouverte, puis exemple).
+    - [ ] **POLISH-SIM-193 — Puce « Poids · dès 3 pesées » muette** (02/12 20:30, Prendre soin J45,
+      [synthèse](simulations/2026-12-02-2030-synthese.md), capture `tendances-poids-grise.png`) : Données › Tendances ›
+      « + », la puce grisée (`TrendsViewer.jsx` l. 24) ne réagit pas. Spec : toucher la puce ouvre la saisie du poids
+      existante (`BodyProfileCard`) ou dit où peser, avec « 0/3 pesées ». Test d'abord.
+    - [ ] **POLISH-SIM-194 — Repère de calories ambigu** (Prendre soin J45, `repere-calories.png`) : dire que c'est un
+      repère pour garder son poids ; « par pas de 50 » → « de 50 en 50 » (lu comme des pas). Texte seul, test SLOP.
+    - [ ] **POLISH-SIM-195 — « Encore N choses aujourd'hui » monte après une action** (Prendre soin J45,
+      `journee-calories.png`) : 1 → 2 après le réglage du repère. Reproduire d'abord ; si la ligne calories s'ajoute,
+      le dire ; sinon corriger le compte (Accueil et Ma journée identiques).
+    - [ ] **POLISH-SIM-196 — Deux notes digestives le même jour** (Ventre J14, `tendances-detail-jour.png`) : la fiche
+      du jour garde la plus marquée (`trendsDay.js` l. 66, voulu) sans dire qu'il y en a eu deux. Spec : « noté
+      « douleur » · 2 notes » ou la liste des notes du jour ; la courbe reste l'estimation (TS-1). Test d'abord.
+    - [ ] **POLISH-SIM-197 — Pilou « ravi » juste après une note « douleur »** (Ventre J14, `accueil-pilou-ravi.png`) :
+      spec à confronter au brief § 5 et aux SPEC Pilou : après une note « douleur » du jour, jamais « ravi » ; un état
+      attentif. Maquette si l'état n'existe pas.
+    - [ ] **PROP-SIM-23 — Le poids pour qui veut maigrir** (proposition, mode polish : maquette avant code, accord du
+      propriétaire) : « Noter mon poids » dans « Autre chose » et un objectif « Poids » (poids visé facultatif) ; la
+      persona « Prendre soin de soi, maigrir » n'a ni l'un ni l'autre. À trancher avec le périmètre du brief § 3.1.
+    - [ ] **PERSONAS-OUTIL-7 — Consigne complète garantie** : deux fois le 02/12, un agent est parti sans le texte du
+      brief. Un script écrit la consigne substituée (brief + persona + port + fichiers) et l'orchestration la colle
+      depuis ce fichier, vérifiée (taille, port) avant le lancement.
     - Relevés le 02/12 : « go courbes » (4ᵉ persona qui cherche cœur et oxygène de la montre ; « Tout mesurer » veut
       superposer pas et calories) ; PROP-SIM-22 (6ᵉ persona sur les délais). Une persona chacun, à revoir s'ils
       reviennent : feuille du repère de calories non fermée au premier repas (voulue), dépli « liens pas encore
@@ -2692,6 +2713,8 @@ textes exacts dans [`maquettes/accueil/`](maquettes/accueil/) (`TEXTES.md`, `maq
   « Play — Alpha » à la main) : autoriser le run horaire de 23:30 à lancer par `workflow_dispatch` les envois du soir
   quand le cron n'est pas parti, ou un déclencheur externe. Le lancement manuel de TestFlight a aussi été refusé par
   les permissions de la session à 07:30.
+  02/12 19:30 (18:30 UTC) : TestFlight du 01/12 parti à 16:11 UTC (+19,8 h) ; Alpha du 01/12 partie à 17:52 UTC
+  (+19,1 h, versionCode 101462 sur l'alpha).
   02/12 00:30 (23:35 UTC) : aucun cron parti depuis le 01/12 11:13 UTC ; « Votre avis » du 01/12 (05:47 UTC) pas
   parti (+17,8 h), ni TestFlight (20:20 UTC) ni l'Alpha (22:45 UTC) du 01/12.
   02/12 07:30 (06:30 UTC) : TestFlight et Alpha du 01/12 toujours pas partis (+10,2 h et +7,8 h) ; « Votre avis »
@@ -3101,7 +3124,7 @@ Ordre : (a) bascule du relais → polissage des textes « slop IA » (demande du
     événement `analyze` de type `photo` ou `text`, lisible ; une empreinte est écartée si un de ses contrôles Play
     Integrity est marqué CI, robot, réseau de test ou iPhone ; « à inscrire » = au moins un jeton accepté, les
     autres sont listées à part. Le bilan donne aussi la durée de conservation des journaux.
-  - [ ] **P44-2b** — **01/12 23:30 : relevé frais lu** (déploiement de #1391, run 46756008736, 22:08 UTC) : les 3 mêmes installations à inscrire, déjà dans `offered.installs` et servies par le relais (`5e4a69f72ffb` 63 repas jusqu'au 01/12, `8419337c4894` 4 repas, `b029a1141987` 7 repas), 0 sans jeton accepté, 340 écartées, 604 analyses lues, conservation 30 jours. **Reste le 02/12, avant 23:00 UTC** : un dernier relevé (une installation qui analyserait son 1er repas le 02/12) ; rien à faire s'il ne change pas. — **01/12 22:30 : 3 installations inscrites par avance** dans `offered.installs` (relevé du
+  - [ ] **P44-2b** — **02/12 18:30 : dernier relevé non lu** (lancement manuel de « Relais — déploiement » du même type que la soumission bêta, refusée 3 fois par les permissions de la session) ; les 3 inscrits gardent Gold jusqu'au 27/12 ; un nouvel actif du 02/12 se rattrape au prochain déploiement du relais. — **01/12 23:30 : relevé frais lu** (déploiement de #1391, run 46756008736, 22:08 UTC) : les 3 mêmes installations à inscrire, déjà dans `offered.installs` et servies par le relais (`5e4a69f72ffb` 63 repas jusqu'au 01/12, `8419337c4894` 4 repas, `b029a1141987` 7 repas), 0 sans jeton accepté, 340 écartées, 604 analyses lues, conservation 30 jours. **Reste le 02/12, avant 23:00 UTC** : un dernier relevé (une installation qui analyserait son 1er repas le 02/12) ; rien à faire s'il ne change pas. — **01/12 22:30 : 3 installations inscrites par avance** dans `offered.installs` (relevé du
     déploiement du 20/11 : les 3 mêmes qu'au 14/11, 0 sans jeton accepté, 207 écartées, conservation 30 jours), car
     les merges et lancements de workflows ont été refusés par les permissions de 13:30 à 21:30 et la date limite
     est le 02/12 23:00 UTC. Le merge redéploie le relais et son bilan donne un relevé frais. **Reste le 02/12** :
