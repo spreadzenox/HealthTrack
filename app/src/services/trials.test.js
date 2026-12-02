@@ -177,8 +177,10 @@ describe('UPG-1 : l’essai en cours sur la carte Agir de l’Accueil', () => {
   it('sans essai en cours, le sous-titre dit l’état de la page Agir (POLISH-SIM-167)', () => {
     expect(homeActIdle([], { outcomes: {} })).toBe('Aucune piste à tester pour l’instant')
     expect(homeActIdle([row(1, { ...ten, removedAt: '2026-11-03' })], { outcomes: {} })).toBe('Aucune piste à tester pour l’instant')
-    // POLISH-PISTES-RESUME : aucune analyse connue (installation neuve, cache vidé) : rien n'est affirmé
-    expect(homeActIdle([], null)).toBe('Vérifier une piste par un essai')
+    // POLISH-SIM-190 (Stressé J45 : « Vérifier une piste par un essai » menait à « Rien en cours ») : sans analyse
+    // connue ni essai, la carte dit ce qui manque, comme la page Agir
+    expect(homeActIdle([], null)).toBe('Pas encore de piste à essayer')
+    expect(homeActIdle([row(1, { ...ten, removedAt: '2026-11-03' })], null)).toBe('Pas encore de piste à essayer')
     // un essai fini ou une habitude gardée : la page n'est pas vide
     expect(homeActIdle([row(1, ten)], null, new Date(2026, 10, 20))).toBe('Vérifier une piste par un essai')
   })

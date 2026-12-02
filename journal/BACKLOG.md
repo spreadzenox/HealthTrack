@@ -1468,15 +1468,22 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       « vous avez noté … · estimé avec les jours voisins » (`detailSource`, `trendsData.js`). Spec à confronter à TS-1
       (et POLISH-SIM-90) : un jour noté sans lecture du visage qui compte, le chiffre du jour est la note ; l'estimation
       lissée reste la courbe. Test d'abord (`trendsData.test.js`), captures clair et sombre.
-    - [ ] **POLISH-SIM-189 — Fiche Sommeil : médiane et moyennes mêlées** (Stressé J45, capture
+    - [x] **POLISH-SIM-189 — Fiche Sommeil : médiane et moyennes mêlées** (Stressé J45, capture
       `sommeil-ecran.png`) : « d'habitude 7 h 41 » (médiane, `usualValues`) au-dessus de « Autres soirs 7 h 19 » et
       « Soirs avec écran 7 h 40 » (moyennes, `eveningSplit`, `influenceFamilies.js`). Spec : les deux groupes en
       médiane comme l'habitude ; le titre dit le fait sans l'air d'un conseil (« Soirs avec écran après 22 h :
       7 h 40 ; autres soirs : … »). Test d'abord.
-    - [ ] **POLISH-SIM-190 — Carte Agir de l'Accueil sans piste** (Stressé J45, capture `agir-vide.png`) : repli
+      **Fait le 02/12 09:30** : `eveningSplit` prend la médiane de chaque groupe (arrondie à la minute), comme
+      l'habitude de l'en-tête ; l'écart, la phrase et la piste « Pas d'écran après 22 h » suivent. Les libellés
+      (« Soirs avec écran après 22 h : … », « Autres soirs : … ») et la phrase gardent leurs mots (descriptifs, règle 6).
+      Test `influenceFamilies.test.js` (une nuit coupée et une nuit longue ne tirent plus le chiffre).
+    - [x] **POLISH-SIM-190 — Carte Agir de l'Accueil sans piste** (Stressé J45, capture `agir-vide.png`) : repli
       « Vérifier une piste par un essai » (`Dashboard.jsx` l. 164) qui mène à « Rien en cours ». Spec : sans essai ni
       piste, la carte dit ce qui manque (« Pas encore de piste à essayer ») ou se cache, comme `homeActIdle`. Test
       d'abord.
+      **Fait le 02/12 09:30** : `homeActIdle` sans analyse connue ni essai dit « Pas encore de piste à essayer » (la page
+      Agir dit « Rien en cours ») ; avec un essai fini ou une habitude gardée, « Vérifier une piste par un essai » reste
+      (la page n'est pas vide). Test `trials.test.js`.
     - [ ] **POLISH-SIM-191 — « Moyenne de vos 7 derniers jours » avec 2 jours notés** (Stressé J45) : Objectifs ›
       Bien-être, 7 barres pareilles. Spec (méta-leçon 4) : les jours estimés se distinguent des jours notés (barre
       plus claire ou fourchette), sans texte en plus. Maquette avant le code si la carte change de structure.
