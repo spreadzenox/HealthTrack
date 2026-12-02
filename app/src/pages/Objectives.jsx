@@ -109,8 +109,9 @@ export function ObjectiveCard({ card }) {
 export default function Objectives({ read = readStates, readTrials = readTrialRows, now }) {
   const [states, setStates] = useState(() => peekAnalysis('dayStates').result ?? undefined)
   const [revision, setRevision] = useState(0)
-  // Pendant l'exemple (« Voir un exemple »), la digestion fictive s'affiche aussi
-  const [gut] = useState(() => gutCardMode() !== 'hide' || isExampleMode())
+  // Pendant l'exemple (« Voir un exemple »), la digestion fictive s'affiche aussi. POLISH-SIM-192 : relu à chaque
+  // rendu, car la visite peut passer à l'exemple page ouverte (sinon « Vos notes de digestion … sont gardées »)
+  const gut = gutCardMode() !== 'hide' || isExampleMode()
 
   useEffect(() => {
     const onUpdate = () => setRevision((r) => r + 1)

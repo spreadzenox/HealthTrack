@@ -437,7 +437,8 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
-- **02/12 09:30** — **POLISH-SIM-189** et **190** (🔧, code partagé, en PR) : fiche Sommeil, les deux groupes de soirs en médiane comme « d'habitude » ; carte Agir de l'Accueil « Pas encore de piste à essayer » sans analyse ni essai.
+- **02/12 10:30** — #1402 (**POLISH-SIM-189**, **190**) mergée après lecture des captures iPhone ; **POLISH-SIM-192** (🔧, code partagé, en PR) : l'exemple de la visite dans Objectifs montre sa carte Confort digestif au lieu de « Vos notes de digestion … sont gardées ».
+- **02/12 09:30** — **POLISH-SIM-189** et **190** (🔧, code partagé, mergée à 10:30) : fiche Sommeil, les deux groupes de soirs en médiane comme « d'habitude » ; carte Agir de l'Accueil « Pas encore de piste à essayer » sans analyse ni essai.
 - **02/12 08:30** — personas du matin (💡) : « Tout mesurer » J1 (Android seul) et « Stressé et pressé » J45 (Galaxy Watch) ; POLISH-SIM-188 à 192 au BACKLOG ; émulateur API 35 de main tombé deux fois (« device offline »), relancé (INFRA-EMU-OFFLINE) ; envois du soir du 01/12 toujours pas partis.
 - **02/12 03:30** — relevé (📝) : #1395 (journal du run de 02:30) mergée ; envois du soir du 01/12 toujours pas partis à 02:35 UTC (CD-CRON-RETARD) ; pas de code (budget Mac).
 - **02/12 00:30** — relevé de nuit (📝) : main vert (v1007) ; aucun cron GitHub parti depuis le 01/12 11:13 UTC (TestFlight, Alpha et « Votre avis » du 01/12 en attente, CD-CRON-RETARD) ; pas de code (budget Mac, restes en attente de réponses).
