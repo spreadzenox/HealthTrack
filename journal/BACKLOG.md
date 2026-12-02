@@ -2643,6 +2643,7 @@ textes exacts dans [`maquettes/accueil/`](maquettes/accueil/) (`TEXTES.md`, `maq
   les permissions de la session à 07:30.
   02/12 00:30 (23:35 UTC) : aucun cron parti depuis le 01/12 11:13 UTC ; « Votre avis » du 01/12 (05:47 UTC) pas
   parti (+17,8 h), ni TestFlight (20:20 UTC) ni l'Alpha (22:45 UTC) du 01/12.
+  02/12 03:30 (02:35 UTC) : toujours ni TestFlight (dernier 01/12 09:24) ni l'Alpha (dernier 01/12 11:13) du 01/12.
 - [x] ✅ 07/11 17:35 **IOS-QUOTIDIEN** (relais) : décision transmise en tête de `POUR-IOS.md` (soumission quotidienne
   de la dernière build TestFlight au groupe externe « Testeurs Halcya » et à l'examen bêta d'Apple, par la CI ; jamais
   la version de l'App Store ni la build 844.344 ; question du numéro de version constant). Suivi : `POUR-ORCHESTRATEUR.md`
