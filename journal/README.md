@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**⛔ 03/12 00:30 : merge de #1411 refusé une 2ᵉ fois par les permissions de la session** (3ᵉ run de suite bloqué). Rien contourné, rien de neuf à livrer ; main vert. 👉 Merger #1411 à la main (squash, puis fermer #1410), ou autoriser le merge pour la routine. Période de lancement play finie à 23:00 UTC ; les 3 testeurs actifs gardent Gold jusqu'au 27/12.
+
 **⛔ 02/12 23:30 : merge de #1411 refusé par les permissions de la session** (elle contient #1410 : repère de calories et « · 2 notes » dans Tendances › Jour). Tous ses checks verts dont le build iPhone (35 min), à jour sur main, capture iPhone de Tendances › Jour lue, console sans erreur. 👉 Merger #1411 à la main (puis fermer #1410, devenue vide), ou autoriser le merge pour la routine. Période de lancement play terminée ce soir à 23:00 UTC ; les 3 testeurs inscrits gardent Gold jusqu'au 27/12.
 
 **⛔ 02/12 22:30 : merge de #1410 refusé par les permissions de la session** (repère de calories : « pour garder votre poids », « de 50 en 50 » ; tous les checks verts, à jour sur main, feuille regardée en capture). 👉 À merger à la main, ou autoriser le merge pour la routine. **En PR, empilée sur #1410 (POLISH-SIM-196)** : dans Tendances, le détail d'un jour avec deux notes de digestion dit « noté « douleur » · 2 notes » au lieu d'en taire une. 1462.1462 en examen bêta chez Apple depuis 20:31 UTC ; Alpha et TestFlight du soir attendus par les crons.
