@@ -10,11 +10,13 @@ name: iOS — build simulateur
 # CI économe (décision du propriétaire du 18/11, au plus 3 heures de Mac par jour) : sur une PR, le job macOS ne tourne
 # pas tant qu'elle est en brouillon (un seul build, quand elle est prête) et capture un seul iPhone ; sur main, un build
 # par soir (21:20 à Paris, avant l'Alpha de 23:45), sauté si rien de concerné n'a changé (scripts/main-changed.sh).
+# Période de lancement (relay/src/launch-period.json) et tests du relais (relay/test/) : lus par le relais déployé et par
+# « Tests », jamais par l'app iPhone ni par ses tests (CI-ECO-RELAIS, 02/12) : les changer seuls ne coûte plus une heure de Mac.
 on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
-    paths: ["iphone/**", "app/**", "relay/**", ".github/workflows/ios-build.yml", "!app/android/**", "!app/store/**", "!app/**.md", "!app/scripts/persona/**", "!app/scripts/visual/visual-check.mjs", "!iphone/journal/**", "!iphone/**.md", "!iphone/store/**", "!iphone/site/**", "!iphone/scripts/site.mjs", "!iphone/scripts/store-*.mjs", "!iphone/fusion/**"]
+    paths: ["iphone/**", "app/**", "relay/**", ".github/workflows/ios-build.yml", "!app/android/**", "!app/store/**", "!app/**.md", "!app/scripts/persona/**", "!app/scripts/visual/visual-check.mjs", "!iphone/journal/**", "!iphone/**.md", "!iphone/store/**", "!iphone/site/**", "!iphone/scripts/site.mjs", "!iphone/scripts/store-*.mjs", "!iphone/fusion/**", "!relay/src/launch-period.json", "!relay/test/**"]
   schedule:
     - cron: "20 20 * * *" # 21:20 à Paris (heure d'hiver) : une heure de build, fini avant l'Alpha de 23:45
   workflow_dispatch:
@@ -89,7 +91,7 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then echo "changed=oui" >> "$GITHUB_OUTPUT"; exit 0; fi
           SPEC=(":(top)iphone" ":(top)app" ":(top)relay" ":(top).github/workflows/ios-build.yml"
             ":(top,exclude)app/android" ":(top,exclude)app/store" ":(top,exclude)app/scripts/visual/visual-check.mjs" ":(top,exclude,glob)app/**/*.md" ":(top,exclude)iphone/journal"
-            ":(top,exclude,glob)iphone/**/*.md" ":(top,exclude)iphone/store" ":(top,exclude)iphone/site" ":(top,exclude)iphone/fusion")
+            ":(top,exclude,glob)iphone/**/*.md" ":(top,exclude)iphone/store" ":(top,exclude)iphone/site" ":(top,exclude)iphone/fusion" ":(top,exclude)relay/src/launch-period.json" ":(top,exclude)relay/test")
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             iphone/scripts/pr-changed.sh ios-build.yml "Build iOS (simulateur) et captures" "${SPEC[@]}"
           else
