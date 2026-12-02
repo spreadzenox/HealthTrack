@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**📝 02/12 19:30 : l'Alpha est partie** (cron du 01/12, +18 h) : la version **101462** (avec la note du jour dans Tendances › Jour) est sur la piste des testeurs Android, en examen chez Google. ⛔ **4e refus** du lancement de la soumission bêta de la build iPhone 1462.1462 : 👉 onglet Actions → « TestFlight — examen bêta (soumission) » → Run workflow sur main (champ build vide).
+
 **⛔ 02/12 18:30 : 3e refus du lancement de la soumission bêta de la build iPhone 1462.1462** (permissions de la session, rien contourné). 👉 Même geste qui débloque : onglet Actions → « TestFlight — examen bêta (soumission) » → Run workflow sur main (champ build vide). Le dernier relevé P44 du 02/12 (Gold prolongé) demande un déploiement du relais, refusé de la même façon : les 3 testeurs actifs déjà inscrits gardent Gold jusqu'au 27/12.
 
 **⛔ 02/12 17:30 : la soumission de la build iPhone 1462.1462 à l'examen bêta est refusée une 2e fois par les permissions de la session.** 👉 Geste qui débloque : onglet Actions → « TestFlight — examen bêta (soumission) » → Run workflow sur main (champ build vide), ou autoriser ce lancement pour la routine. Le cron TestFlight du 01/12 est parti avec 19 h de retard, sans rien envoyer de neuf.
@@ -112,7 +114,7 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v1010** (#1405, 02/12 14:33 UTC, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101443** (version du 30/11) en examen chez Google ; celle du 01/12 pas partie (cron sauté), prochaine ce soir à 23:45 | **1444.1444** chez « Testeurs Halcya » ; **1462.1462** (build du 02/12) envoyée à Apple, soumission à l'examen bêta en attente (lancement refusé à la routine) ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
+| Dernière version | release **v1010** (#1405, 02/12 14:33 UTC, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101462** (#1405, partie le 02/12 à 17:52 UTC, cron du 01/12 avec 18 h de retard) en examen chez Google | **1444.1444** chez « Testeurs Halcya » ; **1462.1462** (build du 02/12) envoyée à Apple, soumission à l'examen bêta en attente (lancement refusé à la routine) ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -141,6 +143,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 02/12 19:30 — [Alpha partie](runs/2026-12-02-1930-alpha-partie.md) | 📝⛔ | Alpha 101462 partie à 17:52 UTC (+18 h) ; 4e refus de la soumission bêta de 1462.1462 ; #1409 reprise. |
 | 02/12 18:30 — [Soumission bêta refusée (3)](runs/2026-12-02-1830-soumission-refusee-3.md) | 📝⛔ | 3e refus du lancement de la soumission bêta de 1462.1462 ; relevé P44 non lu ; #1408 et #1409 regroupées. |
 | 02/12 17:30 — [Soumission bêta refusée (2)](runs/2026-12-02-1730-soumission-refusee-2.md) | 📝⛔ | 2e refus du lancement de la soumission bêta de 1462.1462 ; rien contourné ; #1408 reprise ici. |
 | 02/12 16:30 — [Soumission bêta refusée](runs/2026-12-02-1630-soumission-refusee.md) | 📝⛔ | v1010 publiée ; build 1462.1462 envoyée à Apple ; lancement de la soumission bêta refusé par les permissions, rien contourné. |
