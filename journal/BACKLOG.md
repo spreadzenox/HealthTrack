@@ -1487,9 +1487,13 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - [ ] **POLISH-SIM-191 — « Moyenne de vos 7 derniers jours » avec 2 jours notés** (Stressé J45) : Objectifs ›
       Bien-être, 7 barres pareilles. Spec (méta-leçon 4) : les jours estimés se distinguent des jours notés (barre
       plus claire ou fourchette), sans texte en plus. Maquette avant le code si la carte change de structure.
-    - [ ] **POLISH-SIM-192 — Exemple de la visite** (Tout mesurer J1, capture `objectifs-digestion-fantome.png`) :
+    - [x] **POLISH-SIM-192 — Exemple de la visite** (Tout mesurer J1, capture `objectifs-digestion-fantome.png`) :
       l'exemple d'Objectifs parle de « notes de digestion » sans l'objectif Confort digestif. Spec : l'exemple suit
       les objectifs choisis.
+      **Fait le 02/12 10:30** : cause, `gut` figé au montage d'Objectifs ; la visite passe à l'exemple page ouverte,
+      donc la carte fictive restait cachée et la ligne « Vos notes de digestion (14 jours) sont gardées » parlait des
+      notes fictives. `gut` est relu à chaque rendu : dans l'exemple, la carte Confort digestif fictive s'affiche
+      (comme à l'ouverture directe) et la ligne disparaît. Test `Objectives.test.jsx` (page ouverte, puis exemple).
     - Relevés le 02/12 : « go courbes » (4ᵉ persona qui cherche cœur et oxygène de la montre ; « Tout mesurer » veut
       superposer pas et calories) ; PROP-SIM-22 (6ᵉ persona sur les délais). Une persona chacun, à revoir s'ils
       reviennent : feuille du repère de calories non fermée au premier repas (voulue), dépli « liens pas encore

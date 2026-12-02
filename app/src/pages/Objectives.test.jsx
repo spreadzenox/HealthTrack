@@ -1,9 +1,10 @@
 import { describe, expect, it, beforeEach } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { act, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import Objectives from './Objectives'
 import { fromDisplay } from '../services/mood/wellbeingScale'
 import { createTrial } from '../services/trials'
+import { enterExampleMode, exitExampleMode } from '../storage/exampleMode'
 const ONBOARDING_KEY = 'healthtrack_onboarding'
 
 const NOW = new Date(2026, 10, 15, 12)
@@ -98,6 +99,20 @@ describe('Objectifs, vue d’ensemble (refonte « Compagnon », étape 6a)', () 
     expect(line).toHaveTextContent('Paramètres › Vos objectifs')
     expect(line.querySelector('a')).toHaveAttribute('href', '/settings')
     expect(screen.queryByTestId('objective-digestion')).toBeNull()
+  })
+
+  it('POLISH-SIM-192 : dans l’exemple de la visite, pas de « Vos notes de digestion » sans l’objectif digestion', async () => {
+    goals(['wellbeing'])
+    // La page est déjà ouverte quand la visite passe à l’exemple (données fictives avec des notes de digestion)
+    show(states([4, 4, 4, 4], [3, null, 2, 3]))
+    await screen.findByTestId('objectives-gut-hidden')
+    try {
+      act(() => enterExampleMode([]))
+      await waitFor(() => expect(screen.queryByTestId('objectives-gut-hidden')).toBeNull())
+      expect(screen.getByTestId('objective-digestion')).toBeInTheDocument()
+    } finally {
+      exitExampleMode()
+    }
   })
 
   it('sans l’objectif digestion ni aucun jour noté : pas de ligne', async () => {
