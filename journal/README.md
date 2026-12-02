@@ -143,7 +143,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
-| 02/12 19:30 — [Alpha partie](runs/2026-12-02-1930-alpha-partie.md) | 📝⛔ | Alpha 101462 partie à 17:52 UTC (+18 h) ; 4e refus de la soumission bêta de 1462.1462 ; #1409 reprise. |
+| 02/12 19:30 — [Alpha partie](runs/2026-12-02-1930-alpha-partie.md) | 📝⛔ | Alpha 101462 partie à 17:52 UTC (+18 h) ; 4e refus de la soumission bêta de 1462.1462 ; #1409 verte, merge refusé. |
 | 02/12 18:30 — [Soumission bêta refusée (3)](runs/2026-12-02-1830-soumission-refusee-3.md) | 📝⛔ | 3e refus du lancement de la soumission bêta de 1462.1462 ; relevé P44 non lu ; #1408 et #1409 regroupées. |
 | 02/12 17:30 — [Soumission bêta refusée (2)](runs/2026-12-02-1730-soumission-refusee-2.md) | 📝⛔ | 2e refus du lancement de la soumission bêta de 1462.1462 ; rien contourné ; #1408 reprise ici. |
 | 02/12 16:30 — [Soumission bêta refusée](runs/2026-12-02-1630-soumission-refusee.md) | 📝⛔ | v1010 publiée ; build 1462.1462 envoyée à Apple ; lancement de la soumission bêta refusé par les permissions, rien contourné. |
