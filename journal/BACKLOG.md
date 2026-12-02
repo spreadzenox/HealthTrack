@@ -1489,9 +1489,15 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       **Fait le 02/12 09:30** : `homeActIdle` sans analyse connue ni essai dit « Pas encore de piste à essayer » (la page
       Agir dit « Rien en cours ») ; avec un essai fini ou une habitude gardée, « Vérifier une piste par un essai » reste
       (la page n'est pas vide). Test `trials.test.js`.
-    - [ ] **POLISH-SIM-191 — « Moyenne de vos 7 derniers jours » avec 2 jours notés** (Stressé J45) : Objectifs ›
+    - [x] **POLISH-SIM-191 — « Moyenne de vos 7 derniers jours » avec 2 jours notés** (Stressé J45) : Objectifs ›
       Bien-être, 7 barres pareilles. Spec (méta-leçon 4) : les jours estimés se distinguent des jours notés (barre
       plus claire ou fourchette), sans texte en plus. Maquette avant le code si la carte change de structure.
+      **Soldée sans code le 02/12 15:30** : c'est déjà le cas. `Bars` (`Objectives.jsx`) met `is-estimated`
+      (opacité 0,45, `Objectives.css`) sur un jour sans mesure. Un jour compte comme mesuré s'il a une note **ou**
+      au moins 3 lectures du visage (`observed`, `stateSpace.js` ; `FACE_MOOD_MIN_READINGS`) : notes et visage
+      forment un seul bien-être (méta-leçon 3, TS-1). La persona J45 avait la lecture du visage : ses 5 jours sans
+      note étaient mesurés, d'où 7 barres pleines. Le score attend déjà 3 jours mesurés dans la semaine (état
+      « quiet »). À rouvrir seulement si une persona sans lecture du visage voit 7 barres pareilles.
     - [x] **POLISH-SIM-192 — Exemple de la visite** (Tout mesurer J1, capture `objectifs-digestion-fantome.png`) :
       l'exemple d'Objectifs parle de « notes de digestion » sans l'objectif Confort digestif. Spec : l'exemple suit
       les objectifs choisis.

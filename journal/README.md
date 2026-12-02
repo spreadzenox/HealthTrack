@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**✅ 02/12 15:30 : #1405 mergée** : dans Tendances › Jour, un jour noté sans lecture du visage qui compte montre votre note (« votre note ») au lieu de l'estimation lissée. **Build iPhone du jour lancée à la main** (le cron du 01/12 au soir n'est jamais parti) : elle embarque les corrections d'aujourd'hui et sera ajoutée à « Testeurs Halcya » dès qu'Apple l'aura traitée. L'Alpha repartira au cron de ce soir. POLISH-SIM-191 soldée sans code (les jours sans mesure sont déjà plus clairs dans les barres d'Objectifs).
+
 **⛔ 02/12 14:30 : #1405 prête, merge refusé par les permissions de la session.** Tous les checks verts, à jour sur main (5990cb8), capture iPhone de Tendances › Jour lue (« 3,4/5 · votre note », console sans erreur). Rien contourné : à merger telle quelle au run suivant, ou à la main. Aucun run `schedule` depuis « Votre avis » (02/12 00:23 UTC) : envois du soir du 01/12 toujours pas partis à 13:30 UTC (CD-CRON-RETARD).
 
 **🔀 02/12 13:30 : #1403 mergée** (release **v1009**, APK 35,7 Mo) : pendant la visite, l'exemple d'Objectifs montre sa carte Confort digestif. **En PR (POLISH-SIM-188)** : dans Tendances › Jour, un jour que vous avez noté affiche votre note telle que vous l'avez donnée (« 2 », plus « 2,2 » estimé avec les jours voisins) ; la courbe garde l'estimation. Même chose pour le confort digestif (« douleur » = 1). Merge au run suivant, après le build iPhone. Envois du soir du 01/12 (TestFlight, Alpha) toujours pas partis à 12:30 UTC (+15 h et +13 h, CD-CRON-RETARD).
@@ -133,6 +135,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 02/12 15:30 — [Jours notés](runs/2026-12-02-1530-jours-notes.md) | 🔀📝 | #1405 mergée (6bb51af) ; « iOS — TestFlight » lancé à la main (cron du 01/12 jamais parti) ; POLISH-SIM-191 soldée sans code ; #1406 reprise ici. |
 | 02/12 14:30 — [Merge refusé (#1405)](runs/2026-12-02-1430-merge-refuse.md) | 🔀⛔ | #1405 verte et à jour, capture iPhone lue ; merge refusé par les permissions, rien contourné, pas de nouvelle PR de code. |
 | 02/12 13:30 — [Note du jour](runs/2026-12-02-1330-note-du-jour.md) | 🔀🔧 | #1403 mergée (release v1009, APK 35,7 Mo) ; POLISH-SIM-188 (Tendances › Jour montre la note donnée) en PR #1405 avec les comptes rendus de 11:30 et 12:30 (#1404 close). |
 | 02/12 12:30 — [Merge refusé (2ᵉ)](runs/2026-12-02-1230-merge-refuse-2.md) | 🔀⛔ | #1403 toujours verte et à jour ; 2ᵉ refus du merge, rien contourné, pas de nouvelle PR de code. |
