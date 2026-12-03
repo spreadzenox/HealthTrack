@@ -81,6 +81,17 @@ describe('Écran « Nouveau repas » (R29-REPAS-ANCIENNE-PAGE, R29-REPAS-TEXTE)'
     expect(screen.getByTestId('where')).toHaveTextContent('/ma-journee')
   })
 
+  it('repas refait puis enregistré : la confirmation redit le repas, puis « Terminé » (POLISH-SIM-202)', async () => {
+    renderAdd()
+    fireEvent.click(await screen.findByRole('button', { name: /Refaire Pâtes au pesto/ }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Enregistrer ce repas' }))
+    const status = await screen.findByRole('status')
+    expect(status).toHaveTextContent('✓ Repas enregistré')
+    expect(status).toHaveTextContent('Pâtes au pesto')
+    fireEvent.click(screen.getByRole('button', { name: 'Terminé' }))
+    expect(screen.getByTestId('where')).toHaveTextContent('/ma-journee')
+  })
+
   it('« Décrire un repas » ouvre directement le champ ; la flèche de retour ramène d’où l’on vient', async () => {
     const { setGeminiApiKey } = await import('../settings/geminiApiKey')
     setGeminiApiKey('KEY')

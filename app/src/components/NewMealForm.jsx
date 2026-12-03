@@ -111,20 +111,17 @@ function NewMealFormForm({ title, dish, initialItems, onSaved, onCancel, autoFoc
     setError(null)
     const mealDish = dishToSave(name)
     try {
-      await createEntry({
-        type: 'food',
-        source: 'app_food',
-        at,
-        payload: {
-          items: toSave.map(itemForStorage),
-          provider: described ? `${described.provider}_text` : 'manual',
-          ...(described?.model ? { model: described.model } : {}),
-          ...(mealDish ? { dish: mealDish } : {}),
-          ...(slot && unchanged ? { slot } : {}),
-        },
-      })
+      const payload = {
+        items: toSave.map(itemForStorage),
+        provider: described ? `${described.provider}_text` : 'manual',
+        ...(described?.model ? { model: described.model } : {}),
+        ...(mealDish ? { dish: mealDish } : {}),
+        ...(slot && unchanged ? { slot } : {}),
+      }
+      await createEntry({ type: 'food', source: 'app_food', at, payload })
       window.dispatchEvent(new CustomEvent('health-entries-updated'))
-      onSaved?.()
+      // POLISH-SIM-202 : le repas enregistré, pour que la confirmation le redise
+      onSaved?.(payload)
     } catch {
       setError('Enregistrement impossible, réessayez.')
       setSaving(false)

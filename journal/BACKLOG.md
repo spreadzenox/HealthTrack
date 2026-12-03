@@ -1568,7 +1568,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       navigateur), sans recréer le fichier. Tests `DoctorReportCard.test.jsx`, `createReportPdf(.ios).test.js` (rouges
       d'abord). Le bouton n'existe que dans l'app installée : à voir sur la capture iPhone ou l'émulateur seulement si
       le rapport y est créé (sinon test).
-    - [ ] **POLISH-SIM-202 — « Repas enregistré » vide** (03/12 20:30, Tout mesurer J14 et Stressé et pressé J14,
+    - [x] **POLISH-SIM-202 — « Repas enregistré » vide** (FAIT 03/12 22:30 : la confirmation d'un repas décrit ou refait redit son nom et ses kcal, ≥ si un aliment n'est pas compté ; le parcours photo montrait déjà les aliments ; test ; dans #1423) (03/12 20:30, Tout mesurer J14 et Stressé et pressé J14,
       [synthèse](simulations/2026-12-03-2030-synthese.md)) : un seul bouton « Terminé », sans le repas. Montrer le
       repas enregistré (aliments, kcal) ou revenir à l'écran d'origine avec un message bref. Deux personas.
     - [ ] **POLISH-SIM-203 — Accueil « 13 sur 14 » après la note, Objectifs déjà « 3,4/5 »** (Tout mesurer J14,

@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-03",
+  "kind": "correctif",
+  "title": "Repas enregistré : le repas est rappelé",
+  "items": [
+    "Après un repas décrit ou refait, la confirmation redit son nom et ses calories avant « Terminé »."
+  ]
+}
