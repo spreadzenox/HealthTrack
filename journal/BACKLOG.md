@@ -1509,14 +1509,19 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       [synthèse](simulations/2026-12-02-2030-synthese.md), capture `tendances-poids-grise.png`) : Données › Tendances ›
       « + », la puce grisée (`TrendsViewer.jsx` l. 24) ne réagit pas. Spec : toucher la puce ouvre la saisie du poids
       existante (`BodyProfileCard`) ou dit où peser, avec « 0/3 pesées ». Test d'abord.
-    - [ ] **POLISH-SIM-194 — Repère de calories ambigu** (Prendre soin J45, `repere-calories.png`) : dire que c'est un
+    - [x] **POLISH-SIM-194 — Repère de calories ambigu** (Prendre soin J45, `repere-calories.png`) : dire que c'est un
       repère pour garder son poids ; « par pas de 50 » → « de 50 en 50 » (lu comme des pas). Texte seul, test SLOP.
+      **Fait le 02/12 21:30** (`CalorieTargetSheet.jsx`) : « Estimé d’après votre profil et vos pas, pour garder votre
+      poids. À vous de l’ajuster. » et « kcal par jour, de 50 en 50 ». Test `CalorieTargetSheet.test.jsx`.
     - [ ] **POLISH-SIM-195 — « Encore N choses aujourd'hui » monte après une action** (Prendre soin J45,
       `journee-calories.png`) : 1 → 2 après le réglage du repère. Reproduire d'abord ; si la ligne calories s'ajoute,
       le dire ; sinon corriger le compte (Accueil et Ma journée identiques).
-    - [ ] **POLISH-SIM-196 — Deux notes digestives le même jour** (Ventre J14, `tendances-detail-jour.png`) : la fiche
+    - [x] **POLISH-SIM-196 — Deux notes digestives le même jour** (Ventre J14, `tendances-detail-jour.png`) : la fiche
       du jour garde la plus marquée (`trendsDay.js` l. 66, voulu) sans dire qu'il y en a eu deux. Spec : « noté
       « douleur » · 2 notes » ou la liste des notes du jour ; la courbe reste l'estimation (TS-1). Test d'abord.
+      **Fait le 02/12 22:30** : `dayFaceDetail` compte les notes du jour (`gutNotes`), `detailSource` écrit
+      « noté « douleur » · 2 notes » au-delà d'une note ; chiffre et courbe inchangés. Tests `trendsDay.test.js`,
+      `trendsData.test.js` ; capture Tendances › Semaine › lundi 30/11 (« noté « calme » · 2 notes »).
     - [ ] **POLISH-SIM-197 — Pilou « ravi » juste après une note « douleur »** (Ventre J14, `accueil-pilou-ravi.png`) :
       spec à confronter au brief § 5 et aux SPEC Pilou : après une note « douleur » du jour, jamais « ravi » ; un état
       attentif. Maquette si l'état n'existe pas.
@@ -3124,7 +3129,7 @@ Ordre : (a) bascule du relais → polissage des textes « slop IA » (demande du
     événement `analyze` de type `photo` ou `text`, lisible ; une empreinte est écartée si un de ses contrôles Play
     Integrity est marqué CI, robot, réseau de test ou iPhone ; « à inscrire » = au moins un jeton accepté, les
     autres sont listées à part. Le bilan donne aussi la durée de conservation des journaux.
-  - [ ] **P44-2b** — **02/12 18:30 : dernier relevé non lu** (lancement manuel de « Relais — déploiement » du même type que la soumission bêta, refusée 3 fois par les permissions de la session) ; les 3 inscrits gardent Gold jusqu'au 27/12 ; un nouvel actif du 02/12 se rattrape au prochain déploiement du relais. — **01/12 23:30 : relevé frais lu** (déploiement de #1391, run 46756008736, 22:08 UTC) : les 3 mêmes installations à inscrire, déjà dans `offered.installs` et servies par le relais (`5e4a69f72ffb` 63 repas jusqu'au 01/12, `8419337c4894` 4 repas, `b029a1141987` 7 repas), 0 sans jeton accepté, 340 écartées, 604 analyses lues, conservation 30 jours. **Reste le 02/12, avant 23:00 UTC** : un dernier relevé (une installation qui analyserait son 1er repas le 02/12) ; rien à faire s'il ne change pas. — **01/12 22:30 : 3 installations inscrites par avance** dans `offered.installs` (relevé du
+  - [x] **P44-2b** — **02/12 21:30 : dernier relevé lu, soldé** (« Relais — déploiement » lancé sur main, run 46964566673, 20:33 UTC) : les 3 mêmes installations (`5e4a69f72ffb` 64 repas jusqu'au 02/12, `8419337c4894` 4, `b029a1141987` 7), déjà dans `offered.installs` ; 0 sans jeton accepté, 344 écartées, 613 analyses lues. Rien à changer. — **02/12 18:30 : dernier relevé non lu** (lancement manuel de « Relais — déploiement » du même type que la soumission bêta, refusée 3 fois par les permissions de la session) ; les 3 inscrits gardent Gold jusqu'au 27/12 ; un nouvel actif du 02/12 se rattrape au prochain déploiement du relais. — **01/12 23:30 : relevé frais lu** (déploiement de #1391, run 46756008736, 22:08 UTC) : les 3 mêmes installations à inscrire, déjà dans `offered.installs` et servies par le relais (`5e4a69f72ffb` 63 repas jusqu'au 01/12, `8419337c4894` 4 repas, `b029a1141987` 7 repas), 0 sans jeton accepté, 340 écartées, 604 analyses lues, conservation 30 jours. **Reste le 02/12, avant 23:00 UTC** : un dernier relevé (une installation qui analyserait son 1er repas le 02/12) ; rien à faire s'il ne change pas. — **01/12 22:30 : 3 installations inscrites par avance** dans `offered.installs` (relevé du
     déploiement du 20/11 : les 3 mêmes qu'au 14/11, 0 sans jeton accepté, 207 écartées, conservation 30 jours), car
     les merges et lancements de workflows ont été refusés par les permissions de 13:30 à 21:30 et la date limite
     est le 02/12 23:00 UTC. Le merge redéploie le relais et son bilan donne un relevé frais. **Reste le 02/12** :

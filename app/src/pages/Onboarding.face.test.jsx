@@ -171,11 +171,13 @@ describe('Nouvel accueil (ACC-9) : Gold pendant le test, abonnement sinon', () =
   })
 
   it('période de lancement : un écran court « Gold est offert pendant le test », date du relais, puis Aujourd’hui', async () => {
-    localStorage.setItem('halcya_entitlement', JSON.stringify({ premium: true, source: 'launch', launchUntil: '2026-12-02T23:00:00Z' }))
+    // Échéance relative à l'horloge : une date fixe (02/12) a fait échouer ce test dès qu'elle est passée.
+    const until = new Date(Date.now() + 10 * 24 * 3600 * 1000).toISOString()
+    localStorage.setItem('halcya_entitlement', JSON.stringify({ premium: true, source: 'launch', launchUntil: until }))
     saveOnboarding({ flow: FLOW_VERSION, lastScreen: 'premium' })
     renderAt()
     expect(screen.getByRole('heading', { name: 'Gold est offert pendant le test' })).toBeInTheDocument()
-    expect(screen.getByText(/jusqu’au .*déc.* inclus\. Aucune carte bancaire n’est demandée\./)).toBeInTheDocument()
+    expect(screen.getByText(/jusqu’au .+ inclus\. Aucune carte bancaire n’est demandée\./)).toBeInTheDocument()
     // POLISH-SIM-18 : une persona peu technique ne savait pas ce qu'est « Gold » ni de quel « test » on parle.
     expect(screen.getByText(/Gold est la formule payante de Halcya/)).toBeInTheDocument()
     expect(screen.getByText(/l’app est encore en test/)).toBeInTheDocument()

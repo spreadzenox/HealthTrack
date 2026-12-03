@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-02",
+  "kind": "correctif",
+  "title": "Plusieurs notes de digestion dans la journée",
+  "items": [
+    "Dans Tendances, le détail d'un jour dit combien de notes de digestion il compte (« noté « douleur » · 2 notes ») : le chiffre reste celui de la note la plus marquée."
+  ]
+}

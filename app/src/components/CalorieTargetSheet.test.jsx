@@ -32,6 +32,14 @@ describe('Feuille « Votre repère de calories » (R29-REPAS-CALORIES, 2e partie
     expect(onClose).toHaveBeenCalled()
   })
 
+  it('dit que le repère sert à garder son poids, et compte de 50 en 50 (POLISH-SIM-194)', async () => {
+    render(<CalorieTargetSheet onClose={() => {}} loadProfile={async () => full} />)
+    await screen.findByTestId('calorie-sheet-value')
+    expect(screen.getByText(/pour garder votre poids/)).toBeInTheDocument()
+    expect(screen.getByText('kcal par jour, de 50 en 50')).toBeInTheDocument()
+    expect(screen.queryByText(/par pas de/)).not.toBeInTheDocument()
+  })
+
   it('sans profil : demande sexe, âge, taille et poids, ou un nombre directement', async () => {
     render(<CalorieTargetSheet onClose={() => {}} loadProfile={async () => empty} />)
     expect(await screen.findByText('Année de naissance')).toBeInTheDocument()

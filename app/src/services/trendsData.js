@@ -223,14 +223,16 @@ export function detailValue(key, { value, note = null, readings = 0, gutScore = 
  * jamais arrondie à un autre chiffre.
  * @param {'wellbeing'|'digestion'} key
  * @param {{ value: number, note?: number|null, noteText?: string|null, readings?: number, gut?: string|null,
- *   gutScore?: number|null, observed?: boolean }} d
+ *   gutScore?: number|null, gutNotes?: number, observed?: boolean }} d
  */
-export function detailSource(key, { value, note = null, noteText = null, readings = 0, gut = null, observed = false }) {
+export function detailSource(key, { value, note = null, noteText = null, readings = 0, gut = null, gutNotes = 0, observed = false }) {
   // POLISH-SIM-54 : l'échelle est dite une fois sous la courbe (gloss), plus à chaque jour
   if (key === 'digestion') {
     // POLISH-SIM-71 : « 2,0 /5, noté « douleur » » contredisait l'échelle (douleur = 1)
     // POLISH-SIM-188 : le chiffre d'un jour noté est la note (detailValue) ; la source le dit simplement
-    return gut ? `noté « ${gut} »` : observed ? 'noté' : 'estimé'
+    // POLISH-SIM-196 : le jour garde la note la plus marquée et dit qu'il y en a eu plusieurs
+    if (gut) return gutNotes > 1 ? `noté « ${gut} » · ${gutNotes} notes` : `noté « ${gut} »`
+    return observed ? 'noté' : 'estimé'
   }
   // POLISH-VISAGE-1 : sous FACE_MOOD_MIN_READINGS lectures, le visage n'entre pas dans le chiffre du jour (le modèle
   // n'observe pas ce jour-là) : le chiffre vient des jours voisins, jamais « d'après le visage ».

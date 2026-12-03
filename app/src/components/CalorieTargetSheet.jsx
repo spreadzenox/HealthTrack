@@ -1,7 +1,7 @@
 /**
  * « Votre repère de calories » (R29-REPAS-CALORIES, 2e partie ; maquette calories-du-jour, capture 2 ; titre
  * précisé par POLISH-SIM-185) : proposée une fois, au premier repas noté sans repère. Le repère part du profil de Données et des pas (`computeDailyEnergyKcal`),
- * réglable par 50 kcal ; sans profil, la feuille demande sexe, âge, taille et poids (ou un nombre directement).
+ * réglable de 50 en 50 kcal, « pour garder votre poids » (POLISH-SIM-194) ; sans profil, la feuille demande sexe, âge, taille et poids (ou un nombre directement).
  * « Ne pas compter les calories » est à égalité de vue. C'est un repère de la personne, jamais une recommandation
  * (règle 6) : rien n'est signalé au-delà.
  */
@@ -63,7 +63,7 @@ export default function CalorieTargetSheet({ onClose, loadProfile = getBodyProfi
           <>
             <p className="wellbeing-modal-desc">
               {profileComplete(profile)
-                ? 'Estimé d’après votre profil et vos pas. C’est un repère, à vous de l’ajuster.'
+                ? 'Estimé d’après votre profil et vos pas, pour garder votre poids. À vous de l’ajuster.'
                 : 'Choisissez un nombre. Vous pourrez le changer dans Paramètres.'}
             </p>
             <div className="calorie-goal-row" role="group" aria-label="Mon repère">
@@ -73,7 +73,7 @@ export default function CalorieTargetSheet({ onClose, loadProfile = getBodyProfi
               <button type="button" className="calorie-goal-step" aria-label={`Plus ${CALORIE_STEP} kcal`}
                 disabled={target >= MAX_CALORIE_TARGET} onClick={() => step(CALORIE_STEP)}>+</button>
             </div>
-            <p className="hint calorie-sheet-unit">kcal par jour, par pas de 50</p>
+            <p className="hint calorie-sheet-unit">kcal par jour, de 50 en 50</p>
             <button type="button" className="btn calorie-sheet-main" onClick={() => close({ targetKcal: target })}>
               C’est mon repère
             </button>

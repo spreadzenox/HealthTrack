@@ -144,7 +144,10 @@ describe('POLISH-SIM-71 : note digestive du jour et seuil d’affichage', () => 
     ], '2026-10-24')
     expect(d.gut).toBe('douleur')
     expect(d.gutScore).toBe(1)
+    // POLISH-SIM-196 : la fiche dit combien de notes digestives le jour a eues
+    expect(d.gutNotes).toBe(2)
     expect(dayFaceDetail([], '2026-10-24').gutScore).toBeNull()
+    expect(dayFaceDetail([], '2026-10-24').gutNotes).toBe(0)
   })
   it('weighView : seuil de 0,05 pt, « none » et « unexplained »', async () => {
     const { weighView } = await import('./trendsDay')
