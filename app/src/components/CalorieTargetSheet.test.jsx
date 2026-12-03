@@ -40,6 +40,14 @@ describe('Feuille « Votre repère de calories » (R29-REPAS-CALORIES, 2e partie
     expect(screen.queryByText(/par pas de/)).not.toBeInTheDocument()
   })
 
+  it('dit que « Calories du jour » reste à faire jusqu’à 90 % du repère (POLISH-SIM-195)', async () => {
+    // Sans repère, le premier repas fait la ligne ; avec un repère, elle revient : « Encore N choses » montait sans
+    // explication (Prendre soin J45). La feuille le dit au moment du choix.
+    render(<CalorieTargetSheet onClose={() => {}} loadProfile={async () => full} />)
+    await screen.findByTestId('calorie-sheet-value')
+    expect(screen.getByText('« Calories du jour » restera à faire jusqu’à 90 % de ce repère.')).toBeInTheDocument()
+  })
+
   it('sans profil : demande sexe, âge, taille et poids, ou un nombre directement', async () => {
     render(<CalorieTargetSheet onClose={() => {}} loadProfile={async () => empty} />)
     expect(await screen.findByText('Année de naissance')).toBeInTheDocument()

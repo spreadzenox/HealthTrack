@@ -1517,9 +1517,12 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       repère pour garder son poids ; « par pas de 50 » → « de 50 en 50 » (lu comme des pas). Texte seul, test SLOP.
       **Fait le 02/12 21:30** (`CalorieTargetSheet.jsx`) : « Estimé d’après votre profil et vos pas, pour garder votre
       poids. À vous de l’ajuster. » et « kcal par jour, de 50 en 50 ». Test `CalorieTargetSheet.test.jsx`.
-    - [ ] **POLISH-SIM-195 — « Encore N choses aujourd'hui » monte après une action** (Prendre soin J45,
+    - [x] **POLISH-SIM-195 — « Encore N choses aujourd'hui » monte après une action** (Prendre soin J45,
       `journee-calories.png`) : 1 → 2 après le réglage du repère. Reproduire d'abord ; si la ligne calories s'ajoute,
       le dire ; sinon corriger le compte (Accueil et Ma journée identiques).
+      **Fait le 03/12 09:30** : reproduit par le code (`caloriesTask` : sans repère, le 1er repas fait la ligne ; avec un
+      repère, elle n'est faite qu'à 90 %, donc elle revient). Le compte est juste : la feuille le dit désormais
+      (« « Calories du jour » restera à faire jusqu'à 90 % de ce repère. »), test dans `CalorieTargetSheet.test.jsx`.
     - [x] **POLISH-SIM-196 — Deux notes digestives le même jour** (Ventre J14, `tendances-detail-jour.png`) : la fiche
       du jour garde la plus marquée (`trendsDay.js` l. 66, voulu) sans dire qu'il y en a eu deux. Spec : « noté
       « douleur » · 2 notes » ou la liste des notes du jour ; la courbe reste l'estimation (TS-1). Test d'abord.

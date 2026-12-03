@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🩹⛔ 03/12 09:30 : le repère de calories prévient (POLISH-SIM-195) ; merge de #1412 refusé une 7ᵉ fois.** Une persona voyait « Encore 1 chose » passer à « Encore 2 choses » juste après avoir choisi son repère : sans repère, un repas suffit à cocher « Calories du jour » ; avec un repère, la ligne attend 90 %. La feuille du repère le dit maintenant. En PR empilée sur #1412. Crons du soir du 02/12 toujours pas partis à 08:35 UTC. 👉 Merger #1412 puis la PR de ce run (squash), ou autoriser le merge pour la routine.
+
 **💡⛔ 03/12 08:30 : une persona du matin ; merge de #1412 refusé une 6ᵉ fois.** « Ventre, sans technique » (jour 14, Galaxy Watch) note son ventre, ses repas et crée le PDF, mais ne sait pas quoi éviter : trois délais différents le même matin (« dans 15 jours », « premier score dans 1 jour », « pistes au 28e ») et une barre qui semble reculer au 14e jour. 8ᵉ persona troublée par les délais : **PROP-SIM-22 attend votre réponse**. Étapes POLISH-SIM-198 à 201 ([synthèse](simulations/2026-12-03-0830-synthese.md)). Crons du soir du 02/12 toujours pas partis à 07:35 UTC. 👉 Merger #1412 à la main (squash), ou autoriser le merge pour la routine.
 
 **⛔ 03/12 07:30 : merge de #1412 refusé une 5ᵉ fois par les permissions de la session** (à jour sur main ; le job émulateur Android 15 de son dernier commit, journal seul, est annulé, tous les autres checks verts). Rien contourné. « Votre avis » est parti ce matin ; TestFlight et l'Alpha du 02/12 au soir pas encore partis à 06:30 UTC. 👉 Merger #1412 à la main (squash), ou autoriser le merge pour la routine.
@@ -167,6 +169,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 03/12 09:30 — [Repère de calories ; merge refusé (7)](runs/2026-12-03-0930-repere-90.md) | 🩹⛔ | POLISH-SIM-195 : la feuille du repère dit que « Calories du jour » reste à faire jusqu'à 90 % ; merge de #1412 refusé une 7ᵉ fois. |
 | 03/12 08:30 — [Persona du matin ; merge refusé (6)](runs/2026-12-03-0830-persona-ventre-J14.md) | 💡⛔ | « Ventre, sans technique » J14 (Galaxy Watch) → POLISH-SIM-198 à 201 ; seuils 7/14 vs 14/28 soldés (REFONTE-6d) ; merge de #1412 refusé une 6ᵉ fois. |
 | 03/12 07:30 — [Merge de #1412 refusé (5)](runs/2026-12-03-0730-merge-1412-refuse-5.md) | ⛔ | Merge refusé une 5ᵉ fois. « Votre avis » parti ; crons du soir du 02/12 toujours en retard. |
 | 03/12 06:30 — [Merge de #1412 refusé (4)](runs/2026-12-03-0630-merge-1412-refuse-4.md) | ⛔ | #1412 toujours verte ; merge refusé une 4ᵉ fois. Crons du soir du 02/12 pas encore partis (retard de GitHub). |
