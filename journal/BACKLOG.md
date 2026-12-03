@@ -1561,6 +1561,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       feuille de partage** (« Envoyer le rapport ») ; le « téléchargé » sans suite n'existe que dans le navigateur des
       simulations. Reste, petit : un bouton « Envoyer à nouveau » si la personne a fermé la feuille. À faire dans une PR
       qui a déjà son build iPhone (CI économe), pas seule.
+      **Livré** : bouton « Envoyer à nouveau » (#1419, mergée le 03/12 18:30, Android et iPhone).
       **Fait le 03/12 17:30** (en PR, seule faute d'autre étape prête : 198, 186 et les propositions attendent une
       réponse) : `saveAndShareReport` rend l'`uri` du PDF rangé, `shareReportFile(uri)` rouvre la feuille de partage ;
       la carte montre « Envoyer à nouveau » sous la confirmation quand le PDF est dans Documents (pas dans un
