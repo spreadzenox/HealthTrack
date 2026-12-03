@@ -122,3 +122,25 @@ describe('notedDays (POLISH-SIM-76 et 93)', () => {
     expect(notedDays(null, 'digestion')).toBe(0)
   })
 })
+
+describe('Un seul compte de jours notés par objectif (POLISH-SIM-199)', () => {
+  it('un jour avec seulement des selles notées compte pour Objectifs comme pour les pistes', async () => {
+    const { estimateStatesFromEntries } = await import('./method/stateSpace')
+    const { computeAnalysisResults } = await import('./analysisResults')
+    const now = new Date('2026-12-03T20:00:00')
+    const entries = []
+    for (let i = 13; i >= 1; i -= 1) {
+      const d = new Date(now)
+      d.setDate(d.getDate() - i)
+      d.setHours(9, 0, 0, 0)
+      entries.push({ id: `g${i}`, type: 'gut', source: 'app_gut', at: d.toISOString(), payload: { level: i % 3 ? 'calm' : 'discomfort', kind: 'evening' } })
+    }
+    const today = new Date(now)
+    today.setHours(8, 0, 0, 0)
+    entries.push({ id: 's0', type: 'stool', source: 'app_stool', at: today.toISOString(), payload: { form: 'normal', bristol: 4 } })
+    const states = estimateStatesFromEntries(entries, { now })
+    const results = computeAnalysisResults(entries, { now })
+    expect(notedDays(states, 'digestion')).toBe(results.outcomes.digestion.daysHave)
+    expect(notedDays(states, 'digestion')).toBe(14)
+  })
+})

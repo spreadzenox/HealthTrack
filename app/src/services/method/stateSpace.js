@@ -344,7 +344,9 @@ export function estimateStates(allObs, { today, ahead = 7 } = {}) {
     days.push({
       date: dk,
       future: false,
-      observed: { wellbeing: obs.wellbeing.has(dk), digestion: isNum(obs.digestion.get(dk)?.gut) },
+      // POLISH-SIM-199 : un jour de digestion est noté par le ventre ou les selles, comme pour le modèle et les pistes
+      // (analysisResults) : Objectifs, Ma journée et « Premier score dans … » comptent les mêmes jours.
+      observed: { wellbeing: obs.wellbeing.has(dk), digestion: isNum(obs.digestion.get(dk)?.gut) || isNum(obs.digestion.get(dk)?.stool) },
       noted: { wellbeing: isNum(obs.wellbeing.get(dk)?.note) ? obs.wellbeing.get(dk).note : null, digestion: obs.digestion.get(dk)?.level ?? null },
       wellbeing: band(s.m[0] + s.m[2] + offsets.w[wd], s.P[0][0] + s.P[2][2] + 2 * s.P[0][2]),
       digestion: band(s.m[1] + s.m[3] + offsets.d[wd], s.P[1][1] + s.P[3][3] + 2 * s.P[1][3]),
