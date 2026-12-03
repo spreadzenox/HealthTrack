@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**⛔ 03/12 07:30 : merge de #1412 refusé une 5ᵉ fois par les permissions de la session** (à jour sur main ; le job émulateur Android 15 de son dernier commit, journal seul, est annulé, tous les autres checks verts). Rien contourné. « Votre avis » est parti ce matin ; TestFlight et l'Alpha du 02/12 au soir pas encore partis à 06:30 UTC. 👉 Merger #1412 à la main (squash), ou autoriser le merge pour la routine.
+
 **⛔ 03/12 06:30 : merge de #1412 refusé une 4ᵉ fois par les permissions de la session** (verte, à jour sur main). Rien contourné. Les envois du soir du 02/12 (TestFlight 21:20, Alpha 23:45) ne sont toujours pas partis à 05:30 UTC : les crons de GitHub ont près de 20 h de retard (ceux du 01/12 sont partis le 02/12 entre 16:11 et 17:52 UTC). 👉 Merger #1412 à la main (squash), ou autoriser le merge pour la routine.
 
 **⛔ 03/12 04:30 : merge de #1412 refusé une 2ᵉ fois par les permissions de la session** (toujours verte, à jour sur main). Rien contourné. Les envois du soir du 02/12 (TestFlight, Alpha) ne sont pas encore partis à 03:30 UTC (retard habituel des crons). 👉 Merger #1412 à la main (squash), ou autoriser le merge pour la routine.
@@ -163,6 +165,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 03/12 07:30 — [Merge de #1412 refusé (5)](runs/2026-12-03-0730-merge-1412-refuse-5.md) | ⛔ | Merge refusé une 5ᵉ fois. « Votre avis » parti ; crons du soir du 02/12 toujours en retard. |
 | 03/12 06:30 — [Merge de #1412 refusé (4)](runs/2026-12-03-0630-merge-1412-refuse-4.md) | ⛔ | #1412 toujours verte ; merge refusé une 4ᵉ fois. Crons du soir du 02/12 pas encore partis (retard de GitHub). |
 | 03/12 05:30 — [Merge de #1412 refusé (3)](runs/2026-12-03-0530-merge-1412-refuse-3.md) | ⛔ | #1412 toujours verte ; merge refusé une 3ᵉ fois. Envois du soir du 02/12 pas encore partis. |
 | 03/12 04:30 — [Merge de #1412 refusé (2)](runs/2026-12-03-0430-merge-1412-refuse-2.md) | ⛔ | #1412 toujours verte ; merge refusé une 2ᵉ fois. Envois du soir du 02/12 pas encore partis. |
