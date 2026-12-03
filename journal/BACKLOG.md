@@ -1541,8 +1541,13 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       Montrer le palier franchi puis le suivant. À traiter avec PROP-SIM-22 (8ᵉ persona troublée par les délais).
     - [ ] **POLISH-SIM-199 — Score dans Objectifs avant « Premier score dans 1 jour »** (`objectifs-score-3-4.png`) :
       reproduire d'abord (score du bien-être ou du confort digestif ?) ; un seul compte par objectif.
-    - [ ] **POLISH-SIM-200 — Tendances ouvre sur Bien-être pour une persona « digestion »** : ouvrir sur la courbe de
-      l'objectif choisi (relire T1 à T4 du 07/11 avant ; Semaine par défaut inchangée).
+    - [x] **POLISH-SIM-200 — Tendances ouvre sur Bien-être pour une persona « digestion »** : FAIT 03/12 11:30 (PR
+      empilée sur #1414). T1 relue (« le bien-être d'abord, en Semaine s'il a 3 jours ») : elle tient. Avec l'objectif
+      digestion (`gutCardMode() === 'show'`), `defaultTrendsView` ouvre Bien-être **et** Confort digestif quand la
+      digestion a sa courbe ; sans bien-être, la digestion passe avant les autres mesures. Sans l'objectif, rien ne
+      change ; une demande explicite (`?mesure`, `?vue=jour`) et les courbes gardées dans la session priment toujours.
+      Tests `trendsData.test.js`, `Trends.test.jsx` (rouges d'abord) ; capture
+      `runs/captures/2026-12-03-1130/tendances-digestion-deux-courbes.png` (`--onboarding=gut`).
     - [ ] **POLISH-SIM-201 — Rapport médecin : « téléchargé » sans suite** : après « Créer le PDF », proposer
       Ouvrir / Partager. L'accès hors de Réglages › Sauvegarde reste une proposition si une 2ᵉ persona le cherche.
     - [ ] **PROP-SIM-23 — Le poids pour qui veut maigrir** (proposition, mode polish : maquette avant code, accord du

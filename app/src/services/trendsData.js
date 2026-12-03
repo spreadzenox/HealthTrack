@@ -191,15 +191,18 @@ export function changeMarks(all, keys, dates) {
  * Vue à l'ouverture de Tendances (correction T1 du propriétaire, 07/11) : une courbe dès qu'une mesure le peut.
  * Le bien-être d'abord, en Semaine s'il a au moins 3 jours, sinon en Jour s'il a des lectures ou des notes ; sans
  * bien-être, la première mesure qui a une courbe. Une demande explicite (`?mesure`, `?vue=jour`) prime.
- * @param {{ asked?: string|null, askedDay?: boolean, available: string[], hasWellbeing: boolean }} input
+ * POLISH-SIM-200 : avec l'objectif digestion (`gut`), le confort digestif s'ouvre avec le bien-être quand il a sa
+ * courbe, et passe avant les autres mesures quand le bien-être n'en a pas.
+ * @param {{ asked?: string|null, askedDay?: boolean, available: string[], hasWellbeing: boolean, gut?: boolean }} input
  * @returns {{ period: 'day'|'week', keys: string[] }}
  */
-export function defaultTrendsView({ asked = null, askedDay = false, available = [], hasWellbeing = false }) {
+export function defaultTrendsView({ asked = null, askedDay = false, available = [], hasWellbeing = false, gut = false }) {
   if (askedDay) return { period: 'day', keys: ['wellbeing'] }
   if (trendMeasure(asked)) return { period: 'week', keys: [asked] }
-  if (available.includes('wellbeing')) return { period: 'week', keys: ['wellbeing'] }
+  const withGut = gut && available.includes('digestion')
+  if (available.includes('wellbeing')) return { period: 'week', keys: withGut ? ['wellbeing', 'digestion'] : ['wellbeing'] }
   if (hasWellbeing) return { period: 'day', keys: ['wellbeing'] }
-  return { period: 'week', keys: available.slice(0, 1) }
+  return { period: 'week', keys: withGut ? ['digestion'] : available.slice(0, 1) }
 }
 
 /**

@@ -19,6 +19,7 @@ import { dayFaceDetail, dayReadingsView, latestReadingDay } from '../services/tr
 import { loadFaceMoodEntries } from '../services/mood/faceMoodData'
 import { moodFaceBursts } from '../services/faceBursts'
 import { exampleEntries, isExampleMode } from '../storage/exampleMode'
+import { gutCardMode } from '../settings/onboarding'
 
 const readStates = () => getAnalysis('dayStates').catch(() => null)
 // Détail d'un jour (ORG-3c) : lectures du visage et notes, contributions du modèle d'Analyses (ORG-5, contrat)
@@ -81,6 +82,7 @@ export default function Trends({
       askedDay,
       available,
       hasWellbeing: data.face.length > 0 || Boolean(data.states?.days?.some((d) => !d.future && d.observed?.wellbeing)),
+      gut: gutCardMode() === 'show',
     })
   }, [data, asked, params, now])
   const period = chosen ?? view?.period ?? 'week'
