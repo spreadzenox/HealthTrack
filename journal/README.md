@@ -161,8 +161,8 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
-| 03/12 03:30 — [Merge de #1412 refusé](runs/2026-12-03-0330-merge-1412-refuse.md) | ⛔ | #1412 verte, captures lues des deux côtés ; merge refusé par les permissions. Pas de nouveau code. |
 | 03/12 04:30 — [Merge de #1412 refusé (2)](runs/2026-12-03-0430-merge-1412-refuse-2.md) | ⛔ | #1412 toujours verte ; merge refusé une 2ᵉ fois. Envois du soir du 02/12 pas encore partis. |
+| 03/12 03:30 — [Merge de #1412 refusé](runs/2026-12-03-0330-merge-1412-refuse.md) | ⛔ | #1412 verte, captures lues des deux côtés ; merge refusé par les permissions. Pas de nouveau code. |
 | 03/12 02:30 — [Puce du poids](runs/2026-12-03-0230-puce-poids.md) | ✅🔧 | #1411 mergée (v1011), #1410 fermée ; POLISH-SIM-193 en PR (la puce « Poids · dès 3 pesées » mène à la saisie). |
 | 03/12 01:30 — [Test daté réparé](runs/2026-12-03-0130-test-periode-lancement.md) | 🩹 | Test ACC-9 rouge depuis la fin de la période de lancement (date en dur) : échéance relative à l'horloge ; poussé sur #1411. |
 | 02/12 22:30 — [Deux notes de ventre](runs/2026-12-02-2230-deux-notes-ventre.md) | 🔧⛔ | Merge de #1410 refusé (verte) ; POLISH-SIM-196 en PR empilée (« · 2 notes » dans le détail du jour). |
