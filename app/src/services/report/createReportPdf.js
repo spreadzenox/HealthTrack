@@ -52,9 +52,23 @@ async function nativePlatform() {
 }
 
 /**
+ * Ouvre la feuille de partage pour un PDF déjà rangé dans Documents (aussi « Envoyer à nouveau », POLISH-SIM-201).
+ * @returns {Promise<boolean>} false si le partage est annulé ou indisponible : le fichier reste dans Documents
+ */
+export async function shareReportFile(uri) {
+  try {
+    const { Share } = await import('@capacitor/share')
+    await Share.share({ title: `Rapport ${APP_NAME}`, files: [uri], dialogTitle: 'Envoyer le rapport' })
+    return true
+  } catch {
+    return false
+  }
+}
+
+/**
  * Android et iPhone (où un lien de téléchargement ne fait rien) : écrit le PDF dans Documents puis ouvre la feuille
  * de partage ; dans un navigateur : téléchargement.
- * @returns {Promise<{ saved: 'documents'|'download', shared: boolean, platform: string }>}
+ * @returns {Promise<{ saved: 'documents'|'download', shared: boolean, platform: string, uri?: string }>}
  */
 export async function saveAndShareReport({ bytes, fileName }, { native = nativePlatform } = {}) {
   const platform = await native()
@@ -66,15 +80,8 @@ export async function saveAndShareReport({ bytes, fileName }, { native = nativeP
       directory: Directory.Documents,
       recursive: true,
     })
-    let shared = false
-    try {
-      const { Share } = await import('@capacitor/share')
-      await Share.share({ title: `Rapport ${APP_NAME}`, files: [uri], dialogTitle: 'Envoyer le rapport' })
-      shared = true
-    } catch {
-      // Partage annulé ou indisponible : le fichier reste dans Documents
-    }
-    return { saved: 'documents', shared, platform }
+    const shared = await shareReportFile(uri)
+    return { saved: 'documents', shared, platform, uri }
   }
   const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }))
   const a = document.createElement('a')

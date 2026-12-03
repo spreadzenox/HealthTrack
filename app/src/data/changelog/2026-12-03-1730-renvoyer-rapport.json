@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-03",
+  "kind": "amélioration",
+  "title": "Rapport médecin : « Envoyer à nouveau »",
+  "items": [
+    "Après « Créer le PDF », si vous avez fermé la fenêtre de partage, « Envoyer à nouveau » la rouvre avec le même fichier, sans le recréer."
+  ]
+}

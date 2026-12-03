@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🩹 03/12 17:30 : rapport médecin, « Envoyer à nouveau » (POLISH-SIM-201, en PR).** Après « Créer le PDF », si vous avez fermé la fenêtre de partage, un bouton la rouvre avec le même fichier, sans le recréer (Android et iPhone ; rien ne change dans un navigateur). Un build iPhone, merge au run suivant. Envois du soir du 02/12 (TestFlight, Alpha) toujours pas partis à 16:35 UTC ; « Votre avis » de ce matin est parti à l'heure.
+
 **🔀 03/12 16:30 : #1417 mergée (main b2c6800, release v1015, APK 35,7 Mo) : un jour où vous n'avez noté que vos selles compte partout.** Build iPhone vert du premier coup (28 min de Mac), captures iPhone de Tendances et d'Accueil lues, console sans erreur. Elle part avec l'Alpha et la build TestFlight du soir, si les crons de GitHub partent : ceux du 02/12 au soir ne sont toujours pas partis à 15:35 UTC (CD-CRON-RETARD).
 
 **🩹 03/12 15:30 : vos selles comptent comme un jour noté (POLISH-SIM-199) ; #1416 mergée.** Une persona voyait « Premier score dans 1 jour noté » sur la page Confort digestif et déjà un score dans Objectifs : reproduit, les deux comptaient le même nombre (elle avait noté entre les deux, ce qui relève de la barre qui « recule », PROP-SIM-22). Mais un vrai double compte existait : un jour où vous n'avez noté que vos selles comptait pour les pistes et pas pour Objectifs ni Ma journée. Il compte maintenant partout. En PR, un build iPhone, merge au run suivant.
