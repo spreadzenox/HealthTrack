@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔀 03/12 12:30 : #1414 mergée (main 429897b) : après une note de ventre « Douleur », Pilou est « près de vous ».** Captures lues des deux côtés (Accueil Android avec la douleur, Accueil iPhone clair et sombre du build de la PR). **#1415 (POLISH-SIM-200, Tendances ouvre aussi la digestion) remise sur main et passée en « prête »** : un build iPhone, merge au run suivant. Envois du soir du 02/12 (TestFlight 21:20, Alpha 23:45) toujours pas partis à 11:35 UTC (CD-CRON-RETARD).
+
 **🔀🩹 03/12 11:30 : #1413 mergée (release v1012, APK 35,7 Mo), le merge repasse.** main reçoit la puce « Poids · dès 3 pesées » de Tendances et la feuille du repère de calories qui prévient (POLISH-SIM-193, 195) ; #1412 fermée. #1414 (Pilou « près de vous » après une douleur) remise sur main et passée en « prête » : un build iPhone, merge au run suivant. **En PR (POLISH-SIM-200)** : si vous suivez votre digestion, Tendances s'ouvre sur deux courbes, bien-être et confort digestif ([capture](runs/captures/2026-12-03-1130/tendances-digestion-deux-courbes.png)). Relevé de l'examen bêta iPhone encore refusé par les permissions ; crons du soir du 02/12 toujours pas partis à 10:30 UTC.
 
 **🩹⛔ 03/12 10:30 : Pilou reste près de vous après une douleur (POLISH-SIM-197) ; merge de #1413 refusé.** Une persona notait « Douleur » un soir de crise et voyait Pilou « ravi », la jauge en hausse. Comme après une note de bien-être « Bof » ou « Difficile », Pilou dit maintenant « Près de vous » et la note de douleur ne fait pas monter la jauge (Accueil et widget). En PR brouillon empilée sur #1413 (pas de build Mac tant que #1412 et #1413 attendent). Le relevé de l'examen bêta iPhone (lecture seule) a aussi été refusé. 👉 Merger #1413 (squash ; elle contient #1412, à fermer ensuite), ou autoriser le merge pour la routine : 8 runs de suite bloqués.
@@ -173,6 +175,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 03/12 12:30 — [#1414 mergée ; #1415 prête](runs/2026-12-03-1230-merge-1414.md) | 🔀 | #1414 mergée (POLISH-SIM-197) ; #1415 (POLISH-SIM-200) remise sur main et passée en « prête » pour son build iPhone. |
 | 03/12 11:30 — [#1413 mergée ; Tendances et digestion](runs/2026-12-03-1130-tendances-digestion.md) | 🔀🩹 | #1413 mergée (POLISH-SIM-193, 195), #1412 fermée, #1414 prête ; POLISH-SIM-200 en PR : avec l'objectif digestion, Tendances s'ouvre sur bien-être et confort digestif. |
 | 03/12 10:30 — [Pilou après une douleur ; merge refusé (8)](runs/2026-12-03-1030-pilou-douleur.md) | 🩹⛔ | POLISH-SIM-197 : après une note de ventre « Douleur », Pilou « près de vous », jamais « ravi » ; merge de #1413 refusé. |
 | 03/12 09:30 — [Repère de calories ; merge refusé (7)](runs/2026-12-03-0930-repere-90.md) | 🩹⛔ | POLISH-SIM-195 : la feuille du repère dit que « Calories du jour » reste à faire jusqu'à 90 % ; merge de #1412 refusé une 7ᵉ fois. |
