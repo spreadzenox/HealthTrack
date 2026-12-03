@@ -40,6 +40,12 @@ describe('état du widget', () => {
     expect(widgetDayState([note(9, 1.25)], { now }).hard).toBe(true)
     expect(widgetDayState([note(9, 1.25), note(12, 3.75)], { now }).hard).toBe(false)
   })
+
+  it('une note de ventre « Douleur » : le widget ne fait pas la fête non plus (POLISH-SIM-197)', () => {
+    const gut = (h, level) => ({ type: 'gut', source: 'app_gut', at: iso(h), payload: { level } })
+    expect(widgetDayState([gut(9, 'pain')], { now }).hard).toBe(true)
+    expect(widgetDayState([gut(9, 'pain'), gut(12, 'calm')], { now }).hard).toBe(false)
+  })
 })
 
 describe('synchronisation', () => {

@@ -7,9 +7,11 @@
  * monter la jauge (même cran qu'avant elle, POLISH-SIM-181 : une jauge qui monte se lisait comme la forme de la
  * personne), les autres gestes du jour la font monter comme avant ; son mot devient « Près de vous » et Pilou reste au
  * calme, jamais « De bonne humeur » juste après (POLISH-PILOU-JOUR-DIFFICILE).
+ * Même chose quand la dernière note de ventre du jour est « Douleur » (POLISH-SIM-197) : jamais « Ravi » juste après.
  */
 import { localDateKey } from '../../services/analysisEngine'
 import { scoreToChoice } from '../../services/mood/wellbeingScale'
+import { GUT_TYPE, isGutDayNote } from '../../services/today'
 
 export const MOOD_WORDS = ['Tranquille', 'De bonne humeur', 'Content', 'Ravi', 'Rayonnant']
 export const MOOD_TOP = MOOD_WORDS.length - 1
@@ -26,6 +28,18 @@ export function hardDay(entries, now = new Date()) {
     .sort((a, b) => (a.at < b.at ? 1 : -1))[0]
   const choice = last ? scoreToChoice(last.payload?.score) : null
   return choice != null && choice <= 2
+}
+
+/**
+ * La dernière note de ventre du jour est « Douleur » (POLISH-SIM-197).
+ * @returns {{ counted: boolean }|null} `counted` : c'est le bilan du soir, compté dans les gestes du jour
+ */
+export function painDay(entries, now = new Date()) {
+  const today = localDateKey(now.toISOString())
+  const last = (entries || [])
+    .filter((e) => e?.type === GUT_TYPE && e.payload?.level && e.at && localDateKey(e.at) === today)
+    .sort((a, b) => (a.at < b.at ? 1 : -1))[0]
+  return last?.payload.level === 'pain' ? { counted: isGutDayNote(last) } : null
 }
 
 /**
@@ -54,13 +68,15 @@ function read(storage) {
  * Cran affiché : le plus haut du jour entre celui d'avant et celui des gestes ; gardé pour la journée.
  * @returns {{ level: number, word: string, fill: number, rose: boolean, calm: boolean }} `rose` : il vient de monter ;
  *   `calm` : jour difficile, Pilou garde son expression tranquille
+ *   `pain` : résultat de painDay ; la douleur, comme la note basse, ne fait pas monter la jauge
  */
-export function dayMood(done, total, { now = new Date(), storage = globalThis.localStorage, hard = false } = {}) {
+export function dayMood(done, total, { now = new Date(), storage = globalThis.localStorage, hard = false, pain = null } = {}) {
   const day = localDateKey(now.toISOString())
   const saved = read(storage)
   const before = saved?.day === day && Number.isInteger(saved.level) ? saved.level : 0
   // Jour difficile : la note de bien-être (toujours faite ce jour-là) ne compte pas dans les gestes
-  const level = Math.max(before, moodLevel(hard ? done - 1 : done, total))
+  // (de même le bilan du soir « Douleur »)
+  const level = Math.max(before, moodLevel(done - (hard ? 1 : 0) - (pain?.counted ? 1 : 0), total))
   if (level !== before || saved?.day !== day) {
     try {
       storage?.setItem(KEY, JSON.stringify({ day, level }))
@@ -68,6 +84,6 @@ export function dayMood(done, total, { now = new Date(), storage = globalThis.lo
       // stockage plein ou absent : la jauge reste juste pour cet affichage
     }
   }
-  const calm = hard && done > 0
+  const calm = (hard && done > 0) || Boolean(pain)
   return { level, word: calm ? MOOD_HARD_WORD : MOOD_WORDS[level], fill: moodFill(level), rose: level > before, calm }
 }

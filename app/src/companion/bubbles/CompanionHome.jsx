@@ -14,7 +14,7 @@ import LineIcon from '../../components/LineIcon'
 import BubbleIcon from './BubbleIcon'
 import ScrollBanner from './ScrollBanner'
 import { homeBubbles, habitQuestion, poppedMessage, bubblesLeftText, orbitWorld, stillProject, BUBBLE_RADIUS, GIFT_SPOT } from './bubbles'
-import { dayMood, hardDay, MOOD_TOP } from './mood'
+import { dayMood, hardDay, painDay, MOOD_TOP } from './mood'
 import { isExampleMode } from '../../storage/exampleMode'
 import { islandFlowers, flowerForBus, flowersForBus } from './flowers'
 import { firstWeek, openGift, markReadySeen, giftText, digestionCountdown, GIFTS, WEEK_DAYS, digestionMilestone,
@@ -324,7 +324,7 @@ export default function CompanionHome({ entries, askGut = false, habits = [], we
   const at = now || new Date()
   const list = homeBubbles(entries, { now: at, askGut, habits })
   // L'exemple de la visite guidée calcule son cran sans l'écrire : la vraie jauge du jour n'en garde rien (POLISH-SIM-142)
-  const mood = dayMood(list.done, list.total, { now: at, storage: isExampleMode() ? null : undefined, hard: hardDay(entries, at) })
+  const mood = dayMood(list.done, list.total, { now: at, storage: isExampleMode() ? null : undefined, hard: hardDay(entries, at), pain: painDay(entries, at) })
   const flowers = islandFlowers(entries, at)
   const flowerKey = flowers.today.map((f) => f.id).join('|')
   // `weekTick` relit la semaine après l'ouverture d'un cadeau

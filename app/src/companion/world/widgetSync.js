@@ -10,7 +10,7 @@ import { localDateKey } from '../../services/analysisEngine'
 import { worldDayKey } from './daylight.js'
 import { loadWorldContext, worldContextForDay, resetWorldContextCache } from './context.js'
 import { companionNameNow } from '../bubbles/name.js'
-import { hardDay } from '../bubbles/mood.js'
+import { hardDay, painDay } from '../bubbles/mood.js'
 
 const NativePilouWidget = registerPlugin('PilouWidget')
 
@@ -50,8 +50,9 @@ export function widgetDayState(entries, { now = new Date(), askGut = false, habi
     bed: Number.isFinite(context.bedtime) ? context.bedtime : -1,
     usageDay: days + (notedToday ? 0 : 1),
     name: String(name || 'Pilou').trim() || 'Pilou',
-    // dernière note du jour « Bof » ou « Difficile » : le widget ne fait pas la fête (POLISH-PILOU-JOUR-DIFFICILE)
-    hard: hardDay(entries, now),
+    // dernière note du jour « Bof » ou « Difficile », ou ventre « Douleur » : le widget ne fait pas la fête
+    // (POLISH-PILOU-JOUR-DIFFICILE, POLISH-SIM-197)
+    hard: hardDay(entries, now) || Boolean(painDay(entries, now)),
   }
 }
 
