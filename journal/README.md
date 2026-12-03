@@ -19,6 +19,8 @@
 
 **💡⛔ 03/12 20:30 : deux personas du soir ; merge de #1421 refusé.** « Tout mesurer » (jour 14, iPhone seul) exporte sans peine mais lit trois choses contraires sur son confort digestif (Accueil « 13 sur 14 » juste après sa note, Objectifs déjà « 3,4/5 ») et « Rien à éviter » au-dessus de « Lactose −2,4 pt » (barre hachurée sans légende). « Stressé et pressé » (jour 14, Amazfit) trouve l'écran « Repas enregistré » vide (les deux personas l'ont relevé), la feuille du repère de calories sans « Plus tard », et ne peut pas tracer l'oxygène du sang que sa montre envoie. 9ᵉ persona troublée par les délais : **PROP-SIM-22 attend toujours votre réponse**. Étapes POLISH-SIM-202 à 206, PROP-SIM-24 ([synthèse](simulations/2026-12-03-2030-synthese.md)). #1421 (outil des personas, 12 checks verts, pas de build iPhone) reste prête : 👉 la merger (squash), puis la PR de ce run, ou autoriser le merge pour la routine. Crons du 02/12 au soir (TestFlight, Alpha) toujours pas partis à 19:35 UTC.
 
+**🔀 04/12 00:30 : #1421 et #1422 mergées, le merge repasse ; TestFlight 1473.1473 chez « Testeurs Halcya ».** main 7abd168 (release **v1017** pour #1421, APK 35,7 Mo). #1423 (repère de calories « Plus tard », « Repas enregistré » qui redit le repas, légende des hachures : POLISH-SIM-205, 202, 204) remise sur main et passée en « prête » : un build iPhone, merge au run suivant. 1473.1473 approuvée par Apple dès la soumission ; 1462.1462 et 1444.1444 expirées (1244.1244 reste attachée à votre soumission App Store). Les envois du soir sont partis : TestFlight à 20:34 UTC, Alpha **101472** (main b5dbbec, avec #1419) à 21:50 UTC, en examen chez Google.
+
 **🔀 03/12 18:30 : #1419 mergée (main b5dbbec) : après « Créer le PDF », « Envoyer à nouveau » rouvre le partage du même fichier.** Build iPhone vert (34 min de Mac), capture iPhone du rapport lue (le bouton sous « … est aussi dans l'app Fichiers »), console sans erreur ; émulateurs Android verts. Elle part avec l'Alpha et la build TestFlight du soir, si les crons de GitHub partent : ceux du 02/12 au soir ne sont toujours pas partis à 17:35 UTC (CD-CRON-RETARD).
 
 **🩹 03/12 17:30 : rapport médecin, « Envoyer à nouveau » (POLISH-SIM-201, mergée à 18:30).** Après « Créer le PDF », si vous avez fermé la fenêtre de partage, un bouton la rouvre avec le même fichier, sans le recréer (Android et iPhone ; rien ne change dans un navigateur). Un build iPhone, merge au run suivant. Envois du soir du 02/12 (TestFlight, Alpha) toujours pas partis à 16:35 UTC ; « Votre avis » de ce matin est parti à l'heure.
@@ -168,7 +170,7 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v1016** (#1419, 03/12 18:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101462** (#1405, partie le 02/12 à 17:52 UTC, cron du 01/12 avec 18 h de retard) en examen chez Google | **1444.1444** chez « Testeurs Halcya » ; **1462.1462** (build du 02/12) en examen bêta depuis le 02/12 20:31 UTC ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
+| Dernière version | release **v1017** (#1421, 04/12 00:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101472** (b5dbbec, partie le 03/12 à 21:50 UTC) en examen chez Google | **1473.1473** (build du 03/12) chez « Testeurs Halcya », approuvée le 04/12 ; 1462.1462 et 1444.1444 expirées ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -197,6 +199,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 04/12 00:30 — [#1421 et #1422 mergées, TestFlight 1473](runs/2026-12-04-0030-merges-testflight.md) | 🔀 | #1421 et #1422 mergées (v1017) ; #1423 remise sur main, « prête » ; 1473.1473 chez les testeurs, 1462 et 1444 expirées. |
 | 03/12 23:30 — [Légende des hachures avant les lignes](runs/2026-12-03-2330-legende-hachure.md) | 🩹 | POLISH-SIM-204 dans #1423 ; « Play — Alpha » vert à 21:50 UTC ; merge de #1421 refusé une 5ᵉ fois. |
 | 03/12 22:30 — [« Repas enregistré » redit le repas](runs/2026-12-03-2230-repas-enregistre.md) | 🩹 | POLISH-SIM-202 dans #1423 ; TestFlight 1473.1473 envoyée ; merge de #1421 refusé une 4ᵉ fois. |
 | 03/12 21:30 — [Repère de calories, « Plus tard »](runs/2026-12-03-2130-calories-plus-tard.md) | 🩹 | POLISH-SIM-205 : lien « Plus tard » dans la feuille du repère ; PR brouillon #1423 empilée sur #1422 ; merge de #1421 refusé une 3ᵉ fois. |

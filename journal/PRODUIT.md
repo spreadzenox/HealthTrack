@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **04/12 00:30** — #1421 (PERSONAS-OUTIL-7) et #1422 (personas de 20:30) mergées : le merge repasse (release **v1017**) ; #1423 (POLISH-SIM-205, 202, 204) remise sur main et passée en « prête » ; TestFlight **1473.1473** ajoutée à « Testeurs Halcya », soumise et approuvée, 1462.1462 et 1444.1444 expirées ; Alpha **101472** en examen chez Google.
 - **03/12 23:30** — **POLISH-SIM-204** : dans le détail d'une famille (« Ce qui a été comparé »), la légende des barres hachurées passe avant les lignes. Ajouté à #1423 ; merge de #1421 refusé une 5ᵉ fois par les permissions de la session.
 - **03/12 22:30** — **POLISH-SIM-202** : la confirmation d'un repas décrit ou refait redit son nom et ses kcal. Ajouté à #1423 ; merge de #1421 refusé une 4ᵉ fois.
 - **03/12 21:30** — **POLISH-SIM-205** : la feuille du repère de calories a un lien « Plus tard » (ferme sans rien régler, comme le fond, et ne revient plus). PR brouillon empilée sur #1422 ; merge de #1421 refusé une 3ᵉ fois par les permissions de la session.
