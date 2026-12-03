@@ -9,6 +9,20 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🩹⛔ 03/12 09:30 : le repère de calories prévient (POLISH-SIM-195) ; merge de #1412 refusé une 7ᵉ fois.** Une persona voyait « Encore 1 chose » passer à « Encore 2 choses » juste après avoir choisi son repère : sans repère, un repas suffit à cocher « Calories du jour » ; avec un repère, la ligne attend 90 %. La feuille du repère le dit maintenant. En PR empilée sur #1412. Crons du soir du 02/12 toujours pas partis à 08:35 UTC. 👉 Merger #1412 puis la PR de ce run (squash), ou autoriser le merge pour la routine.
+
+**💡⛔ 03/12 08:30 : une persona du matin ; merge de #1412 refusé une 6ᵉ fois.** « Ventre, sans technique » (jour 14, Galaxy Watch) note son ventre, ses repas et crée le PDF, mais ne sait pas quoi éviter : trois délais différents le même matin (« dans 15 jours », « premier score dans 1 jour », « pistes au 28e ») et une barre qui semble reculer au 14e jour. 8ᵉ persona troublée par les délais : **PROP-SIM-22 attend votre réponse**. Étapes POLISH-SIM-198 à 201 ([synthèse](simulations/2026-12-03-0830-synthese.md)). Crons du soir du 02/12 toujours pas partis à 07:35 UTC. 👉 Merger #1412 à la main (squash), ou autoriser le merge pour la routine.
+
+**⛔ 03/12 07:30 : merge de #1412 refusé une 5ᵉ fois par les permissions de la session** (à jour sur main ; le job émulateur Android 15 de son dernier commit, journal seul, est annulé, tous les autres checks verts). Rien contourné. « Votre avis » est parti ce matin ; TestFlight et l'Alpha du 02/12 au soir pas encore partis à 06:30 UTC. 👉 Merger #1412 à la main (squash), ou autoriser le merge pour la routine.
+
+**⛔ 03/12 06:30 : merge de #1412 refusé une 4ᵉ fois par les permissions de la session** (verte, à jour sur main). Rien contourné. Les envois du soir du 02/12 (TestFlight 21:20, Alpha 23:45) ne sont toujours pas partis à 05:30 UTC : les crons de GitHub ont près de 20 h de retard (ceux du 01/12 sont partis le 02/12 entre 16:11 et 17:52 UTC). 👉 Merger #1412 à la main (squash), ou autoriser le merge pour la routine.
+
+**⛔ 03/12 04:30 : merge de #1412 refusé une 2ᵉ fois par les permissions de la session** (toujours verte, à jour sur main). Rien contourné. Les envois du soir du 02/12 (TestFlight, Alpha) ne sont pas encore partis à 03:30 UTC (retard habituel des crons). 👉 Merger #1412 à la main (squash), ou autoriser le merge pour la routine.
+
+**⛔ 03/12 03:30 : merge de #1412 refusé par les permissions de la session** (POLISH-SIM-193, tous checks verts, captures Android et iPhone de Tendances lues). Rien contourné. **Propriétaire** : merger #1412 (squash) ou laisser le run suivant réessayer.
+
+**✅ 03/12 02:30 : #1411 mergée** (release **v1011**, APK 35,7 Mo) : le repère de calories dit « pour garder votre poids » et le détail d'un jour de Tendances compte ses notes de digestion ; #1410 fermée (contenu repris). **En PR (POLISH-SIM-193)** : dans Tendances, toucher « Poids · dès 3 pesées » dit combien de pesées vous avez ce mois-ci et mène à « Noter mon poids ». Merge au run suivant, après le build iPhone. Le relevé de l'examen bêta iPhone (lecture seule) a été refusé par les permissions : 1462.1462 toujours en examen d'après le dernier relevé.
+
 **🩹 03/12 01:30 : test daté réparé dans #1411** (la période de lancement finie à 23:00 UTC faisait échouer un test de l'accueil ; main aurait viré au rouge au prochain push). 👉 #1411 doit entrer sur main avant tout autre merge.
 
 **⛔ 03/12 00:30 : merge de #1411 refusé une 2ᵉ fois par les permissions de la session** (3ᵉ run de suite bloqué). Rien contourné, rien de neuf à livrer ; main vert. 👉 Merger #1411 à la main (squash, puis fermer #1410), ou autoriser le merge pour la routine. Période de lancement play finie à 23:00 UTC ; les 3 testeurs actifs gardent Gold jusqu'au 27/12.
@@ -126,7 +140,7 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v1010** (#1405, 02/12 14:33 UTC, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101462** (#1405, partie le 02/12 à 17:52 UTC, cron du 01/12 avec 18 h de retard) en examen chez Google | **1444.1444** chez « Testeurs Halcya » ; **1462.1462** (build du 02/12) envoyée à Apple, soumission à l'examen bêta en attente (lancement refusé à la routine) ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
+| Dernière version | release **v1011** (#1411, 03/12 01:32 UTC, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101462** (#1405, partie le 02/12 à 17:52 UTC, cron du 01/12 avec 18 h de retard) en examen chez Google | **1444.1444** chez « Testeurs Halcya » ; **1462.1462** (build du 02/12) en examen bêta depuis le 02/12 20:31 UTC ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -155,6 +169,14 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 03/12 09:30 — [Repère de calories ; merge refusé (7)](runs/2026-12-03-0930-repere-90.md) | 🩹⛔ | POLISH-SIM-195 : la feuille du repère dit que « Calories du jour » reste à faire jusqu'à 90 % ; merge de #1412 refusé une 7ᵉ fois. |
+| 03/12 08:30 — [Persona du matin ; merge refusé (6)](runs/2026-12-03-0830-persona-ventre-J14.md) | 💡⛔ | « Ventre, sans technique » J14 (Galaxy Watch) → POLISH-SIM-198 à 201 ; seuils 7/14 vs 14/28 soldés (REFONTE-6d) ; merge de #1412 refusé une 6ᵉ fois. |
+| 03/12 07:30 — [Merge de #1412 refusé (5)](runs/2026-12-03-0730-merge-1412-refuse-5.md) | ⛔ | Merge refusé une 5ᵉ fois. « Votre avis » parti ; crons du soir du 02/12 toujours en retard. |
+| 03/12 06:30 — [Merge de #1412 refusé (4)](runs/2026-12-03-0630-merge-1412-refuse-4.md) | ⛔ | #1412 toujours verte ; merge refusé une 4ᵉ fois. Crons du soir du 02/12 pas encore partis (retard de GitHub). |
+| 03/12 05:30 — [Merge de #1412 refusé (3)](runs/2026-12-03-0530-merge-1412-refuse-3.md) | ⛔ | #1412 toujours verte ; merge refusé une 3ᵉ fois. Envois du soir du 02/12 pas encore partis. |
+| 03/12 04:30 — [Merge de #1412 refusé (2)](runs/2026-12-03-0430-merge-1412-refuse-2.md) | ⛔ | #1412 toujours verte ; merge refusé une 2ᵉ fois. Envois du soir du 02/12 pas encore partis. |
+| 03/12 03:30 — [Merge de #1412 refusé](runs/2026-12-03-0330-merge-1412-refuse.md) | ⛔ | #1412 verte, captures lues des deux côtés ; merge refusé par les permissions. Pas de nouveau code. |
+| 03/12 02:30 — [Puce du poids](runs/2026-12-03-0230-puce-poids.md) | ✅🔧 | #1411 mergée (v1011), #1410 fermée ; POLISH-SIM-193 en PR (la puce « Poids · dès 3 pesées » mène à la saisie). |
 | 03/12 01:30 — [Test daté réparé](runs/2026-12-03-0130-test-periode-lancement.md) | 🩹 | Test ACC-9 rouge depuis la fin de la période de lancement (date en dur) : échéance relative à l'horloge ; poussé sur #1411. |
 | 02/12 22:30 — [Deux notes de ventre](runs/2026-12-02-2230-deux-notes-ventre.md) | 🔧⛔ | Merge de #1410 refusé (verte) ; POLISH-SIM-196 en PR empilée (« · 2 notes » dans le détail du jour). |
 | 02/12 23:30 — [Merge de #1411 refusé](runs/2026-12-02-2330-merge-1411-refuse.md) | ⛔ | #1411 (contient #1410) verte, capture iPhone lue ; merge refusé par les permissions. |

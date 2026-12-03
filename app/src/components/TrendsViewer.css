@@ -492,6 +492,26 @@ button.trends-chip {
   background: var(--text-muted);
 }
 
+/* POLISH-SIM-193 : la puce en attente se touche et dit où en est la mesure */
+.trends-chip.is-pending[aria-expanded] {
+  cursor: pointer;
+}
+
+.trends-pending-hint {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.trends-pending-hint a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+}
+
 .trends-add-caption {
   margin: 10px 0 0;
   font-size: 0.78rem;

@@ -1505,17 +1505,24 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       donc la carte fictive restait cachée et la ligne « Vos notes de digestion (14 jours) sont gardées » parlait des
       notes fictives. `gut` est relu à chaque rendu : dans l'exemple, la carte Confort digestif fictive s'affiche
       (comme à l'ouverture directe) et la ligne disparaît. Test `Objectives.test.jsx` (page ouverte, puis exemple).
-    - [ ] **POLISH-SIM-193 — Puce « Poids · dès 3 pesées » muette** (02/12 20:30, Prendre soin J45,
+    - [x] **POLISH-SIM-193 — Puce « Poids · dès 3 pesées » muette** (02/12 20:30, Prendre soin J45,
       [synthèse](simulations/2026-12-02-2030-synthese.md), capture `tendances-poids-grise.png`) : Données › Tendances ›
       « + », la puce grisée (`TrendsViewer.jsx` l. 24) ne réagit pas. Spec : toucher la puce ouvre la saisie du poids
       existante (`BodyProfileCard`) ou dit où peser, avec « 0/3 pesées ». Test d'abord.
+      **Fait le 03/12 02:30** : la puce en attente (« + » et « Choisissez une courbe ») ouvre ou referme une ligne
+      « Poids : 2 pesées sur 3 ce mois-ci. Noter mon poids » (lien vers Nutrition, où se trouve le profil) ; une autre
+      mesure dit « Sommeil : 1 jour sur 3 ce mois-ci. » ; aucune courbe ajoutée. Tests `Trends.test.jsx`, captures
+      claire et sombre (`runs/captures/2026-12-03-0230/`).
     - [x] **POLISH-SIM-194 — Repère de calories ambigu** (Prendre soin J45, `repere-calories.png`) : dire que c'est un
       repère pour garder son poids ; « par pas de 50 » → « de 50 en 50 » (lu comme des pas). Texte seul, test SLOP.
       **Fait le 02/12 21:30** (`CalorieTargetSheet.jsx`) : « Estimé d’après votre profil et vos pas, pour garder votre
       poids. À vous de l’ajuster. » et « kcal par jour, de 50 en 50 ». Test `CalorieTargetSheet.test.jsx`.
-    - [ ] **POLISH-SIM-195 — « Encore N choses aujourd'hui » monte après une action** (Prendre soin J45,
+    - [x] **POLISH-SIM-195 — « Encore N choses aujourd'hui » monte après une action** (Prendre soin J45,
       `journee-calories.png`) : 1 → 2 après le réglage du repère. Reproduire d'abord ; si la ligne calories s'ajoute,
       le dire ; sinon corriger le compte (Accueil et Ma journée identiques).
+      **Fait le 03/12 09:30** : reproduit par le code (`caloriesTask` : sans repère, le 1er repas fait la ligne ; avec un
+      repère, elle n'est faite qu'à 90 %, donc elle revient). Le compte est juste : la feuille le dit désormais
+      (« « Calories du jour » restera à faire jusqu'à 90 % de ce repère. »), test dans `CalorieTargetSheet.test.jsx`.
     - [x] **POLISH-SIM-196 — Deux notes digestives le même jour** (Ventre J14, `tendances-detail-jour.png`) : la fiche
       du jour garde la plus marquée (`trendsDay.js` l. 66, voulu) sans dire qu'il y en a eu deux. Spec : « noté
       « douleur » · 2 notes » ou la liste des notes du jour ; la courbe reste l'estimation (TS-1). Test d'abord.
@@ -1525,6 +1532,15 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - [ ] **POLISH-SIM-197 — Pilou « ravi » juste après une note « douleur »** (Ventre J14, `accueil-pilou-ravi.png`) :
       spec à confronter au brief § 5 et aux SPEC Pilou : après une note « douleur » du jour, jamais « ravi » ; un état
       attentif. Maquette si l'état n'existe pas.
+    - [ ] **POLISH-SIM-198 — La barre de Confort digestif « recule » au 14e jour** (03/12 08:30, Ventre sans
+      technique J14, [synthèse](simulations/2026-12-03-0830-synthese.md)) : 13/14 presque pleine, puis 14/28 à moitié.
+      Montrer le palier franchi puis le suivant. À traiter avec PROP-SIM-22 (8ᵉ persona troublée par les délais).
+    - [ ] **POLISH-SIM-199 — Score dans Objectifs avant « Premier score dans 1 jour »** (`objectifs-score-3-4.png`) :
+      reproduire d'abord (score du bien-être ou du confort digestif ?) ; un seul compte par objectif.
+    - [ ] **POLISH-SIM-200 — Tendances ouvre sur Bien-être pour une persona « digestion »** : ouvrir sur la courbe de
+      l'objectif choisi (relire T1 à T4 du 07/11 avant ; Semaine par défaut inchangée).
+    - [ ] **POLISH-SIM-201 — Rapport médecin : « téléchargé » sans suite** : après « Créer le PDF », proposer
+      Ouvrir / Partager. L'accès hors de Réglages › Sauvegarde reste une proposition si une 2ᵉ persona le cherche.
     - [ ] **PROP-SIM-23 — Le poids pour qui veut maigrir** (proposition, mode polish : maquette avant code, accord du
       propriétaire) : « Noter mon poids » dans « Autre chose » et un objectif « Poids » (poids visé facultatif) ; la
       persona « Prendre soin de soi, maigrir » n'a ni l'un ni l'autre. À trancher avec le périmètre du brief § 3.1.

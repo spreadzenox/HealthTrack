@@ -7,7 +7,7 @@
  */
 import { useEffect, useState } from 'react'
 import {
-  setCalorieGoal, roundCalorieTarget, markCalorieOfferSeen, profileComplete, DEFAULT_CALORIE_TARGET, CALORIE_STEP, MIN_CALORIE_TARGET, MAX_CALORIE_TARGET,
+  setCalorieGoal, roundCalorieTarget, markCalorieOfferSeen, profileComplete, DEFAULT_CALORIE_TARGET, CALORIE_DONE_RATIO, CALORIE_STEP, MIN_CALORIE_TARGET, MAX_CALORIE_TARGET,
 } from '../settings/calorieGoal'
 import { getBodyProfile } from '../services/bodyProfile'
 import { computeDailyEnergyKcal } from '../services/nutrientReferenceIntakes'
@@ -74,6 +74,8 @@ export default function CalorieTargetSheet({ onClose, loadProfile = getBodyProfi
                 disabled={target >= MAX_CALORIE_TARGET} onClick={() => step(CALORIE_STEP)}>+</button>
             </div>
             <p className="hint calorie-sheet-unit">kcal par jour, de 50 en 50</p>
+            {/* POLISH-SIM-195 : sans repère, le premier repas faisait la ligne ; avec un repère, elle revient jusqu’à 90 %. */}
+            <p className="hint">« Calories du jour » restera à faire jusqu’à {Math.round(CALORIE_DONE_RATIO * 100)}&nbsp;% de ce repère.</p>
             <button type="button" className="btn calorie-sheet-main" onClick={() => close({ targetKcal: target })}>
               C’est mon repère
             </button>
