@@ -1530,7 +1530,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       « noté « douleur » · 2 notes » au-delà d'une note ; chiffre et courbe inchangés. Tests `trendsDay.test.js`,
       `trendsData.test.js` ; capture Tendances › Semaine › lundi 30/11 (« noté « calme » · 2 notes »).
     - [x] **POLISH-SIM-197 — Pilou « ravi » juste après une note « douleur »** (Ventre J14, `accueil-pilou-ravi.png`) :
-      FAIT 03/12 10:30 (PR empilée sur #1413). Brief § 8 (« un jour difficile, il est réconfortant ») : l'état existait
+      FAIT 03/12 10:30, mergé 03/12 12:30 (#1414, main 429897b). Brief § 8 (« un jour difficile, il est réconfortant ») : l'état existait
       déjà pour une note de bien-être basse (« Près de vous », POLISH-PILOU-JOUR-DIFFICILE). `painDay` : la dernière note
       de ventre du jour est « Douleur » → même état ; le bilan du soir « Douleur » ne fait pas monter la jauge (comme
       POLISH-SIM-181), une note d'un moment n'y comptait déjà pas ; une note « Calme » plus tard rend l'humeur. Widget
@@ -1541,10 +1541,19 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       Montrer le palier franchi puis le suivant. À traiter avec PROP-SIM-22 (8ᵉ persona troublée par les délais).
     - [ ] **POLISH-SIM-199 — Score dans Objectifs avant « Premier score dans 1 jour »** (`objectifs-score-3-4.png`) :
       reproduire d'abord (score du bien-être ou du confort digestif ?) ; un seul compte par objectif.
-    - [ ] **POLISH-SIM-200 — Tendances ouvre sur Bien-être pour une persona « digestion »** : ouvrir sur la courbe de
-      l'objectif choisi (relire T1 à T4 du 07/11 avant ; Semaine par défaut inchangée).
+    - [x] **POLISH-SIM-200 — Tendances ouvre sur Bien-être pour une persona « digestion »** : FAIT 03/12 11:30 (PR
+      #1415, remise sur main le 03/12 12:30). T1 relue (« le bien-être d'abord, en Semaine s'il a 3 jours ») : elle tient. Avec l'objectif
+      digestion (`gutCardMode() === 'show'`), `defaultTrendsView` ouvre Bien-être **et** Confort digestif quand la
+      digestion a sa courbe ; sans bien-être, la digestion passe avant les autres mesures. Sans l'objectif, rien ne
+      change ; une demande explicite (`?mesure`, `?vue=jour`) et les courbes gardées dans la session priment toujours.
+      Tests `trendsData.test.js`, `Trends.test.jsx` (rouges d'abord) ; capture
+      `runs/captures/2026-12-03-1130/tendances-digestion-deux-courbes.png` (`--onboarding=gut`).
     - [ ] **POLISH-SIM-201 — Rapport médecin : « téléchargé » sans suite** : après « Créer le PDF », proposer
       Ouvrir / Partager. L'accès hors de Réglages › Sauvegarde reste une proposition si une 2ᵉ persona le cherche.
+      Relu le 03/12 13:30 : sur Android et iPhone, `saveAndShareReport` range le PDF dans Documents **et ouvre déjà la
+      feuille de partage** (« Envoyer le rapport ») ; le « téléchargé » sans suite n'existe que dans le navigateur des
+      simulations. Reste, petit : un bouton « Envoyer à nouveau » si la personne a fermé la feuille. À faire dans une PR
+      qui a déjà son build iPhone (CI économe), pas seule.
     - [ ] **PROP-SIM-23 — Le poids pour qui veut maigrir** (proposition, mode polish : maquette avant code, accord du
       propriétaire) : « Noter mon poids » dans « Autre chose » et un objectif « Poids » (poids visé facultatif) ; la
       persona « Prendre soin de soi, maigrir » n'a ni l'un ni l'autre. À trancher avec le périmètre du brief § 3.1.

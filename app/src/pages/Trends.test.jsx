@@ -416,6 +416,28 @@ describe('Journal › Tendances (ORG-3)', () => {
     expect(screen.getByRole('button', { name: 'Jour' })).toHaveAttribute('aria-pressed', 'true')
   })
 
+  it('POLISH-SIM-200 : avec l’objectif digestion, Bien-être et Confort digestif ensemble à l’ouverture', async () => {
+    const gutDays = { ...states, showDigestiveCurve: true, days: states.days.map((x) => ({ ...x, observed: { ...x.observed, digestion: !x.future } })) }
+    localStorage.setItem('healthtrack_onboarding', JSON.stringify({ done: true, goals: ['wellbeing', 'gut'] }))
+    try {
+      renderWith('/tendances', { st: gutDays })
+      expect(await screen.findByRole('img', { name: 'Courbe de Bien-être, Confort digestif' })).toBeInTheDocument()
+    } finally {
+      localStorage.removeItem('healthtrack_onboarding')
+    }
+  })
+
+  it('POLISH-SIM-200 : sans l’objectif digestion, le bien-être seul (T1 inchangée)', async () => {
+    const gutDays = { ...states, showDigestiveCurve: true, days: states.days.map((x) => ({ ...x, observed: { ...x.observed, digestion: !x.future } })) }
+    localStorage.setItem('healthtrack_onboarding', JSON.stringify({ done: true, goals: ['wellbeing'] }))
+    try {
+      renderWith('/tendances', { st: gutDays })
+      expect(await screen.findByRole('img', { name: 'Courbe de Bien-être' })).toBeInTheDocument()
+    } finally {
+      localStorage.removeItem('healthtrack_onboarding')
+    }
+  })
+
   it('T1 : sans bien-être, la première mesure qui a une courbe s’affiche en Semaine', async () => {
     renderWith('/tendances', { st: null, f: [] })
     expect(await screen.findByRole('img', { name: 'Courbe de Sommeil' })).toBeInTheDocument()

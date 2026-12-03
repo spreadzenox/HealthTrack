@@ -132,6 +132,20 @@ describe('Vue par défaut de Tendances (correction T1 du 07/11)', () => {
     expect(defaultTrendsView({ available: ['sleep', 'steps'], hasWellbeing: false })).toEqual({ period: 'week', keys: ['sleep'] })
     expect(defaultTrendsView({ available: [], hasWellbeing: false })).toEqual({ period: 'week', keys: [] })
   })
+  it('POLISH-SIM-200 : avec l\'objectif digestion, le confort digestif s\'ouvre avec le bien-être', async () => {
+    const { defaultTrendsView } = await import('./trendsData')
+    expect(defaultTrendsView({ available: ['wellbeing', 'digestion', 'steps'], hasWellbeing: true, gut: true }))
+      .toEqual({ period: 'week', keys: ['wellbeing', 'digestion'] })
+    // Sans l'objectif : inchangé (T1)
+    expect(defaultTrendsView({ available: ['wellbeing', 'digestion'], hasWellbeing: true }))
+      .toEqual({ period: 'week', keys: ['wellbeing'] })
+    // Pas encore de courbe digestive : le bien-être seul
+    expect(defaultTrendsView({ available: ['wellbeing', 'steps'], hasWellbeing: true, gut: true }))
+      .toEqual({ period: 'week', keys: ['wellbeing'] })
+    // Sans bien-être du tout : la digestion avant les autres mesures
+    expect(defaultTrendsView({ available: ['sleep', 'digestion'], hasWellbeing: false, gut: true }))
+      .toEqual({ period: 'week', keys: ['digestion'] })
+  })
   it('une demande explicite (?mesure, ?vue=jour) prime', async () => {
     const { defaultTrendsView } = await import('./trendsData')
     expect(defaultTrendsView({ asked: 'digestion', available: ['wellbeing'], hasWellbeing: true })).toEqual({ period: 'week', keys: ['digestion'] })
