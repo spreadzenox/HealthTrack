@@ -65,6 +65,17 @@ describe('Feuille « Votre repère de calories » (R29-REPAS-CALORIES, 2e partie
     expect(calorieOfferSeen()).toBe(true)
   })
 
+  it('« Plus tard » ferme sans rien régler, comme le fond (POLISH-SIM-205)', async () => {
+    // Stressé et pressé J14 : la seule sortie visible était « Ne pas compter les calories ».
+    const onClose = vi.fn()
+    render(<CalorieTargetSheet onClose={onClose} loadProfile={async () => full} />)
+    await screen.findByTestId('calorie-sheet-value')
+    fireEvent.click(screen.getByRole('button', { name: 'Plus tard' }))
+    expect(getCalorieGoal()).toEqual({ enabled: true, targetKcal: null })
+    expect(calorieOfferSeen()).toBe(true)
+    expect(onClose).toHaveBeenCalled()
+  })
+
   it('fermer par le fond ne règle rien mais ne la repropose pas', async () => {
     const onClose = vi.fn()
     const { container } = render(<CalorieTargetSheet onClose={onClose} loadProfile={async () => full} />)

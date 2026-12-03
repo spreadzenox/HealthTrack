@@ -1577,7 +1577,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - [ ] **POLISH-SIM-204 — Alimentation : « Rien à éviter » puis « Lactose −2,4 pt »** (`alimentation-lactose.png`) :
       légende d'une ligne pour la barre hachurée (effet pas assez sûr) ou chiffre des effets non retenus en gris.
       Rien de renforcé (règle 5) : dire ce que montre déjà le hachuré.
-    - [ ] **POLISH-SIM-205 — Repère de calories : pas de « Plus tard »** (Stressé et pressé J14, `popup-calories.png`) :
+    - [x] **POLISH-SIM-205 — Repère de calories : pas de « Plus tard »** (FAIT 03/12 21:30 : lien « Plus tard » sous « Ne pas compter les calories », même effet que le fond ; test ; en PR empilée sur #1422) (Stressé et pressé J14, `popup-calories.png`) :
       seule sortie visible « Ne pas compter les calories ». Ajouter une croix ou « Plus tard » (même effet que le fond).
     - [ ] **POLISH-SIM-206 — Tendances › Mois commence avant les données** (`tendances-mois.png`) : axe au 04/11, données
       dès le 19/11, trois courbes emmêlées. Commencer l'axe au premier jour avec une donnée ; relire T1 à T4 avant.
