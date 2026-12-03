@@ -26,6 +26,14 @@ il ne lit jamais le code. Consigne donnée aux agents : `brief.md`. Tirage : per
 prorata des poids, moment uniforme parmi 1, 14, 45 ; une configuration iPhone est jouée sur l'apparence Android
 (même code).
 
+**Consigne de l'agent (PERSONAS-OUTIL-7 « consigne », 03/12)** : ne jamais la recopier à la main. Dans `app/` :
+`node scripts/persona/consigne.mjs --persona=2 --equipment="Samsung + Galaxy Watch (config 4)" --day=14 --port=7811
+--simid=AAAA-MM-JJ-HHMM-<persona>-J<n> --out=<dossier>/consigne.txt [--notes="…"]` écrit le brief avec la persona
+(n°, nom, description de `../PERSONAS.md`), le matériel et le moment en tête, le port, le rapport et le dossier des
+captures substitués. Il refuse (code 1) une persona retirée (4, 5), un marqueur resté, un autre port ou un brief
+tronqué. On colle ensuite **tout le contenu du fichier** dans le message de lancement de l'agent. Tests :
+`consigne.test.mjs`.
+
 **Mise à jour depuis la version des testeurs (`--legacy`, 16/11, REFONTE-UPG-0)** : pour un jour > 1, rejoue un
 testeur qui avait la version d'avant la refonte « Compagnon » : accueil fini dans l'ancienne version (objectifs de
 `--goals`, par exemple `sport,cycle`, sans version d'objectifs : l'app les convertit à l'ouverture comme chez lui),
