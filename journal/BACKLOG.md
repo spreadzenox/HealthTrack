@@ -1550,6 +1550,10 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       `runs/captures/2026-12-03-1130/tendances-digestion-deux-courbes.png` (`--onboarding=gut`).
     - [ ] **POLISH-SIM-201 — Rapport médecin : « téléchargé » sans suite** : après « Créer le PDF », proposer
       Ouvrir / Partager. L'accès hors de Réglages › Sauvegarde reste une proposition si une 2ᵉ persona le cherche.
+      Relu le 03/12 13:30 : sur Android et iPhone, `saveAndShareReport` range le PDF dans Documents **et ouvre déjà la
+      feuille de partage** (« Envoyer le rapport ») ; le « téléchargé » sans suite n'existe que dans le navigateur des
+      simulations. Reste, petit : un bouton « Envoyer à nouveau » si la personne a fermé la feuille. À faire dans une PR
+      qui a déjà son build iPhone (CI économe), pas seule.
     - [ ] **PROP-SIM-23 — Le poids pour qui veut maigrir** (proposition, mode polish : maquette avant code, accord du
       propriétaire) : « Noter mon poids » dans « Autre chose » et un objectif « Poids » (poids visé facultatif) ; la
       persona « Prendre soin de soi, maigrir » n'a ni l'un ni l'autre. À trancher avec le périmètre du brief § 3.1.

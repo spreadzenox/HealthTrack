@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔁 03/12 13:30 : build iPhone de #1415 relancé.** Au passage en « prête », le build iPhone de #1415 a été annulé puis sauté (aucun build Mac fait sur la PR) ; le compte rendu de ce run le relance, merge au run suivant une fois la capture iPhone de Tendances lue. Correction : les envois du soir du 02/12 n'étaient pas en retard, ils sont partis le 02/12 avant le soir (TestFlight 16:11 UTC, Alpha 101462 à 17:52 UTC, crons du 01/12 en retard) ; ceux du 03/12 partiront ce soir. Release **v1013** (#1414, APK 35,7 Mo) publiée. POLISH-SIM-201 relu : sur le téléphone, la feuille de partage s'ouvre déjà après « Créer le PDF ».
+
 **🔀 03/12 12:30 : #1414 mergée (main 429897b) : après une note de ventre « Douleur », Pilou est « près de vous ».** Captures lues des deux côtés (Accueil Android avec la douleur, Accueil iPhone clair et sombre du build de la PR). **#1415 (POLISH-SIM-200, Tendances ouvre aussi la digestion) remise sur main et passée en « prête »** : un build iPhone, merge au run suivant. Envois du soir du 02/12 (TestFlight 21:20, Alpha 23:45) toujours pas partis à 11:35 UTC (CD-CRON-RETARD).
 
 **🔀🩹 03/12 11:30 : #1413 mergée (release v1012, APK 35,7 Mo), le merge repasse.** main reçoit la puce « Poids · dès 3 pesées » de Tendances et la feuille du repère de calories qui prévient (POLISH-SIM-193, 195) ; #1412 fermée. #1414 (Pilou « près de vous » après une douleur) remise sur main et passée en « prête » : un build iPhone, merge au run suivant. **En PR (POLISH-SIM-200)** : si vous suivez votre digestion, Tendances s'ouvre sur deux courbes, bien-être et confort digestif ([capture](runs/captures/2026-12-03-1130/tendances-digestion-deux-courbes.png)). Relevé de l'examen bêta iPhone encore refusé par les permissions ; crons du soir du 02/12 toujours pas partis à 10:30 UTC.
@@ -175,6 +177,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 03/12 13:30 — [Build iPhone de #1415 relancé](runs/2026-12-03-1330-build-ios-1415.md) | 🔁 | Build iPhone de #1415 annulé au passage en « prête » : relancé ; v1013 publiée ; POLISH-SIM-201 relu (partage déjà ouvert sur téléphone). |
 | 03/12 12:30 — [#1414 mergée ; #1415 prête](runs/2026-12-03-1230-merge-1414.md) | 🔀 | #1414 mergée (POLISH-SIM-197) ; #1415 (POLISH-SIM-200) remise sur main et passée en « prête » pour son build iPhone. |
 | 03/12 11:30 — [#1413 mergée ; Tendances et digestion](runs/2026-12-03-1130-tendances-digestion.md) | 🔀🩹 | #1413 mergée (POLISH-SIM-193, 195), #1412 fermée, #1414 prête ; POLISH-SIM-200 en PR : avec l'objectif digestion, Tendances s'ouvre sur bien-être et confort digestif. |
 | 03/12 10:30 — [Pilou après une douleur ; merge refusé (8)](runs/2026-12-03-1030-pilou-douleur.md) | 🩹⛔ | POLISH-SIM-197 : après une note de ventre « Douleur », Pilou « près de vous », jamais « ravi » ; merge de #1413 refusé. |
