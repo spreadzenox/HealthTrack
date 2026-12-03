@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔧⛔ 03/12 19:30 : la consigne des personas ne peut plus partir incomplète (PERSONAS-OUTIL-7, #1421 prête, merge refusé par les permissions de la session).** Un petit outil écrit la consigne de chaque simulation (persona, matériel, moment, puis tout le brief) et la refuse s'il manque quelque chose ; deux agents étaient partis sans le brief le 02/12. Rien ne change dans l'app, aucun build iPhone ; tous les checks de #1421 sont verts, le run suivant la merge (ou vous, en squash). Release **v1016** (« Envoyer à nouveau » du rapport médecin) publiée. Envois du soir du 02/12 (TestFlight, Alpha) toujours pas partis à 18:30 UTC (CD-CRON-RETARD).
+
 **🔀 03/12 18:30 : #1419 mergée (main b5dbbec) : après « Créer le PDF », « Envoyer à nouveau » rouvre le partage du même fichier.** Build iPhone vert (34 min de Mac), capture iPhone du rapport lue (le bouton sous « … est aussi dans l'app Fichiers »), console sans erreur ; émulateurs Android verts. Elle part avec l'Alpha et la build TestFlight du soir, si les crons de GitHub partent : ceux du 02/12 au soir ne sont toujours pas partis à 17:35 UTC (CD-CRON-RETARD).
 
 **🩹 03/12 17:30 : rapport médecin, « Envoyer à nouveau » (POLISH-SIM-201, mergée à 18:30).** Après « Créer le PDF », si vous avez fermé la fenêtre de partage, un bouton la rouvre avec le même fichier, sans le recréer (Android et iPhone ; rien ne change dans un navigateur). Un build iPhone, merge au run suivant. Envois du soir du 02/12 (TestFlight, Alpha) toujours pas partis à 16:35 UTC ; « Votre avis » de ce matin est parti à l'heure.
@@ -187,6 +189,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 03/12 19:30 — [Consigne des personas](runs/2026-12-03-1930-consigne-personas.md) | 🔧 | PERSONAS-OUTIL-7 : `consigne.mjs` écrit et vérifie la consigne complète d'une simulation ; outil seul, sans build iPhone ; #1421 verte, merge refusé par les permissions. Crons du 02/12 au soir toujours pas partis. |
 | 03/12 18:30 — [#1419 mergée](runs/2026-12-03-1830-merge-1419.md) | 🔀 | Build iPhone de #1419 vert, capture du rapport lue, #1419 mergée (POLISH-SIM-201) ; crons du 02/12 au soir toujours pas partis. |
 | 03/12 17:30 — [« Envoyer à nouveau »](runs/2026-12-03-1730-renvoyer-rapport.md) | 🩹 | POLISH-SIM-201 : après « Créer le PDF », un bouton rouvre le partage du PDF rangé dans Documents ; build iPhone relancé. |
 | 03/12 16:30 — [#1417 mergée](runs/2026-12-03-1630-merge-1417.md) | 🔀 | Build iPhone de #1417 vert, captures lues, #1417 mergée (POLISH-SIM-199) ; crons du 02/12 au soir toujours pas partis. |

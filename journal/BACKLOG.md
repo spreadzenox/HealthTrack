@@ -1571,9 +1571,14 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - [ ] **PROP-SIM-23 — Le poids pour qui veut maigrir** (proposition, mode polish : maquette avant code, accord du
       propriétaire) : « Noter mon poids » dans « Autre chose » et un objectif « Poids » (poids visé facultatif) ; la
       persona « Prendre soin de soi, maigrir » n'a ni l'un ni l'autre. À trancher avec le périmètre du brief § 3.1.
-    - [ ] **PERSONAS-OUTIL-7 — Consigne complète garantie** : deux fois le 02/12, un agent est parti sans le texte du
+    - [x] **PERSONAS-OUTIL-7 — Consigne complète garantie** (homonyme de la candidate « faux greffon Santé », toujours
+      ouverte) : deux fois le 02/12, un agent est parti sans le texte du
       brief. Un script écrit la consigne substituée (brief + persona + port + fichiers) et l'orchestration la colle
-      depuis ce fichier, vérifiée (taille, port) avant le lancement.
+      depuis ce fichier, vérifiée (taille, port) avant le lancement. **FAIT 03/12 19:30** :
+      `app/scripts/persona/consigne.mjs` (persona, matériel et moment en tête ; `__PORT__`, `OUTFILE`, `SIMID`
+      substitués sans toucher « RAPPORT » ; refus d'une persona retirée, d'un marqueur resté, d'un autre port ou d'un
+      brief tronqué). Tests `consigne.test.mjs` (7, rouges d'abord) ; mode d'emploi dans `simulations/README.md`.
+      Pas de script npm : `package.json` relancerait un build iPhone (CI économe).
     - Relevés le 02/12 : « go courbes » (4ᵉ persona qui cherche cœur et oxygène de la montre ; « Tout mesurer » veut
       superposer pas et calories) ; PROP-SIM-22 (6ᵉ persona sur les délais). Une persona chacun, à revoir s'ils
       reviennent : feuille du repère de calories non fermée au premier repas (voulue), dépli « liens pas encore
