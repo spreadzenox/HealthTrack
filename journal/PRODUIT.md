@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **03/12 18:30** — #1419 (**POLISH-SIM-201**) mergée (main b5dbbec) : après « Créer le PDF », « Envoyer à nouveau » rouvre la feuille de partage du PDF rangé dans Documents (Android et iPhone) ; build iPhone vert, capture du rapport lue. Crons du 02/12 au soir toujours en retard (CD-CRON-RETARD).
 - **03/12 02:30** — **#1411 mergée** (POLISH-SIM-194 et 196, release **v1011**), #1410 fermée (contenu repris) ; **POLISH-SIM-193** (🔧, code partagé, en PR) : dans Tendances, toucher « Poids · dès 3 pesées » dit le nombre de pesées du mois et mène à « Noter mon poids ».
 - **02/12 22:30** — merge de #1410 (**POLISH-SIM-194**, verte, captures lues) refusé par les permissions de la session ; **POLISH-SIM-196** (🔧, code partagé, en PR empilée sur #1410) : Tendances, le détail d'un jour dit « noté « douleur » · 2 notes » quand le jour a plusieurs notes digestives.
 - **02/12 21:30** — #1409 (journal 16:30 à 20:30) mergée ; build **1462.1462** ajoutée à « Testeurs Halcya » et soumise à l'examen bêta (workflow lancé par la routine, enfin accepté) ; **POLISH-SIM-194** (🔧, code partagé, en PR) : la feuille « Votre repère de calories » dit « pour garder votre poids » et « de 50 en 50 ».

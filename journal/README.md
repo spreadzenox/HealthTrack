@@ -9,7 +9,9 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
-**🩹 03/12 17:30 : rapport médecin, « Envoyer à nouveau » (POLISH-SIM-201, en PR).** Après « Créer le PDF », si vous avez fermé la fenêtre de partage, un bouton la rouvre avec le même fichier, sans le recréer (Android et iPhone ; rien ne change dans un navigateur). Un build iPhone, merge au run suivant. Envois du soir du 02/12 (TestFlight, Alpha) toujours pas partis à 16:35 UTC ; « Votre avis » de ce matin est parti à l'heure.
+**🔀 03/12 18:30 : #1419 mergée (main b5dbbec) : après « Créer le PDF », « Envoyer à nouveau » rouvre le partage du même fichier.** Build iPhone vert (34 min de Mac), capture iPhone du rapport lue (le bouton sous « … est aussi dans l'app Fichiers »), console sans erreur ; émulateurs Android verts. Elle part avec l'Alpha et la build TestFlight du soir, si les crons de GitHub partent : ceux du 02/12 au soir ne sont toujours pas partis à 17:35 UTC (CD-CRON-RETARD).
+
+**🩹 03/12 17:30 : rapport médecin, « Envoyer à nouveau » (POLISH-SIM-201, mergée à 18:30).** Après « Créer le PDF », si vous avez fermé la fenêtre de partage, un bouton la rouvre avec le même fichier, sans le recréer (Android et iPhone ; rien ne change dans un navigateur). Un build iPhone, merge au run suivant. Envois du soir du 02/12 (TestFlight, Alpha) toujours pas partis à 16:35 UTC ; « Votre avis » de ce matin est parti à l'heure.
 
 **🔀 03/12 16:30 : #1417 mergée (main b2c6800, release v1015, APK 35,7 Mo) : un jour où vous n'avez noté que vos selles compte partout.** Build iPhone vert du premier coup (28 min de Mac), captures iPhone de Tendances et d'Accueil lues, console sans erreur. Elle part avec l'Alpha et la build TestFlight du soir, si les crons de GitHub partent : ceux du 02/12 au soir ne sont toujours pas partis à 15:35 UTC (CD-CRON-RETARD).
 
@@ -156,7 +158,7 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v1015** (#1417, 03/12 16:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101462** (#1405, partie le 02/12 à 17:52 UTC, cron du 01/12 avec 18 h de retard) en examen chez Google | **1444.1444** chez « Testeurs Halcya » ; **1462.1462** (build du 02/12) en examen bêta depuis le 02/12 20:31 UTC ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
+| Dernière version | release **v1016** (#1419, 03/12 18:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101462** (#1405, partie le 02/12 à 17:52 UTC, cron du 01/12 avec 18 h de retard) en examen chez Google | **1444.1444** chez « Testeurs Halcya » ; **1462.1462** (build du 02/12) en examen bêta depuis le 02/12 20:31 UTC ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -185,6 +187,8 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 03/12 18:30 — [#1419 mergée](runs/2026-12-03-1830-merge-1419.md) | 🔀 | Build iPhone de #1419 vert, capture du rapport lue, #1419 mergée (POLISH-SIM-201) ; crons du 02/12 au soir toujours pas partis. |
+| 03/12 17:30 — [« Envoyer à nouveau »](runs/2026-12-03-1730-renvoyer-rapport.md) | 🩹 | POLISH-SIM-201 : après « Créer le PDF », un bouton rouvre le partage du PDF rangé dans Documents ; build iPhone relancé. |
 | 03/12 16:30 — [#1417 mergée](runs/2026-12-03-1630-merge-1417.md) | 🔀 | Build iPhone de #1417 vert, captures lues, #1417 mergée (POLISH-SIM-199) ; crons du 02/12 au soir toujours pas partis. |
 | 03/12 15:30 — [Un seul compte des jours notés](runs/2026-12-03-1530-compte-digestion.md) | 🩹 | POLISH-SIM-199 : un jour de selles seules compte comme noté (Objectifs, Ma journée, Tendances) comme pour les pistes ; #1416 mergée. |
 | 03/12 14:30 — [#1415 mergée](runs/2026-12-03-1430-merge-1415.md) | 🔀 | Build iPhone de #1415 tombé sur un délai de npm, relancé, vert ; captures lues ; #1415 mergée (POLISH-SIM-200). |
