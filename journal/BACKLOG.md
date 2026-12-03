@@ -1539,8 +1539,15 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - [ ] **POLISH-SIM-198 — La barre de Confort digestif « recule » au 14e jour** (03/12 08:30, Ventre sans
       technique J14, [synthèse](simulations/2026-12-03-0830-synthese.md)) : 13/14 presque pleine, puis 14/28 à moitié.
       Montrer le palier franchi puis le suivant. À traiter avec PROP-SIM-22 (8ᵉ persona troublée par les délais).
-    - [ ] **POLISH-SIM-199 — Score dans Objectifs avant « Premier score dans 1 jour »** (`objectifs-score-3-4.png`) :
-      reproduire d'abord (score du bien-être ou du confort digestif ?) ; un seul compte par objectif.
+    - [x] **POLISH-SIM-199 — Score dans Objectifs avant « Premier score dans 1 jour »** (`objectifs-score-3-4.png`) :
+      FAIT 03/12 15:30 (PR, merge après le build iPhone). Reproduit sur les données de la persona : 13 jours notés
+      partout le matin, 14 partout après sa note ; la persona comparait la page d'avant sa note à Objectifs d'après
+      (relève de POLISH-SIM-198). Mais un vrai double compte existait : un jour avec **seulement des selles** notées
+      comptait pour le modèle des pistes (« Premier score dans … », `analysisResults`) et pas pour l'estimation du jour
+      (`stateSpace` : `observed.digestion` = ventre seul), donc ni pour Objectifs ni pour Ma journée. `observed.digestion`
+      = ventre **ou** selles, comme le modèle (qui observe déjà les selles). La barre « pistes repas → ventre »
+      (`gutNotesProgress`, 28 jours de notes du ventre) reste à part : ces pistes demandent une note du ventre. Test
+      `objectivesOverview.test.js` (rouge d'abord : 13 contre 14).
     - [x] **POLISH-SIM-200 — Tendances ouvre sur Bien-être pour une persona « digestion »** : FAIT 03/12 11:30 (PR
       #1415, remise sur main le 03/12 12:30, **mergée le 03/12 14:30**, main 482a4c2). T1 relue (« le bien-être d'abord, en Semaine s'il a 3 jours ») : elle tient. Avec l'objectif
       digestion (`gutCardMode() === 'show'`), `defaultTrendsView` ouvre Bien-être **et** Confort digestif quand la
