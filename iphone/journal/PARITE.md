@@ -16,6 +16,7 @@ recompte ligne par ligne (l'ancien total, 48 %, datait du 31/10 et ne suivait pl
 sans objet (Android #612). 10/11 : ligne « Cycle » ajoutée (✅, décision « Ok cycle ») : 31 sur 46, toujours 67 %.
 13/11 : ligne « Taille du texte du système » ajoutée (✅, #499) : 32 sur 47, **68 %**. 13/11 11:00 : « Test fermé » ❌ → ✅ (TestFlight externe en
 place depuis le 9/11, ligne oubliée) ; « Anti-abus » ❌ → 🟡 : 33 sur 47, **70 %**.
+03/12 02:30 : POLISH-SIM-193 (Tendances, la puce « Poids · dès 3 pesées » dit où en est le poids et mène à Nutrition, `TrendsViewer.jsx`) : code partagé, aucun correctif iPhone ; note de Nouveautés commune. Parité inchangée : 33 sur 47, **70 %**.
 02/12 22:30 : POLISH-SIM-196 (Tendances, nombre de notes digestives du jour, `trendsDay.js`, `trendsData.js`, `TrendsViewer.jsx`) : code partagé, aucun correctif iPhone ; note de Nouveautés commune. Parité inchangée : 33 sur 47, **70 %**.
 02/12 21:30 : POLISH-SIM-194 (texte de la feuille « Votre repère de calories », `CalorieTargetSheet.jsx`) : code partagé, aucun correctif iPhone ; note de Nouveautés commune. Parité inchangée : 33 sur 47, **70 %**.
 02/12 13:30 : POLISH-SIM-188 (Tendances › Jour, la note donnée au lieu de l'estimation lissée, `trendsData.js`, `TrendsViewer.jsx`) : code partagé, aucun correctif iPhone ; note de Nouveautés commune. Parité inchangée : 33 sur 47, **70 %**.

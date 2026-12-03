@@ -1505,10 +1505,14 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       donc la carte fictive restait cachée et la ligne « Vos notes de digestion (14 jours) sont gardées » parlait des
       notes fictives. `gut` est relu à chaque rendu : dans l'exemple, la carte Confort digestif fictive s'affiche
       (comme à l'ouverture directe) et la ligne disparaît. Test `Objectives.test.jsx` (page ouverte, puis exemple).
-    - [ ] **POLISH-SIM-193 — Puce « Poids · dès 3 pesées » muette** (02/12 20:30, Prendre soin J45,
+    - [x] **POLISH-SIM-193 — Puce « Poids · dès 3 pesées » muette** (02/12 20:30, Prendre soin J45,
       [synthèse](simulations/2026-12-02-2030-synthese.md), capture `tendances-poids-grise.png`) : Données › Tendances ›
       « + », la puce grisée (`TrendsViewer.jsx` l. 24) ne réagit pas. Spec : toucher la puce ouvre la saisie du poids
       existante (`BodyProfileCard`) ou dit où peser, avec « 0/3 pesées ». Test d'abord.
+      **Fait le 03/12 02:30** : la puce en attente (« + » et « Choisissez une courbe ») ouvre ou referme une ligne
+      « Poids : 2 pesées sur 3 ce mois-ci. Noter mon poids » (lien vers Nutrition, où se trouve le profil) ; une autre
+      mesure dit « Sommeil : 1 jour sur 3 ce mois-ci. » ; aucune courbe ajoutée. Tests `Trends.test.jsx`, captures
+      claire et sombre (`runs/captures/2026-12-03-0230/`).
     - [x] **POLISH-SIM-194 — Repère de calories ambigu** (Prendre soin J45, `repere-calories.png`) : dire que c'est un
       repère pour garder son poids ; « par pas de 50 » → « de 50 en 50 » (lu comme des pas). Texte seul, test SLOP.
       **Fait le 02/12 21:30** (`CalorieTargetSheet.jsx`) : « Estimé d’après votre profil et vos pas, pour garder votre

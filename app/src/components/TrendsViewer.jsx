@@ -6,6 +6,7 @@
  * jour ouvre son détail ; un jour futur montre l'attendu et sa fourchette, jamais un « attendu » sur le passé.
  */
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { TREND_MEASURES, buildTrendSeries, canAdd, changeMarks, detailSource, detailValue, trendMeasure, unitsOf } from '../services/trendsData'
 import { appLocale } from '../i18n/locale.js'
 import { trendDomain } from '../services/trendsAxis'
@@ -23,16 +24,28 @@ const waitText = (k) => SPARSE_WAIT[k] ?? 'après 3 jours de mesures'
 // POLISH-SIM-94 : une mesure qui a déjà des valeurs mais pas encore sa courbe reste visible, grisée, dans « + »
 const pendingChip = (k) => (k === 'weight' ? 'dès 3 pesées' : 'dès 3 jours')
 
-// pick : sous « Choisissez une courbe », à la taille des puces de choix ; sinon à celle des puces de « + »
-function PendingChip({ k, pick = false }) {
+// pick : sous « Choisissez une courbe », à la taille des puces de choix ; sinon à celle des puces de « + ».
+// POLISH-SIM-193 : la toucher ouvre (ou referme) la ligne qui dit où en est la mesure (PendingHint)
+function PendingChip({ k, pick = false, open = false, onToggle }) {
   const m = trendMeasure(k)
   return (
     <li>
-      <button type="button" className={`trends-chip is-pending${pick ? ' trends-pick-chip' : ''}`} aria-disabled="true"
-        aria-label={`${m.label}, la courbe arrive ${waitText(k)}`}>
+      <button type="button" className={`trends-chip is-pending${pick ? ' trends-pick-chip' : ''}`} aria-expanded={open}
+        aria-label={`${m.label}, la courbe arrive ${waitText(k)}`} onClick={() => onToggle(k)}>
         <span className="trends-chip-dot" aria-hidden="true" />{m.label} · {pendingChip(k)}
       </button>
     </li>
+  )
+}
+
+// « Poids : 1 pesée sur 3 ce mois-ci. Noter mon poids » ; le poids se note dans Nutrition (BodyProfileCard)
+function PendingHint({ k, count }) {
+  const unit = k === 'weight' ? 'pesée' : 'jour'
+  return (
+    <p className="trends-pending-hint" role="status">
+      {trendMeasure(k).label} : {count} {unit}{count > 1 ? 's' : ''} sur 3 ce mois-ci.
+      {k === 'weight' && <> <Link to="/nutrition">Noter mon poids</Link></>}
+    </p>
   )
 }
 
@@ -311,6 +324,7 @@ export default function TrendsViewer({
   const [adding, setAdding] = useState(false)
   const [selected, setSelected] = useState(null)
   const [dayDate, setDayDate] = useState(null)
+  const [hint, setHint] = useState(null)
   // Vue Jour : la fiche du jour reprend les valeurs du mois (on peut remonter jusqu'à 30 jours)
   const data = useMemo(
     () => buildTrendSeries({ states, days, period: period === 'day' ? 'month' : period, now: now || new Date() }),
@@ -377,6 +391,11 @@ export default function TrendsViewer({
     </ul>
   ) : null
   const pendingChips = pending.filter((k) => !shown.includes(k) && !(waitingNote && waiting.includes(k)))
+  const hintKey = pendingChips.includes(hint) ? hint : null
+  const toggleHint = (k) => setHint((h) => (h === k ? null : k))
+  const pendingHint = hintKey ? (
+    <PendingHint k={hintKey} count={month.series[hintKey].filter((p) => !p.future && Number.isFinite(p.value)).length} />
+  ) : null
   // Revue du 09/11 : historique vierge (aucune courbe, aucune lecture ni note) → le message seul, sans Jour / Semaine /
   // Mois qui ne montreraient rien
   if (!data.available.length && !initialDay) {
@@ -480,8 +499,9 @@ export default function TrendsViewer({
               </button>
             </li>
           ))}
-          {pendingChips.map((k) => <PendingChip key={k} k={k} />)}
+          {pendingChips.map((k) => <PendingChip key={k} k={k} open={k === hintKey} onToggle={toggleHint} />)}
         </ul>
+        {pendingHint}
         </>
       )}
       {isDay ? (
@@ -542,8 +562,9 @@ export default function TrendsViewer({
                 </li>
               )
             })}
-            {pendingChips.map((k) => <PendingChip key={k} k={k} pick />)}
+            {pendingChips.map((k) => <PendingChip key={k} k={k} pick open={k === hintKey} onToggle={toggleHint} />)}
           </ul>
+          {pendingHint}
         </div>
       ) : (
         waitingNote ?? <p className="trends-empty">Vos courbes apparaîtront après 3 jours de mesures.</p>

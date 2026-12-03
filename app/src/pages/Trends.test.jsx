@@ -596,28 +596,38 @@ describe('POLISH-SIM-94 : une mesure qui n’a pas encore sa courbe reste visibl
         readFaceEntries={async () => []} readDayContributions={async () => null} readDayChanges={async () => null} />
     </MemoryRouter>,
   )
-  it('une première pesée : « + » propose « Poids · dès 3 pesées », grisé, sans effet', async () => {
+  it('une première pesée : « + » propose « Poids · dès 3 pesées », grisé ; le toucher dit où en est le poids', async () => {
     open(withToday({ weightKg: 78.2 }))
     await screen.findByRole('img', { name: 'Courbe de Pas' })
     fireEvent.click(screen.getByRole('button', { name: 'Ajouter une mesure' }))
     const menu = screen.getByRole('list', { name: 'Mesures à ajouter' })
     const chip = within(menu).getByRole('button', { name: 'Poids, la courbe arrive à 3 pesées' })
-    expect(chip).toHaveAttribute('aria-disabled', 'true')
+    expect(chip).toHaveClass('is-pending')
     expect(chip).toHaveTextContent('Poids · dès 3 pesées')
     // à la taille des autres puces de « + » (is-daily les mettait à 44 px, les voisines font 32 px)
     expect(chip).not.toHaveClass('is-daily')
     expect(chip).not.toHaveClass('trends-pick-chip')
+    expect(chip).toHaveAttribute('aria-expanded', 'false')
+    // POLISH-SIM-193 : la puce n'est plus muette, elle n'ajoute pas de courbe pour autant
     fireEvent.click(chip)
+    expect(chip).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByText('Poids : 1 pesée sur 3 ce mois-ci.')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Noter mon poids' })).toHaveAttribute('href', '/nutrition')
     expect(screen.getByRole('img', { name: 'Courbe de Pas' })).toBeInTheDocument()
-    expect(screen.getByRole('list', { name: 'Mesures à ajouter' })).toBeInTheDocument()
+    expect(screen.queryByRole('img', { name: 'Courbe de Poids' })).toBeNull()
+    fireEvent.click(chip)
+    expect(screen.queryByText('Poids : 1 pesée sur 3 ce mois-ci.')).toBeNull()
   })
   it('une autre mesure trop jeune : « dès 3 jours »', async () => {
     open(withToday({ weightKg: 78.2, sleepMinutes: 420 }))
     await screen.findByRole('img', { name: 'Courbe de Pas' })
     fireEvent.click(screen.getByRole('button', { name: 'Ajouter une mesure' }))
     const menu = screen.getByRole('list', { name: 'Mesures à ajouter' })
-    expect(within(menu).getByRole('button', { name: 'Sommeil, la courbe arrive après 3 jours de mesures' }))
-      .toHaveTextContent('Sommeil · dès 3 jours')
+    const chip = within(menu).getByRole('button', { name: 'Sommeil, la courbe arrive après 3 jours de mesures' })
+    expect(chip).toHaveTextContent('Sommeil · dès 3 jours')
+    fireEvent.click(chip)
+    expect(screen.getByText('Sommeil : 1 jour sur 3 ce mois-ci.')).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Noter mon poids' })).toBeNull()
   })
   it('rien en attente : pas de « + » quand aucune autre courbe n’existe', async () => {
     open(steps)

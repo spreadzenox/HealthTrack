@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**✅ 03/12 02:30 : #1411 mergée** (release **v1011**, APK 35,7 Mo) : le repère de calories dit « pour garder votre poids » et le détail d'un jour de Tendances compte ses notes de digestion ; #1410 fermée (contenu repris). **En PR (POLISH-SIM-193)** : dans Tendances, toucher « Poids · dès 3 pesées » dit combien de pesées vous avez ce mois-ci et mène à « Noter mon poids ». Merge au run suivant, après le build iPhone. Le relevé de l'examen bêta iPhone (lecture seule) a été refusé par les permissions : 1462.1462 toujours en examen d'après le dernier relevé.
+
 **🩹 03/12 01:30 : test daté réparé dans #1411** (la période de lancement finie à 23:00 UTC faisait échouer un test de l'accueil ; main aurait viré au rouge au prochain push). 👉 #1411 doit entrer sur main avant tout autre merge.
 
 **⛔ 03/12 00:30 : merge de #1411 refusé une 2ᵉ fois par les permissions de la session** (3ᵉ run de suite bloqué). Rien contourné, rien de neuf à livrer ; main vert. 👉 Merger #1411 à la main (squash, puis fermer #1410), ou autoriser le merge pour la routine. Période de lancement play finie à 23:00 UTC ; les 3 testeurs actifs gardent Gold jusqu'au 27/12.
@@ -126,7 +128,7 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v1010** (#1405, 02/12 14:33 UTC, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101462** (#1405, partie le 02/12 à 17:52 UTC, cron du 01/12 avec 18 h de retard) en examen chez Google | **1444.1444** chez « Testeurs Halcya » ; **1462.1462** (build du 02/12) envoyée à Apple, soumission à l'examen bêta en attente (lancement refusé à la routine) ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
+| Dernière version | release **v1011** (#1411, 03/12 01:32 UTC, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101462** (#1405, partie le 02/12 à 17:52 UTC, cron du 01/12 avec 18 h de retard) en examen chez Google | **1444.1444** chez « Testeurs Halcya » ; **1462.1462** (build du 02/12) en examen bêta depuis le 02/12 20:31 UTC ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -155,6 +157,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 03/12 02:30 — [Puce du poids](runs/2026-12-03-0230-puce-poids.md) | ✅🔧 | #1411 mergée (v1011), #1410 fermée ; POLISH-SIM-193 en PR (la puce « Poids · dès 3 pesées » mène à la saisie). |
 | 03/12 01:30 — [Test daté réparé](runs/2026-12-03-0130-test-periode-lancement.md) | 🩹 | Test ACC-9 rouge depuis la fin de la période de lancement (date en dur) : échéance relative à l'horloge ; poussé sur #1411. |
 | 02/12 22:30 — [Deux notes de ventre](runs/2026-12-02-2230-deux-notes-ventre.md) | 🔧⛔ | Merge de #1410 refusé (verte) ; POLISH-SIM-196 en PR empilée (« · 2 notes » dans le détail du jour). |
 | 02/12 23:30 — [Merge de #1411 refusé](runs/2026-12-02-2330-merge-1411-refuse.md) | ⛔ | #1411 (contient #1410) verte, capture iPhone lue ; merge refusé par les permissions. |
