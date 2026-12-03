@@ -1529,9 +1529,13 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       **Fait le 02/12 22:30** : `dayFaceDetail` compte les notes du jour (`gutNotes`), `detailSource` écrit
       « noté « douleur » · 2 notes » au-delà d'une note ; chiffre et courbe inchangés. Tests `trendsDay.test.js`,
       `trendsData.test.js` ; capture Tendances › Semaine › lundi 30/11 (« noté « calme » · 2 notes »).
-    - [ ] **POLISH-SIM-197 — Pilou « ravi » juste après une note « douleur »** (Ventre J14, `accueil-pilou-ravi.png`) :
-      spec à confronter au brief § 5 et aux SPEC Pilou : après une note « douleur » du jour, jamais « ravi » ; un état
-      attentif. Maquette si l'état n'existe pas.
+    - [x] **POLISH-SIM-197 — Pilou « ravi » juste après une note « douleur »** (Ventre J14, `accueil-pilou-ravi.png`) :
+      FAIT 03/12 10:30 (PR empilée sur #1413). Brief § 8 (« un jour difficile, il est réconfortant ») : l'état existait
+      déjà pour une note de bien-être basse (« Près de vous », POLISH-PILOU-JOUR-DIFFICILE). `painDay` : la dernière note
+      de ventre du jour est « Douleur » → même état ; le bilan du soir « Douleur » ne fait pas monter la jauge (comme
+      POLISH-SIM-181), une note d'un moment n'y comptait déjà pas ; une note « Calme » plus tard rend l'humeur. Widget
+      Android aussi (`hard`). Tests `mood.test.js`, `CompanionHome.test.jsx`, `widgetSync.test.js` ; capture
+      `runs/captures/2026-12-03-1030/accueil-douleur-pres-de-vous.png` (`--gut-moment=pain`, ajouté à l'outil).
     - [ ] **POLISH-SIM-198 — La barre de Confort digestif « recule » au 14e jour** (03/12 08:30, Ventre sans
       technique J14, [synthèse](simulations/2026-12-03-0830-synthese.md)) : 13/14 presque pleine, puis 14/28 à moitié.
       Montrer le palier franchi puis le suivant. À traiter avec PROP-SIM-22 (8ᵉ persona troublée par les délais).

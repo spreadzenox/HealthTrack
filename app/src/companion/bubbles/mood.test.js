@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { moodLevel, dayMood, MOOD_WORDS, moodFill, hardDay, MOOD_HARD_WORD } from './mood'
+import { moodLevel, dayMood, MOOD_WORDS, moodFill, hardDay, painDay, MOOD_HARD_WORD } from './mood'
 
 const mem = () => {
   const m = new Map()
@@ -80,5 +80,37 @@ describe('jour difficile (brief § 8 : Pilou réconfortant, jamais « de bonne h
     expect(m.level).toBe(moodLevel(2, 5))
     expect(m.rose).toBe(false)
     expect(m.word).toBe(MOOD_HARD_WORD)
+  })
+})
+
+describe('note de ventre « Douleur » (POLISH-SIM-197 : jamais « Ravi » juste après une douleur, brief § 8)', () => {
+  const gut = (level, h, { day = 16, scope } = {}) => ({
+    type: 'gut', source: 'app_gut', at: D(h, day).toISOString(), payload: scope ? { level, scope } : { level },
+  })
+
+  it('la dernière note de ventre du jour « Douleur » fait un jour difficile ; dit si elle compte comme geste', () => {
+    expect(painDay([gut('pain', 9)], D(10))).toEqual({ counted: false }) // note d'un moment
+    expect(painDay([gut('pain', 20, { scope: 'day' })], D(21))).toEqual({ counted: true }) // bilan du soir
+    expect(painDay([gut('pain', 8), gut('calm', 9)], D(10))).toBeNull() // la plus récente compte
+    expect(painDay([gut('discomfort', 9)], D(10))).toBeNull()
+    expect(painDay([gut('pain', 9, { day: 15 })], D(10))).toBeNull() // hier ne compte pas
+    expect(painDay([], D(10))).toBeNull()
+  })
+
+  it('après une douleur notée, le mot dit « Près de vous », même sans autre geste', () => {
+    const m = dayMood(0, 5, { now: D(10), storage: mem(), pain: { counted: false } })
+    expect(m.word).toBe(MOOD_HARD_WORD)
+    expect(m.calm).toBe(true)
+  })
+
+  it('la douleur ne fait pas monter la jauge ; les autres gestes oui, le mot reste « Près de vous »', () => {
+    const storage = mem()
+    const m = dayMood(1, 5, { now: D(20), storage, pain: { counted: true } })
+    expect(m.level).toBe(0)
+    expect(m.rose).toBe(false)
+    const n = dayMood(4, 5, { now: D(21), storage, pain: { counted: false } })
+    expect(n.level).toBe(moodLevel(4, 5))
+    expect(n.word).toBe(MOOD_HARD_WORD)
+    expect(n.word).not.toBe('Ravi')
   })
 })

@@ -87,6 +87,13 @@ describe('CompanionHome — les bulles', () => {
     off()
   })
 
+  it('après une note de ventre « Douleur », Pilou est près de vous, jamais ravi (POLISH-SIM-197)', () => {
+    const pain = { type: 'gut', source: 'app_gut', at: new Date(2026, 10, 16, 13, 0).toISOString(), payload: { level: 'pain' } }
+    renderHome({ entries: [pain, habitEntry(READ, '2026-11-16', true)] })
+    expect(screen.getByRole('meter', { name: 'Humeur de Pilou' })).toHaveAttribute('aria-valuetext', 'Près de vous')
+    expect(screen.queryByText(/ravi|de bonne humeur/)).toBeNull()
+  })
+
   it('la jauge dit que c’est l’humeur du compagnon, pas celle de la personne (POLISH-SIM-109)', () => {
     renderHome({ name: 'Moka' })
     expect(screen.getByRole('meter', { name: 'Humeur de Moka' })).toBeInTheDocument()
