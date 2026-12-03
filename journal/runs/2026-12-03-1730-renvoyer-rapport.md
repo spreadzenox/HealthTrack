@@ -24,6 +24,11 @@ d'autre étape à joindre à son build iPhone.
 - `npm run visual -- --routes=/donnees,/recommendations` : aucune erreur JS. Le bouton n'apparaît que dans l'app
   installée (dans le navigateur, le PDF se télécharge) : vérifié par les tests, pas en capture.
 
+- PR #1419 : Tests, Build APK, relais, montre, perf verts. Au passage en « prête », le build iPhone a été annulé
+  puis sauté (même cas que #1415 le 03/12 13:30) et le job émulateur API 34 est tombé avant de démarrer
+  (`Premature EOF` au téléchargement de l'image système, port 5554 refusé : panne du runner, rien dans le code).
+  Ce complément de compte rendu, poussé sur la branche, relance un seul build iPhone et les émulateurs.
+
 ## Suite proposée
 1. Merger la PR de ce run une fois le build iPhone vert (console des captures sans erreur).
 2. Ce soir : départ de TestFlight (21:20) et de l'Alpha (23:45) si les crons partent, ajout de la build à
