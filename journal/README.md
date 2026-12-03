@@ -9,7 +9,7 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
-**🔀 03/12 16:30 : #1417 mergée (main b2c6800) : un jour où vous n'avez noté que vos selles compte partout.** Build iPhone vert du premier coup (28 min de Mac), captures iPhone de Tendances et d'Accueil lues, console sans erreur. Elle part avec l'Alpha et la build TestFlight du soir, si les crons de GitHub partent : ceux du 02/12 au soir ne sont toujours pas partis à 15:35 UTC (CD-CRON-RETARD).
+**🔀 03/12 16:30 : #1417 mergée (main b2c6800, release v1015, APK 35,7 Mo) : un jour où vous n'avez noté que vos selles compte partout.** Build iPhone vert du premier coup (28 min de Mac), captures iPhone de Tendances et d'Accueil lues, console sans erreur. Elle part avec l'Alpha et la build TestFlight du soir, si les crons de GitHub partent : ceux du 02/12 au soir ne sont toujours pas partis à 15:35 UTC (CD-CRON-RETARD).
 
 **🩹 03/12 15:30 : vos selles comptent comme un jour noté (POLISH-SIM-199) ; #1416 mergée.** Une persona voyait « Premier score dans 1 jour noté » sur la page Confort digestif et déjà un score dans Objectifs : reproduit, les deux comptaient le même nombre (elle avait noté entre les deux, ce qui relève de la barre qui « recule », PROP-SIM-22). Mais un vrai double compte existait : un jour où vous n'avez noté que vos selles comptait pour les pistes et pas pour Objectifs ni Ma journée. Il compte maintenant partout. En PR, un build iPhone, merge au run suivant.
 
@@ -154,7 +154,7 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v1014** (#1415, 03/12 14:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101462** (#1405, partie le 02/12 à 17:52 UTC, cron du 01/12 avec 18 h de retard) en examen chez Google | **1444.1444** chez « Testeurs Halcya » ; **1462.1462** (build du 02/12) en examen bêta depuis le 02/12 20:31 UTC ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
+| Dernière version | release **v1015** (#1417, 03/12 16:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101462** (#1405, partie le 02/12 à 17:52 UTC, cron du 01/12 avec 18 h de retard) en examen chez Google | **1444.1444** chez « Testeurs Halcya » ; **1462.1462** (build du 02/12) en examen bêta depuis le 02/12 20:31 UTC ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
