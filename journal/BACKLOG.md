@@ -1542,7 +1542,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - [ ] **POLISH-SIM-199 — Score dans Objectifs avant « Premier score dans 1 jour »** (`objectifs-score-3-4.png`) :
       reproduire d'abord (score du bien-être ou du confort digestif ?) ; un seul compte par objectif.
     - [x] **POLISH-SIM-200 — Tendances ouvre sur Bien-être pour une persona « digestion »** : FAIT 03/12 11:30 (PR
-      #1415, remise sur main le 03/12 12:30). T1 relue (« le bien-être d'abord, en Semaine s'il a 3 jours ») : elle tient. Avec l'objectif
+      #1415, remise sur main le 03/12 12:30, **mergée le 03/12 14:30**, main 482a4c2). T1 relue (« le bien-être d'abord, en Semaine s'il a 3 jours ») : elle tient. Avec l'objectif
       digestion (`gutCardMode() === 'show'`), `defaultTrendsView` ouvre Bien-être **et** Confort digestif quand la
       digestion a sa courbe ; sans bien-être, la digestion passe avant les autres mesures. Sans l'objectif, rien ne
       change ; une demande explicite (`?mesure`, `?vue=jour`) et les courbes gardées dans la session priment toujours.
