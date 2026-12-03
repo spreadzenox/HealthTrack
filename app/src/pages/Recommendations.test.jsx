@@ -187,6 +187,12 @@ describe('Analyses sur le contrat de la méthode (ORG-4, ORG-6)', () => {
     const bars = screen.getByRole('region', { name: 'Ce qui a été comparé' })
     expect(bars).not.toHaveTextContent('Sorbitol')
     expect(bars).not.toHaveTextContent('pt')
+    // POLISH-SIM-204 : « Rien à éviter » puis « Lactose −2,4 pt » hachuré ; la légende se lit avant la première ligne
+    fireEvent.click(within(bars).getByRole('button', { name: 'Afficher les détails' }))
+    const legend = bars.querySelector('.reco-legend')
+    expect(legend).toHaveTextContent('hachuré, chiffre en gris : pas assez net')
+    const firstRow = bars.querySelector('.reco-effect')
+    expect(legend.compareDocumentPosition(firstRow) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('POLISH-FODMAP-ABSENT : Alimentation nomme les groupes FODMAP pas comparés, avec ou sans barres', async () => {

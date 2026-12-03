@@ -1574,7 +1574,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - [ ] **POLISH-SIM-203 — Accueil « 13 sur 14 » après la note, Objectifs déjà « 3,4/5 »** (Tout mesurer J14,
       `accueil-apres-digestion.png`) : reproduire d'abord (`--day=14 --goals=all`, noter la digestion depuis
       l'Accueil, revenir) ; la carte Confort digestif de l'Accueil ne semble pas se recalculer après la note.
-    - [ ] **POLISH-SIM-204 — Alimentation : « Rien à éviter » puis « Lactose −2,4 pt »** (`alimentation-lactose.png`) :
+    - [x] **POLISH-SIM-204 — Alimentation : « Rien à éviter » puis « Lactose −2,4 pt »** (FAIT 03/12 23:30 : la légende « hachuré, chiffre en gris : pas assez net » existait mais tout en bas, après toutes les lignes ; elle passe sous la ligne d'unité, avant la première barre ; test ; dans #1423) (`alimentation-lactose.png`) :
       légende d'une ligne pour la barre hachurée (effet pas assez sûr) ou chiffre des effets non retenus en gris.
       Rien de renforcé (règle 5) : dire ce que montre déjà le hachuré.
     - [x] **POLISH-SIM-205 — Repère de calories : pas de « Plus tard »** (FAIT 03/12 21:30 : lien « Plus tard » sous « Ne pas compter les calories », même effet que le fond ; test ; en PR empilée sur #1422) (Stressé et pressé J14, `popup-calories.png`) :
