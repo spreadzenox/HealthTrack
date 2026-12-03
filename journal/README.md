@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔀 03/12 16:30 : #1417 mergée (main b2c6800) : un jour où vous n'avez noté que vos selles compte partout.** Build iPhone vert du premier coup (28 min de Mac), captures iPhone de Tendances et d'Accueil lues, console sans erreur. Elle part avec l'Alpha et la build TestFlight du soir, si les crons de GitHub partent : ceux du 02/12 au soir ne sont toujours pas partis à 15:35 UTC (CD-CRON-RETARD).
+
 **🩹 03/12 15:30 : vos selles comptent comme un jour noté (POLISH-SIM-199) ; #1416 mergée.** Une persona voyait « Premier score dans 1 jour noté » sur la page Confort digestif et déjà un score dans Objectifs : reproduit, les deux comptaient le même nombre (elle avait noté entre les deux, ce qui relève de la barre qui « recule », PROP-SIM-22). Mais un vrai double compte existait : un jour où vous n'avez noté que vos selles comptait pour les pistes et pas pour Objectifs ni Ma journée. Il compte maintenant partout. En PR, un build iPhone, merge au run suivant.
 
 **🔀 03/12 14:30 : #1415 mergée (main 482a4c2, release v1014, APK 35,7 Mo) : si vous suivez votre digestion, Tendances s'ouvre sur deux courbes, bien-être et confort digestif.** Le build iPhone relancé au run précédent était tombé sur une panne passagère de npm sur le Mac de GitHub (rien dans le code) : relancé, vert en 35 min ; captures iPhone de Tendances lues en clair et sombre, console sans erreur. Elle part avec l'Alpha et la build TestFlight du soir. Crons du soir du 02/12 toujours pas partis à 13:30 UTC.
@@ -181,6 +183,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 03/12 16:30 — [#1417 mergée](runs/2026-12-03-1630-merge-1417.md) | 🔀 | Build iPhone de #1417 vert, captures lues, #1417 mergée (POLISH-SIM-199) ; crons du 02/12 au soir toujours pas partis. |
 | 03/12 15:30 — [Un seul compte des jours notés](runs/2026-12-03-1530-compte-digestion.md) | 🩹 | POLISH-SIM-199 : un jour de selles seules compte comme noté (Objectifs, Ma journée, Tendances) comme pour les pistes ; #1416 mergée. |
 | 03/12 14:30 — [#1415 mergée](runs/2026-12-03-1430-merge-1415.md) | 🔀 | Build iPhone de #1415 tombé sur un délai de npm, relancé, vert ; captures lues ; #1415 mergée (POLISH-SIM-200). |
 | 03/12 13:30 — [Build iPhone de #1415 relancé](runs/2026-12-03-1330-build-ios-1415.md) | 🔁 | Build iPhone de #1415 annulé au passage en « prête » : relancé ; v1013 publiée ; POLISH-SIM-201 relu (partage déjà ouvert sur téléphone). |
