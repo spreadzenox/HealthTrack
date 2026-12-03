@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🩹 03/12 15:30 : vos selles comptent comme un jour noté (POLISH-SIM-199) ; #1416 mergée.** Une persona voyait « Premier score dans 1 jour noté » sur la page Confort digestif et déjà un score dans Objectifs : reproduit, les deux comptaient le même nombre (elle avait noté entre les deux, ce qui relève de la barre qui « recule », PROP-SIM-22). Mais un vrai double compte existait : un jour où vous n'avez noté que vos selles comptait pour les pistes et pas pour Objectifs ni Ma journée. Il compte maintenant partout. En PR, un build iPhone, merge au run suivant.
+
 **🔀 03/12 14:30 : #1415 mergée (main 482a4c2, release v1014, APK 35,7 Mo) : si vous suivez votre digestion, Tendances s'ouvre sur deux courbes, bien-être et confort digestif.** Le build iPhone relancé au run précédent était tombé sur une panne passagère de npm sur le Mac de GitHub (rien dans le code) : relancé, vert en 35 min ; captures iPhone de Tendances lues en clair et sombre, console sans erreur. Elle part avec l'Alpha et la build TestFlight du soir. Crons du soir du 02/12 toujours pas partis à 13:30 UTC.
 
 **🔁 03/12 13:30 : build iPhone de #1415 relancé.** Au passage en « prête », le build iPhone de #1415 a été annulé puis sauté (aucun build Mac fait sur la PR) ; le compte rendu de ce run le relance, merge au run suivant une fois la capture iPhone de Tendances lue. Crons du soir du 02/12 (TestFlight, Alpha) toujours pas partis à 12:30 UTC ; l'Alpha 101462 en examen vient du cron du 01/12. Release **v1013** (#1414, APK 35,7 Mo) publiée. POLISH-SIM-201 relu : sur le téléphone, la feuille de partage s'ouvre déjà après « Créer le PDF ».
@@ -179,6 +181,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 03/12 15:30 — [Un seul compte des jours notés](runs/2026-12-03-1530-compte-digestion.md) | 🩹 | POLISH-SIM-199 : un jour de selles seules compte comme noté (Objectifs, Ma journée, Tendances) comme pour les pistes ; #1416 mergée. |
 | 03/12 14:30 — [#1415 mergée](runs/2026-12-03-1430-merge-1415.md) | 🔀 | Build iPhone de #1415 tombé sur un délai de npm, relancé, vert ; captures lues ; #1415 mergée (POLISH-SIM-200). |
 | 03/12 13:30 — [Build iPhone de #1415 relancé](runs/2026-12-03-1330-build-ios-1415.md) | 🔁 | Build iPhone de #1415 annulé au passage en « prête » : relancé ; v1013 publiée ; POLISH-SIM-201 relu (partage déjà ouvert sur téléphone). |
 | 03/12 12:30 — [#1414 mergée ; #1415 prête](runs/2026-12-03-1230-merge-1414.md) | 🔀 | #1414 mergée (POLISH-SIM-197) ; #1415 (POLISH-SIM-200) remise sur main et passée en « prête » pour son build iPhone. |
