@@ -1555,12 +1555,18 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       change ; une demande explicite (`?mesure`, `?vue=jour`) et les courbes gardées dans la session priment toujours.
       Tests `trendsData.test.js`, `Trends.test.jsx` (rouges d'abord) ; capture
       `runs/captures/2026-12-03-1130/tendances-digestion-deux-courbes.png` (`--onboarding=gut`).
-    - [ ] **POLISH-SIM-201 — Rapport médecin : « téléchargé » sans suite** : après « Créer le PDF », proposer
+    - [x] **POLISH-SIM-201 — Rapport médecin : « téléchargé » sans suite** : après « Créer le PDF », proposer
       Ouvrir / Partager. L'accès hors de Réglages › Sauvegarde reste une proposition si une 2ᵉ persona le cherche.
       Relu le 03/12 13:30 : sur Android et iPhone, `saveAndShareReport` range le PDF dans Documents **et ouvre déjà la
       feuille de partage** (« Envoyer le rapport ») ; le « téléchargé » sans suite n'existe que dans le navigateur des
       simulations. Reste, petit : un bouton « Envoyer à nouveau » si la personne a fermé la feuille. À faire dans une PR
       qui a déjà son build iPhone (CI économe), pas seule.
+      **Fait le 03/12 17:30** (en PR, seule faute d'autre étape prête : 198, 186 et les propositions attendent une
+      réponse) : `saveAndShareReport` rend l'`uri` du PDF rangé, `shareReportFile(uri)` rouvre la feuille de partage ;
+      la carte montre « Envoyer à nouveau » sous la confirmation quand le PDF est dans Documents (pas dans un
+      navigateur), sans recréer le fichier. Tests `DoctorReportCard.test.jsx`, `createReportPdf(.ios).test.js` (rouges
+      d'abord). Le bouton n'existe que dans l'app installée : à voir sur la capture iPhone ou l'émulateur seulement si
+      le rapport y est créé (sinon test).
     - [ ] **PROP-SIM-23 — Le poids pour qui veut maigrir** (proposition, mode polish : maquette avant code, accord du
       propriétaire) : « Noter mon poids » dans « Autre chose » et un objectif « Poids » (poids visé facultatif) ; la
       persona « Prendre soin de soi, maigrir » n'a ni l'un ni l'autre. À trancher avec le périmètre du brief § 3.1.

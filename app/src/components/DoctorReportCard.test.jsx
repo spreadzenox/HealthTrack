@@ -49,6 +49,28 @@ describe('DoctorReportCard', () => {
     expect(save).toHaveBeenCalledWith(pdf)
   })
 
+  it('après la feuille de partage fermée, « Envoyer à nouveau » la rouvre sans recréer le PDF (POLISH-SIM-201)', async () => {
+    const create = vi.fn(async () => pdf)
+    const save = vi.fn(async () => ({ saved: 'documents', shared: false, platform: 'android', uri: 'file:///Documents/r.pdf' }))
+    const share = vi.fn(async () => true)
+    renderCard({ create, save, share, firstAt: async () => null })
+    fireEvent.click(screen.getByRole('button', { name: 'Préparer le rapport' }))
+    expect(screen.queryByRole('button', { name: 'Envoyer à nouveau' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Créer le PDF' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Envoyer à nouveau' }))
+    await waitFor(() => expect(share).toHaveBeenCalledWith('file:///Documents/r.pdf'))
+    expect(create).toHaveBeenCalledTimes(1)
+    expect(save).toHaveBeenCalledTimes(1)
+  })
+
+  it('téléchargé dans un navigateur : pas de « Envoyer à nouveau »', async () => {
+    renderCard({ create: vi.fn(async () => pdf), save: async () => ({ saved: 'download' }), firstAt: async () => null })
+    fireEvent.click(screen.getByRole('button', { name: 'Préparer le rapport' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Créer le PDF' }))
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('téléchargé'))
+    expect(screen.queryByRole('button', { name: 'Envoyer à nouveau' })).toBeNull()
+  })
+
   it('aucune lecture du visage : la case du bien-être estimé n’est pas proposée (POLISH-SIM-57)', async () => {
     const create = vi.fn(async () => pdf)
     renderCard({ create, save: async () => ({ saved: 'download' }), count: async () => 3, firstAt: async () => null, faceCount: async () => 0 })

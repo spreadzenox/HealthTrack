@@ -4,7 +4,7 @@ import { FEATURES } from '../config/distribution'
 import { APP_NAME } from '../config/brand'
 import { useEntitlement } from '../hooks/useEntitlement'
 import { REPORT_DEFAULT_WEEKS, REPORT_PERIODS, defaultReportWeeks } from '../services/report/buildReport'
-import { createReportPdf, saveAndShareReport } from '../services/report/createReportPdf'
+import { createReportPdf, saveAndShareReport, shareReportFile } from '../services/report/createReportPdf'
 import { countEntries, getFirstEntryAt } from '../storage/localHealthStorage'
 import { GUT_TYPE } from '../services/today'
 
@@ -31,10 +31,12 @@ async function firstReportEntryAt() {
  * « Débloquer » sur la version Play tant qu'il n'y a rien à mettre dedans (POL-PLAY-79). La période proposée est la
  * plus courte qui couvre les jours d'usage (POLISH-SIM-12), sauf si la personne en a déjà choisi une. Sans aucune
  * lecture du visage, la case du bien-être estimé n'est pas proposée (POLISH-SIM-57 ; un comptage en échec la laisse).
+ * Une fois le PDF rangé, « Envoyer à nouveau » rouvre la feuille de partage si elle a été fermée (POLISH-SIM-201).
  */
 export default function DoctorReportCard({
   create = createReportPdf,
   save = saveAndShareReport,
+  share = shareReportFile,
   count = countReportEntries,
   firstAt = firstReportEntryAt,
   faceCount = countFaceReadings,
@@ -46,6 +48,7 @@ export default function DoctorReportCard({
   const [wellbeing, setWellbeing] = useState(false)
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState(null)
+  const [savedUri, setSavedUri] = useState(null)
   const [empty, setEmpty] = useState(false)
   const [hasFace, setHasFace] = useState(true)
   const chosen = useRef(false)
@@ -84,9 +87,11 @@ export default function DoctorReportCard({
   const run = async () => {
     setBusy(true)
     setStatus(null)
+    setSavedUri(null)
     try {
       const pdf = await create({ weeks, includeWellbeing: hasFace && wellbeing })
-      const { saved, platform } = await save(pdf)
+      const { saved, platform, uri } = await save(pdf)
+      if (saved === 'documents' && uri) setSavedUri(uri)
       if (saved !== 'documents') setStatus(`${pdf.fileName} téléchargé.`)
       else if (platform === 'ios') setStatus(`${pdf.fileName} est aussi dans l’app Fichiers › Sur mon iPhone › ${APP_NAME}.`)
       else setStatus(`${pdf.fileName} est dans Documents (app Fichiers › Documents).`)
@@ -141,6 +146,11 @@ export default function DoctorReportCard({
             {busy ? 'Création…' : 'Créer le PDF'}
           </button>
           {status && <p ref={statusLine} className="fodmap-note report-status" role="status">{status}</p>}
+          {savedUri && !busy && (
+            <button type="button" className="btn btn-secondary fodmap-cta" onClick={() => share(savedUri)}>
+              Envoyer à nouveau
+            </button>
+          )}
         </>
       )}
     </article>
