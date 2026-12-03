@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**⛔ 03/12 05:30 : merge de #1412 refusé une 3ᵉ fois par les permissions de la session** (verte, à jour sur main). Rien contourné. TestFlight et l'Alpha du 02/12 au soir ne sont toujours pas partis à 04:30 UTC. 👉 Merger #1412 à la main (squash), ou autoriser le merge pour la routine.
+
 **⛔ 03/12 04:30 : merge de #1412 refusé une 2ᵉ fois par les permissions de la session** (toujours verte, à jour sur main). Rien contourné. Les envois du soir du 02/12 (TestFlight, Alpha) ne sont pas encore partis à 03:30 UTC (retard habituel des crons). 👉 Merger #1412 à la main (squash), ou autoriser le merge pour la routine.
 
 **⛔ 03/12 03:30 : merge de #1412 refusé par les permissions de la session** (POLISH-SIM-193, tous checks verts, captures Android et iPhone de Tendances lues). Rien contourné. **Propriétaire** : merger #1412 (squash) ou laisser le run suivant réessayer.
@@ -161,6 +163,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 03/12 05:30 — [Merge de #1412 refusé (3)](runs/2026-12-03-0530-merge-1412-refuse-3.md) | ⛔ | #1412 toujours verte ; merge refusé une 3ᵉ fois. Envois du soir du 02/12 pas encore partis. |
 | 03/12 04:30 — [Merge de #1412 refusé (2)](runs/2026-12-03-0430-merge-1412-refuse-2.md) | ⛔ | #1412 toujours verte ; merge refusé une 2ᵉ fois. Envois du soir du 02/12 pas encore partis. |
 | 03/12 03:30 — [Merge de #1412 refusé](runs/2026-12-03-0330-merge-1412-refuse.md) | ⛔ | #1412 verte, captures lues des deux côtés ; merge refusé par les permissions. Pas de nouveau code. |
 | 03/12 02:30 — [Puce du poids](runs/2026-12-03-0230-puce-poids.md) | ✅🔧 | #1411 mergée (v1011), #1410 fermée ; POLISH-SIM-193 en PR (la puce « Poids · dès 3 pesées » mène à la saisie). |
