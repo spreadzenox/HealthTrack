@@ -1568,6 +1568,23 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       navigateur), sans recréer le fichier. Tests `DoctorReportCard.test.jsx`, `createReportPdf(.ios).test.js` (rouges
       d'abord). Le bouton n'existe que dans l'app installée : à voir sur la capture iPhone ou l'émulateur seulement si
       le rapport y est créé (sinon test).
+    - [ ] **POLISH-SIM-202 — « Repas enregistré » vide** (03/12 20:30, Tout mesurer J14 et Stressé et pressé J14,
+      [synthèse](simulations/2026-12-03-2030-synthese.md)) : un seul bouton « Terminé », sans le repas. Montrer le
+      repas enregistré (aliments, kcal) ou revenir à l'écran d'origine avec un message bref. Deux personas.
+    - [ ] **POLISH-SIM-203 — Accueil « 13 sur 14 » après la note, Objectifs déjà « 3,4/5 »** (Tout mesurer J14,
+      `accueil-apres-digestion.png`) : reproduire d'abord (`--day=14 --goals=all`, noter la digestion depuis
+      l'Accueil, revenir) ; la carte Confort digestif de l'Accueil ne semble pas se recalculer après la note.
+    - [ ] **POLISH-SIM-204 — Alimentation : « Rien à éviter » puis « Lactose −2,4 pt »** (`alimentation-lactose.png`) :
+      légende d'une ligne pour la barre hachurée (effet pas assez sûr) ou chiffre des effets non retenus en gris.
+      Rien de renforcé (règle 5) : dire ce que montre déjà le hachuré.
+    - [ ] **POLISH-SIM-205 — Repère de calories : pas de « Plus tard »** (Stressé et pressé J14, `popup-calories.png`) :
+      seule sortie visible « Ne pas compter les calories ». Ajouter une croix ou « Plus tard » (même effet que le fond).
+    - [ ] **POLISH-SIM-206 — Tendances › Mois commence avant les données** (`tendances-mois.png`) : axe au 04/11, données
+      dès le 19/11, trois courbes emmêlées. Commencer l'axe au premier jour avec une donnée ; relire T1 à T4 avant.
+    - [ ] **PROP-SIM-24 — Oxygène du sang et cœur dans Tendances** (proposition, mode polish : maquette avant code) :
+      Sources dit « cœur, oxygène du sang » reçus (Zepp), le « + » de Tendances ne les propose pas.
+    - [ ] **PERSONAS-OUTIL-8 — Brief : date et chemin des captures** : le titre d'exemple porte « 2026-11-08 03:40 » et
+      le `cp` un chemin relatif ; `consigne.mjs` peut substituer la date du run et le chemin absolu du dossier.
     - [ ] **PROP-SIM-23 — Le poids pour qui veut maigrir** (proposition, mode polish : maquette avant code, accord du
       propriétaire) : « Noter mon poids » dans « Autre chose » et un objectif « Poids » (poids visé facultatif) ; la
       persona « Prendre soin de soi, maigrir » n'a ni l'un ni l'autre. À trancher avec le périmètre du brief § 3.1.

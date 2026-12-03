@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **03/12 20:30** — 💡 run « idées » : deux personas au jour 14 (« Tout mesurer », iPhone seul ; « Stressé et pressé », Android + Amazfit), lancées avec `consigne.mjs` (première utilisation réelle, sans défaut de consigne). Étapes **POLISH-SIM-202 à 206**, **PROP-SIM-24**, **PERSONAS-OUTIL-8** ([synthèse](simulations/2026-12-03-2030-synthese.md)). Merge de #1421 refusé par les permissions de la session (rien contourné). Crons du 02/12 au soir toujours pas partis à 19:35 UTC.
 - **03/12 19:30** — **PERSONAS-OUTIL-7 « consigne »** (outil, sans code produit ni build iPhone) : `app/scripts/persona/consigne.mjs` écrit la consigne complète d'une simulation (brief, persona, matériel, moment, port, fichiers) et la refuse si elle est incomplète. Release **v1016** (#1419) publiée. Crons du 02/12 au soir (TestFlight, Alpha) toujours pas partis à 18:30 UTC (CD-CRON-RETARD).
 - **03/12 18:30** — #1419 (**POLISH-SIM-201**) mergée (main b5dbbec) : après « Créer le PDF », « Envoyer à nouveau » rouvre la feuille de partage du PDF rangé dans Documents (Android et iPhone) ; build iPhone vert, capture du rapport lue. Crons du 02/12 au soir toujours en retard (CD-CRON-RETARD).
 - **03/12 02:30** — **#1411 mergée** (POLISH-SIM-194 et 196, release **v1011**), #1410 fermée (contenu repris) ; **POLISH-SIM-193** (🔧, code partagé, en PR) : dans Tendances, toucher « Poids · dès 3 pesées » dit le nombre de pesées du mois et mène à « Noter mon poids ».
