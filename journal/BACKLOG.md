@@ -1529,6 +1529,15 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - [ ] **POLISH-SIM-197 — Pilou « ravi » juste après une note « douleur »** (Ventre J14, `accueil-pilou-ravi.png`) :
       spec à confronter au brief § 5 et aux SPEC Pilou : après une note « douleur » du jour, jamais « ravi » ; un état
       attentif. Maquette si l'état n'existe pas.
+    - [ ] **POLISH-SIM-198 — La barre de Confort digestif « recule » au 14e jour** (03/12 08:30, Ventre sans
+      technique J14, [synthèse](simulations/2026-12-03-0830-synthese.md)) : 13/14 presque pleine, puis 14/28 à moitié.
+      Montrer le palier franchi puis le suivant. À traiter avec PROP-SIM-22 (8ᵉ persona troublée par les délais).
+    - [ ] **POLISH-SIM-199 — Score dans Objectifs avant « Premier score dans 1 jour »** (`objectifs-score-3-4.png`) :
+      reproduire d'abord (score du bien-être ou du confort digestif ?) ; un seul compte par objectif.
+    - [ ] **POLISH-SIM-200 — Tendances ouvre sur Bien-être pour une persona « digestion »** : ouvrir sur la courbe de
+      l'objectif choisi (relire T1 à T4 du 07/11 avant ; Semaine par défaut inchangée).
+    - [ ] **POLISH-SIM-201 — Rapport médecin : « téléchargé » sans suite** : après « Créer le PDF », proposer
+      Ouvrir / Partager. L'accès hors de Réglages › Sauvegarde reste une proposition si une 2ᵉ persona le cherche.
     - [ ] **PROP-SIM-23 — Le poids pour qui veut maigrir** (proposition, mode polish : maquette avant code, accord du
       propriétaire) : « Noter mon poids » dans « Autre chose » et un objectif « Poids » (poids visé facultatif) ; la
       persona « Prendre soin de soi, maigrir » n'a ni l'un ni l'autre. À trancher avec le périmètre du brief § 3.1.
