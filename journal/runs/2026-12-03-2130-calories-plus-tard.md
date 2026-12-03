@@ -16,7 +16,7 @@ POLISH-SIM-205, relevée à 20:30.
 - `CalorieTargetSheet.jsx` : lien « Plus tard » sous « Ne pas compter les calories » (style du lien « Recalculer
   d'après mon profil » de Paramètres). Même effet que toucher le fond : rien n'est réglé, la feuille n'est plus
   proposée. Note de Nouveautés commune aux deux magasins (code partagé, aucun correctif iPhone touché).
-- Branche empilée sur #1422 (le journal de #1422 est modifié aussi) ; PR en brouillon : pas de build Mac tant que la
+- PR brouillon **#1423**, empilée sur #1422 (le journal de #1422 est modifié aussi) ; PR en brouillon : pas de build Mac tant que la
   chaîne n'est pas mergeable.
 - Crons : TestFlight (20:20 UTC) et Alpha (22:45 UTC) du 02/12 au soir toujours pas partis à 20:30 UTC
   (CD-CRON-RETARD inchangé).

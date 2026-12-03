@@ -9,7 +9,7 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
-**🩹⛔ 03/12 21:30 : repère de calories, « Plus tard » (POLISH-SIM-205) ; merge de #1421 refusé une 3ᵉ fois.** La feuille « Votre repère de calories » n'avait qu'une sortie visible, « Ne pas compter les calories » (relevé par « Stressé et pressé » à 20:30). Un lien « Plus tard » la ferme sans rien régler, et elle ne revient pas ([capture](runs/captures/2026-12-03-2130/repere-calories-plus-tard.png)). Android et iPhone (code partagé). En PR brouillon empilée sur #1422, elle-même sur #1421 : une seule chaîne, toutes vertes. 👉 Merger #1421, #1422 puis celle-ci (squash), ou autoriser le merge pour la routine. Crons du 02/12 au soir (TestFlight, Alpha) toujours pas partis à 20:30 UTC (CD-CRON-RETARD).
+**🩹⛔ 03/12 21:30 : repère de calories, « Plus tard » (POLISH-SIM-205) ; merge de #1421 refusé une 3ᵉ fois.** La feuille « Votre repère de calories » n'avait qu'une sortie visible, « Ne pas compter les calories » (relevé par « Stressé et pressé » à 20:30). Un lien « Plus tard » la ferme sans rien régler, et elle ne revient pas ([capture](runs/captures/2026-12-03-2130/repere-calories-plus-tard.png)). Android et iPhone (code partagé). En PR brouillon **#1423** empilée sur #1422, elle-même sur #1421 : une seule chaîne, toutes vertes. 👉 Merger #1421, #1422 puis celle-ci (squash), ou autoriser le merge pour la routine. Crons du 02/12 au soir (TestFlight, Alpha) toujours pas partis à 20:30 UTC (CD-CRON-RETARD).
 
 **🔧⛔ 03/12 19:30 : la consigne des personas ne peut plus partir incomplète (PERSONAS-OUTIL-7, #1421 prête, merge refusé par les permissions de la session).** Un petit outil écrit la consigne de chaque simulation (persona, matériel, moment, puis tout le brief) et la refuse s'il manque quelque chose ; deux agents étaient partis sans le brief le 02/12. Rien ne change dans l'app, aucun build iPhone ; tous les checks de #1421 sont verts, le run suivant la merge (ou vous, en squash). Release **v1016** (« Envoyer à nouveau » du rapport médecin) publiée. Envois du soir du 02/12 (TestFlight, Alpha) toujours pas partis à 18:30 UTC (CD-CRON-RETARD).
 
@@ -193,7 +193,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
-| 03/12 21:30 — [Repère de calories, « Plus tard »](runs/2026-12-03-2130-calories-plus-tard.md) | 🩹 | POLISH-SIM-205 : lien « Plus tard » dans la feuille du repère ; PR brouillon empilée sur #1422 ; merge de #1421 refusé une 3ᵉ fois. |
+| 03/12 21:30 — [Repère de calories, « Plus tard »](runs/2026-12-03-2130-calories-plus-tard.md) | 🩹 | POLISH-SIM-205 : lien « Plus tard » dans la feuille du repère ; PR brouillon #1423 empilée sur #1422 ; merge de #1421 refusé une 3ᵉ fois. |
 | 03/12 20:30 — [Deux personas du soir](runs/2026-12-03-2030-personas.md) | 💡 | « Tout mesurer » et « Stressé et pressé » au jour 14, lancées avec `consigne.mjs` ; POLISH-SIM-202 à 206, PROP-SIM-24 ; merge de #1421 refusé. |
 | 03/12 19:30 — [Consigne des personas](runs/2026-12-03-1930-consigne-personas.md) | 🔧 | PERSONAS-OUTIL-7 : `consigne.mjs` écrit et vérifie la consigne complète d'une simulation ; outil seul, sans build iPhone ; #1421 verte, merge refusé par les permissions. Crons du 02/12 au soir toujours pas partis. |
 | 03/12 18:30 — [#1419 mergée](runs/2026-12-03-1830-merge-1419.md) | 🔀 | Build iPhone de #1419 vert, capture du rapport lue, #1419 mergée (POLISH-SIM-201) ; crons du 02/12 au soir toujours pas partis. |
