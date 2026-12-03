@@ -26,7 +26,7 @@ personas, PERSONAS-OUTIL-7 (deux agents partis sans le brief le 02/12). Elle ne 
 ## Vérifications
 - Tests rouges d'abord (module absent), puis 7 verts (`consigne.test.mjs`).
 - Essai réel : consigne de 3 910 caractères, 8 fois le port 7811, aucun marqueur ; `--persona=5` refusé (code 1).
-- ESLint sans erreur sur les deux fichiers ; `npm run test` et `npm run build` : voir la PR.
+- ESLint sans erreur sur les deux fichiers ; `npm run test` : 469 fichiers verts (4 894 tests) ; `npm run build` vert.
 - Aucun écran touché : pas de capture ni de Nouveautés.
 
 ## Suite proposée
