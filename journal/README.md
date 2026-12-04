@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔀 04/12 04:30 : #1425 mergée : après votre note de digestion, la carte Confort digestif de l'Accueil se met à jour tout de suite.** main 02ed863 (Android et iPhone, code partagé), release de #1424 = v1019 (APK 35,7 Mo). Captures iPhone de l'Accueil lues, console sans erreur. Envois du 03/12 au soir partis (Alpha 21:50 UTC, examen bêta TestFlight 23:31). Constats des personas du 03/12 soldés, sauf la barre qui « recule » au 14ᵉ jour : elle attend votre réponse à PROP-SIM-22 (une seule échéance par objectif).
+
 **🔀 04/12 03:30 : #1424 mergée : Tendances › Mois commence avec vos données.** main 2491e6c (Android et iPhone, code partagé). #1425 (la carte Confort digestif de l'Accueil suit votre note) remise sur main et « prête » : un build iPhone, merge au run suivant.
 
 **🔀🩹 04/12 02:30 : #1423 mergée, le merge repasse ; la carte Confort digestif de l'Accueil suit votre note (POLISH-SIM-203).** main 13e0417, release **v1018** (APK 35,7 Mo) : le repère de calories « Plus tard », « Repas enregistré » qui redit le repas et la légende des hachures. Correctif du run : après avoir noté votre digestion depuis l'Accueil, la carte restait sur « Premier score dans 1 jour noté » alors qu'Objectifs montrait déjà le score ; elle se recalcule maintenant après chaque note (l'ouverture de l'Accueil reste sans calcul). Android et iPhone (code partagé). #1424 (Tendances › Mois) remise sur main et « prête » : un build iPhone, merge au run suivant ; ce travail est empilé dessus.
