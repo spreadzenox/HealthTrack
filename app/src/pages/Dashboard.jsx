@@ -225,9 +225,6 @@ export default function Dashboard({ view = 'home' }) {
           onWellbeing={(entry) => { setWellbeingEntry(entry); setWellbeingOpen(true) }}
           onGut={() => setAddOpen('digestion')} onHabit={answerHabit} onHabitUndo={undoHabit} />
       )}
-      {day && !loading && !error && habits.length === 0 && (
-        <Link to="/settings#habitudes" className="day-habits-link">Suivre une habitude</Link>
-      )}
       {/* Le seul vrai endroit pour ajouter le reste (AUJ-1), sous la checklist. */}
       {day && (
         <AddStrip
@@ -241,6 +238,10 @@ export default function Dashboard({ view = 'home' }) {
           cigaretteInStrip={!loading && shouldShowCigaretteCounter(entries)}
           onCountCigarettes={() => { setCigaretteCounterPinned(true); setCigaretteTick((t) => t + 1) }}
         />
+      )}
+      {/* Sans habitude suivie : le chemin vers Réglages, sous la rangée « Ajouter » (au-dessus, il se lisait comme son titre). */}
+      {day && !loading && !error && habits.length === 0 && (
+        <Link to="/settings#habitudes" className="day-habits-link">Suivre une habitude</Link>
       )}
       {home && <PaymentIssueCard />}
       {home && <LaunchEndCard />}
