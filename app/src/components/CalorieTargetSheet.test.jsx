@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import CalorieTargetSheet from './CalorieTargetSheet'
+import { IN_APP_SETTINGS } from '../config/distribution'
 import { profileComplete, getCalorieGoal, calorieOfferSeen, shouldOfferCalorieTarget } from '../settings/calorieGoal'
 
 const known = { sex: 'manual', age: 'manual', height: 'manual', weight: 'manual', activity: 'manual' }
@@ -60,6 +61,13 @@ describe('Feuille « Votre repère de calories » (R29-REPAS-CALORIES, 2e partie
     expect(screen.getByTestId('calorie-sheet-value')).toHaveTextContent(/2.000.kcal/)
     fireEvent.click(screen.getByRole('button', { name: 'C’est mon repère' }))
     expect(getCalorieGoal().targetKcal).toBe(2000)
+  })
+
+  it('« Choisir un nombre » dit où le changer ensuite : Réglages › Paramètres, comme les autres textes (R29-REGLAGES-CHEMIN)', async () => {
+    render(<CalorieTargetSheet onClose={() => {}} loadProfile={async () => empty} />)
+    await screen.findByText('Année de naissance')
+    fireEvent.click(screen.getByRole('button', { name: 'Choisir un nombre' }))
+    expect(screen.getByText(`Choisissez un nombre. Vous pourrez le changer dans ${IN_APP_SETTINGS} › Paramètres.`)).toBeInTheDocument()
   })
 
   it('« Ne pas compter les calories » est à égalité de vue et ne revient plus', async () => {
