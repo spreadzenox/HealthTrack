@@ -7,7 +7,7 @@
  */
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { TREND_MEASURES, buildTrendSeries, canAdd, changeMarks, detailSource, detailValue, trendMeasure, unitsOf } from '../services/trendsData'
+import { TREND_MEASURES, buildTrendSeries, canAdd, monthStart, changeMarks, detailSource, detailValue, trendMeasure, unitsOf } from '../services/trendsData'
 import { appLocale } from '../i18n/locale.js'
 import { trendDomain } from '../services/trendsAxis'
 import LineIcon from './LineIcon'
@@ -370,14 +370,18 @@ export default function TrendsViewer({
   // POLISH-SIM-61 : les jours futurs ne s'affichent que si une courbe choisie y trace son attendu (bien-être,
   // confort digestif estimé) ; sinon la période s'arrête à aujourd'hui, sans jours vides
   const hasFuture = shown.some((k) => data.series[k].some((p) => p.future))
-  const chartData = hasFuture ? data : { ...data, dates: data.dates.filter((d) => d <= data.today) }
+  // TS-2 : repères « changement » en vue Mois
+  const marks = period === 'month' ? changeMarks(changes, shown, data.dates) : []
+  const upToToday = hasFuture ? data.dates : data.dates.filter((d) => d <= data.today)
+  // POLISH-SIM-206 : le Mois commence au premier jour avec une donnée des courbes affichées (ou un repère)
+  const chartDates = period === 'month'
+    ? monthStart(upToToday, data.today, { ...data.series, marks }, [...shown, 'marks']) : upToToday
+  const chartData = chartDates === data.dates ? data : { ...data, dates: chartDates }
   // POLISH-NOTE-LOSANGE : la légende du losange, seulement si la courbe en montre un (couleur de sa mesure)
   const noteKey = shown.find((k) => data.series[k].some((p) => !p.future && Number.isFinite(p.note)))
   const noteTone = noteKey ? trendMeasure(noteKey).tone : null
   // Un jour futur touché ne reste pas ouvert quand la courbe qui portait son attendu est retirée
   const sel = selected && chartData.dates.includes(selected) ? selected : null
-  // TS-2 : repères « changement » en vue Mois
-  const marks = period === 'month' ? changeMarks(changes, shown, data.dates) : []
   // POLISH-SIM-151 : une mesure demandée (« Poids » de l'Accueil) qui n'a de courbe ni en Semaine ni en Mois dit quand
   // elle en aura une, au lieu de disparaître sans un mot
   const requested = keys.filter((k) => trendMeasure(k) && !month.available.includes(k))

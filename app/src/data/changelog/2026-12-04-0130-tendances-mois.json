@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-04",
+  "kind": "amélioration",
+  "title": "Tendances : le mois commence avec vos données",
+  "items": [
+    "En vue Mois, la courbe part du premier jour où vous avez des données, sans semaines vides à gauche."
+  ]
+}

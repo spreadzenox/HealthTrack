@@ -143,6 +143,22 @@ export function buildTrendSeries({ states = null, days = [], period = 'week', no
   return { dates, today, series, available, observedAny }
 }
 
+/**
+ * POLISH-SIM-206 (persona « Stressé et pressé », 03/12) : le Mois commence au premier jour où une courbe affichée a
+ * une donnée, au lieu de trois semaines vides à gauche. L'axe garde au moins une semaine jusqu'à aujourd'hui.
+ */
+export function monthStart(dates, today, series, keys, minPast = 7) {
+  let first = null
+  for (const k of keys) {
+    for (const p of series[k] || []) if (!p.future && (first === null || p.date < first)) first = p.date
+  }
+  if (!first) return dates
+  const todayIdx = dates.indexOf(today)
+  const latest = todayIdx >= 0 ? Math.max(0, todayIdx - (minPast - 1)) : dates.length
+  const idx = Math.min(Math.max(0, dates.indexOf(first)), latest)
+  return idx > 0 ? dates.slice(idx) : dates
+}
+
 /** Unités des mesures choisies : un axe par unité, deux au plus (gauche, droite). */
 export function unitsOf(keys) {
   return [...new Set(keys.map((k) => trendMeasure(k)?.unit).filter(Boolean))]

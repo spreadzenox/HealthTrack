@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🩹⛔ 04/12 01:30 : Tendances › Mois commence avec vos données (POLISH-SIM-206) ; merge de #1423 refusé.** Avec deux semaines de données, la vue Mois montrait trois semaines vides à gauche puis des courbes serrées. L'axe part maintenant du premier jour où une courbe affichée a une valeur (une semaine au moins). Android et iPhone (code partagé) ([capture sombre](runs/captures/2026-12-04-0130/tendances-mois-sombre.png)). #1423 a tous ses checks verts, build iPhone compris, et ses captures iPhone sont lues : 👉 la merger (squash), ou autoriser le merge pour la routine ; ce travail est empilé dessus.
+
 **🩹⛔ 03/12 23:30 : la légende des barres hachurées se lit avant elles (POLISH-SIM-204) ; merge de #1421 refusé une 5ᵉ fois.** Dans Objectifs › Alimentation, une persona lisait « Rien à éviter » puis « Lactose −2,4 pt » avec une barre hachurée qu'elle ne comprenait pas : la légende « pas assez net » était tout en bas. Elle passe juste avant les lignes ([capture](runs/captures/2026-12-03-2330/legende-hachure.png)). Android et iPhone (code partagé). Ajoutée à la PR brouillon **#1423**. « Play — Alpha » a tourné, vert, à 21:50 UTC (cron de GitHub en retard ou du soir, à relever au run suivant). 👉 Merger #1421, #1422 puis #1423 (squash), ou autoriser le merge pour la routine : sans lui, chaque run empile sur la même chaîne.
 
 **🩹⛔ 03/12 22:30 : « Repas enregistré » redit le repas (POLISH-SIM-202) ; merge de #1421 refusé une 4ᵉ fois.** Après un repas décrit ou refait, la confirmation n'avait qu'une coche et « Terminé » (relevé par deux personas à 20:30). Elle redit maintenant le nom du repas et ses calories. Android et iPhone (code partagé). Ajouté à la PR brouillon **#1423** (même chaîne, un seul build iPhone). **TestFlight du 03/12 parti** : build **1473.1473** envoyée à 20:39 UTC (le cron du soir repasse). 👉 Merger #1421, #1422 puis #1423 (squash), ou autoriser le merge pour la routine : sans lui, chaque run empile sur la même chaîne.
@@ -199,6 +201,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 04/12 01:30 — [Tendances › Mois commence avec vos données](runs/2026-12-04-0130-tendances-mois.md) | 🩹 | POLISH-SIM-206, empilée sur #1423 ; merge de #1423 refusé (tout vert). |
 | 04/12 00:30 — [#1421 et #1422 mergées, TestFlight 1473](runs/2026-12-04-0030-merges-testflight.md) | 🔀 | #1421 et #1422 mergées (v1017) ; #1423 remise sur main, « prête » ; 1473.1473 chez les testeurs, 1462 et 1444 expirées. |
 | 03/12 23:30 — [Légende des hachures avant les lignes](runs/2026-12-03-2330-legende-hachure.md) | 🩹 | POLISH-SIM-204 dans #1423 ; « Play — Alpha » vert à 21:50 UTC ; merge de #1421 refusé une 5ᵉ fois. |
 | 03/12 22:30 — [« Repas enregistré » redit le repas](runs/2026-12-03-2230-repas-enregistre.md) | 🩹 | POLISH-SIM-202 dans #1423 ; TestFlight 1473.1473 envoyée ; merge de #1421 refusé une 4ᵉ fois. |
