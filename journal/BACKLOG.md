@@ -1693,7 +1693,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - [ ] **POLISH-SIM-216 — « Encore 6 choses » devient 7 après le repère** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), Tout mesurer J1) : un point plein
       disparaît alors que le repas reste ; 2ᵉ fois après POLISH-SIM-195. Garder le repas compté, ou dire « 231 sur
       2 340 kcal » sur la ligne.
-    - [ ] **POLISH-SIM-217 — Bienvenue : « Pour l'instant, vous notez vous-même » quand le téléphone envoie déjà des pas**
+    - [x] **POLISH-SIM-217 — Bienvenue : « Pour l'instant, vous notez vous-même » quand le téléphone envoie déjà des pas** — 04/12 22:30 : artefact de l’outil, voir PERSONAS-OUTIL-9
       (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), `onboarding-vous-notez.png`) : contredit « votre téléphone suffit » de l'étape 2. Dire ce qui arrive déjà.
     - [ ] **POLISH-SIM-218 — Tendances › Semaine vide après la première note de bien-être** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), Tout mesurer J1) :
       avant, la courbe des pas ; après, rien. Reproduire.
@@ -1705,6 +1705,9 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - [ ] **PERSONAS-OUTIL-9 — Sources fidèles dans l'outil** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md)) : l'outil injecte des mesures « Samsung Health »
       avec Health Connect coupé, et une seule app source pour `--equipment=full` (Apple Watch absente). Brancher la
       source simulée et nommer chaque appareil.
+      04/12 22:30 : POLISH-SIM-217 en vient (3ᵉ relevé) : au jour 1, le web n'a pas de `healthConnector()`, le temps 2
+      passe à « unavailable » et le temps 3 dit « vous notez vous-même » alors que 30 jours de pas sont injectés. Simuler
+      un connecteur disponible et accordé au jour 1, ou n'injecter l'import qu'une fois l'accès donné.
     - [ ] **PROP-SIM-24 — Oxygène du sang et cœur dans Tendances** (proposition, mode polish : maquette avant code) :
       Sources dit « cœur, oxygène du sang » reçus (Zepp), le « + » de Tendances ne les propose pas.
       04/12 20:30 : relevé aussi pour la dépense (kcal) du téléphone, à comparer aux calories mangées (Tout
