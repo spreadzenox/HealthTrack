@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-04",
+  "kind": "correctif",
+  "title": "Sauvegarde : le rapport pour le médecin a la même allure que les autres blocs",
+  "items": [
+    "Dans Réglages › Sauvegarde, la carte « Rapport PDF pour mon médecin » n’a plus la couleur orange de la digestion : elle ressemble aux blocs Exporter et Importer qui l’entourent."
+  ]
+}

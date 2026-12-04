@@ -1588,6 +1588,11 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       score, sa fourchette, la tendance, les 7 barres, puis « Moyenne de vos 7 derniers jours », lu comme la légende des
       barres (qui sont chaque jour). La mention suit maintenant la fourchette, avant la tendance et les barres
       (`Objectives.jsx`). Test `Objectives.test.jsx` (rouge d'abord) ; capture `runs/captures/2026-12-04-1330/objectifs-moyenne.png`.
+    - [x] **POLISH-REVUE-5 — Rapport PDF orange dans Sauvegarde** (FAIT 04/12 14:30, revue en captures `--play` de
+      /data) : entre les blocs neutres Exporter, Importer et Supprimer, la carte du rapport médecin avait le fond pêche
+      de la digestion. `DoctorReportCard` prend `tone="neutral"` dans `Data.jsx` (allure `data-block`) et garde le pêche
+      dans « Votre confort digestif ». Test `DoctorReportCard.test.jsx` (rouge d'abord) ; capture
+      `runs/captures/2026-12-04-1430/sauvegarde-rapport-clair.png`.
     - [ ] **POLISH-REVUE-4 — Vos repas : 560 + 224 kcal, « ≈ 783 kcal » pour la journée** (relevé 04/12 13:30, décision
       à prendre, pas un correctif) : le total du jour est la somme exacte arrondie une fois (`mealKcalExact`, choix
       gardé par POLISH-SIM-210 pour que Ma journée, Nutrition et « Vos apports jusqu'ici » donnent le même chiffre) ;

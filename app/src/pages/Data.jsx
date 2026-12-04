@@ -277,7 +277,7 @@ export default function Data() {
 
         <CsvExportCard disabled={nothingToExport} />
 
-        <DoctorReportCard />
+        <DoctorReportCard tone="neutral" />
 
         <div className="data-block">
           <h3 className="section-title">Importer (restaurer)</h3>
