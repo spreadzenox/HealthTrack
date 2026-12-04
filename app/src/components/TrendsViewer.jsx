@@ -262,7 +262,7 @@ function DayDetail({ data, keys, date, onClose = null, extra = null, marks = [],
             )
           }
           // POLISH-SIM-188 : un jour noté montre la note ; la courbe garde l'estimation lissée
-          const shown = future || !m.state ? p.value : detailValue(k, { value: p.value, note: face?.note ?? null, readings: face?.readings ?? 0, gutScore: face?.gutScore ?? null })
+          const shown = future || !m.state ? p.value : detailValue(k, { value: p.value, note: face?.note ?? null, readings: face?.readings ?? 0, gutScore: face?.gutScore ?? null, faceNote: face?.faceNote ?? null })
           return (
             <li key={k} data-tone={m.tone}>
               <span className="trends-chip-dot" aria-hidden="true" />
@@ -277,7 +277,7 @@ function DayDetail({ data, keys, date, onClose = null, extra = null, marks = [],
               {!future && m.state && (
                 <span className="trends-detail-range">
                   {/* T3, POLISH-SIM-4 : la note dit son chiffre ici seulement, avec ce qui s'y mêle */}
-                  {detailSource(k, { value: p.value, note: face?.note ?? null, noteText: face?.noteText ?? null, readings: face?.readings ?? 0, gut: face?.gut ?? null, gutScore: face?.gutScore ?? null, gutNotes: face?.gutNotes ?? 0, observed: p.observed })}
+                  {detailSource(k, { value: p.value, note: face?.note ?? null, noteText: face?.noteText ?? null, readings: face?.readings ?? 0, gut: face?.gut ?? null, gutScore: face?.gutScore ?? null, gutNotes: face?.gutNotes ?? 0, observed: p.observed, faceNote: face?.faceNote ?? null })}
                 </span>
               )}
             </li>

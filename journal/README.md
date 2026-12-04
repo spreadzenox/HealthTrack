@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🩹 04/12 07:30 : Tendances › Jour donne le même bien-être que l'Accueil (POLISH-REVUE-2).** Avec une ou deux lectures du visage dans la journée, l'Accueil disait 3,2 « d'après 2 lectures du visage » et la fiche du jour de Tendances 3,1, estimé avec les jours voisins. La fiche reprend maintenant le chiffre de l'Accueil et dit que la courbe attend 3 lectures ([capture sombre](runs/captures/2026-12-04-0730/tendances-jour-sombre.png)). Trouvé par une revue en captures sur 7 jours de données. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. Release de #1427 = **v1021** (APK 35,7 Mo).
+
 **🔀 04/12 06:30 : #1427 mergée : dans Ma journée, « Suivre une habitude » est sous les boutons Repas, Bien-être, Autre chose.** main c03d8fe (Android et iPhone, code partagé). Captures lues des deux côtés (écran vide et démo), console sans erreur. Release de #1425 = v1020 (APK 35,7 Mo).
 
 **🩹 04/12 05:30 : Ma journée, « Suivre une habitude » passe sous les boutons Repas, Bien-être, Digestion, Selles.** Au-dessus, ce lien vert se lisait comme le titre de la rangée, qui ne contient aucune habitude. Trouvé par une revue en captures de la version du jour (aucune autre ligne codable sans votre réponse : PROP-SIM-22 attend toujours). Android et iPhone (code partagé) ([capture](runs/captures/2026-12-04-0530/ma-journee-habitude-clair.png)). Un build iPhone, merge au run suivant. Release de #1425 = **v1020** (APK 35,7 Mo).

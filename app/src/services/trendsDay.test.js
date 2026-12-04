@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { contributionText, dayFaceDetail, dayReadingsView, formatPoints, latestReadingDay, shiftsSentence, vaSentence } from './trendsDay'
 import { EXPRESSIONS } from './mood/wellbeingHistory'
+import { faceMoodEstimate } from './mood/faceMood'
+import { dayWellbeing } from './today'
 
 const ex = (over = {}) => Object.fromEntries(EXPRESSIONS.map(({ key }) => [key, over[key] ?? (key === 'exNeutral' ? 0.5 : 0.5 / 7)]))
 const burst = (d, h, values) => ({
@@ -34,6 +36,30 @@ describe('Détail d’un jour de Tendances (ORG-3c)', () => {
     expect(d.habit).not.toBeNull()
     expect(d.shifts).toMatch(/^Plus de tristesse/)
     expect(d.vaText).toBe('Éveil plutôt calme, moins que d’habitude')
+  })
+})
+
+describe('POLISH-REVUE-2 : 1 ou 2 lectures du visage, le même chiffre que l’Accueil', () => {
+  const entries = [
+    ...[1, 2, 3, 4].flatMap((d) => [burst(d, 9, {}), burst(d, 13, {}), burst(d, 18, { arousal: 0.2 })]),
+    burst(7, 8, { valence: 0.3, exHappiness: 0.3 }),
+    burst(7, 10, { valence: -0.1 }),
+  ]
+
+  it('aujourd’hui : `faceNote` est le chiffre de « Bien-être aujourd’hui » de l’Accueil', () => {
+    const now = new Date(2026, 10, 7, 12, 30)
+    const accueil = dayWellbeing({ est: faceMoodEstimate(entries, { now }) }, entries, now)
+    expect(accueil.from).toBe('D’après 2 lectures du visage')
+    const d = dayFaceDetail(entries, '2026-11-07')
+    expect(d.faceNote).not.toBeNull()
+    expect(d.faceNote.toFixed(1).replace('.', ',')).toBe(accueil.value)
+  })
+
+  it('un jour passé lit seulement ses lectures et celles d’avant ; 3 lectures ou plus : rien (le modèle observe le jour)', () => {
+    const later = [...entries, burst(8, 9, { valence: -0.6 }), burst(8, 12, { valence: -0.6 })]
+    expect(dayFaceDetail(later, '2026-11-07').faceNote).toBeCloseTo(dayFaceDetail(entries, '2026-11-07').faceNote, 6)
+    expect(dayFaceDetail(entries, '2026-11-02').faceNote).toBeNull()
+    expect(dayFaceDetail(entries, '2026-11-06').faceNote).toBeNull()
   })
 })
 
