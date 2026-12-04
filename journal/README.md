@@ -11,6 +11,8 @@
 
 **🩹 04/12 07:30 : Tendances › Jour donne le même bien-être que l'Accueil (POLISH-REVUE-2).** Avec une ou deux lectures du visage dans la journée, l'Accueil disait 3,2 « d'après 2 lectures du visage » et la fiche du jour de Tendances 3,1, estimé avec les jours voisins. La fiche reprend maintenant le chiffre de l'Accueil et dit que la courbe attend 3 lectures ([capture sombre](runs/captures/2026-12-04-0730/tendances-jour-sombre.png)). Trouvé par une revue en captures sur 7 jours de données. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. Release de #1427 = **v1021** (APK 35,7 Mo).
 
+**🔀💡 04/12 08:30 : #1429 mergée ; deux personas du matin.** main 30d4b2c, release **v1022** (APK 35,7 Mo) : Tendances › Jour montre le même bien-être que l'Accueil. « Ventre et données » (jour 14) note sa douleur, son repas (alerte FODMAP) et sort le PDF pour le médecin, mais lit 1,0 dans la fiche du jour et un point à 2,3 sur la courbe, et tourne en rond entre Objectifs et « Votre confort digestif ». « Prendre soin de soi, maigrir » (jour 1) perd l'habitude « Marcher 30 min » tapée à l'accueil et ne trouve ni objectif ni saisie de poids (PROP-SIM-23, 2ᵉ fois). Étapes POLISH-SIM-207 à 211, PROP-SIM-25 ([synthèse](simulations/2026-12-04-0830-synthese.md)). 11ᵉ persona troublée par les délais : **👉 PROP-SIM-22 attend toujours votre réponse** (une seule échéance par objectif, [maquette](maquettes/une-echeance/README.md)).
+
 **🔀 04/12 06:30 : #1427 mergée : dans Ma journée, « Suivre une habitude » est sous les boutons Repas, Bien-être, Autre chose.** main c03d8fe (Android et iPhone, code partagé). Captures lues des deux côtés (écran vide et démo), console sans erreur. Release de #1425 = v1020 (APK 35,7 Mo).
 
 **🩹 04/12 05:30 : Ma journée, « Suivre une habitude » passe sous les boutons Repas, Bien-être, Digestion, Selles.** Au-dessus, ce lien vert se lisait comme le titre de la rangée, qui ne contient aucune habitude. Trouvé par une revue en captures de la version du jour (aucune autre ligne codable sans votre réponse : PROP-SIM-22 attend toujours). Android et iPhone (code partagé) ([capture](runs/captures/2026-12-04-0530/ma-journee-habitude-clair.png)). Un build iPhone, merge au run suivant. Release de #1425 = **v1020** (APK 35,7 Mo).
@@ -184,7 +186,7 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v1020** (#1425, 04/12 04:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101472** (b5dbbec, partie le 03/12 à 21:50 UTC) en examen chez Google | **1473.1473** (build du 03/12) chez « Testeurs Halcya », approuvée le 04/12 ; 1462.1462 et 1444.1444 expirées ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
+| Dernière version | release **v1022** (#1429, 04/12 08:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101472** (b5dbbec, partie le 03/12 à 21:50 UTC) en examen chez Google | **1473.1473** (build du 03/12) chez « Testeurs Halcya », approuvée le 04/12 ; 1462.1462 et 1444.1444 expirées ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -213,6 +215,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 04/12 08:30 — [#1429 mergée ; deux personas du matin](runs/2026-12-04-0830-personas-matin.md) | 🔀💡 | #1429 mergée (v1022) ; Ventre et données J14, Prendre soin J1 ; POLISH-SIM-207 à 211, PROP-SIM-25. |
 | 04/12 06:30 — [#1427 mergée (Ma journée, lien des habitudes)](runs/2026-12-04-0630-merge-habitude-lien.md) | 🔀 | #1427 mergée ; captures lues des deux côtés. |
 | 04/12 05:30 — [Ma journée : « Suivre une habitude » à sa place](runs/2026-12-04-0530-habitude-lien.md) | 🩹 | POLISH-REVUE-1 en PR (revue en captures) ; v1020 notée. |
 | 04/12 04:30 — [#1425 mergée (Accueil, Confort digestif)](runs/2026-12-04-0430-merge-accueil-digestion.md) | 🔀 | #1425 mergée ; envois du 03/12 au soir vérifiés. |
