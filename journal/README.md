@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔀 04/12 06:30 : #1427 mergée : dans Ma journée, « Suivre une habitude » est sous les boutons Repas, Bien-être, Autre chose.** main c03d8fe (Android et iPhone, code partagé). Captures lues des deux côtés (écran vide et démo), console sans erreur. Release de #1425 = v1020 (APK 35,7 Mo).
+
 **🩹 04/12 05:30 : Ma journée, « Suivre une habitude » passe sous les boutons Repas, Bien-être, Digestion, Selles.** Au-dessus, ce lien vert se lisait comme le titre de la rangée, qui ne contient aucune habitude. Trouvé par une revue en captures de la version du jour (aucune autre ligne codable sans votre réponse : PROP-SIM-22 attend toujours). Android et iPhone (code partagé) ([capture](runs/captures/2026-12-04-0530/ma-journee-habitude-clair.png)). Un build iPhone, merge au run suivant. Release de #1425 = **v1020** (APK 35,7 Mo).
 
 **🔀 04/12 04:30 : #1425 mergée : après votre note de digestion, la carte Confort digestif de l'Accueil se met à jour tout de suite.** main 02ed863 (Android et iPhone, code partagé), release de #1424 = v1019 (APK 35,7 Mo). Captures iPhone de l'Accueil lues, console sans erreur. Envois du 03/12 au soir partis (Alpha 21:50 UTC, examen bêta TestFlight 23:31). Constats des personas du 03/12 soldés, sauf la barre qui « recule » au 14ᵉ jour : elle attend votre réponse à PROP-SIM-22 (une seule échéance par objectif).
@@ -209,6 +211,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 04/12 06:30 — [#1427 mergée (Ma journée, lien des habitudes)](runs/2026-12-04-0630-merge-habitude-lien.md) | 🔀 | #1427 mergée ; captures lues des deux côtés. |
 | 04/12 05:30 — [Ma journée : « Suivre une habitude » à sa place](runs/2026-12-04-0530-habitude-lien.md) | 🩹 | POLISH-REVUE-1 en PR (revue en captures) ; v1020 notée. |
 | 04/12 04:30 — [#1425 mergée (Accueil, Confort digestif)](runs/2026-12-04-0430-merge-accueil-digestion.md) | 🔀 | #1425 mergée ; envois du 03/12 au soir vérifiés. |
 | 04/12 03:30 — [#1424 mergée (Tendances › Mois)](runs/2026-12-04-0330-merge-tendances-mois.md) | 🔀 | #1424 mergée ; #1425 remise sur main, « prête ». |
