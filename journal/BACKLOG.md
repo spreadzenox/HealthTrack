@@ -1666,8 +1666,33 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       l'alerte « riche en fructanes » du repas disparaît une fois le repas enregistré ; Nutrition ne montre que
       vitamines et minéraux. Ventre et données J14 voulait un bilan par sous-groupe sur 7 jours (repère, jamais une
       norme imposée : règle 6).
+    - [ ] **POLISH-SIM-212 — « Premier score dans 1 jour noté » alors qu'Objectifs montre 3,2/5** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md),
+      Ventre et données J14 iPhone, `confort-premier-score.png`) : 2ᵉ fois après POLISH-SIM-199. Reproduire
+      (`--day=14 --equipment=full --goals=gut --store=appstore`) avant de coder ; une seule règle de déblocage.
+    - [ ] **POLISH-SIM-213 — Bien-être 2,9 à l'Accueil, 2,8 dans Tendances › Jour** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md)) : écart que POLISH-REVUE-2
+      devait supprimer. Reproduire ; le 3,0 d'Objectifs est la moyenne de 7 jours, étiquetée.
+    - [ ] **POLISH-SIM-214 — Tendances › Jour : le bilan du jour caché par la crise** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), `tendances-detail-jour.png`) :
+      bilan « Gêne » puis crise « Douleur, à 20:33 » ; la fiche ne dit que « 1,0 noté douleur ». Nommer les deux, et
+      dire laquelle fait le point.
+    - [ ] **POLISH-SIM-215 — Feuille du repère de calories ouverte en arrivant sur Ma journée** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md),
+      `repere-calories-surprise.png`) : vérifier le déclencheur (après le premier repas ?) ; l'ouvrir sur le geste
+      « Choisir mon repère », ou la proposer sans l'imposer.
+    - [ ] **POLISH-SIM-216 — « Encore 6 choses » devient 7 après le repère** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), Tout mesurer J1) : un point plein
+      disparaît alors que le repas reste ; 2ᵉ fois après POLISH-SIM-195. Garder le repas compté, ou dire « 231 sur
+      2 340 kcal » sur la ligne.
+    - [ ] **POLISH-SIM-217 — Bienvenue : « Pour l'instant, vous notez vous-même » quand le téléphone envoie déjà des pas**
+      (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), `onboarding-vous-notez.png`) : contredit « votre téléphone suffit » de l'étape 2. Dire ce qui arrive déjà.
+    - [ ] **POLISH-SIM-218 — Tendances › Semaine vide après la première note de bien-être** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), Tout mesurer J1) :
+      avant, la courbe des pas ; après, rien. Reproduire.
+    - [ ] **POLISH-SIM-219 — Réglages › Sauvegarde : la barre du haut part au défilement** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md)) : comparer avec les
+      autres pages de Réglages, garder la même tenue.
+    - [ ] **PERSONAS-OUTIL-9 — Sources fidèles dans l'outil** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md)) : l'outil injecte des mesures « Samsung Health »
+      avec Health Connect coupé, et une seule app source pour `--equipment=full` (Apple Watch absente). Brancher la
+      source simulée et nommer chaque appareil.
     - [ ] **PROP-SIM-24 — Oxygène du sang et cœur dans Tendances** (proposition, mode polish : maquette avant code) :
       Sources dit « cœur, oxygène du sang » reçus (Zepp), le « + » de Tendances ne les propose pas.
+      04/12 20:30 : relevé aussi pour la dépense (kcal) du téléphone, à comparer aux calories mangées (Tout
+      mesurer J1), et pour la tension du tensiomètre Withings (Ventre et données J14).
     - [ ] **PERSONAS-OUTIL-8 — Brief : date et chemin des captures** : le titre d'exemple porte « 2026-11-08 03:40 » et
       le `cp` un chemin relatif ; `consigne.mjs` peut substituer la date du run et le chemin absolu du dossier.
     - [ ] **PROP-SIM-23 — Le poids pour qui veut maigrir** (proposition, mode polish : maquette avant code, accord du
