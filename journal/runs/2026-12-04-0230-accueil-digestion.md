@@ -12,7 +12,8 @@ run de 01:30). Puis #1424, empilée dessus. Puis le backlog : POLISH-SIM-203 («
 - **#1423 mergée** (squash, titre et texte écrits à la main, sans ligne d'attribution) : le merge repasse ce run.
   « Build & Release » vert : release **v1018**, APK 35 716 469 octets ; « Play — AAB » et « Tests » verts.
 - **#1424** (POLISH-SIM-206) remise sur main par cherry-pick de son seul commit, sans conflit, poussée et passée en
-  « prête » : un build iPhone, merge au run suivant.
+  « prête ». Le passage en « prête » a croisé le push (comme le 03/12 à 11:37) : build iPhone sauté ; repassée en
+  brouillon puis « prête » à 01:38 UTC, le build iPhone part (un seul). Merge au run suivant, captures lues.
 - **POLISH-SIM-203** : `HomeGutObjective` ne lisait que le dernier résultat gardé (`peekAnalysis`, puis `lastAnalysis`),
   périmé dès qu'une note change les données : l'Accueil restait sur « Premier score dans 1 jour noté » pendant
   qu'Objectifs (qui recalcule) montrait 3,4/5. Après `health-entries-updated` (une écriture de la personne), la carte
