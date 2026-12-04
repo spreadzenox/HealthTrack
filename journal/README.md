@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔀 04/12 03:30 : #1424 mergée : Tendances › Mois commence avec vos données.** main 2491e6c (Android et iPhone, code partagé). #1425 (la carte Confort digestif de l'Accueil suit votre note) remise sur main et « prête » : un build iPhone, merge au run suivant.
+
 **🔀🩹 04/12 02:30 : #1423 mergée, le merge repasse ; la carte Confort digestif de l'Accueil suit votre note (POLISH-SIM-203).** main 13e0417, release **v1018** (APK 35,7 Mo) : le repère de calories « Plus tard », « Repas enregistré » qui redit le repas et la légende des hachures. Correctif du run : après avoir noté votre digestion depuis l'Accueil, la carte restait sur « Premier score dans 1 jour noté » alors qu'Objectifs montrait déjà le score ; elle se recalcule maintenant après chaque note (l'ouverture de l'Accueil reste sans calcul). Android et iPhone (code partagé). #1424 (Tendances › Mois) remise sur main et « prête » : un build iPhone, merge au run suivant ; ce travail est empilé dessus.
 
 **🩹⛔ 04/12 01:30 : Tendances › Mois commence avec vos données (POLISH-SIM-206) ; merge de #1423 refusé.** Avec deux semaines de données, la vue Mois montrait trois semaines vides à gauche puis des courbes serrées. L'axe part maintenant du premier jour où une courbe affichée a une valeur (une semaine au moins). Android et iPhone (code partagé) ([capture sombre](runs/captures/2026-12-04-0130/tendances-mois-sombre.png)). #1423 a tous ses checks verts, build iPhone compris, et ses captures iPhone sont lues : 👉 la merger (squash), ou autoriser le merge pour la routine ; ce travail est empilé dessus.
@@ -203,6 +205,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 04/12 03:30 — [#1424 mergée (Tendances › Mois)](runs/2026-12-04-0330-merge-tendances-mois.md) | 🔀 | #1424 mergée ; #1425 remise sur main, « prête ». |
 | 04/12 02:30 — [#1423 mergée ; Accueil, Confort digestif suit la note](runs/2026-12-04-0230-accueil-digestion.md) | 🔀🩹 | #1423 mergée ; #1424 remise sur main, « prête » ; POLISH-SIM-203 empilée dessus. |
 | 04/12 01:30 — [Tendances › Mois commence avec vos données](runs/2026-12-04-0130-tendances-mois.md) | 🩹 | POLISH-SIM-206, empilée sur #1423 ; merge de #1423 refusé (tout vert). |
 | 04/12 00:30 — [#1421 et #1422 mergées, TestFlight 1473](runs/2026-12-04-0030-merges-testflight.md) | 🔀 | #1421 et #1422 mergées (v1017) ; #1423 remise sur main, « prête » ; 1473.1473 chez les testeurs, 1462 et 1444 expirées. |
