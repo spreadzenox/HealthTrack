@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔀 05/12 00:30 : #1443 mergée, le merge repasse (release v1033, APK 35,7 Mo).** main ab60d9f : Tendances › Jour dit « noté « douleur », la plus forte · bilan du jour « gêne » » (captures Android et iPhone lues au run de 22:30). Envois du 04/12 au soir pas encore partis à 23:35 UTC (TestFlight +3,2 h, Alpha +0,8 h ; CD-CRON-RETARD) ; le lancement manuel de TestFlight est refusé par les permissions de la session. TestFlight : **1473.1473** chez « Testeurs Halcya ». Parité 70 % (33/47). [Compte rendu](runs/2026-12-05-0030-merge-1443.md).
+
 **⛔ 04/12 23:30 : merge refusé une 2ᵉ fois ; à faire par l'orchestrateur : rendre aux sessions de la routine le droit de merger, ou merger #1443 puis #1444.** #1443 (Tendances › Jour : « noté « douleur », la plus forte · bilan du jour « gêne » ») est verte, à jour sur main et ses captures sont lues des deux côtés. Pas de nouvelle PR tant que rien ne peut se merger. Envoi TestFlight du soir pas encore parti à 23:30. [Compte rendu](runs/2026-12-04-2330-merge-refuse.md).
 
 **🔍⛔ 04/12 22:30 : #1443 prête à merger (build iPhone vert, captures Android et iPhone lues), merge refusé par les permissions de la session.** Le build iPhone de #1443 n'avait jamais tourné (annulé par le push du compte rendu) : relancé, vert. POLISH-SIM-217 (« vous notez vous-même » au jour 1) est un artefact de l'outil des personas, pas de l'app : rattaché à PERSONAS-OUTIL-9. Build du soir et TestFlight pas encore partis à 23:00 (retard du cron). [Compte rendu](runs/2026-12-04-2230-build-ios-1443.md).

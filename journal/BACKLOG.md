@@ -2912,6 +2912,9 @@ textes exacts dans [`maquettes/accueil/`](maquettes/accueil/) (`TEXTES.md`, `maq
   « Play — Alpha » à la main) : autoriser le run horaire de 23:30 à lancer par `workflow_dispatch` les envois du soir
   quand le cron n'est pas parti, ou un déclencheur externe. Le lancement manuel de TestFlight a aussi été refusé par
   les permissions de la session à 07:30.
+  05/12 00:30 (23:35 UTC) : ni TestFlight (20:20 UTC, +3,2 h) ni l'Alpha (22:45 UTC) du 04/12 partis ; « Play — Alpha »
+  du 03/12 n'était parti que le 04/12 à 11:17 UTC (un 2ᵉ passage après celui de 21:50 UTC). Lancement manuel de
+  TestFlight refusé à nouveau par les permissions de la session (le merge, lui, repasse).
   02/12 19:30 (18:30 UTC) : TestFlight du 01/12 parti à 16:11 UTC (+19,8 h) ; Alpha du 01/12 partie à 17:52 UTC
   (+19,1 h, versionCode 101462 sur l'alpha).
   02/12 00:30 (23:35 UTC) : aucun cron parti depuis le 01/12 11:13 UTC ; « Votre avis » du 01/12 (05:47 UTC) pas
