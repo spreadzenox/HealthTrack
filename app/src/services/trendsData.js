@@ -235,6 +235,15 @@ export function detailValue(key, { value, note = null, readings = 0, gutScore = 
 }
 
 /**
+ * POLISH-SIM-207 : le chiffre d'un jour noté est la note (POLISH-SIM-188), mais le point plein de la courbe reste
+ * l'estimation lissée. Quand les deux s'écartent, le point se dit à côté, avec les mots de la légende.
+ */
+function curvePoint(value, shown) {
+  if (!Number.isFinite(value) || shown == null || Math.round(value * 10) === Math.round(shown * 10)) return ''
+  return ` · estimation du jour ${(Math.round(value * 10) / 10).toFixed(1).replace('.', ',')}`
+}
+
+/**
  * POLISH-SIM-4 : ce que dit la ligne d'un jour passé à côté de son chiffre, pour qu'un bien-être de 3,2 à côté d'une
  * note de 3,4 se comprenne (l'estimation du jour mêle la note au visage, ou aux jours voisins quand il n'a pas de
  * lecture). Le sens de l'échelle digestive est dit sous la courbe (POLISH-SIM-54).
@@ -246,13 +255,13 @@ export function detailValue(key, { value, note = null, readings = 0, gutScore = 
  * @param {{ value: number, note?: number|null, noteText?: string|null, readings?: number, gut?: string|null,
  *   gutScore?: number|null, gutNotes?: number, observed?: boolean, faceNote?: number|null }} d
  */
-export function detailSource(key, { value, note = null, noteText = null, readings = 0, gut = null, gutNotes = 0, observed = false, faceNote = null }) {
+export function detailSource(key, { value, note = null, noteText = null, readings = 0, gut = null, gutScore = null, gutNotes = 0, observed = false, faceNote = null }) {
   // POLISH-SIM-54 : l'échelle est dite une fois sous la courbe (gloss), plus à chaque jour
   if (key === 'digestion') {
     // POLISH-SIM-71 : « 2,0 /5, noté « douleur » » contredisait l'échelle (douleur = 1)
     // POLISH-SIM-188 : le chiffre d'un jour noté est la note (detailValue) ; la source le dit simplement
     // POLISH-SIM-196 : le jour garde la note la plus marquée et dit qu'il y en a eu plusieurs
-    if (gut) return gutNotes > 1 ? `noté « ${gut} » · ${gutNotes} notes` : `noté « ${gut} »`
+    if (gut) return (gutNotes > 1 ? `noté « ${gut} » · ${gutNotes} notes` : `noté « ${gut} »`) + curvePoint(value, gutScore)
     return observed ? 'noté' : 'estimé'
   }
   // POLISH-VISAGE-1 : sous FACE_MOOD_MIN_READINGS lectures, le visage n'entre pas dans le chiffre du jour (le modèle
@@ -260,7 +269,8 @@ export function detailSource(key, { value, note = null, noteText = null, reading
   const faceCounts = readings >= FACE_MOOD_MIN_READINGS
   if (note != null) {
     // POLISH-SIM-188 : sans lecture du visage qui compte, le chiffre du jour est la note elle-même (detailValue)
-    if (!faceCounts || Math.round(value * 10) === Math.round(note * 10)) return 'votre note'
+    if (!faceCounts) return 'votre note' + curvePoint(value, note)
+    if (Math.round(value * 10) === Math.round(note * 10)) return 'votre note'
     const n = noteText ?? String(Math.round(note * 10) / 10).replace('.', ',')
     return `vous avez noté ${n} · estimé avec ${faceCounts ? 'le visage' : 'les jours voisins'}`
   }
