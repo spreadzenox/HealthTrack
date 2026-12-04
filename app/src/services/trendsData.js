@@ -253,14 +253,16 @@ function curvePoint(value, shown) {
  * jamais arrondie à un autre chiffre.
  * @param {'wellbeing'|'digestion'} key
  * @param {{ value: number, note?: number|null, noteText?: string|null, readings?: number, gut?: string|null,
- *   gutScore?: number|null, gutNotes?: number, observed?: boolean, faceNote?: number|null }} d
+ *   gutScore?: number|null, gutNotes?: number, gutDay?: string|null, observed?: boolean, faceNote?: number|null }} d
  */
-export function detailSource(key, { value, note = null, noteText = null, readings = 0, gut = null, gutScore = null, gutNotes = 0, observed = false, faceNote = null }) {
+export function detailSource(key, { value, note = null, noteText = null, readings = 0, gut = null, gutScore = null, gutNotes = 0, gutDay = null, observed = false, faceNote = null }) {
   // POLISH-SIM-54 : l'échelle est dite une fois sous la courbe (gloss), plus à chaque jour
   if (key === 'digestion') {
     // POLISH-SIM-71 : « 2,0 /5, noté « douleur » » contredisait l'échelle (douleur = 1)
     // POLISH-SIM-188 : le chiffre d'un jour noté est la note (detailValue) ; la source le dit simplement
     // POLISH-SIM-196 : le jour garde la note la plus marquée et dit qu'il y en a eu plusieurs
+    // POLISH-SIM-214 : un bilan du jour moins marqué que la note qui fait le chiffre se nomme à part
+    if (gut && gutDay) return `noté « ${gut} », la plus forte · bilan du jour « ${gutDay} »` + curvePoint(value, gutScore)
     if (gut) return (gutNotes > 1 ? `noté « ${gut} » · ${gutNotes} notes` : `noté « ${gut} »`) + curvePoint(value, gutScore)
     return observed ? 'noté' : 'estimé'
   }

@@ -13,7 +13,7 @@ import { expressionMix, habitualMix, habitShifts, pointDetail, wellbeingHistory 
 import { formatNote, toDisplay } from './mood/wellbeingScale'
 import { faceMoodEstimate } from './mood/faceMood'
 import { FACE_MOOD_MIN_READINGS } from './mood/faceMoodDays'
-import { gutLevelLabel } from './today'
+import { gutLevelLabel, isGutDayNote } from './today'
 import { formatDuration } from '../utils/format'
 import { appLocale } from '../i18n/locale.js'
 
@@ -66,8 +66,12 @@ export function dayFaceDetail(entries, dateKey) {
   const notes = (entries || []).filter((e) => e?.type === 'wellbeing' && isNum(e.payload?.score) && localDateKey(e.at) === dateKey)
   const lastNote = notes.sort((a, b) => (a.at < b.at ? -1 : 1)).pop()
   // Note digestive du jour, la plus marquée (« noté « gêne » ») : douleur, sinon gêne, sinon calme
-  const gutLevels = (entries || []).filter((e) => e?.type === 'gut' && localDateKey(e.at) === dateKey).map((e) => e.payload?.level)
+  const gutOfDay = (entries || []).filter((e) => e?.type === 'gut' && localDateKey(e.at) === dateKey)
+  const gutLevels = gutOfDay.map((e) => e.payload?.level)
   const gutLevel = ['pain', 'discomfort', 'calm'].find((l) => gutLevels.includes(l)) ?? null
+  // POLISH-SIM-214 : le bilan du jour (le dernier), quand une note plus marquée fait le chiffre du jour
+  const dayNote = gutOfDay.filter((e) => isGutDayNote(e) && e.payload?.level in GUT_SCORE).sort((a, b) => (a.at < b.at ? -1 : 1)).pop()
+  const gutDay = dayNote && dayNote.payload.level !== gutLevel ? gutLevelLabel(dayNote.payload.level).toLowerCase() : null
   const end = new Date(`${dateKey}T23:59:59`)
   const habitMix = habitualMix(bursts, end)
   const mix = expressionMix(ofDay)
@@ -103,6 +107,7 @@ export function dayFaceDetail(entries, dateKey) {
     gutScore: gutLevel ? GUT_SCORE[gutLevel] : null,
     // POLISH-SIM-196 : le nombre de notes digestives du jour, pour dire qu'il y en a eu plusieurs
     gutNotes: gutLevels.filter((l) => l in GUT_SCORE).length,
+    gutDay,
     note: lastNote ? toDisplay(lastNote.payload.score) : null,
     // POLISH-SIM-90, UPG-6 : la note écrite comme dans « Vos saisies » (« 3 » pour un choix de 1 à 5, « 2,6 » pour
     // une note de l'ancienne échelle), pour que la fiche du jour ne la contredise pas

@@ -277,7 +277,7 @@ function DayDetail({ data, keys, date, onClose = null, extra = null, marks = [],
               {!future && m.state && (
                 <span className="trends-detail-range">
                   {/* T3, POLISH-SIM-4 : la note dit son chiffre ici seulement, avec ce qui s'y mêle */}
-                  {detailSource(k, { value: p.value, note: face?.note ?? null, noteText: face?.noteText ?? null, readings: face?.readings ?? 0, gut: face?.gut ?? null, gutScore: face?.gutScore ?? null, gutNotes: face?.gutNotes ?? 0, observed: p.observed, faceNote: face?.faceNote ?? null })}
+                  {detailSource(k, { value: p.value, note: face?.note ?? null, noteText: face?.noteText ?? null, readings: face?.readings ?? 0, gut: face?.gut ?? null, gutScore: face?.gutScore ?? null, gutNotes: face?.gutNotes ?? 0, gutDay: face?.gutDay ?? null, observed: p.observed, faceNote: face?.faceNote ?? null })}
                 </span>
               )}
             </li>

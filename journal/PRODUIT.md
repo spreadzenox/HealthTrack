@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **04/12 21:30** — POLISH-SIM-212 et 213 non reproduits (captures avant et après la note, Accueil et Tendances d'accord) ; POLISH-SIM-219 vu, même tenue que Paramètres. **POLISH-SIM-214** : Tendances › Jour nomme le bilan du jour à côté de la crise qui fait le chiffre. En PR, un build iPhone, merge au run suivant.
 - **04/12 20:30** — #1441 mergée (R29-REGLAGES-CHEMIN). Run « idées » : deux personas (Tout mesurer J1 Android, Ventre et données J14 iPhone + Apple Watch + Withings) ; étapes **POLISH-SIM-212 à 219**, **PERSONAS-OUTIL-9**, PROP-SIM-24 élargie (dépense, tension) ; 12ᵉ et 13ᵉ personas troublées par les délais (PROP-SIM-22).
 - **04/12 19:30** — #1440 mergée. Revue en captures `--play --empty` de 8 écrans : **R29-REGLAGES-CHEMIN**, la feuille du repère de calories dit « Réglages › Paramètres » comme les autres textes. En PR, un build iPhone, merge au run suivant.
 - **04/12 18:30** — #1439 mergée (v1030). Revue en captures `--play` de 5 écrans peu revus : **R29-APOSTROPHES-PILOU**, apostrophes typographiques dans le Studio Pilou et l'îlot ; le test VC-15 couvre `src/companion`. En PR, un build iPhone, merge au run suivant.

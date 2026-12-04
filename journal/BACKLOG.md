@@ -1666,14 +1666,27 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       l'alerte « riche en fructanes » du repas disparaît une fois le repas enregistré ; Nutrition ne montre que
       vitamines et minéraux. Ventre et données J14 voulait un bilan par sous-groupe sur 7 jours (repère, jamais une
       norme imposée : règle 6).
-    - [ ] **POLISH-SIM-212 — « Premier score dans 1 jour noté » alors qu'Objectifs montre 3,2/5** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md),
+    - [x] **POLISH-SIM-212 — « Premier score dans 1 jour noté » alors qu'Objectifs montre 3,2/5** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md),
       Ventre et données J14 iPhone, `confort-premier-score.png`) : 2ᵉ fois après POLISH-SIM-199. Reproduire
       (`--day=14 --equipment=full --goals=gut --store=appstore`) avant de coder ; une seule règle de déblocage.
-    - [ ] **POLISH-SIM-213 — Bien-être 2,9 à l'Accueil, 2,8 dans Tendances › Jour** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md)) : écart que POLISH-REVUE-2
+      NON REPRODUIT (04/12 21:30) : mêmes données (`--day=14 --equipment=full --goals=gut --store=appstore`), avant
+      la note les deux écrans disent 13 sur 14 ; après un bilan « Gêne » ou une crise « Douleur » (Ma journée), Objectifs
+      3,2 et « Vos pistes dans 14 jours notés, 14 sur 28 » ([avant](runs/captures/2026-12-04-2130/ventre-avant-note.png),
+      [après](runs/captures/2026-12-04-2130/ventre-apres-note.png)). La capture de la persona précède sa note, comme
+      pour POLISH-SIM-199 : relève de PROP-SIM-22 (la barre qui change d'échéance), pas d'un compte faux.
+    - [x] **POLISH-SIM-213 — Bien-être 2,9 à l'Accueil, 2,8 dans Tendances › Jour** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md)) : écart que POLISH-REVUE-2
       devait supprimer. Reproduire ; le 3,0 d'Objectifs est la moyenne de 7 jours, étiquetée.
-    - [ ] **POLISH-SIM-214 — Tendances › Jour : le bilan du jour caché par la crise** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), `tendances-detail-jour.png`) :
+      NON REPRODUIT (04/12 21:30) : même persona, Accueil « 2,8 d'après 5 lectures du visage » et Tendances › Jour
+      « 5 lectures, 2,8 » ([Accueil](runs/captures/2026-12-04-2130/accueil-2-8.png),
+      [Jour](runs/captures/2026-12-04-2130/tendances-jour-2-8.png)). La persona avait 4 lectures en Tendances : sa
+      simulation tournait à une autre heure, avec une lecture de moins. À revoir seulement si l'écart revient.
+    - [x] **POLISH-SIM-214 — Tendances › Jour : le bilan du jour caché par la crise** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), `tendances-detail-jour.png`) :
       bilan « Gêne » puis crise « Douleur, à 20:33 » ; la fiche ne dit que « 1,0 noté douleur ». Nommer les deux, et
       dire laquelle fait le point.
+      FAIT (04/12 21:30) : la fiche du jour dit « noté « douleur », la plus forte · bilan du jour « gêne » · estimation
+      du jour 2,1 ». Le chiffre reste celui du modèle (la note la plus marquée du jour, `stateSpace.observations`)
+      ([capture](runs/captures/2026-12-04-2130/tendances-jour-bilan.png)). Tests `trendsDay.test.js`,
+      `trendsData.test.js`, rouges avant.
     - [ ] **POLISH-SIM-215 — Feuille du repère de calories ouverte en arrivant sur Ma journée** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md),
       `repere-calories-surprise.png`) : vérifier le déclencheur (après le premier repas ?) ; l'ouvrir sur le geste
       « Choisir mon repère », ou la proposer sans l'imposer.
@@ -1684,8 +1697,11 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), `onboarding-vous-notez.png`) : contredit « votre téléphone suffit » de l'étape 2. Dire ce qui arrive déjà.
     - [ ] **POLISH-SIM-218 — Tendances › Semaine vide après la première note de bien-être** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), Tout mesurer J1) :
       avant, la courbe des pas ; après, rien. Reproduire.
-    - [ ] **POLISH-SIM-219 — Réglages › Sauvegarde : la barre du haut part au défilement** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md)) : comparer avec les
+    - [x] **POLISH-SIM-219 — Réglages › Sauvegarde : la barre du haut part au défilement** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md)) : comparer avec les
       autres pages de Réglages, garder la même tenue.
+      VU (04/12 21:30), rien à changer seul : Paramètres et Sauvegarde ont la même tenue (la barre du haut défile avec
+      la page, retour par la roue ou le bouton retour). Une barre collante partout est un changement de structure :
+      proposition à faire avec maquette si une autre persona le relève.
     - [ ] **PERSONAS-OUTIL-9 — Sources fidèles dans l'outil** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md)) : l'outil injecte des mesures « Samsung Health »
       avec Health Connect coupé, et une seule app source pour `--equipment=full` (Apple Watch absente). Brancher la
       source simulée et nommer chaque appareil.

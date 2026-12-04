@@ -175,6 +175,23 @@ describe('POLISH-SIM-71 : note digestive du jour et seuil d’affichage', () => 
     expect(dayFaceDetail([], '2026-10-24').gutScore).toBeNull()
     expect(dayFaceDetail([], '2026-10-24').gutNotes).toBe(0)
   })
+  it('POLISH-SIM-214 : un bilan du jour moins marqué qu’une crise se nomme à part', async () => {
+    const { dayFaceDetail } = await import('./trendsDay')
+    const at = (h) => new Date(2026, 9, 24, h).toISOString()
+    const d = dayFaceDetail([
+      { type: 'gut', at: at(19), payload: { level: 'discomfort', scope: 'day' } },
+      { type: 'gut', at: at(20), payload: { level: 'pain' } },
+    ], '2026-10-24')
+    expect(d.gut).toBe('douleur')
+    expect(d.gutDay).toBe('gêne')
+    // Bilan au niveau le plus marqué, ou pas de bilan : rien à nommer à part
+    const same = dayFaceDetail([
+      { type: 'gut', at: at(19), payload: { level: 'pain', scope: 'day' } },
+      { type: 'gut', at: at(20), payload: { level: 'discomfort' } },
+    ], '2026-10-24')
+    expect(same.gutDay).toBeNull()
+    expect(dayFaceDetail([{ type: 'gut', at: at(9), payload: { level: 'pain' } }], '2026-10-24').gutDay).toBeNull()
+  })
   it('weighView : seuil de 0,05 pt, « none » et « unexplained »', async () => {
     const { weighView } = await import('./trendsDay')
     expect(weighView(null, 2)).toBeNull()

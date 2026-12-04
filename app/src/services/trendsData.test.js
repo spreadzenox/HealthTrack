@@ -210,6 +210,12 @@ describe('detailSource (POLISH-SIM-4) : d’où vient le chiffre d’un jour pas
     expect(detailSource('digestion', { value: 2.3, gut: 'douleur', gutScore: 1, gutNotes: 2, observed: true })).toBe('noté « douleur » · 2 notes · estimation du jour 2,3')
     expect(detailSource('digestion', { value: 3, gut: 'gêne', gutScore: 3, gutNotes: 1, observed: true })).toBe('noté « gêne »')
   })
+  it('POLISH-SIM-214 : le bilan du jour se nomme à côté de la crise, qui fait le chiffre', () => {
+    expect(detailSource('digestion', { value: 1, gut: 'douleur', gutScore: 1, gutNotes: 2, gutDay: 'gêne', observed: true }))
+      .toBe('noté « douleur », la plus forte · bilan du jour « gêne »')
+    expect(detailSource('digestion', { value: 2.1, gut: 'douleur', gutScore: 1, gutNotes: 2, gutDay: 'gêne', observed: true }))
+      .toBe('noté « douleur », la plus forte · bilan du jour « gêne » · estimation du jour 2,1')
+  })
 })
 
 describe('detailValue (POLISH-SIM-188) : un jour noté montre la note, la courbe garde l’estimation lissée', () => {
