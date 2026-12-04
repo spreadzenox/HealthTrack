@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔀🔍 04/12 15:30 : #1436 mergée ; dans Réglages › Sauvegarde, le rapport pour le médecin a l'allure des autres blocs (POLISH-REVUE-5).** main 6ae957c (captures Android et iPhone de Sauvegarde lues). Revue en captures sombres de l'Accueil, Ma journée, Tendances, Sources, Nouveautés et « Votre bien-être » : rien à corriger, aucune erreur. Pas de changement dans l'app à ce run. **👉 PROP-SIM-22 attend toujours votre réponse** (une seule échéance par objectif, [maquette](maquettes/une-echeance/README.md)).
+
 **🔀🩹 04/12 14:30 : #1435 mergée (release v1027, APK 35,7 Mo) ; dans Réglages › Sauvegarde, le rapport pour le médecin n'a plus la couleur de la digestion (POLISH-REVUE-5).** main 1108049 : dans Objectifs, « Moyenne de vos 7 derniers jours » est sous le score (captures iPhone et Android lues). Correctif du run, trouvé par une revue en captures : entre Exporter et Importer, la carte « Rapport PDF pour mon médecin » était orange, la couleur de la digestion ; elle a maintenant l'allure des autres blocs ([capture](runs/captures/2026-12-04-1430/sauvegarde-rapport-clair.png)). Dans « Votre confort digestif », elle reste orange. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. **👉 PROP-SIM-22 attend toujours votre réponse** (une seule échéance par objectif, [maquette](maquettes/une-echeance/README.md)).
 
 **🔀🩹 04/12 13:30 : #1434 mergée (release v1026, APK 35,7 Mo) ; dans Objectifs, « Moyenne de vos 7 derniers jours » est sous le score (POLISH-REVUE-3).** main dbecdbd : les calories du jour ont le même total dans Ma journée et Nutrition (captures iPhone et Android de Nutrition lues). Correctif du run, trouvé par une revue en captures : la carte Bien-être d'Objectifs disait « Moyenne de vos 7 derniers jours » sous les 7 barres, qui sont chaque jour ; la mention suit maintenant le chiffre et sa fourchette ([capture](runs/captures/2026-12-04-1330/objectifs-moyenne.png)). Relevé sans changement : dans « Vos repas », 560 + 224 kcal et « ≈ 783 kcal » pour la journée (arrondi, POLISH-REVUE-4). Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. **👉 PROP-SIM-22 attend toujours votre réponse** (une seule échéance par objectif, [maquette](maquettes/une-echeance/README.md)).
@@ -227,6 +229,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 04/12 15:30 — [#1436 mergée ; revue sombre](runs/2026-12-04-1530-revue-sombre.md) | 🔀🔍 | #1436 mergée ; revue en captures sombres de 6 écrans, rien à corriger. |
 | 04/12 14:30 — [#1435 mergée ; rapport PDF neutre dans Sauvegarde](runs/2026-12-04-1430-sauvegarde-rapport.md) | 🔀🩹 | #1435 mergée (v1027) ; POLISH-REVUE-5 en PR (test rouge avant). |
 | 04/12 13:30 — [#1434 mergée ; « Moyenne de vos 7 derniers jours » sous le score](runs/2026-12-04-1330-objectifs-moyenne.md) | 🔀🩹 | #1434 mergée (v1026) ; POLISH-REVUE-3 en PR (test rouge avant) ; POLISH-REVUE-4 noté sans changement. |
 | 04/12 12:30 — [#1433 mergée ; calories arrondies une fois](runs/2026-12-04-1230-kcal-meme-total.md) | 🔀🩹 | #1433 mergée (v1025) ; POLISH-SIM-210 en PR (test rouge avant). |
