@@ -38,7 +38,10 @@ describe('DigestBlock (AUJ-4)', () => {
     expect(screen.getByText('3').parentElement).toHaveTextContent('3 sur 28 jours notés, pas forcément d’affilée')
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '3')
     // POLISH-SIM-102, UPG-7 : les deux paliers nommés, comme dans Objectifs
-    expect(screen.getByText('Premier score au 14e jour noté, pistes au 28e.')).toBeInTheDocument()
+    // R29-ORDINAL : les ordinaux passent par <Ordinal> (exposant), le texte se lit sur le paragraphe entier
+    const steps = document.querySelector('.digest-steps')
+    expect(steps.textContent).toBe('Premier score au 14e jour noté, pistes au 28e.')
+    expect(steps.querySelectorAll('.ordinal sup')).toHaveLength(2)
     fireEvent.click(screen.getByRole('button', { name: 'Noter ma digestion' }))
     expect(onNote).toHaveBeenCalled()
   })
@@ -46,8 +49,8 @@ describe('DigestBlock (AUJ-4)', () => {
   it('POLISH-SIM-102 : après 14 jours notés, le score est dans Objectifs, les pistes au 28e', async () => {
     wrap({ read: async () => Array.from({ length: 15 }, (_, i) => note(i + 1)) })
     await screen.findByRole('heading', { name: 'Encore 13 jours notés avant vos pistes digestives' })
-    expect(screen.getByText('Votre score de confort est dans Objectifs. Pistes au 28e jour noté.')).toBeInTheDocument()
-    expect(screen.queryByText(/Premier score au 14e/)).toBeNull()
+    expect(document.querySelector('.digest-steps').textContent).toBe('Votre score de confort est dans Objectifs. Pistes au 28e jour noté.')
+    expect(document.body.textContent).not.toMatch(/Premier score au 14e/)
   })
 
   it('ni délais, ni correction statistique, ni minimum', async () => {

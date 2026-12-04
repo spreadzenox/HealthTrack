@@ -19,6 +19,13 @@ describe('lettres en exposant absentes de la police de l’app (POL-PLAY-101)', 
     expect(offenders).toEqual([])
   })
 
+  // R29-ORDINAL (04/12) : « Pistes au 28e jour noté » s'affichait sans exposant (Objectifs, Ma journée, « Votre
+  // confort digestif ») : un ordinal calculé passe aussi par <Ordinal>, jamais par `${n}e` dans un texte.
+  it('aucun ordinal calculé écrit « ${n}e » dans un texte', () => {
+    const offenders = files(SRC).filter((path) => /\$\{[^}]+\}e\b/.test(readFileSync(path, 'utf8')))
+    expect(offenders).toEqual([])
+  })
+
   it('l’exposant des ordinaux a un style commun', () => {
     const css = readFileSync(join(SRC, 'index.css'), 'utf8')
     expect(css).toMatch(/\.ordinal sup\s*\{[^}]*font-size/)

@@ -5,6 +5,7 @@
  * avec cet objectif (l'ancien sous-onglet). Sans Pilou (étapes 8 à 12). La phrase « pas un diagnostic » de la SPEC
  * n'est pas reprise ici : elle se dit une fois ailleurs, jamais en refrain (SLOP-1).
  */
+import Ordinal from '../components/Ordinal'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import LineIcon from '../components/LineIcon'
@@ -24,7 +25,7 @@ const CARDS = {
   wellbeing: { title: 'Bien-être', tone: 'mint', to: '/recommendations/bien-etre', more: 'Ce qui va avec votre bien-être' },
   digestion: { title: 'Confort digestif', tone: 'peach', to: '/recommendations/ventre', more: 'Ce qui va avec votre confort digestif', 
     // POLISH-SIM-102, UPG-7 : les deux paliers nommés, comme dans Ma journée (DigestBlock)
-    wait: `Pistes au ${GUT_PISTES_MIN_NOTE_DAYS}e jour noté.` },
+    wait: <>Pistes au <Ordinal n={GUT_PISTES_MIN_NOTE_DAYS} /> jour noté.</> },
 }
 const ARROW = { up: '↑', down: '↓', flat: '→' }
 // L'échelle affichée va de 1 à 5 (wellbeingScale) : une barre pleine vaut 5, la plus petite 1
@@ -91,7 +92,7 @@ export function ObjectiveCard({ card }) {
             <span className="objective-wait">Premier score dans {days(card.daysLeft, 'noté')}</span>
             <Gauge noted={card.noted} need={card.need} />
             <span className="objective-note">
-              {c.wait ? `${c.wait} ` : ''}<span className="mono">{card.noted}</span> sur <span className="mono">{card.need}</span> jours notés, pas forcément d’affilée.
+              {c.wait ? <>{c.wait} </> : ''}<span className="mono">{card.noted}</span> sur <span className="mono">{card.need}</span> jours notés, pas forcément d’affilée.
             </span>
           </>
         )}

@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **04/12 17:30** — #1438 mergée (v1029). Revue en captures `--play` : **R29-ORDINAL**, « Pistes au 28ᵉ jour noté » avec son exposant (Ma journée, Objectifs, « Votre confort digestif »).
 - **04/12 16:30** — Revue en captures `--empty --play` de 12 écrans : **R29-REPAS-TEXTE**, Données › Nutrition sans repas propose « Décrire un repas » à côté de « Photographier un repas ». En PR, un build iPhone, merge au run suivant.
 - **04/12 15:30** — #1436 mergée (POLISH-REVUE-5). Revue en captures sombres de 6 écrans : rien à corriger.
 - **04/12 14:30** — #1435 mergée (v1027). Revue en captures : **POLISH-REVUE-5**, dans Réglages › Sauvegarde la carte « Rapport PDF pour mon médecin » perd le pêche de la digestion et prend l'allure des autres blocs. PR, un build iPhone.

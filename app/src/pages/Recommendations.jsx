@@ -22,6 +22,7 @@
  * Retirés : l'historique, « Sur quelques semaines », « Autres liens repérés », « Bientôt » et l'analyse « dans les
  * heures ». Des liens statistiques, jamais une cause ni un diagnostic.
  */
+import Ordinal from '../components/Ordinal'
 import PilouFigure from '../companion/life/PilouFigure'
 import PilouWaiting from '../companion/life/PilouWaiting'
 import Cairn from '../companion/life/Cairn'
@@ -157,7 +158,7 @@ function Countdown({ outcome, view, onNote, onReminder, notedToday = [], canNote
       )}
       {/* POLISH-SIM-208 : score passé, rien à redire : la page est déjà sous Objectifs (lien retour). */}
       {bar && beforeScore && (
-        <p className="today-card-text reco-stages">{`Pistes au ${FIRST_RESULTS_DAY[outcome]}e jour noté.`}</p>
+        <p className="today-card-text reco-stages">Pistes au <Ordinal n={FIRST_RESULTS_DAY[outcome]} /> jour noté.</p>
       )}
       {outcome === 'digestion' && view.symptomsLeft > 0 && view.symptoms && (
         <p className="today-card-text">

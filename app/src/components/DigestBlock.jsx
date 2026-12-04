@@ -6,6 +6,7 @@
  * Digestion (leçon 16 : les résultats n'ont qu'une maison), titrée selon l'état réel (POLISH-SIM-52). Ni délais, ni correction statistique, ni minimum ici.
  * Couleur du thème digestion (pêche, leçon 12).
  */
+import Ordinal from './Ordinal'
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { APP_NAME } from '../config/brand'
@@ -147,8 +148,8 @@ export default function DigestBlock({ onNote, read = readGutNotes, summary: summ
               « pistes » comme ce palier et la visite */}
           <p className="digest-steps">
             {bar.days < FIRST_SCORE_DAY.digestion
-              ? `Premier score au ${FIRST_SCORE_DAY.digestion}e jour noté, pistes au ${bar.target}e.`
-              : `Votre score de confort est dans Objectifs. Pistes au ${bar.target}e jour noté.`}
+              ? <>Premier score au <Ordinal n={FIRST_SCORE_DAY.digestion} /> jour noté, pistes au <Ordinal n={bar.target} />.</>
+              : <>Votre score de confort est dans Objectifs. Pistes au <Ordinal n={bar.target} /> jour noté.</>}
           </p>
         </>
       )}
