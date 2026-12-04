@@ -1583,6 +1583,17 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       dès le 19/11, trois courbes emmêlées. Commencer l'axe au premier jour avec une donnée ; relire T1 à T4 avant.
     - [x] **POLISH-REVUE-1 — « Suivre une habitude » lu comme titre de la rangée « Ajouter »** (FAIT 04/12 05:30, revue en
       captures de la version du jour : le lien passe sous la rangée, souligné ; test `Dashboard.test.jsx`).
+    - [x] **POLISH-REVUE-3 — « Moyenne de vos 7 derniers jours » sous les barres de chaque jour** (FAIT 04/12 13:30, revue
+      en captures `--dark` d'Objectifs, Nutrition, Vos repas, Paramètres) : la carte Bien-être d'Objectifs montrait le
+      score, sa fourchette, la tendance, les 7 barres, puis « Moyenne de vos 7 derniers jours », lu comme la légende des
+      barres (qui sont chaque jour). La mention suit maintenant la fourchette, avant la tendance et les barres
+      (`Objectives.jsx`). Test `Objectives.test.jsx` (rouge d'abord) ; capture `runs/captures/2026-12-04-1330/objectifs-moyenne.png`.
+    - [ ] **POLISH-REVUE-4 — Vos repas : 560 + 224 kcal, « ≈ 783 kcal » pour la journée** (relevé 04/12 13:30, décision
+      à prendre, pas un correctif) : le total du jour est la somme exacte arrondie une fois (`mealKcalExact`, choix
+      gardé par POLISH-SIM-210 pour que Ma journée, Nutrition et « Vos apports jusqu'ici » donnent le même chiffre) ;
+      chaque repas est arrondi à part, d'où ±1 kcal avec la somme des lignes. Le passer à la somme des repas arrondis
+      demanderait de changer ensemble `dayChecklist.js`, `dailyJournal.js`, `computeTotalsFromItems` (par repas) et
+      Nutrition. À reprendre seulement si une persona le relève (tout est déjà marqué « ≈ »).
     - [x] **POLISH-REVUE-2 — Bien-être du jour : 3,2 sur l'Accueil, 3,1 dans Tendances › Jour** (FAIT 04/12 07:30, revue
       en captures `--play --history-days=7 --now=12:30`) : avec 1 ou 2 lectures du visage et sans note, l'Accueil montre
       la médiane pondérée des lectures (« D'après 2 lectures du visage ») et la fiche du jour de Tendances l'estimation

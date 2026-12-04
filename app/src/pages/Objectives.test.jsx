@@ -61,6 +61,16 @@ describe('Objectifs, vue d’ensemble (refonte « Compagnon », étape 6a)', () 
     expect(card).toHaveTextContent('Moyenne de vos 7 derniers jours')
   })
 
+  it('POLISH-REVUE-3 : « Moyenne de vos 7 derniers jours » suit le chiffre et sa fourchette, avant les barres de chaque jour', async () => {
+    goals([])
+    show(states([3, 3, 3, 3, 4, 4, 4]))
+    const card = await screen.findByTestId('objective-wellbeing')
+    const note = [...card.querySelectorAll('.objective-note')].find((el) => el.textContent.includes('Moyenne de vos 7'))
+    expect(note.previousElementSibling).toBe(screen.getByTestId('objective-range-wellbeing'))
+    const bars = card.querySelector('.objective-bars')
+    expect(note.compareDocumentPosition(bars) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   it('le lien « Ce qui va avec » finit par l’icône chevron, pas un « › » texte que Nunito rapetisse (7d-4)', async () => {
     goals([])
     show(states([3, 3, 3, 3, 4, 4, 4]))

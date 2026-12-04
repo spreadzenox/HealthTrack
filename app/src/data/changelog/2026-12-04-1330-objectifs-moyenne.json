@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-04",
+  "kind": "correctif",
+  "title": "Objectifs : « Moyenne de vos 7 derniers jours » sous le chiffre",
+  "items": [
+    "Dans Objectifs, la mention « Moyenne de vos 7 derniers jours » suit maintenant le score, au lieu d’être sous les barres de chaque jour qu’elle semblait légender."
+  ]
+}

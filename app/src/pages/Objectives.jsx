@@ -79,10 +79,11 @@ export function ObjectiveCard({ card }) {
           <>
             <span className="objective-score"><span className="mono">{n1(card.score)}</span> / <span className="mono">5</span></span>
             <ScoreRange card={card} />
+            {/* UPG-6 : l’Accueil montre la note du jour, ici c’est la moyenne ; dite sous le chiffre, pas sous les barres
+                de chaque jour qu’elle semblait légender (POLISH-REVUE-3) */}
+            <span className="objective-note">Moyenne de vos 7 derniers jours</span>
             {card.trend && <span className="objective-trend"><span aria-hidden="true">{ARROW[card.trend]} </span>{TREND_WORDS[card.trend]}</span>}
             <Bars bars={card.bars} />
-            {/* UPG-6 : l’Accueil montre la note du jour, ici c’est la moyenne */}
-            <span className="objective-note">Moyenne de vos 7 derniers jours</span>
           </>
         )}
         {card.state === 'waiting' && (
