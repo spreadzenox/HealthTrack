@@ -19,6 +19,16 @@ describe('DoctorReportCard', () => {
     localStorage.clear()
   })
 
+  it('dans Sauvegarde, la carte est neutre ; ailleurs elle garde la couleur de la digestion (POLISH-REVUE-5)', () => {
+    const { unmount } = renderCard({ firstAt: async () => null })
+    expect(screen.getByTestId('doctor-report')).toHaveClass('fodmap-card')
+    unmount()
+    renderCard({ firstAt: async () => null, tone: 'neutral' })
+    const card = screen.getByTestId('doctor-report')
+    expect(card).not.toHaveClass('fodmap-card')
+    expect(card).toHaveClass('data-block')
+  })
+
   it('sur iPhone, dit où retrouver le PDF dans l’app Fichiers (correctif iPhone 09 fondu)', async () => {
     const save = vi.fn(async () => ({ saved: 'documents', shared: true, platform: 'ios' }))
     renderCard({ create: vi.fn(async () => pdf), save, firstAt: async () => null })

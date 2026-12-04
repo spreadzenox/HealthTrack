@@ -32,6 +32,8 @@ async function firstReportEntryAt() {
  * plus courte qui couvre les jours d'usage (POLISH-SIM-12), sauf si la personne en a déjà choisi une. Sans aucune
  * lecture du visage, la case du bien-être estimé n'est pas proposée (POLISH-SIM-57 ; un comptage en échec la laisse).
  * Une fois le PDF rangé, « Envoyer à nouveau » rouvre la feuille de partage si elle a été fermée (POLISH-SIM-201).
+ * tone="neutral" (page Sauvegarde) : la carte prend l'allure des autres blocs de la page, sans la couleur de la
+ * digestion, qui y aurait un autre sens (POLISH-REVUE-5).
  */
 export default function DoctorReportCard({
   create = createReportPdf,
@@ -40,6 +42,7 @@ export default function DoctorReportCard({
   count = countReportEntries,
   firstAt = firstReportEntryAt,
   faceCount = countFaceReadings,
+  tone = 'digestion',
 }) {
   const [ent] = useEntitlement()
   const premium = !FEATURES.billing || ent.premium
@@ -55,6 +58,8 @@ export default function DoctorReportCard({
   const card = useRef(null)
   const statusLine = useRef(null)
   const { hash } = useLocation()
+  const neutral = tone === 'neutral'
+  const Title = neutral ? 'h3' : 'span'
 
   // Depuis Agir (« votre rapport médecin ») : la carte vient à l'écran.
   useEffect(() => {
@@ -103,9 +108,14 @@ export default function DoctorReportCard({
   }
 
   return (
-    <article id="rapport-medecin" ref={card} className="today-card fodmap-card report-card" data-testid="doctor-report">
-      <span className="today-card-title">Rapport PDF pour mon médecin</span>
-      <p className="today-card-text">
+    <article
+      id="rapport-medecin"
+      ref={card}
+      className={`${neutral ? 'data-block' : 'today-card fodmap-card'} report-card`}
+      data-testid="doctor-report"
+    >
+      <Title className={neutral ? 'section-title' : 'today-card-title'}>Rapport PDF pour mon médecin</Title>
+      <p className={neutral ? 'data-hint' : 'today-card-text'}>
         Deux pages à montrer à votre médecin ou à votre diététicienne. Le fichier est créé sur le téléphone, et
         c’est vous qui l’envoyez.
       </p>
