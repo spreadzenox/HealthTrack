@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **04/12 16:30** — Revue en captures `--empty --play` de 12 écrans : **R29-REPAS-TEXTE**, Données › Nutrition sans repas propose « Décrire un repas » à côté de « Photographier un repas ». En PR, un build iPhone, merge au run suivant.
 - **04/12 15:30** — #1436 mergée (POLISH-REVUE-5). Revue en captures sombres de 6 écrans : rien à corriger.
 - **04/12 14:30** — #1435 mergée (v1027). Revue en captures : **POLISH-REVUE-5**, dans Réglages › Sauvegarde la carte « Rapport PDF pour mon médecin » perd le pêche de la digestion et prend l'allure des autres blocs. PR, un build iPhone.
 - **04/12 13:30** — #1434 mergée (POLISH-SIM-210). Revue en captures : **POLISH-REVUE-3**, dans Objectifs « Moyenne de vos 7 derniers jours » passe sous le score au lieu des barres de chaque jour ; POLISH-REVUE-4 (±1 kcal entre la somme des repas et le total du jour) noté, sans changement. PR, un build iPhone.

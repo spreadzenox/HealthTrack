@@ -6,11 +6,17 @@ import { getBodyProfile, getLatestBodyComposition } from '../services/bodyProfil
 import { compareRecentIntake, formatNutrientAmount } from '../services/nutritionIntakeCompare'
 import BodyProfileCard from '../components/BodyProfileCard'
 import PastelTiles from '../components/PastelTiles'
+import { MEAL_ADD_PATH } from '../components/MealPhotoButton'
+import { useCurrentTab } from '../components/tabs'
 import ciqualMeta from '../data/ciqualMeta.json'
 import './Nutrition.css'
 
 // POL-PLAY-49 : semaine sans repas → tuile pêche (repas), comme le Journal vierge.
-const EMPTY_TILES = [{ mealPhoto: true, theme: 'peach', icon: 'camera', label: 'Photographier un repas' }]
+// R29-REPAS-TEXTE : « Décrire un repas » à côté de la photo, comme dans Ma journée.
+const emptyTiles = (tab) => [
+  { mealPhoto: true, theme: 'peach', icon: 'camera', label: 'Photographier un repas' },
+  { to: MEAL_ADD_PATH, state: { describeMeal: true, tab }, theme: 'peach', icon: 'pen', label: 'Décrire un repas' },
+]
 
 const STATUS_TEXT = {
   ok: 'atteint',
@@ -81,6 +87,7 @@ function NutritionTitle() {
 }
 
 export default function Nutrition() {
+  const tab = useCurrentTab()
   const [entries, setEntries] = useState([])
   const [profile, setProfile] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -133,7 +140,7 @@ export default function Nutrition() {
         <div className="nutrition-empty">
           <p className="journal-empty-title">Aucun repas ces 7 derniers jours</p>
           <p className="journal-empty-text">Vos apports s’afficheront ici dès votre premier repas.</p>
-          <PastelTiles tiles={EMPTY_TILES} />
+          <PastelTiles tiles={emptyTiles(tab)} />
         </div>
       ) : comparison ? (
         <>
