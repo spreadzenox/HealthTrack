@@ -783,8 +783,13 @@ function FaceStep({ face, onFace, onLater }) {
 /** Habitudes de départ : celles déjà choisies, sinon la méditation, proposée cochée (SPEC « comprendre » § 4). */
 const startingHabits = (chosen) => (chosen ? getHabits() : SUGGESTED_HABITS.slice(0, 1))
 
-function NotesStep({ gut, habits, onHabits }) {
-  const [name, setName] = useState('')
+/** POLISH-SIM-209 : le texte encore dans le champ devient l'habitude libre (s'il n'y en a pas déjà une). */
+const withDraftHabit = (list, draft) => {
+  const h = customHabit(draft)
+  return h && !list.some((x) => x.id.startsWith(CUSTOM_PREFIX)) ? [...list, h] : list
+}
+
+function NotesStep({ gut, habits, onHabits, name, setName }) {
   const ids = habits.map((h) => h.id)
   const custom = habits.find((h) => h.id.startsWith(CUSTOM_PREFIX))
   const notes = dailyNotes(gut)
@@ -831,6 +836,13 @@ function NotesStep({ gut, habits, onHabits }) {
             // POLISH-SIM-175 : sous le bouton fixe « C’est parti ! », le champ remonte au toucher (scroll-margin du CSS)
             onFocus={(e) => e.target.scrollIntoView?.({ block: 'nearest' })}
             onChange={(e) => setName(e.target.value)}
+            // POLISH-SIM-209 : Entrée ajoute, comme le bouton
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault()
+                add()
+              }
+            }}
           />
           <button type="button" className="btn btn-secondary" onClick={add} disabled={!customHabit(name)}>
             Ajouter
@@ -945,6 +957,7 @@ export default function Onboarding() {
   })
   const [installed, setInstalled] = useState(null)
   const [habits, setHabitList] = useState(() => startingHabits(state.habitsChosen))
+  const [habitDraft, setHabitDraft] = useState('')
   const [ent] = useEntitlement()
   const step = STEPS[state.step]
   const gut = wantsGut(goalsOf(state))
@@ -995,7 +1008,7 @@ export default function Onboarding() {
   const go = (i) => update({ step: i })
   const next = () => {
     if (step === 'goal') update(chooseObjectives(state, gut))
-    if (step === 'notes') chooseHabits(habits)
+    if (step === 'notes') chooseHabits(withDraftHabit(habits, habitDraft))
     if (state.step >= STEPS.length - 1) end()
     else go(state.step + 1)
   }
@@ -1061,7 +1074,7 @@ export default function Onboarding() {
             />
           </AutoStep>
         )}
-        {step === 'notes' && <NotesStep gut={gut} habits={habits} onHabits={chooseHabits} />}
+        {step === 'notes' && <NotesStep gut={gut} habits={habits} onHabits={chooseHabits} name={habitDraft} setName={setHabitDraft} />}
         {step === 'notes' && <EveningOffer choice={state.evening} onChoice={(evening) => update({ evening })} />}
         {step === 'face' && (
           <FaceStep

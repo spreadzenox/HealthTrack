@@ -459,6 +459,34 @@ describe('Temps 4 : « Ce que vous noterez chaque jour »', () => {
     expect(field.scrollIntoView).toHaveBeenCalledWith({ block: 'nearest' })
   })
 
+  it('POLISH-SIM-209 : Entrée dans le champ ajoute l’habitude, comme « Ajouter »', () => {
+    at('notes', { goals: ['wellbeing'] })
+    renderAt()
+    const field = screen.getByRole('textbox', { name: 'Ajouter une habitude' })
+    fireEvent.change(field, { target: { value: 'Marcher 30 min' } })
+    fireEvent.keyDown(field, { key: 'Enter' })
+    expect(check('Marcher 30 min')).toBeChecked()
+    expect(getHabits().map((h) => h.label)).toEqual(['Méditation', 'Marcher 30 min'])
+  })
+
+  it('POLISH-SIM-209 : une habitude tapée sans « Ajouter » est gardée par « C’est parti ! »', async () => {
+    at('notes', { goals: ['wellbeing'] })
+    renderAt()
+    fireEvent.change(screen.getByRole('textbox', { name: 'Ajouter une habitude' }), { target: { value: 'Marcher 30 min' } })
+    fireEvent.click(btn('C’est parti !'))
+    expect(await screen.findByText('Page Aujourd’hui')).toBeInTheDocument()
+    expect(getHabits()).toEqual([{ id: 'meditation', label: 'Méditation' }, { id: 'custom:marcher-30-min', label: 'Marcher 30 min' }])
+  })
+
+  it('POLISH-SIM-209 : des espaces seuls dans le champ ne font pas d’habitude', async () => {
+    at('notes', { goals: ['wellbeing'] })
+    renderAt()
+    fireEvent.change(screen.getByRole('textbox', { name: 'Ajouter une habitude' }), { target: { value: '   ' } })
+    fireEvent.click(btn('C’est parti !'))
+    expect(await screen.findByText('Page Aujourd’hui')).toBeInTheDocument()
+    expect(getHabits()).toEqual([{ id: 'meditation', label: 'Méditation' }])
+  })
+
   it('tout décoché puis « C’est parti ! » : aucune habitude, la méditation ne revient pas', async () => {
     at('notes', { goals: ['wellbeing'] })
     renderAt()

@@ -1597,15 +1597,22 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       Bien-être dit « vous avez noté 3,4 · estimé avec le visage » et montre l'estimation ; la ligne Confort digestif
       montre la note (1,0 « noté douleur ») sans dire que le point plein est l'estimation lissée. Même format pour les
       deux lignes (note et estimation nommées), à relire avec POLISH-SIM-188 et POLISH-REVUE-2 avant de coder.
-    - [ ] **POLISH-SIM-208 — « Votre score est déjà dans Objectifs. » quand on vient d'Objectifs** (04/12 08:30,
+    - [x] **POLISH-SIM-208 — « Votre score est déjà dans Objectifs. » quand on vient d'Objectifs** (04/12 08:30,
       `confort-digestif.png`) : la page « Votre confort digestif » s'ouvre depuis Objectifs (lien retour « ← Objectifs »)
       et y renvoie. Retirer la phrase, ou montrer le score à cet endroit (`Recommendations.jsx`).
-    - [ ] **POLISH-SIM-209 — Accueil : une habitude tapée mais pas ajoutée est perdue** (04/12 08:30, Prendre soin de soi
+      FAIT (04/12 09:30) : phrase retirée ; après le score, la carte n'a plus que le titre, la barre et « Noter
+      maintenant » ([capture](runs/captures/2026-12-04-0930/bien-etre-apres-score.png)). Test `Recommendations.test.jsx`.
+    - [x] **POLISH-SIM-209 — Accueil : une habitude tapée mais pas ajoutée est perdue** (04/12 08:30, Prendre soin de soi
       J1, `habitude-perdue.png`) : « Marcher 30 min » écrit dans « Ajouter une habitude… », puis « C’est parti ! » :
       rien n'est gardé. Reproduire d'abord ; puis Entrée dans le champ ajoute l'habitude (comme « Ajouter ») et un
       texte valide encore dans le champ à la fin de l'accueil est ajouté plutôt que perdu.
+      FAIT (04/12 09:30) : reproduit par un test (rouge avant) ; le texte du champ remonte à l'écran d'accueil, « C’est
+      parti ! » l'ajoute s'il n'y a pas déjà d'habitude libre, Entrée ajoute comme « Ajouter ». Espaces seuls ignorés.
     - [ ] **POLISH-SIM-210 — 143 kcal dans Ma journée, ≈ 144 kcal dans Nutrition** (04/12 08:30, `nutrition-profil.png`) :
       même repas, deux arrondis. Un seul calcul du total du jour (ou le même arrondi) ; test.
+      Relu le 04/12 09:30 : les deux arrondissent une seule fois une somme exacte (`mealKcalExact`, `energy_kcal` de
+      `nutritionKPIs`) ; l'écart vient donc d'ailleurs (aliments comptés, table, fenêtre du jour). Reproduire avec le
+      repas de la persona avant de coder.
     - [ ] **POLISH-SIM-211 — « restera à faire jusqu’à 90 % de ce repère »** (04/12 08:30, `repere-calories.png`) :
       phrase non comprise dans la feuille du repère de calories ; la dire en mots simples. (« pour garder votre
       poids » alors que la persona veut maigrir : PROP-SIM-23.)
