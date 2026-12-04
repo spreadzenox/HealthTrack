@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { buildTrendSeries, periodDates, canAdd, unitsOf, detailSource, detailValue, trendMeasure } from './trendsData'
+import { buildTrendSeries, monthStart, periodDates, canAdd, unitsOf, detailSource, detailValue, trendMeasure } from './trendsData'
 import { toDisplay } from './mood/wellbeingScale'
 
 const NOW = new Date(2026, 10, 7, 20)
@@ -219,5 +219,24 @@ describe('detailValue (POLISH-SIM-188) : un jour noté montre la note, la courbe
   })
   it('autres mesures : inchangées', () => {
     expect(detailValue('steps', { value: 8123 })).toBe(8123)
+  })
+})
+
+describe('monthStart (POLISH-SIM-206) : Mois commence au premier jour avec une donnée', () => {
+  const dates = periodDates('month', NOW).dates
+  const today = '2026-11-07'
+  it('coupe les jours vides du début, sans descendre sous une semaine', () => {
+    const series = { sleep: [{ date: '2026-10-25', value: 7, future: false }, { date: '2026-11-01', value: 7, future: false }] }
+    const out = monthStart(dates, today, series, ['sleep'])
+    expect(out[0]).toBe('2026-10-25')
+    expect(out[out.length - 1]).toBe(dates[dates.length - 1])
+    const late = { sleep: [{ date: '2026-11-05', value: 7, future: false }] }
+    expect(monthStart(dates, today, late, ['sleep'])[0]).toBe('2026-11-01')
+  })
+  it('la première donnée parmi les courbes affichées seulement ; rien à couper sans donnée', () => {
+    const series = { sleep: [{ date: '2026-10-20', value: 7, future: false }], steps: [{ date: '2026-10-09', value: 5000, future: false }] }
+    expect(monthStart(dates, today, series, ['sleep'])[0]).toBe('2026-10-20')
+    expect(monthStart(dates, today, series, ['sleep', 'steps'])).toEqual(dates)
+    expect(monthStart(dates, today, { sleep: [] }, ['sleep'])).toEqual(dates)
   })
 })

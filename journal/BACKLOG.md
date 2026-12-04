@@ -1579,7 +1579,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       Rien de renforcé (règle 5) : dire ce que montre déjà le hachuré.
     - [x] **POLISH-SIM-205 — Repère de calories : pas de « Plus tard »** (FAIT 03/12 21:30 : lien « Plus tard » sous « Ne pas compter les calories », même effet que le fond ; test ; en PR empilée sur #1422) (Stressé et pressé J14, `popup-calories.png`) :
       seule sortie visible « Ne pas compter les calories ». Ajouter une croix ou « Plus tard » (même effet que le fond).
-    - [ ] **POLISH-SIM-206 — Tendances › Mois commence avant les données** (`tendances-mois.png`) : axe au 04/11, données
+    - [x] **POLISH-SIM-206 — Tendances › Mois commence avant les données** (FAIT 04/12 01:30 : `monthStart` dans `trendsData.js`, l'axe part du premier jour avec une donnée des courbes affichées ou d'un repère « changement », au moins 7 jours jusqu'à aujourd'hui ; T1 à T4 relues, inchangées : Semaine et Jour non touchés ; tests ; empilée sur #1423) (`tendances-mois.png`) : axe au 04/11, données
       dès le 19/11, trois courbes emmêlées. Commencer l'axe au premier jour avec une donnée ; relire T1 à T4 avant.
     - [ ] **PROP-SIM-24 — Oxygène du sang et cœur dans Tendances** (proposition, mode polish : maquette avant code) :
       Sources dit « cœur, oxygène du sang » reçus (Zepp), le « + » de Tendances ne les propose pas.
