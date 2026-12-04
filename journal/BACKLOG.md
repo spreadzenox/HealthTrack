@@ -1592,11 +1592,16 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       garde l'estimation lissée, comme pour un jour noté (POLISH-SIM-188). Tests `trendsDay.test.js` (même chiffre que
       `dayWellbeing`) et `trendsData.test.js`, rouges avant. Reste POLISH-SIM-80b (écart d'un dixième avec 3 lectures
       ou plus, ou une note).
-    - [ ] **POLISH-SIM-207 — Tendances › Jour : confort digestif 1,0 dans la fiche, point plein à 2,3** (04/12 08:30,
+    - [x] **POLISH-SIM-207 — Tendances › Jour : confort digestif 1,0 dans la fiche, point plein à 2,3** (04/12 08:30,
       Ventre et données J14, [synthèse](simulations/2026-12-04-0830-synthese.md), `tendances-03-12.png`) : la ligne
       Bien-être dit « vous avez noté 3,4 · estimé avec le visage » et montre l'estimation ; la ligne Confort digestif
       montre la note (1,0 « noté douleur ») sans dire que le point plein est l'estimation lissée. Même format pour les
       deux lignes (note et estimation nommées), à relire avec POLISH-SIM-188 et POLISH-REVUE-2 avant de coder.
+      FAIT (04/12 11:30) : relu avec 188 (le chiffre d'un jour noté reste la note) et REVUE-2 (inchangé). Quand le
+      point plein s'écarte de la note, la ligne le dit avec les mots de la légende : « noté « douleur » · estimation
+      du jour 2,6 » ; idem pour un bien-être noté sans 3 lectures du visage (« votre note · estimation du jour 2,2 »)
+      (`curvePoint`, `detailSource`, `trendsData.js`) ([capture](runs/captures/2026-12-04-1130/tendances-jour-estimation.png),
+      [sombre](runs/captures/2026-12-04-1130/tendances-jour-estimation-sombre.png)). Test `trendsData.test.js`, rouge avant.
     - [x] **POLISH-SIM-208 — « Votre score est déjà dans Objectifs. » quand on vient d'Objectifs** (04/12 08:30,
       `confort-digestif.png`) : la page « Votre confort digestif » s'ouvre depuis Objectifs (lien retour « ← Objectifs »)
       et y renvoie. Retirer la phrase, ou montrer le score à cet endroit (`Recommendations.jsx`).

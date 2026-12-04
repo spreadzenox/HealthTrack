@@ -182,8 +182,9 @@ describe('detailSource (POLISH-SIM-4) : d’où vient le chiffre d’un jour pas
       .toBe('estimé avec les jours voisins (il faut 3 lectures)')
     expect(detailSource('wellbeing', { value: 2.7, note: null, readings: 1, observed: false }))
       .toBe('estimé avec les jours voisins (il faut 3 lectures)')
-    // avec une note, 2 lectures ne se mêlent pas au chiffre : le chiffre du jour est la note (POLISH-SIM-188)
-    expect(detailSource('wellbeing', { value: 3.2, note: 3, noteText: '3', readings: 2 })).toBe('votre note')
+    // avec une note, 2 lectures ne se mêlent pas au chiffre : le chiffre du jour est la note (POLISH-SIM-188) ;
+    // le point plein de la courbe, lui, est dit à côté quand il s'en écarte (POLISH-SIM-207)
+    expect(detailSource('wellbeing', { value: 3.2, note: 3, noteText: '3', readings: 2 })).toBe('votre note · estimation du jour 3,2')
   })
   it('POLISH-REVUE-2 : 1 ou 2 lectures sans note, le chiffre des lectures du jour, comme l’Accueil', () => {
     expect(detailSource('wellbeing', { value: 3.1, note: null, readings: 2, faceNote: 3.2, observed: false }))
@@ -191,20 +192,22 @@ describe('detailSource (POLISH-SIM-4) : d’où vient le chiffre d’un jour pas
     expect(detailSource('wellbeing', { value: 3.1, note: null, readings: 1, faceNote: 3.4, observed: false }))
       .toBe('d’après 1 lecture du visage (la courbe en attend 3)')
     // une note passe avant les lectures (POLISH-SIM-188)
-    expect(detailSource('wellbeing', { value: 3.2, note: 3, noteText: '3', readings: 2, faceNote: 3.4 })).toBe('votre note')
+    expect(detailSource('wellbeing', { value: 3.2, note: 3, noteText: '3', readings: 2, faceNote: 3.4 })).toBe('votre note · estimation du jour 3,2')
   })
   it('confort digestif : noté ou estimé, l’échelle est dite sous la courbe (POLISH-SIM-54)', () => {
     expect(detailSource('digestion', { value: 2, gut: 'Gêné', observed: true })).toBe('noté « Gêné »')
     expect(detailSource('digestion', { value: 2, observed: false })).toBe('estimé')
   })
   it('POLISH-SIM-71 : un chiffre qui s’écarte de la note du jour se dit estimé, avec la note', () => {
-    // POLISH-SIM-188 : un jour noté montre la note (detailValue), la source dit la note seule
-    expect(detailSource('digestion', { value: 2, gut: 'douleur', gutScore: 1, observed: true })).toBe('noté « douleur »')
+    // POLISH-SIM-188 : un jour noté montre la note (detailValue) ; POLISH-SIM-207 : le point plein de la courbe, s'il
+    // s'en écarte, est dit à côté avec les mots de la légende (« l'estimation du jour »), comme pour le bien-être
+    expect(detailSource('digestion', { value: 2, gut: 'douleur', gutScore: 1, observed: true })).toBe('noté « douleur » · estimation du jour 2,0')
     expect(detailSource('digestion', { value: 1.04, gut: 'douleur', gutScore: 1, observed: true })).toBe('noté « douleur »')
     expect(detailSource('digestion', { value: 3, gut: 'gêne', gutScore: 3, observed: true })).toBe('noté « gêne »')
   })
   it('POLISH-SIM-196 : plusieurs notes digestives le même jour se comptent à côté de la plus marquée', () => {
     expect(detailSource('digestion', { value: 1, gut: 'douleur', gutScore: 1, gutNotes: 2, observed: true })).toBe('noté « douleur » · 2 notes')
+    expect(detailSource('digestion', { value: 2.3, gut: 'douleur', gutScore: 1, gutNotes: 2, observed: true })).toBe('noté « douleur » · 2 notes · estimation du jour 2,3')
     expect(detailSource('digestion', { value: 3, gut: 'gêne', gutScore: 3, gutNotes: 1, observed: true })).toBe('noté « gêne »')
   })
 })
@@ -213,7 +216,8 @@ describe('detailValue (POLISH-SIM-188) : un jour noté montre la note, la courbe
   it('bien-être noté sans lecture du visage qui compte : le chiffre est la note', () => {
     expect(detailValue('wellbeing', { value: 2.2, note: 2, readings: 0 })).toBe(2)
     expect(detailValue('wellbeing', { value: 4.0, note: 4.2, readings: 2 })).toBe(4.2)
-    expect(detailSource('wellbeing', { value: 2.2, note: 2, noteText: '2', readings: 0 })).toBe('votre note')
+    expect(detailSource('wellbeing', { value: 2.2, note: 2, noteText: '2', readings: 0 })).toBe('votre note · estimation du jour 2,2')
+    expect(detailSource('wellbeing', { value: 2.04, note: 2, noteText: '2', readings: 0 })).toBe('votre note')
   })
   it('bien-être noté avec assez de lectures du visage : l’estimation, avec la note dite à part', () => {
     expect(detailValue('wellbeing', { value: 3.9, note: 4, readings: 4 })).toBe(3.9)
