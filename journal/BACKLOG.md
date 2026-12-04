@@ -1613,9 +1613,13 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       Relu le 04/12 09:30 : les deux arrondissent une seule fois une somme exacte (`mealKcalExact`, `energy_kcal` de
       `nutritionKPIs`) ; l'écart vient donc d'ailleurs (aliments comptés, table, fenêtre du jour). Reproduire avec le
       repas de la persona avant de coder.
-    - [ ] **POLISH-SIM-211 — « restera à faire jusqu’à 90 % de ce repère »** (04/12 08:30, `repere-calories.png`) :
+    - [x] **POLISH-SIM-211 — « restera à faire jusqu’à 90 % de ce repère »** (04/12 08:30, `repere-calories.png`) :
       phrase non comprise dans la feuille du repère de calories ; la dire en mots simples. (« pour garder votre
       poids » alors que la persona veut maigrir : PROP-SIM-23.)
+      FAIT (04/12 10:30) : « Dans Ma journée, « Calories du jour » se coche quand vos repas atteignent 1 800 kcal. »
+      Le seuil suit le repère (+ et −), calculé comme `dayChecklist` (`CALORIE_DONE_RATIO`)
+      ([capture](runs/captures/2026-12-04-1030/repere-seuil-kcal.png)). Test `CalorieTargetSheet.test.jsx`, rouge
+      avant. « pour garder votre poids » reste : PROP-SIM-23 attend le propriétaire.
     - [ ] **PROP-SIM-25 — Les FODMAP de la semaine dans Nutrition** (proposition, mode polish : maquette avant code) :
       l'alerte « riche en fructanes » du repas disparaît une fois le repas enregistré ; Nutrition ne montre que
       vitamines et minéraux. Ventre et données J14 voulait un bilan par sous-groupe sur 7 jours (repère, jamais une

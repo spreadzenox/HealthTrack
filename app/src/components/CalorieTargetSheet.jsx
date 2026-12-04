@@ -74,8 +74,11 @@ export default function CalorieTargetSheet({ onClose, loadProfile = getBodyProfi
                 disabled={target >= MAX_CALORIE_TARGET} onClick={() => step(CALORIE_STEP)}>+</button>
             </div>
             <p className="hint calorie-sheet-unit">kcal par jour, de 50 en 50</p>
-            {/* POLISH-SIM-195 : sans repère, le premier repas faisait la ligne ; avec un repère, elle revient jusqu’à 90 %. */}
-            <p className="hint">« Calories du jour » restera à faire jusqu’à {Math.round(CALORIE_DONE_RATIO * 100)}&nbsp;% de ce repère.</p>
+            {/* POLISH-SIM-195 : sans repère, le premier repas faisait la ligne ; avec un repère, elle attend 90 % du repère.
+                POLISH-SIM-211 : « 90 % de ce repère » n'était pas compris ; le seuil est dit en kcal, comme dayChecklist. */}
+            <p className="hint" data-testid="calorie-sheet-done">
+              Dans Ma journée, « Calories du jour » se coche quand vos repas atteignent {fr(Math.ceil(target * CALORIE_DONE_RATIO))}&nbsp;kcal.
+            </p>
             <button type="button" className="btn calorie-sheet-main" onClick={() => close({ targetKcal: target })}>
               C’est mon repère
             </button>

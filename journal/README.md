@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔀🩹 04/12 10:30 : #1431 mergée (release v1023, APK 35,7 Mo) ; le repère de calories dit son seuil en kcal (POLISH-SIM-211).** main a464175 : l'habitude tapée à la fin de l'accueil est gardée (captures iPhone de l'accueil et de « Votre bien-être » lues). Correctif du run : une persona ne comprenait pas « « Calories du jour » restera à faire jusqu’à 90 % de ce repère ». La feuille dit maintenant « Dans Ma journée, « Calories du jour » se coche quand vos repas atteignent 1 800 kcal », et le nombre suit le repère choisi ([capture](runs/captures/2026-12-04-1030/repere-seuil-kcal.png)). Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. **👉 PROP-SIM-22 attend toujours votre réponse** (une seule échéance par objectif, [maquette](maquettes/une-echeance/README.md)).
+
 **🩹 04/12 09:30 : à la fin de l'accueil, l'habitude que vous tapez est gardée (POLISH-SIM-209, 208).** Une persona avait écrit « Marcher 30 min » puis touché « C’est parti ! » sans « Ajouter » : l'habitude était perdue. Elle est maintenant ajoutée, et Entrée l'ajoute aussi. La page « Votre bien-être » ne redit plus « Votre score est déjà dans Objectifs » alors qu'on en vient ([capture](runs/captures/2026-12-04-0930/bien-etre-apres-score.png)). Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. POLISH-SIM-210 (143 contre 144 kcal) relu : cause encore à trouver. **👉 PROP-SIM-22 attend toujours votre réponse.**
 
 **🩹 04/12 07:30 : Tendances › Jour donne le même bien-être que l'Accueil (POLISH-REVUE-2).** Avec une ou deux lectures du visage dans la journée, l'Accueil disait 3,2 « d'après 2 lectures du visage » et la fiche du jour de Tendances 3,1, estimé avec les jours voisins. La fiche reprend maintenant le chiffre de l'Accueil et dit que la courbe attend 3 lectures ([capture sombre](runs/captures/2026-12-04-0730/tendances-jour-sombre.png)). Trouvé par une revue en captures sur 7 jours de données. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. Release de #1427 = **v1021** (APK 35,7 Mo).
@@ -188,7 +190,7 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v1022** (#1429, 04/12 08:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101472** (b5dbbec, partie le 03/12 à 21:50 UTC) en examen chez Google | **1473.1473** (build du 03/12) chez « Testeurs Halcya », approuvée le 04/12 ; 1462.1462 et 1444.1444 expirées ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
+| Dernière version | release **v1023** (#1431, 04/12 10:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101472** (b5dbbec, partie le 03/12 à 21:50 UTC) en examen chez Google | **1473.1473** (build du 03/12) chez « Testeurs Halcya », approuvée le 04/12 ; 1462.1462 et 1444.1444 expirées ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -217,6 +219,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 04/12 10:30 — [#1431 mergée ; repère de calories en kcal](runs/2026-12-04-1030-repere-kcal.md) | 🔀🩹 | #1431 mergée (v1023) ; POLISH-SIM-211 en PR (test rouge avant). |
 | 04/12 09:30 — [Habitude tapée gardée, phrase en trop retirée](runs/2026-12-04-0930-habitude-gardee.md) | 🩹 | POLISH-SIM-208 et 209 en PR (tests rouges avant) ; 210 relu, à reproduire. |
 | 04/12 08:30 — [#1429 mergée ; deux personas du matin](runs/2026-12-04-0830-personas-matin.md) | 🔀💡 | #1429 mergée (v1022) ; Ventre et données J14, Prendre soin J1 ; POLISH-SIM-207 à 211, PROP-SIM-25. |
 | 04/12 06:30 — [#1427 mergée (Ma journée, lien des habitudes)](runs/2026-12-04-0630-merge-habitude-lien.md) | 🔀 | #1427 mergée ; captures lues des deux côtés. |
