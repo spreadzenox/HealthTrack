@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { computeTotalsFromItems } from './nutritionKPIs'
+import { mealKcal } from './mealEditing'
+import { getNutritionTable } from '../data/nutritionTable'
 
 // « Agneau, collier braisé ou bouilli » : sodium non mesuré par Ciqual (null) ; l'abat moyen l'a.
 const AGNEAU = 'Agneau, collier braisé ou bouilli'
@@ -57,5 +59,17 @@ describe('computeTotalsFromItems — FODMAP par sous-groupe (au lieu de l\'ancie
     // Abat : ancien score 0 ; rien au-dessus d'un repère.
     const totals = computeTotalsFromItems([{ ingredient: ABAT, quantity_g: 100 }])
     expect(totals.fodmap_score).toBe(0)
+  })
+})
+
+describe('computeTotalsFromItems — kcal arrondies une seule fois (POLISH-SIM-210)', () => {
+  it('donne le même total que Ma journée quand la somme exacte tombe juste sous une demie', () => {
+    const per100 = getNutritionTable()[ABAT].energy_kcal
+    // 90,25 g → 143,4975 kcal pour 159 kcal/100 g : arrondie au dixième (143,5) puis à l'unité, elle ferait 144.
+    const grams = 14349.75 / per100
+    const items = [{ ingredient: ABAT, quantity_g: grams }]
+    const totals = computeTotalsFromItems(items)
+    expect(mealKcal(items)).toBe(143)
+    expect(Math.round(totals.energy_kcal)).toBe(143)
   })
 })
