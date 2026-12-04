@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-04",
+  "kind": "correctif",
+  "title": "Accueil : l’habitude que vous tapez est gardée",
+  "items": [
+    "À la fin de l’accueil, une habitude écrite dans « Ajouter une habitude… » est ajoutée même si vous touchez directement « C’est parti ! ». La touche Entrée l’ajoute aussi.",
+    "Votre bien-être et Votre confort digestif ne redisent plus « Votre score est déjà dans Objectifs » : vous venez de là."
+  ]
+}

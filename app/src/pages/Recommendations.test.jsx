@@ -65,12 +65,14 @@ describe('Analyses sur le contrat de la méthode (ORG-4, ORG-6)', () => {
     expect(document.body.textContent).not.toMatch(/Sur quelques semaines|Autres liens repérés|Bientôt|Dans les heures|Benjamini/)
   })
 
-  it('POLISH-SIM-116 : score passé, la page compte les jours jusqu’aux pistes et renvoie au score d’Objectifs', async () => {
+  it('POLISH-SIM-116 : score passé, la page compte les jours jusqu’aux pistes et ne renvoie plus à Objectifs', async () => {
     renderPage({}, { outcomes: { wellbeing: lockedOutcome(9), digestion: lockedOutcome(0) } })
     const card = await screen.findByTestId('reco-countdown-wellbeing')
     expect(within(card).getByRole('heading')).toHaveTextContent('Vos pistes dans 5 jours notés')
     expect(card.querySelector('.pistes-count')).toHaveTextContent('9 sur 14 jours notés, pas forcément d’affilée')
-    expect(card).toHaveTextContent('Votre score est déjà dans Objectifs.')
+    // POLISH-SIM-208 : la page s'ouvre depuis Objectifs (« ← Objectifs ») : elle n'y renvoie plus
+    expect(card).not.toHaveTextContent('Votre score est déjà dans Objectifs.')
+    expect(card.querySelector('.reco-stages')).toBeNull()
     expect(card).not.toHaveTextContent('premiers résultats')
   })
 

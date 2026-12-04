@@ -127,7 +127,7 @@ const readTrialRows = () => listEntries({ type: TRIAL_TYPE, limit: Infinity })
 /**
  * POLISH-SIM-116 : deux paliers, les mêmes que l'Accueil et Objectifs. Avant le premier score (7e jour noté pour le
  * bien-être, 14e pour la digestion) : jours restants jusqu'au score, puis le jour des pistes. Score passé : jours
- * restants jusqu'aux pistes, le score se lit dans Objectifs.
+ * restants jusqu'aux pistes (le score se lit dans Objectifs, d'où l'on vient : POLISH-SIM-208, rien ne le redit).
  */
 function Countdown({ outcome, view, onNote, onReminder, notedToday = [], canNote = true }) {
   const w = WORDS[outcome]
@@ -155,10 +155,9 @@ function Countdown({ outcome, view, onNote, onReminder, notedToday = [], canNote
           <p className="pistes-count"><span className="mono">{bar.have}</span> sur <span className="mono">{bar.need}</span> jours notés, pas forcément d’affilée</p>
         </>
       )}
-      {bar && (
-        <p className="today-card-text reco-stages">
-          {beforeScore ? `Pistes au ${FIRST_RESULTS_DAY[outcome]}e jour noté.` : 'Votre score est déjà dans Objectifs.'}
-        </p>
+      {/* POLISH-SIM-208 : score passé, rien à redire : la page est déjà sous Objectifs (lien retour). */}
+      {bar && beforeScore && (
+        <p className="today-card-text reco-stages">{`Pistes au ${FIRST_RESULTS_DAY[outcome]}e jour noté.`}</p>
       )}
       {outcome === 'digestion' && view.symptomsLeft > 0 && view.symptoms && (
         <p className="today-card-text">
