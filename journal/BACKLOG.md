@@ -137,6 +137,11 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
 - [x] **R29-ORDINAL** (04/12 17:30, revue en captures) : « Pistes au 28e jour noté » sans exposant dans Ma journée,
   Objectifs et « Votre confort digestif » ; les trois textes passent par `<Ordinal>`, test de garde dans
   `ordinalGlyphs.test.js` (aucun `${n}e` dans un texte).
+- [x] **R29-APOSTROPHES-PILOU** (04/12 18:30, revue en captures `--play` de /pilou/studio) : « Pilou, tel qu'à
+  l'origine » sous Pilou, avec une apostrophe droite. Le test VC-15 (`wording.test.js`) ne lisait pas `src/companion` :
+  il le lit maintenant (le test du mot « humeur » garde ses dossiers, l'humeur de Pilou est voulue par le brief). Quinze
+  textes corrigés : Studio (`Studio.jsx` ×4), `traits.js` ×4, nouvelles de l'îlot (`growth.js` ×6 : saisons, mare,
+  petit arbre) et texte du widget repas (`widget.js`).
 - [~] **R29-REPAS-TEXTE** : l'ajout d'un repas **par description** (au lieu d'une photo) est difficile à trouver.
   Le rendre accessible dès l'entrée « Repas ». *Run du 29/11 16:30 (PR à finir)* : « Décrire sans photo » à égalité avec
   la photo sur l'écran « Nouveau repas », et « Décrire un repas » sous les cercles Matin/Midi/Soir de Ma journée. Reste :

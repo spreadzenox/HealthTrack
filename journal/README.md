@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔀🩹 04/12 18:30 : #1439 mergée (release v1030, APK 35,7 Mo) ; dans le Studio Pilou et sur l'îlot, les apostrophes ont la forme du reste de l'app (R29-APOSTROPHES-PILOU).** main 21e0504 : « Pistes au 28ᵉ jour noté » avec son exposant (capture iPhone de « Votre confort digestif » lue). Correctif du run, trouvé par une revue en captures de 5 écrans peu revus : sous Pilou, « tel qu'à l'origine » avait une apostrophe droite ; le test qui les traque ne lisait pas le code du compagnon. Il le lit maintenant, et 15 textes sont corrigés (Studio, nouvelles de l'îlot, widget repas) ([capture](runs/captures/2026-12-04-1830/studio-apostrophe.png)). Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. **👉 PROP-SIM-22 attend toujours votre réponse** (une seule échéance par objectif, [maquette](maquettes/une-echeance/README.md)).
+
 **🔀🩹 04/12 17:30 : #1438 mergée (release v1029, APK 35,7 Mo) ; « Pistes au 28ᵉ jour noté » s'écrit avec son exposant (R29-ORDINAL).** main 6aa947a : dans Données › Nutrition, « Décrire un repas » à côté de la photo (captures iPhone et Android lues). Correctif du run, trouvé par une revue en captures : dans Ma journée, Objectifs et « Votre confort digestif », le « e » de « 28e » était sur la ligne alors que l'app met ses ordinaux en exposant ([capture](runs/captures/2026-12-04-1730/pistes-ordinal.png)) ; un test empêche d'en réécrire. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. **👉 PROP-SIM-22 attend toujours votre réponse** (une seule échéance par objectif, [maquette](maquettes/une-echeance/README.md)).
 
 **🩹 04/12 16:30 : dans Données › Nutrition, « Décrire un repas » à côté de la photo (R29-REPAS-TEXTE).** Revue en captures d'une installation neuve (variante play) de 12 écrans, aucune erreur : sans repas depuis 7 jours, Nutrition ne proposait que « Photographier un repas ». Une tuile « Décrire un repas » ouvre directement le champ où l'écrire ([capture](runs/captures/2026-12-04-1630/nutrition-vide-decrire.png)). Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. La bulle « Repas » de l'Accueil ouvre toujours l'appareil photo d'emblée (« Décrire le repas » si on le ferme sans photo) : je la laisse sans votre avis. **👉 PROP-SIM-22 attend toujours votre réponse** (une seule échéance par objectif, [maquette](maquettes/une-echeance/README.md)).
@@ -204,7 +206,7 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v1025** (#1433, 04/12 12:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101472** (b5dbbec, partie le 03/12 à 21:50 UTC) en examen chez Google | **1473.1473** (build du 03/12) chez « Testeurs Halcya », approuvée le 04/12 ; 1462.1462 et 1444.1444 expirées ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
+| Dernière version | release **v1030** (#1439, 04/12 18:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101472** (b5dbbec, partie le 03/12 à 21:50 UTC) en examen chez Google | **1473.1473** (build du 03/12) chez « Testeurs Halcya », approuvée le 04/12 ; 1462.1462 et 1444.1444 expirées ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -233,6 +235,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 04/12 18:30 — [#1439 mergée ; apostrophes du compagnon](runs/2026-12-04-1830-apostrophes-pilou.md) | 🔀🩹 | #1439 mergée (v1030) ; R29-APOSTROPHES-PILOU : test VC-15 étendu à `src/companion` (rouge avant), 15 textes corrigés ; en PR. |
 | 04/12 17:30 — [#1438 mergée ; « 28ᵉ jour »](runs/2026-12-04-1730-ordinal-pistes.md) | 🔀🩹 | #1438 mergée (v1029) ; R29-ORDINAL : ordinaux des paliers en exposant (test de garde rouge avant) ; en PR. |
 | 04/12 16:30 — [Nutrition : « Décrire un repas »](runs/2026-12-04-1630-nutrition-decrire.md) | 🩹 | R29-REPAS-TEXTE : tuile « Décrire un repas » dans Nutrition vide (test rouge avant) ; en PR. |
 | 04/12 15:30 — [#1436 mergée ; revue sombre](runs/2026-12-04-1530-revue-sombre.md) | 🔀🔍 | #1436 mergée ; revue en captures sombres de 6 écrans, rien à corriger. |

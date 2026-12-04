@@ -68,12 +68,12 @@ export function libelle(valeur, champ) {
 export const NOMS_CHAMPS = {
   'cheveux.longueur': 'la longueur des cheveux', 'cheveux.texture': 'la texture des cheveux', 'cheveux.coiffure': 'la coiffure',
   'cheveux.couleur': 'la couleur des cheveux', 'cheveux.meches': 'les mèches', 'cheveux.volume': 'le volume des cheveux',
-  'sourcils.epaisseur': "l'épaisseur des sourcils", 'sourcils.forme': 'la forme des sourcils',
+  'sourcils.epaisseur': "l’épaisseur des sourcils", 'sourcils.forme': 'la forme des sourcils',
   'yeux.couleur': 'la couleur des yeux', 'yeux.forme': 'la forme des yeux',
   'lunettes.type': 'les lunettes', 'lunettes.couleur': 'la couleur des lunettes',
   'barbe.type': 'la barbe', 'barbe.couleur': 'la couleur de la barbe',
   'peau.taches_de_rousseur': 'les taches de rousseur', 'peau.grain_de_beaute': 'le grain de beauté',
-  'oreilles.boucles': "les boucles d'oreilles", 'oreilles.piercing_nez': 'le piercing du nez',
+  'oreilles.boucles': "les boucles d’oreilles", 'oreilles.piercing_nez': 'le piercing du nez',
 }
 const CHAMPS = new Set(Object.keys(NOMS_CHAMPS))
 
@@ -280,7 +280,7 @@ export function tirer(seed) {
 /* ---------- description lue par le lecteur d'écran (des réglages, jamais une personne) ---------- */
 const accordCouleur = { noir: 'noirs', brun_fonce: 'brun foncé', brun: 'bruns', chatain: 'châtains', chatain_clair: 'châtain clair', blond_fonce: 'blond foncé', blond: 'blonds', blond_platine: 'blond platine', roux: 'roux', auburn: 'auburn', poivre_sel: 'poivre et sel', gris: 'gris', blanc: 'blancs', rose: 'roses', bleu: 'bleus', violet: 'violets', vert: 'verts' }
 export function decrire(fiche, nom = 'Pilou') {
-  if (!fiche) return `${nom}, tel qu'à l'origine`
+  if (!fiche) return `${nom}, tel qu’à l’origine`
   const p = []
   const c = fiche.cheveux
   if (c.longueur === 'aucun') p.push('sans cheveux')
@@ -289,7 +289,7 @@ export function decrire(fiche, nom = 'Pilou') {
   if (fiche.lunettes.type !== 'aucune') p.push(`lunettes ${libelle(fiche.lunettes.type).toLowerCase()}`)
   if (fiche.barbe.type !== 'aucune') p.push(libelle(fiche.barbe.type).toLowerCase())
   if (fiche.peau.taches_de_rousseur !== 'aucune') p.push('taches de rousseur')
-  if (fiche.oreilles.boucles !== 'aucune') p.push("boucles d'oreilles")
+  if (fiche.oreilles.boucles !== 'aucune') p.push("boucles d’oreilles")
   if (fiche.couvre_chef !== 'aucun') p.push(libelle(fiche.couvre_chef).toLowerCase())
   return `${nom} : ${p.join(', ')}`
 }

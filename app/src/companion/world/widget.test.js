@@ -62,7 +62,7 @@ describe('widget', () => {
   it('notification d’un repas seulement s’il n’est pas noté', () => {
     expect(mealNotification('lunch', { name: 'Bulle' })).toEqual({
       title: 'Bulle garde une place pour votre déjeuner',
-      body: "Une photo de votre assiette, et c'est noté.",
+      body: "Une photo de votre assiette, et c’est noté.",
       image: 'content',
     })
     expect(mealNotification('lunch', { alreadyNoted: true })).toBeNull()

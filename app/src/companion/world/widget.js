@@ -91,7 +91,7 @@ export function mealNotification(meal, { name = 'Pilou', alreadyNoted = false } 
   const who = String(name || 'Pilou').trim() || 'Pilou'
   return {
     title: `${who} garde une place pour votre ${word}`,
-    body: "Une photo de votre assiette, et c'est noté.",
+    body: "Une photo de votre assiette, et c’est noté.",
     image: 'content',
   }
 }

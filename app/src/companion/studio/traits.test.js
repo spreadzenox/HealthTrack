@@ -124,7 +124,7 @@ describe('couleurs et description', () => {
   })
   it('décrit des réglages, jamais une personne', () => {
     const d = decrire(normaliser({ ...LEA, couvre_chef: 'bonnet' }).fiche, 'Pilou')
-    expect(d).toBe("Pilou : cheveux châtains mi-longs, raie sur le côté, yeux noisette, lunettes rondes, taches de rousseur, boucles d'oreilles, bonnet")
+    expect(d).toBe("Pilou : cheveux châtains mi-longs, raie sur le côté, yeux noisette, lunettes rondes, taches de rousseur, boucles d’oreilles, bonnet")
     expect(decrire(null, 'Pilou')).toMatch(/origine/)
   })
 })

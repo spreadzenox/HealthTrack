@@ -28,7 +28,7 @@ const TITRES = {
   'cheveux.meches': 'Mèches', 'cheveux.volume': 'Volume', 'sourcils.epaisseur': 'Sourcils', 'sourcils.forme': 'Forme des sourcils',
   'barbe.type': 'Barbe', 'barbe.couleur': 'Couleur de la barbe', 'peau.taches_de_rousseur': 'Taches de rousseur',
   'peau.grain_de_beaute': 'Grain de beauté', 'yeux.couleur': 'Couleur', 'yeux.forme': 'Forme', 'lunettes.type': 'Monture',
-  'lunettes.couleur': 'Couleur', couvre_chef: 'Couvre-chef', 'oreilles.boucles': "Boucles d'oreilles", 'oreilles.piercing_nez': 'Piercing du nez',
+  'lunettes.couleur': 'Couleur', couvre_chef: 'Couvre-chef', 'oreilles.boucles': "Boucles d’oreilles", 'oreilles.piercing_nez': 'Piercing du nez',
 }
 const AIDES = { couvre_chef: 'Choisi par vous seulement.' }
 
@@ -144,7 +144,7 @@ export default function Studio() {
       await saveFiche(brouillon)
       setMessage(`${nom} est prêt. Fiche gardée sur ce téléphone.`)
     } catch {
-      setMessage("La fiche n'a pas pu être gardée. Réessayez.")
+      setMessage("La fiche n’a pas pu être gardée. Réessayez.")
     }
   }
   async function origine() {
@@ -153,7 +153,7 @@ export default function Studio() {
     } catch { /* rien de gardé : déjà le Pilou d'origine */ }
     setBrouillon(null)
     setMerci('')
-    setMessage(`${nom} est revenu à son apparence d'origine.`)
+    setMessage(`${nom} est revenu à son apparence d’origine.`)
   }
 
   if (!pret) return <section className="food-page studio-page"><h2 className="page-title">Studio {nom}</h2></section>
@@ -245,7 +245,7 @@ export default function Studio() {
         <button type="button" className="btn btn-secondary" onClick={surprendre}>Surprenez-moi</button>
         <button type="button" className="btn" onClick={valider} disabled={!brouillon}>Valider</button>
       </div>
-      <button type="button" className="studio-lien" onClick={origine}>Revenir au {nom} d'origine</button>
+      <button type="button" className="studio-lien" onClick={origine}>Revenir au {nom} d’origine</button>
       {message && <p className="studio-message" role="status">{message}</p>}
     </section>
   )

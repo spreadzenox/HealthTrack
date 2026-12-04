@@ -14,20 +14,20 @@ describe("la nouvelle de l'îlot, dite une fois (MONDE-4b)", () => {
 
   it('le petit arbre est annoncé une seule fois', () => {
     takeWorldNews(at(44))
-    expect(takeWorldNews(at(45))).toBe("L'arbuste est devenu un petit arbre")
+    expect(takeWorldNews(at(45))).toBe("L’arbuste est devenu un petit arbre")
     expect(takeWorldNews(at(45))).toBeNull()
     expect(takeWorldNews(at(46))).toBeNull()
   })
 
   it('la plus marquante quand plusieurs arrivent ensemble (mare avant îlot voisin)', () => {
     takeWorldNews(at(10))
-    expect(takeWorldNews(at(90))).toBe("Une mare est apparue sur l'îlot")
+    expect(takeWorldNews(at(90))).toBe("Une mare est apparue sur l’îlot")
     expect(takeWorldNews(at(90))).toBeNull()
   })
 
   it('la saison qui change est annoncée', () => {
     takeWorldNews(at(10))
-    expect(takeWorldNews(at(10, new Date(2026, 11, 22, 12)))).toBe("L'hiver est arrivé sur l'îlot")
+    expect(takeWorldNews(at(10, new Date(2026, 11, 22, 12)))).toBe("L’hiver est arrivé sur l’îlot")
   })
 
   it('un état gardé illisible ne casse rien', () => {
