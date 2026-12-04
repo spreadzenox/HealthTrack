@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🩹 04/12 05:30 : Ma journée, « Suivre une habitude » passe sous les boutons Repas, Bien-être, Digestion, Selles.** Au-dessus, ce lien vert se lisait comme le titre de la rangée, qui ne contient aucune habitude. Trouvé par une revue en captures de la version du jour (aucune autre ligne codable sans votre réponse : PROP-SIM-22 attend toujours). Android et iPhone (code partagé) ([capture](runs/captures/2026-12-04-0530/ma-journee-habitude-clair.png)). Un build iPhone, merge au run suivant. Release de #1425 = **v1020** (APK 35,7 Mo).
+
 **🔀 04/12 04:30 : #1425 mergée : après votre note de digestion, la carte Confort digestif de l'Accueil se met à jour tout de suite.** main 02ed863 (Android et iPhone, code partagé), release de #1424 = v1019 (APK 35,7 Mo). Captures iPhone de l'Accueil lues, console sans erreur. Envois du 03/12 au soir partis (Alpha 21:50 UTC, examen bêta TestFlight 23:31). Constats des personas du 03/12 soldés, sauf la barre qui « recule » au 14ᵉ jour : elle attend votre réponse à PROP-SIM-22 (une seule échéance par objectif).
 
 **🔀 04/12 03:30 : #1424 mergée : Tendances › Mois commence avec vos données.** main 2491e6c (Android et iPhone, code partagé). #1425 (la carte Confort digestif de l'Accueil suit votre note) remise sur main et « prête » : un build iPhone, merge au run suivant.
@@ -178,7 +180,7 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v1018** (#1423, 04/12 02:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101472** (b5dbbec, partie le 03/12 à 21:50 UTC) en examen chez Google | **1473.1473** (build du 03/12) chez « Testeurs Halcya », approuvée le 04/12 ; 1462.1462 et 1444.1444 expirées ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
+| Dernière version | release **v1020** (#1425, 04/12 04:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101472** (b5dbbec, partie le 03/12 à 21:50 UTC) en examen chez Google | **1473.1473** (build du 03/12) chez « Testeurs Halcya », approuvée le 04/12 ; 1462.1462 et 1444.1444 expirées ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -207,6 +209,8 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 04/12 05:30 — [Ma journée : « Suivre une habitude » à sa place](runs/2026-12-04-0530-habitude-lien.md) | 🩹 | POLISH-REVUE-1 en PR (revue en captures) ; v1020 notée. |
+| 04/12 04:30 — [#1425 mergée (Accueil, Confort digestif)](runs/2026-12-04-0430-merge-accueil-digestion.md) | 🔀 | #1425 mergée ; envois du 03/12 au soir vérifiés. |
 | 04/12 03:30 — [#1424 mergée (Tendances › Mois)](runs/2026-12-04-0330-merge-tendances-mois.md) | 🔀 | #1424 mergée ; #1425 remise sur main, « prête ». |
 | 04/12 02:30 — [#1423 mergée ; Accueil, Confort digestif suit la note](runs/2026-12-04-0230-accueil-digestion.md) | 🔀🩹 | #1423 mergée ; #1424 remise sur main, « prête » ; POLISH-SIM-203 empilée dessus. |
 | 04/12 01:30 — [Tendances › Mois commence avec vos données](runs/2026-12-04-0130-tendances-mois.md) | 🩹 | POLISH-SIM-206, empilée sur #1423 ; merge de #1423 refusé (tout vert). |

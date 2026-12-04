@@ -262,6 +262,13 @@ describe('Dashboard', () => {
     expect(await screen.findByRole('link', { name: 'Suivre une habitude' })).toHaveAttribute('href', '/settings#habitudes')
   })
 
+  it('Ma journée : « Suivre une habitude » vient après la rangée « Ajouter », pas comme son titre', async () => {
+    renderDashboard('day')
+    const link = await screen.findByRole('link', { name: 'Suivre une habitude' })
+    const strip = screen.getByRole('region', { name: 'Ajouter' })
+    expect(strip.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   it('sans aucune donnée : pas de liens « … dans le Journal » (VC-26)', async () => {
     renderDashboard()
     await screen.findByRole('heading', { level: 2, name: 'Bien-être aujourd’hui' })

@@ -328,15 +328,16 @@
   }
 }
 
-/* Sans habitude suivie : le chemin vers Réglages › Vos habitudes, discret, sous la liste. */
+/* Sans habitude suivie : le chemin vers Réglages › Vos habitudes, discret, sous la rangée « Ajouter ». */
 .day-habits-link {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-min);
-  margin: -6px 0 12px;
+  margin: 0 0 12px;
   color: var(--color-brand);
-  font-weight: 700;
-  text-decoration: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* « Hier » (REFONTE-7c-2) : rattrapage des habitudes de la veille, en tête de Ma journée. */

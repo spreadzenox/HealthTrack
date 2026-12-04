@@ -1581,6 +1581,8 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       seule sortie visible « Ne pas compter les calories ». Ajouter une croix ou « Plus tard » (même effet que le fond).
     - [x] **POLISH-SIM-206 — Tendances › Mois commence avant les données** (FAIT 04/12 01:30 : `monthStart` dans `trendsData.js`, l'axe part du premier jour avec une donnée des courbes affichées ou d'un repère « changement », au moins 7 jours jusqu'à aujourd'hui ; T1 à T4 relues, inchangées : Semaine et Jour non touchés ; tests ; empilée sur #1423) (`tendances-mois.png`) : axe au 04/11, données
       dès le 19/11, trois courbes emmêlées. Commencer l'axe au premier jour avec une donnée ; relire T1 à T4 avant.
+    - [x] **POLISH-REVUE-1 — « Suivre une habitude » lu comme titre de la rangée « Ajouter »** (FAIT 04/12 05:30, revue en
+      captures de la version du jour : le lien passe sous la rangée, souligné ; test `Dashboard.test.jsx`).
     - [ ] **PROP-SIM-24 — Oxygène du sang et cœur dans Tendances** (proposition, mode polish : maquette avant code) :
       Sources dit « cœur, oxygène du sang » reçus (Zepp), le « + » de Tendances ne les propose pas.
     - [ ] **PERSONAS-OUTIL-8 — Brief : date et chemin des captures** : le titre d'exemple porte « 2026-11-08 03:40 » et
