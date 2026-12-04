@@ -13,6 +13,7 @@ import { getBodyProfile } from '../services/bodyProfile'
 import { computeDailyEnergyKcal } from '../services/nutrientReferenceIntakes'
 import { ProfileForm } from './BodyProfileCard'
 import { appLocale } from '../i18n/locale.js'
+import { IN_APP_SETTINGS } from '../config/distribution'
 import '../pages/Nutrition.css'
 
 const fr = (n) => n.toLocaleString(appLocale())
@@ -64,7 +65,7 @@ export default function CalorieTargetSheet({ onClose, loadProfile = getBodyProfi
             <p className="wellbeing-modal-desc">
               {profileComplete(profile)
                 ? 'Estimé d’après votre profil et vos pas, pour garder votre poids. À vous de l’ajuster.'
-                : 'Choisissez un nombre. Vous pourrez le changer dans Paramètres.'}
+                : `Choisissez un nombre. Vous pourrez le changer dans ${IN_APP_SETTINGS} › Paramètres.`}
             </p>
             <div className="calorie-goal-row" role="group" aria-label="Mon repère">
               <button type="button" className="calorie-goal-step" aria-label={`Moins ${CALORIE_STEP} kcal`}

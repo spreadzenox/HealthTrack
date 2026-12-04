@@ -142,6 +142,10 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   il le lit maintenant (le test du mot « humeur » garde ses dossiers, l'humeur de Pilou est voulue par le brief). Quinze
   textes corrigés : Studio (`Studio.jsx` ×4), `traits.js` ×4, nouvelles de l'îlot (`growth.js` ×6 : saisons, mare,
   petit arbre) et texte du widget repas (`widget.js`).
+- [x] **R29-REGLAGES-CHEMIN** (04/12 19:30, revue en captures `--play --empty` de 8 écrans) : la feuille « Votre repère
+  de calories », après « Choisir un nombre », disait « Vous pourrez le changer dans Paramètres. », seul texte à ne pas
+  donner le chemin depuis la roue (« Réglages › Paramètres », « Réglages de l’app › Paramètres » sur iPhone,
+  `IN_APP_SETTINGS`). Test dans `CalorieTargetSheet.test.jsx`.
 - [~] **R29-REPAS-TEXTE** : l'ajout d'un repas **par description** (au lieu d'une photo) est difficile à trouver.
   Le rendre accessible dès l'entrée « Repas ». *Run du 29/11 16:30 (PR à finir)* : « Décrire sans photo » à égalité avec
   la photo sur l'écran « Nouveau repas », et « Décrire un repas » sous les cercles Matin/Midi/Soir de Ma journée. Reste :
