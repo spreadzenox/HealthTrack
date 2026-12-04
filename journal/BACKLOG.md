@@ -134,6 +134,9 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   relancer. », redémarrage, ou pause d'Android) ; « Arrêter » de l'avis et l'arrêt dans l'app le retirent aussi en play.
   À vérifier par le propriétaire à la prochaine mise à jour de l'Alpha. Sans objet sur iPhone (pas de lecture au
   déverrouillage).
+- [x] **R29-ORDINAL** (04/12 17:30, revue en captures) : « Pistes au 28e jour noté » sans exposant dans Ma journée,
+  Objectifs et « Votre confort digestif » ; les trois textes passent par `<Ordinal>`, test de garde dans
+  `ordinalGlyphs.test.js` (aucun `${n}e` dans un texte).
 - [~] **R29-REPAS-TEXTE** : l'ajout d'un repas **par description** (au lieu d'une photo) est difficile à trouver.
   Le rendre accessible dès l'entrée « Repas ». *Run du 29/11 16:30 (PR à finir)* : « Décrire sans photo » à égalité avec
   la photo sur l'écran « Nouveau repas », et « Décrire un repas » sous les cercles Matin/Midi/Soir de Ma journée. Reste :
