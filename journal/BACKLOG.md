@@ -1592,6 +1592,27 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       garde l'estimation lissée, comme pour un jour noté (POLISH-SIM-188). Tests `trendsDay.test.js` (même chiffre que
       `dayWellbeing`) et `trendsData.test.js`, rouges avant. Reste POLISH-SIM-80b (écart d'un dixième avec 3 lectures
       ou plus, ou une note).
+    - [ ] **POLISH-SIM-207 — Tendances › Jour : confort digestif 1,0 dans la fiche, point plein à 2,3** (04/12 08:30,
+      Ventre et données J14, [synthèse](simulations/2026-12-04-0830-synthese.md), `tendances-03-12.png`) : la ligne
+      Bien-être dit « vous avez noté 3,4 · estimé avec le visage » et montre l'estimation ; la ligne Confort digestif
+      montre la note (1,0 « noté douleur ») sans dire que le point plein est l'estimation lissée. Même format pour les
+      deux lignes (note et estimation nommées), à relire avec POLISH-SIM-188 et POLISH-REVUE-2 avant de coder.
+    - [ ] **POLISH-SIM-208 — « Votre score est déjà dans Objectifs. » quand on vient d'Objectifs** (04/12 08:30,
+      `confort-digestif.png`) : la page « Votre confort digestif » s'ouvre depuis Objectifs (lien retour « ← Objectifs »)
+      et y renvoie. Retirer la phrase, ou montrer le score à cet endroit (`Recommendations.jsx`).
+    - [ ] **POLISH-SIM-209 — Accueil : une habitude tapée mais pas ajoutée est perdue** (04/12 08:30, Prendre soin de soi
+      J1, `habitude-perdue.png`) : « Marcher 30 min » écrit dans « Ajouter une habitude… », puis « C’est parti ! » :
+      rien n'est gardé. Reproduire d'abord ; puis Entrée dans le champ ajoute l'habitude (comme « Ajouter ») et un
+      texte valide encore dans le champ à la fin de l'accueil est ajouté plutôt que perdu.
+    - [ ] **POLISH-SIM-210 — 143 kcal dans Ma journée, ≈ 144 kcal dans Nutrition** (04/12 08:30, `nutrition-profil.png`) :
+      même repas, deux arrondis. Un seul calcul du total du jour (ou le même arrondi) ; test.
+    - [ ] **POLISH-SIM-211 — « restera à faire jusqu’à 90 % de ce repère »** (04/12 08:30, `repere-calories.png`) :
+      phrase non comprise dans la feuille du repère de calories ; la dire en mots simples. (« pour garder votre
+      poids » alors que la persona veut maigrir : PROP-SIM-23.)
+    - [ ] **PROP-SIM-25 — Les FODMAP de la semaine dans Nutrition** (proposition, mode polish : maquette avant code) :
+      l'alerte « riche en fructanes » du repas disparaît une fois le repas enregistré ; Nutrition ne montre que
+      vitamines et minéraux. Ventre et données J14 voulait un bilan par sous-groupe sur 7 jours (repère, jamais une
+      norme imposée : règle 6).
     - [ ] **PROP-SIM-24 — Oxygène du sang et cœur dans Tendances** (proposition, mode polish : maquette avant code) :
       Sources dit « cœur, oxygène du sang » reçus (Zepp), le « + » de Tendances ne les propose pas.
     - [ ] **PERSONAS-OUTIL-8 — Brief : date et chemin des captures** : le titre d'exemple porte « 2026-11-08 03:40 » et
