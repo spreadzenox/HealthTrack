@@ -1,7 +1,7 @@
 # 04/12 13:30 — #1434 mergée ; « Moyenne de vos 7 derniers jours » sous le score (POLISH-REVUE-3)
 
 **Type** : 🔀🩹 · **Contrôle d'intégrité** : empreinte conforme (dd430fbd…) · **Android** : main **dbecdbd** (#1434) ;
-Build & Release en cours au moment du compte rendu (dernière release publiée : v1025, APK 35 717 693 octets) ·
+release **v1026** (APK 35 717 793 octets) ·
 **TestFlight** : **1473.1473** chez « Testeurs Halcya » (inchangé) · **Parité** : 70 % (33/47, inchangée : code partagé)
 
 ## Pourquoi
@@ -24,7 +24,7 @@ en captures de la version du jour, comme à 05:30 et 07:30.
 
 ## Vérifications
 - Test rouge d'abord (`Objectives.test.jsx` : la mention suit la fourchette et précède les barres), puis vert.
-- `npm run test`, `npm run lint`, `npm run build` : voir la PR.
+- `npm run test` : 469 fichiers verts (3 ignorés) ; `npm run lint` : 0 erreur ; `npm run build` vert.
 - `npm run visual -- --routes=/recommendations` : aucune erreur JS
   ([capture](captures/2026-12-04-1330/objectifs-moyenne.png)).
 
