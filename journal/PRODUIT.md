@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **04/12 20:30** — #1441 mergée (R29-REGLAGES-CHEMIN). Run « idées » : deux personas (Tout mesurer J1 Android, Ventre et données J14 iPhone + Apple Watch + Withings) ; étapes **POLISH-SIM-212 à 219**, **PERSONAS-OUTIL-9**, PROP-SIM-24 élargie (dépense, tension) ; 12ᵉ et 13ᵉ personas troublées par les délais (PROP-SIM-22).
 - **04/12 19:30** — #1440 mergée. Revue en captures `--play --empty` de 8 écrans : **R29-REGLAGES-CHEMIN**, la feuille du repère de calories dit « Réglages › Paramètres » comme les autres textes. En PR, un build iPhone, merge au run suivant.
 - **04/12 18:30** — #1439 mergée (v1030). Revue en captures `--play` de 5 écrans peu revus : **R29-APOSTROPHES-PILOU**, apostrophes typographiques dans le Studio Pilou et l'îlot ; le test VC-15 couvre `src/companion`. En PR, un build iPhone, merge au run suivant.
 - **04/12 17:30** — #1438 mergée (v1029). Revue en captures `--play` : **R29-ORDINAL**, « Pistes au 28ᵉ jour noté » avec son exposant (Ma journée, Objectifs, « Votre confort digestif »).
