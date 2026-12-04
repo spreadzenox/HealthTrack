@@ -200,6 +200,10 @@ describe('Nutrition page', () => {
     expect(document.getElementById(tile.getAttribute('for'))).toHaveAttribute('capture', 'environment')
     expect(tile).toHaveAttribute('data-theme', 'peach')
     expect(document.querySelector('.nutrition-empty .btn')).toBeNull()
+    // R29-REPAS-TEXTE : décrire le repas sans photo, à côté de la photo.
+    const describe = screen.getByRole('link', { name: 'Décrire un repas' })
+    expect(describe).toHaveAttribute('href', '/repas/nouveau')
+    expect(describe).toHaveAttribute('data-theme', 'peach')
   })
 
   it('profil vide : invite à le compléter, repères annoncés comme non ajustés', async () => {

@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🩹 04/12 16:30 : dans Données › Nutrition, « Décrire un repas » à côté de la photo (R29-REPAS-TEXTE).** Revue en captures d'une installation neuve (variante play) de 12 écrans, aucune erreur : sans repas depuis 7 jours, Nutrition ne proposait que « Photographier un repas ». Une tuile « Décrire un repas » ouvre directement le champ où l'écrire ([capture](runs/captures/2026-12-04-1630/nutrition-vide-decrire.png)). Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. La bulle « Repas » de l'Accueil ouvre toujours l'appareil photo d'emblée (« Décrire le repas » si on le ferme sans photo) : je la laisse sans votre avis. **👉 PROP-SIM-22 attend toujours votre réponse** (une seule échéance par objectif, [maquette](maquettes/une-echeance/README.md)).
+
 **🔀🔍 04/12 15:30 : #1436 mergée ; dans Réglages › Sauvegarde, le rapport pour le médecin a l'allure des autres blocs (POLISH-REVUE-5).** main 6ae957c (captures Android et iPhone de Sauvegarde lues). Revue en captures sombres de l'Accueil, Ma journée, Tendances, Sources, Nouveautés et « Votre bien-être » : rien à corriger, aucune erreur. Pas de changement dans l'app à ce run. **👉 PROP-SIM-22 attend toujours votre réponse** (une seule échéance par objectif, [maquette](maquettes/une-echeance/README.md)).
 
 **🔀🩹 04/12 14:30 : #1435 mergée (release v1027, APK 35,7 Mo) ; dans Réglages › Sauvegarde, le rapport pour le médecin n'a plus la couleur de la digestion (POLISH-REVUE-5).** main 1108049 : dans Objectifs, « Moyenne de vos 7 derniers jours » est sous le score (captures iPhone et Android lues). Correctif du run, trouvé par une revue en captures : entre Exporter et Importer, la carte « Rapport PDF pour mon médecin » était orange, la couleur de la digestion ; elle a maintenant l'allure des autres blocs ([capture](runs/captures/2026-12-04-1430/sauvegarde-rapport-clair.png)). Dans « Votre confort digestif », elle reste orange. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. **👉 PROP-SIM-22 attend toujours votre réponse** (une seule échéance par objectif, [maquette](maquettes/une-echeance/README.md)).
@@ -229,6 +231,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 04/12 16:30 — [Nutrition : « Décrire un repas »](runs/2026-12-04-1630-nutrition-decrire.md) | 🩹 | R29-REPAS-TEXTE : tuile « Décrire un repas » dans Nutrition vide (test rouge avant) ; en PR. |
 | 04/12 15:30 — [#1436 mergée ; revue sombre](runs/2026-12-04-1530-revue-sombre.md) | 🔀🔍 | #1436 mergée ; revue en captures sombres de 6 écrans, rien à corriger. |
 | 04/12 14:30 — [#1435 mergée ; rapport PDF neutre dans Sauvegarde](runs/2026-12-04-1430-sauvegarde-rapport.md) | 🔀🩹 | #1435 mergée (v1027) ; POLISH-REVUE-5 en PR (test rouge avant). |
 | 04/12 13:30 — [#1434 mergée ; « Moyenne de vos 7 derniers jours » sous le score](runs/2026-12-04-1330-objectifs-moyenne.md) | 🔀🩹 | #1434 mergée (v1026) ; POLISH-REVUE-3 en PR (test rouge avant) ; POLISH-REVUE-4 noté sans changement. |

@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-04",
+  "kind": "correctif",
+  "title": "Nutrition : décrire un repas sans photo",
+  "items": [
+    "Dans Données › Nutrition, quand aucun repas n’est noté depuis 7 jours, « Décrire un repas » s’ajoute à « Photographier un repas » et ouvre directement le champ où l’écrire."
+  ]
+}

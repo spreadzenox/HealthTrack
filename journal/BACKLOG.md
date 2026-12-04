@@ -157,7 +157,11 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
   ligne pour un repas décrit (« … d’après votre description : … »). « détails » (nom du modèle, sideload) reste au bout
   de la ligne. Outil : `--meal-text` joue maintenant sur `/repas/nouveau` (il échouait sur `/food` depuis le 29/11).
   Reste vu en capture : l'écran d'un repas décrit dit deux fois « Nouveau repas » (titre de l'écran et titre du
-  formulaire). *#1388 mergée au run du 01/12 12:30.* *Run du 01/12 12:30 (PR « [Auto] »)* : sur `/repas/nouveau`,
+  formulaire). *#1388 mergée au run du 01/12 12:30.* *Run du 04/12 16:30 (revue en captures `--empty --play`)* : Données › Nutrition sans
+  repas depuis 7 jours n'offrait que « Photographier un repas » ; une tuile « Décrire un repas » (pêche, icône crayon)
+  mène à `/repas/nouveau` avec `describeMeal` et l'onglet d'origine (`Nutrition.test.jsx`, rouge d'abord ; capture
+  `runs/captures/2026-12-04-1630/nutrition-vide-decrire.png`). Reste toujours la bulle « Repas » de l'Accueil (photo
+  d'emblée, « Décrire le repas » si on ferme l'appareil sans photo), laissée telle quelle sans avis du propriétaire. *Run du 01/12 12:30 (PR « [Auto] »)* : sur `/repas/nouveau`,
   « Décrire sans photo » ouvre le formulaire sans son titre (la section garde le nom « Nouveau repas » pour les lecteurs
   d'écran, `hideTitle` de `NewMealForm`) ; « Refaire : … » et le formulaire de « Vos repas » gardent leur titre.
 
