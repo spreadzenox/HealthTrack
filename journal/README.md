@@ -9,6 +9,10 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔀 04/12 03:30 : #1424 mergée : Tendances › Mois commence avec vos données.** main 2491e6c (Android et iPhone, code partagé). #1425 (la carte Confort digestif de l'Accueil suit votre note) remise sur main et « prête » : un build iPhone, merge au run suivant.
+
+**🔀🩹 04/12 02:30 : #1423 mergée, le merge repasse ; la carte Confort digestif de l'Accueil suit votre note (POLISH-SIM-203).** main 13e0417, release **v1018** (APK 35,7 Mo) : le repère de calories « Plus tard », « Repas enregistré » qui redit le repas et la légende des hachures. Correctif du run : après avoir noté votre digestion depuis l'Accueil, la carte restait sur « Premier score dans 1 jour noté » alors qu'Objectifs montrait déjà le score ; elle se recalcule maintenant après chaque note (l'ouverture de l'Accueil reste sans calcul). Android et iPhone (code partagé). #1424 (Tendances › Mois) remise sur main et « prête » : un build iPhone, merge au run suivant ; ce travail est empilé dessus.
+
 **🩹⛔ 04/12 01:30 : Tendances › Mois commence avec vos données (POLISH-SIM-206) ; merge de #1423 refusé.** Avec deux semaines de données, la vue Mois montrait trois semaines vides à gauche puis des courbes serrées. L'axe part maintenant du premier jour où une courbe affichée a une valeur (une semaine au moins). Android et iPhone (code partagé) ([capture sombre](runs/captures/2026-12-04-0130/tendances-mois-sombre.png)). #1423 a tous ses checks verts, build iPhone compris, et ses captures iPhone sont lues : 👉 la merger (squash), ou autoriser le merge pour la routine ; ce travail est empilé dessus.
 
 **🩹⛔ 03/12 23:30 : la légende des barres hachurées se lit avant elles (POLISH-SIM-204) ; merge de #1421 refusé une 5ᵉ fois.** Dans Objectifs › Alimentation, une persona lisait « Rien à éviter » puis « Lactose −2,4 pt » avec une barre hachurée qu'elle ne comprenait pas : la légende « pas assez net » était tout en bas. Elle passe juste avant les lignes ([capture](runs/captures/2026-12-03-2330/legende-hachure.png)). Android et iPhone (code partagé). Ajoutée à la PR brouillon **#1423**. « Play — Alpha » a tourné, vert, à 21:50 UTC (cron de GitHub en retard ou du soir, à relever au run suivant). 👉 Merger #1421, #1422 puis #1423 (squash), ou autoriser le merge pour la routine : sans lui, chaque run empile sur la même chaîne.
@@ -172,7 +176,7 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v1017** (#1421, 04/12 00:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101472** (b5dbbec, partie le 03/12 à 21:50 UTC) en examen chez Google | **1473.1473** (build du 03/12) chez « Testeurs Halcya », approuvée le 04/12 ; 1462.1462 et 1444.1444 expirées ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
+| Dernière version | release **v1018** (#1423, 04/12 02:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101472** (b5dbbec, partie le 03/12 à 21:50 UTC) en examen chez Google | **1473.1473** (build du 03/12) chez « Testeurs Halcya », approuvée le 04/12 ; 1462.1462 et 1444.1444 expirées ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -201,6 +205,8 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 04/12 03:30 — [#1424 mergée (Tendances › Mois)](runs/2026-12-04-0330-merge-tendances-mois.md) | 🔀 | #1424 mergée ; #1425 remise sur main, « prête ». |
+| 04/12 02:30 — [#1423 mergée ; Accueil, Confort digestif suit la note](runs/2026-12-04-0230-accueil-digestion.md) | 🔀🩹 | #1423 mergée ; #1424 remise sur main, « prête » ; POLISH-SIM-203 empilée dessus. |
 | 04/12 01:30 — [Tendances › Mois commence avec vos données](runs/2026-12-04-0130-tendances-mois.md) | 🩹 | POLISH-SIM-206, empilée sur #1423 ; merge de #1423 refusé (tout vert). |
 | 04/12 00:30 — [#1421 et #1422 mergées, TestFlight 1473](runs/2026-12-04-0030-merges-testflight.md) | 🔀 | #1421 et #1422 mergées (v1017) ; #1423 remise sur main, « prête » ; 1473.1473 chez les testeurs, 1462 et 1444 expirées. |
 | 03/12 23:30 — [Légende des hachures avant les lignes](runs/2026-12-03-2330-legende-hachure.md) | 🩹 | POLISH-SIM-204 dans #1423 ; « Play — Alpha » vert à 21:50 UTC ; merge de #1421 refusé une 5ᵉ fois. |
