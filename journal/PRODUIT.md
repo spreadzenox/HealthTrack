@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **04/12 02:30** — #1423 (POLISH-SIM-205, 202, 204) **mergée** (squash, le merge repasse). **POLISH-SIM-203** : la carte Confort digestif de l'Accueil se recalcule après la note du jour (elle restait sur « 13 sur 14 » quand Objectifs montrait déjà le score). #1424 remise sur main et passée en « prête » ; ce run est empilé dessus.
 - **04/12 01:30** — **POLISH-SIM-206** : Tendances › Mois commence au premier jour où une courbe affichée a une donnée (au moins une semaine jusqu'à aujourd'hui), plus trois semaines vides à gauche. Empilée sur #1423 ; merge de #1423 refusé par les permissions de la session (checks et build iPhone verts, captures iPhone lues).
 - **04/12 00:30** — #1421 (PERSONAS-OUTIL-7) et #1422 (personas de 20:30) mergées : le merge repasse (release **v1017**) ; #1423 (POLISH-SIM-205, 202, 204) remise sur main et passée en « prête » ; TestFlight **1473.1473** ajoutée à « Testeurs Halcya », soumise et approuvée, 1462.1462 et 1444.1444 expirées ; Alpha **101472** en examen chez Google.
 - **03/12 23:30** — **POLISH-SIM-204** : dans le détail d'une famille (« Ce qui a été comparé »), la légende des barres hachurées passe avant les lignes. Ajouté à #1423 ; merge de #1421 refusé une 5ᵉ fois par les permissions de la session.

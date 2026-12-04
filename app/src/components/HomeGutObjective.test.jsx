@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import HomeGutObjective from './HomeGutObjective'
 import { fromDisplay } from '../services/mood/wellbeingScale'
@@ -56,5 +56,20 @@ describe('Accueil : la carte Confort digestif sous l’île (brief § 4, constat
     await new Promise((r) => setTimeout(r, 0))
     expect(spy).not.toHaveBeenCalled()
     spy.mockRestore()
+  })
+  it('après une note (health-entries-updated) : recalcule et se met à jour, sans attendre Objectifs (POLISH-SIM-203)', async () => {
+    const refresh = vi.fn(() => Promise.resolve(states([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4])))
+    render(
+      <MemoryRouter>
+        <HomeGutObjective read={() => Promise.resolve(states([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, null]))} refresh={refresh} now={NOW} />
+      </MemoryRouter>,
+    )
+    expect(await screen.findByTestId('objective-digestion')).toHaveTextContent('Premier score dans 1 jour noté')
+    expect(refresh).not.toHaveBeenCalled()
+    await act(async () => {
+      window.dispatchEvent(new CustomEvent('health-entries-updated'))
+    })
+    expect(refresh).toHaveBeenCalledTimes(1)
+    expect(await screen.findByTestId('objective-digestion')).toHaveTextContent('/ 5')
   })
 })
