@@ -40,12 +40,16 @@ describe('Feuille « Votre repère de calories » (R29-REPAS-CALORIES, 2e partie
     expect(screen.queryByText(/par pas de/)).not.toBeInTheDocument()
   })
 
-  it('dit que « Calories du jour » reste à faire jusqu’à 90 % du repère (POLISH-SIM-195)', async () => {
+  it('dit en kcal quand « Calories du jour » se coche, et suit le repère (POLISH-SIM-195, 211)', async () => {
     // Sans repère, le premier repas fait la ligne ; avec un repère, elle revient : « Encore N choses » montait sans
-    // explication (Prendre soin J45). La feuille le dit au moment du choix.
+    // explication (Prendre soin J45). La feuille le dit au moment du choix, en kcal plutôt qu'en « 90 % de ce
+    // repère », phrase non comprise (Prendre soin J1, 04/12).
     render(<CalorieTargetSheet onClose={() => {}} loadProfile={async () => full} />)
-    await screen.findByTestId('calorie-sheet-value')
-    expect(screen.getByText('« Calories du jour » restera à faire jusqu’à 90 % de ce repère.')).toBeInTheDocument()
+    await waitFor(() => expect(screen.getByTestId('calorie-sheet-value')).toHaveTextContent(/2.500.kcal/))
+    expect(screen.getByTestId('calorie-sheet-done')).toHaveTextContent(/^Dans Ma journée, « Calories du jour » se coche quand vos repas atteignent 2.250.kcal\.$/)
+    expect(screen.queryByText(/% de ce repère/)).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Moins 50 kcal' }))
+    expect(screen.getByTestId('calorie-sheet-done')).toHaveTextContent(/2.205.kcal/)
   })
 
   it('sans profil : demande sexe, âge, taille et poids, ou un nombre directement', async () => {

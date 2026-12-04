@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **04/12 10:30** — #1431 mergée (v1023). **POLISH-SIM-211** : la feuille du repère de calories dit le seuil de « Calories du jour » en kcal (1 800 kcal pour 2 000) au lieu de « 90 % de ce repère ». PR, un build iPhone.
 - **04/12 09:30** — **POLISH-SIM-208 et 209** : la page du score ne renvoie plus à Objectifs d'où l'on vient ; à la fin de l'accueil, une habitude tapée sans « Ajouter » est gardée (Entrée ajoute aussi). PR, un build iPhone.
 - **04/12 08:30** — #1429 mergée (v1022). Run « idées » : personas Ventre et données J14 et Prendre soin de soi J1 ; POLISH-SIM-207 à 211 et PROP-SIM-25 au BACKLOG ; PROP-SIM-22 et PROP-SIM-23 attendent le propriétaire.
 - **04/12 07:30** — **POLISH-REVUE-2** (revue en captures, 7 jours de données) : avec 1 ou 2 lectures du visage, Tendances › Jour donne le même bien-être que l'Accueil (3,2 au lieu de 3,1). PR, un build iPhone.
