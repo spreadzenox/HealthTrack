@@ -93,9 +93,9 @@ export default function Food({ add = false }) {
   const [recentMeals, setRecentMeals] = useState([])
   const [editingId, setEditingId] = useState(null)
   const [visibleDays, setVisibleDays] = useState(INITIAL_DAYS)
-  // Saisie sans photo : { title, dish?, items } ; quickSaved = confirmation après enregistrement
+  // Saisie sans photo : { title, dish?, items } ; quickSaved = le repas enregistré (payload), pour la confirmation
   const [quickMeal, setQuickMeal] = useState(null)
-  const [quickSaved, setQuickSaved] = useState(false)
+  const [quickSaved, setQuickSaved] = useState(null)
   const cameraInputRef = useRef(null)
   const galleryInputRef = useRef(null)
   const navigate = useNavigate()
@@ -118,7 +118,7 @@ export default function Food({ add = false }) {
   const mealDays = useMemo(() => groupMealsByDay(recentMeals), [recentMeals])
 
   const startQuickMeal = (meal) => {
-    setQuickSaved(false)
+    setQuickSaved(null)
     setEditingId(null)
     setFocusDescription(false)
     // nonce : un nouveau « Refaire » remplace le formulaire ouvert, même pour un repas au même nom
@@ -380,15 +380,27 @@ export default function Food({ add = false }) {
           slot={quickMeal.slot}
           autoFocusDescription={focusDescription}
           onCancel={() => { setQuickMeal(null); setFocusDescription(false) }}
-          onSaved={() => {
+          onSaved={(payload) => {
             setQuickMeal(null)
-            setQuickSaved(true)
+            setQuickSaved(payload ?? {})
             loadRecent()
           }}
         />
       )}
 
-      {quickSaved && !quickMeal && <p className="saved-msg quick-saved" role="status">✓ Repas enregistré</p>}
+      {quickSaved && !quickMeal && (
+        // POLISH-SIM-202 : la confirmation redit le repas (nom, kcal) au lieu d'un écran vide
+        <p className="saved-msg quick-saved" role="status">
+          ✓ Repas enregistré
+          {quickSaved.items?.length > 0 && (
+            <span className="quick-saved-meal">
+              {mealLabel(quickSaved)}
+              {mealKcal(quickSaved.items) > 0 &&
+                ` · ${mealUncounted(quickSaved.items).length ? '≥' : '≈'} ${mealKcal(quickSaved.items).toLocaleString(appLocale())} kcal`}
+            </span>
+          )}
+        </p>
+      )}
       {add && quickSaved && !quickMeal && (
         <div className="actions meal-add-done">
           <button type="button" className="btn" onClick={goBack}>Terminé</button>

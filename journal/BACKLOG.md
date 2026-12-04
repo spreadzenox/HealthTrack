@@ -1568,16 +1568,16 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       navigateur), sans recréer le fichier. Tests `DoctorReportCard.test.jsx`, `createReportPdf(.ios).test.js` (rouges
       d'abord). Le bouton n'existe que dans l'app installée : à voir sur la capture iPhone ou l'émulateur seulement si
       le rapport y est créé (sinon test).
-    - [ ] **POLISH-SIM-202 — « Repas enregistré » vide** (03/12 20:30, Tout mesurer J14 et Stressé et pressé J14,
+    - [x] **POLISH-SIM-202 — « Repas enregistré » vide** (FAIT 03/12 22:30 : la confirmation d'un repas décrit ou refait redit son nom et ses kcal, ≥ si un aliment n'est pas compté ; le parcours photo montrait déjà les aliments ; test ; dans #1423) (03/12 20:30, Tout mesurer J14 et Stressé et pressé J14,
       [synthèse](simulations/2026-12-03-2030-synthese.md)) : un seul bouton « Terminé », sans le repas. Montrer le
       repas enregistré (aliments, kcal) ou revenir à l'écran d'origine avec un message bref. Deux personas.
     - [ ] **POLISH-SIM-203 — Accueil « 13 sur 14 » après la note, Objectifs déjà « 3,4/5 »** (Tout mesurer J14,
       `accueil-apres-digestion.png`) : reproduire d'abord (`--day=14 --goals=all`, noter la digestion depuis
       l'Accueil, revenir) ; la carte Confort digestif de l'Accueil ne semble pas se recalculer après la note.
-    - [ ] **POLISH-SIM-204 — Alimentation : « Rien à éviter » puis « Lactose −2,4 pt »** (`alimentation-lactose.png`) :
+    - [x] **POLISH-SIM-204 — Alimentation : « Rien à éviter » puis « Lactose −2,4 pt »** (FAIT 03/12 23:30 : la légende « hachuré, chiffre en gris : pas assez net » existait mais tout en bas, après toutes les lignes ; elle passe sous la ligne d'unité, avant la première barre ; test ; dans #1423) (`alimentation-lactose.png`) :
       légende d'une ligne pour la barre hachurée (effet pas assez sûr) ou chiffre des effets non retenus en gris.
       Rien de renforcé (règle 5) : dire ce que montre déjà le hachuré.
-    - [ ] **POLISH-SIM-205 — Repère de calories : pas de « Plus tard »** (Stressé et pressé J14, `popup-calories.png`) :
+    - [x] **POLISH-SIM-205 — Repère de calories : pas de « Plus tard »** (FAIT 03/12 21:30 : lien « Plus tard » sous « Ne pas compter les calories », même effet que le fond ; test ; en PR empilée sur #1422) (Stressé et pressé J14, `popup-calories.png`) :
       seule sortie visible « Ne pas compter les calories ». Ajouter une croix ou « Plus tard » (même effet que le fond).
     - [ ] **POLISH-SIM-206 — Tendances › Mois commence avant les données** (`tendances-mois.png`) : axe au 04/11, données
       dès le 19/11, trois courbes emmêlées. Commencer l'axe au premier jour avec une donnée ; relire T1 à T4 avant.
@@ -2775,7 +2775,7 @@ textes exacts dans [`maquettes/accueil/`](maquettes/accueil/) (`TEXTES.md`, `maq
   compter pour eux que leurs propres envois. Vérifier le premier soir (07/11 22:45 UTC) le bilan du workflow.
 - [ ] **CD-ALPHA-8** : veiller à ce que les merges du soir aient fini « Build & Release », les émulateurs et
   « Play — AAB » avant 22:45 UTC (sinon c'est la version prête précédente qui part ; la suivante part le lendemain).
-- [ ] **CD-CRON-RETARD** (relevé du 01/12 08:30) : les crons GitHub du dépôt partent de plus en plus tard, sans être
+- [ ] **CD-CRON-RETARD** (relevé du 01/12 08:30 ; 03/12 au soir : « iOS — TestFlight » parti à 20:34 UTC, +14 min, et « Play — Alpha » à 21:50 UTC, à l'heure ; à surveiller encore quelques soirs avant de clore) : les crons GitHub du dépôt partent de plus en plus tard, sans être
   perdus ni désactivés (tous les workflows `active`, aucun fichier de workflow changé depuis le 30/11) : « Votre avis »
   (05:47 UTC) parti à 14:33 le 29/11 (+8,8 h) et à 17:27 le 30/11 (+11,7 h) ; « iOS — TestFlight » (20:20 UTC) parti à
   01:56 le 30/11 (+5,6 h) ; ceux du 30/11 au soir pas encore partis le 01/12 à 07:35 UTC. Conséquence : l'Alpha et

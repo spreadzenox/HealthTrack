@@ -470,6 +470,10 @@ function FamilyDetail({ outcome, detail, onTry = null, liveTrials = new Map() })
           {open && (
             <>
               <Unit w={w} />
+              {/* POLISH-SIM-204 : sous « Rien à éviter », la légende se lit avant la première barre hachurée */}
+              {detail.horizons.some((h) => h.factors.some((f) => !f.net)) && (
+                <p className="reco-legend"><span className="reco-legend-unsure" aria-hidden="true" /> hachuré, chiffre en gris : pas assez net</p>
+              )}
               {detail.horizons.length > 1 && (
                 <p className="reco-unit">Chaque délai se lit à part : un même facteur peut aller dans un sens le jour même et dans l’autre ensuite.</p>
               )}
@@ -479,9 +483,6 @@ function FamilyDetail({ outcome, detail, onTry = null, liveTrials = new Map() })
                   <EffectList factors={h.factors} />
                 </div>
               ))}
-              {detail.horizons.some((h) => h.factors.some((f) => !f.net)) && (
-                <p className="reco-legend"><span className="reco-legend-unsure" aria-hidden="true" /> hachuré, chiffre en gris : pas assez net</p>
-              )}
               <FodmapNotCompared groups={detail.fodmapNotCompared} />
             </>
           )}

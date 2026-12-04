@@ -2,7 +2,7 @@
  * « Votre repère de calories » (R29-REPAS-CALORIES, 2e partie ; maquette calories-du-jour, capture 2 ; titre
  * précisé par POLISH-SIM-185) : proposée une fois, au premier repas noté sans repère. Le repère part du profil de Données et des pas (`computeDailyEnergyKcal`),
  * réglable de 50 en 50 kcal, « pour garder votre poids » (POLISH-SIM-194) ; sans profil, la feuille demande sexe, âge, taille et poids (ou un nombre directement).
- * « Ne pas compter les calories » est à égalité de vue. C'est un repère de la personne, jamais une recommandation
+ * « Ne pas compter les calories » est à égalité de vue ; « Plus tard » ferme comme le fond (POLISH-SIM-205). C'est un repère de la personne, jamais une recommandation
  * (règle 6) : rien n'est signalé au-delà.
  */
 import { useEffect, useState } from 'react'
@@ -84,6 +84,8 @@ export default function CalorieTargetSheet({ onClose, loadProfile = getBodyProfi
         <button type="button" className="btn btn-secondary calorie-sheet-main" onClick={() => close({ enabled: false })}>
           Ne pas compter les calories
         </button>
+        {/* POLISH-SIM-205 : sortie neutre visible, même effet que le fond (rien réglé, plus reproposée). */}
+        <button type="button" className="calorie-goal-recompute" onClick={() => close()}>Plus tard</button>
       </div>
     </div>
   )

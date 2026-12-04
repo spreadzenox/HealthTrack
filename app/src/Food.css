@@ -516,6 +516,14 @@
   margin: 4px 0 12px;
 }
 
+/* POLISH-SIM-202 : le repas enregistré, sous la coche */
+.quick-saved-meal {
+  display: block;
+  margin-top: 4px;
+  color: var(--text);
+  font-weight: 400;
+}
+
 /* Repas : « Refaire / Modifier / Supprimer » toujours groupés sur leur ligne, à droite */
 .meal-card .entry-card-row > .meal-items {
   flex-basis: 100%;
