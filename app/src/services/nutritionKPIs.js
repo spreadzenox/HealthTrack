@@ -69,10 +69,11 @@ export function computeTotalsFromItems(items) {
     }
   }
 
-  // Round summable fields to 1 decimal
+  // Round summable fields to 1 decimal ; les kcal restent exactes, arrondies une seule fois à l'affichage comme dans
+  // Ma journée (`mealKcal`) : 143,4975 ne devient pas 143,5 puis 144 (POLISH-SIM-210).
   const rounded = {}
   for (const field of NUTRITION_FIELDS) {
-    rounded[field] = Math.round(totals[field] * 10) / 10
+    rounded[field] = field === 'energy_kcal' ? totals[field] : Math.round(totals[field] * 10) / 10
   }
   rounded.fodmap_groups = highFodmapGroups(estimateMealFodmap(items, nutritionMap, measurements))
   rounded.fodmap_score = rounded.fodmap_groups.length

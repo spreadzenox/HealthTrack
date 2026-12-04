@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-04",
+  "kind": "correctif",
+  "title": "Calories : le même total dans Ma journée et Nutrition",
+  "items": [
+    "Nutrition et « Vos apports jusqu’ici » arrondissent les calories du jour une seule fois, comme Ma journée : un repas de 143 kcal ne s’affiche plus « ≈ 144 kcal » ailleurs."
+  ]
+}

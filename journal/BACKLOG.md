@@ -1613,11 +1613,16 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       texte valide encore dans le champ à la fin de l'accueil est ajouté plutôt que perdu.
       FAIT (04/12 09:30) : reproduit par un test (rouge avant) ; le texte du champ remonte à l'écran d'accueil, « C’est
       parti ! » l'ajoute s'il n'y a pas déjà d'habitude libre, Entrée ajoute comme « Ajouter ». Espaces seuls ignorés.
-    - [ ] **POLISH-SIM-210 — 143 kcal dans Ma journée, ≈ 144 kcal dans Nutrition** (04/12 08:30, `nutrition-profil.png`) :
+    - [x] **POLISH-SIM-210 — 143 kcal dans Ma journée, ≈ 144 kcal dans Nutrition** (04/12 08:30, `nutrition-profil.png`) :
       même repas, deux arrondis. Un seul calcul du total du jour (ou le même arrondi) ; test.
       Relu le 04/12 09:30 : les deux arrondissent une seule fois une somme exacte (`mealKcalExact`, `energy_kcal` de
       `nutritionKPIs`) ; l'écart vient donc d'ailleurs (aliments comptés, table, fenêtre du jour). Reproduire avec le
       repas de la persona avant de coder.
+      FAIT (04/12 12:30) : cause trouvée, un double arrondi. `computeTotalsFromItems` arrondissait le total des kcal
+      au dixième, puis Nutrition (`formatNutrientAmount`) et « Vos apports jusqu'ici » (`DigestBlock`) à l'unité :
+      143,4975 → 143,5 → 144, quand Ma journée (`mealKcal`) donne 143. Les kcal restent exactes dans les totaux et
+      ne sont arrondies qu'à l'affichage ; les autres nutriments gardent leur dixième. Test `nutritionKPIs.test.js`,
+      rouge avant.
     - [x] **POLISH-SIM-211 — « restera à faire jusqu’à 90 % de ce repère »** (04/12 08:30, `repere-calories.png`) :
       phrase non comprise dans la feuille du repère de calories ; la dire en mots simples. (« pour garder votre
       poids » alors que la persona veut maigrir : PROP-SIM-23.)
