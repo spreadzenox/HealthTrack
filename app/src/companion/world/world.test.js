@@ -283,9 +283,9 @@ describe('croissance de l’îlot', () => {
   it('dit ce qui est nouveau, une seule phrase', () => {
     const s = (days, season = 'automne') => ({ growth: islandGrowth(days), season })
     expect(worldNews(s(29), s(30))).toBe('Un îlot voisin est apparu')
-    expect(worldNews(s(89), s(90))).toBe("Une mare est apparue sur l'îlot")
+    expect(worldNews(s(89), s(90))).toBe("Une mare est apparue sur l’îlot")
     expect(worldNews(s(10), s(11))).toBeNull()
-    expect(worldNews(s(10, 'automne'), s(10, 'hiver'))).toBe("L'hiver est arrivé sur l'îlot")
+    expect(worldNews(s(10, 'automne'), s(10, 'hiver'))).toBe("L’hiver est arrivé sur l’îlot")
     expect(worldNews(null, s(3))).toBeNull()
   })
 })

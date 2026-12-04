@@ -87,10 +87,10 @@ export function seasonOf(date, latitude = null) {
 }
 
 export const SEASON_LABEL = Object.freeze({
-  automne: "L'automne est arrivé sur l'îlot",
-  hiver: "L'hiver est arrivé sur l'îlot",
-  'fin-hiver': "L'amandier de l'îlot est en fleur",
-  'printemps-ete': "Le printemps est arrivé sur l'îlot",
+  automne: "L’automne est arrivé sur l’îlot",
+  hiver: "L’hiver est arrivé sur l’îlot",
+  'fin-hiver': "L’amandier de l’îlot est en fleur",
+  'printemps-ete': "Le printemps est arrivé sur l’îlot",
 })
 
 /**
@@ -102,9 +102,9 @@ export function worldNews(previous, current) {
   const pg = previous.growth || previous
   const cg = current.growth || current
   const neighbour = (x) => Boolean(x.neighbourIsland ?? x.neighbor)
-  if (cg.pond && !pg.pond) return "Une mare est apparue sur l'îlot"
+  if (cg.pond && !pg.pond) return "Une mare est apparue sur l’îlot"
   if (neighbour(cg) && !neighbour(pg)) return 'Un îlot voisin est apparu'
-  if (cg.tree && !pg.tree) return "L'arbuste est devenu un petit arbre"
+  if (cg.tree && !pg.tree) return "L’arbuste est devenu un petit arbre"
   if (current.season && previous.season && current.season !== previous.season) return SEASON_LABEL[current.season] || null
   return null
 }

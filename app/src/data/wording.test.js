@@ -207,7 +207,8 @@ describe('apostrophes des textes visibles (VC-15)', () => {
 
   it('aucune apostrophe droite dans les textes de l’app', () => {
     const found = []
-    for (const root of ROOTS) {
+    // Le compagnon (Studio Pilou, îlot) aussi ; son « humeur » reste permise ailleurs (brief de la refonte).
+    for (const root of [...ROOTS, 'src/companion']) {
       for (const file of sourceFiles(path.resolve(root))) {
         for (const n of straightApostrophes(fs.readFileSync(file, 'utf8'))) found.push(`${path.relative(path.resolve(), file)}:${n}`)
       }
