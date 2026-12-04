@@ -11,6 +11,8 @@ import { localDateKey } from './analysisEngine'
 import { moodFaceBursts } from './faceBursts'
 import { expressionMix, habitualMix, habitShifts, pointDetail, wellbeingHistory } from './mood/wellbeingHistory'
 import { formatNote, toDisplay } from './mood/wellbeingScale'
+import { faceMoodEstimate } from './mood/faceMood'
+import { FACE_MOOD_MIN_READINGS } from './mood/faceMoodDays'
 import { gutLevelLabel } from './today'
 import { formatDuration } from '../utils/format'
 import { appLocale } from '../i18n/locale.js'
@@ -55,7 +57,7 @@ export function vaSentence(day, habit) {
 /**
  * @param {object[]} entries  rafales du visage (`face_burst`) et notes de bien-être
  * @param {string} dateKey    AAAA-MM-JJ
- * @returns {{ readings: number, note: number | null, mix: object | null, shifts: string | null,
+ * @returns {{ readings: number, faceNote: number | null, note: number | null, mix: object | null, shifts: string | null,
  *   points: { v: number, a: number }[], day: { v, a } | null, habit: { v, a, sv, sa } | null, vaText: string | null }}
  */
 export function dayFaceDetail(entries, dateKey) {
@@ -85,8 +87,17 @@ export function dayFaceDetail(entries, dateKey) {
     const ma = mean(past.map((p) => p.a))
     habit = { v: mv, a: ma, sv: sd(past.map((p) => p.v), mv), sa: sd(past.map((p) => p.a), ma) }
   }
+  // POLISH-REVUE-2 : sous FACE_MOOD_MIN_READINGS lectures, le modèle n'observe pas le jour ; la fiche montre alors le
+  // chiffre des lectures du jour, celui de « Bien-être aujourd'hui » de l'Accueil (lu ce jour-là, sans les jours d'après)
+  let faceNote = null
+  if (ofDay.length > 0 && ofDay.length < FACE_MOOD_MIN_READINGS) {
+    const upTo = (entries || []).filter((e) => typeof e?.at === 'string' && Date.parse(e.at) <= end.getTime())
+    const est = faceMoodEstimate(upTo, { now: end })
+    faceNote = est?.day && isNum(est.day.note) ? toDisplay(est.day.note) : null
+  }
   return {
     readings: ofDay.length,
+    faceNote,
     gut: gutLevel ? gutLevelLabel(gutLevel).toLowerCase() : null,
     // POLISH-SIM-71 : la note de ce niveau (douleur = 1), pour dire quand le chiffre du jour s'en écarte
     gutScore: gutLevel ? GUT_SCORE[gutLevel] : null,

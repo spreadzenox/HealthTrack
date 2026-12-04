@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **04/12 07:30** — **POLISH-REVUE-2** (revue en captures, 7 jours de données) : avec 1 ou 2 lectures du visage, Tendances › Jour donne le même bien-être que l'Accueil (3,2 au lieu de 3,1). PR, un build iPhone.
 - **04/12 06:30** — #1427 (POLISH-REVUE-1) mergée après lecture des captures Android et iPhone de Ma journée.
 - **04/12 05:30** — **POLISH-REVUE-1** (revue en captures de la version du jour) : dans Ma journée, « Suivre une habitude » passe sous la rangée « Ajouter » (il se lisait comme son titre). PR, un build iPhone. #1424 et #1425 mergées aux runs de 03:30 et 04:30 (release v1020).
 - **04/12 02:30** — #1423 (POLISH-SIM-205, 202, 204) **mergée** (squash, le merge repasse). **POLISH-SIM-203** : la carte Confort digestif de l'Accueil se recalcule après la note du jour (elle restait sur « 13 sur 14 » quand Objectifs montrait déjà le score). #1424 remise sur main et passée en « prête » ; ce run est empilé dessus.

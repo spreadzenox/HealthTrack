@@ -226,9 +226,11 @@ export function defaultTrendsView({ asked = null, askedDay = false, available = 
  * la note telle qu'elle a été donnée (« 2 », pas l'estimation lissée « 2,2 ») ; la courbe garde l'estimation lissée.
  * Avec assez de lectures du visage, le chiffre mêle note et visage : l'estimation, la note étant dite à part.
  */
-export function detailValue(key, { value, note = null, readings = 0, gutScore = null }) {
+export function detailValue(key, { value, note = null, readings = 0, gutScore = null, faceNote = null }) {
   if (key === 'digestion') return gutScore != null ? gutScore : value
   if (key === 'wellbeing' && note != null && readings < FACE_MOOD_MIN_READINGS) return note
+  // POLISH-REVUE-2 : 1 ou 2 lectures sans note, le chiffre des lectures du jour (celui de l'Accueil)
+  if (key === 'wellbeing' && faceNote != null && readings > 0 && readings < FACE_MOOD_MIN_READINGS) return faceNote
   return value
 }
 
@@ -242,9 +244,9 @@ export function detailValue(key, { value, note = null, readings = 0, gutScore = 
  * jamais arrondie à un autre chiffre.
  * @param {'wellbeing'|'digestion'} key
  * @param {{ value: number, note?: number|null, noteText?: string|null, readings?: number, gut?: string|null,
- *   gutScore?: number|null, gutNotes?: number, observed?: boolean }} d
+ *   gutScore?: number|null, gutNotes?: number, observed?: boolean, faceNote?: number|null }} d
  */
-export function detailSource(key, { value, note = null, noteText = null, readings = 0, gut = null, gutNotes = 0, observed = false }) {
+export function detailSource(key, { value, note = null, noteText = null, readings = 0, gut = null, gutNotes = 0, observed = false, faceNote = null }) {
   // POLISH-SIM-54 : l'échelle est dite une fois sous la courbe (gloss), plus à chaque jour
   if (key === 'digestion') {
     // POLISH-SIM-71 : « 2,0 /5, noté « douleur » » contredisait l'échelle (douleur = 1)
@@ -263,6 +265,10 @@ export function detailSource(key, { value, note = null, noteText = null, reading
     return `vous avez noté ${n} · estimé avec ${faceCounts ? 'le visage' : 'les jours voisins'}`
   }
   if (faceCounts) return 'd’après le visage'
+  // POLISH-REVUE-2 : le chiffre est celui des lectures du jour (detailValue) ; la courbe, elle, attend 3 lectures
+  if (readings > 0 && faceNote != null) {
+    return `d’après ${readings} ${readings > 1 ? 'lectures' : 'lecture'} du visage (la courbe en attend ${FACE_MOOD_MIN_READINGS})`
+  }
   if (readings > 0) return `estimé avec les jours voisins (il faut ${FACE_MOOD_MIN_READINGS} lectures)`
   return observed ? 'noté' : 'estimé'
 }

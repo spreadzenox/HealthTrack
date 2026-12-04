@@ -1583,6 +1583,15 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       dès le 19/11, trois courbes emmêlées. Commencer l'axe au premier jour avec une donnée ; relire T1 à T4 avant.
     - [x] **POLISH-REVUE-1 — « Suivre une habitude » lu comme titre de la rangée « Ajouter »** (FAIT 04/12 05:30, revue en
       captures de la version du jour : le lien passe sous la rangée, souligné ; test `Dashboard.test.jsx`).
+    - [x] **POLISH-REVUE-2 — Bien-être du jour : 3,2 sur l'Accueil, 3,1 dans Tendances › Jour** (FAIT 04/12 07:30, revue
+      en captures `--play --history-days=7 --now=12:30`) : avec 1 ou 2 lectures du visage et sans note, l'Accueil montre
+      la médiane pondérée des lectures (« D'après 2 lectures du visage ») et la fiche du jour de Tendances l'estimation
+      des jours voisins (le modèle n'observe le jour qu'à 3 lectures). Un même objet, une seule mesure (méta-leçon 3) :
+      la fiche montre maintenant le chiffre de l'Accueil (`dayFaceDetail().faceNote`, `faceMoodEstimate` sur les
+      entrées jusqu'à la fin du jour), « d'après 2 lectures du visage (la courbe en attend 3) » ; la courbe Semaine
+      garde l'estimation lissée, comme pour un jour noté (POLISH-SIM-188). Tests `trendsDay.test.js` (même chiffre que
+      `dayWellbeing`) et `trendsData.test.js`, rouges avant. Reste POLISH-SIM-80b (écart d'un dixième avec 3 lectures
+      ou plus, ou une note).
     - [ ] **PROP-SIM-24 — Oxygène du sang et cœur dans Tendances** (proposition, mode polish : maquette avant code) :
       Sources dit « cœur, oxygène du sang » reçus (Zepp), le « + » de Tendances ne les propose pas.
     - [ ] **PERSONAS-OUTIL-8 — Brief : date et chemin des captures** : le titre d'exemple porte « 2026-11-08 03:40 » et

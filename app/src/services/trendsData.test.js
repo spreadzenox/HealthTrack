@@ -185,6 +185,14 @@ describe('detailSource (POLISH-SIM-4) : d’où vient le chiffre d’un jour pas
     // avec une note, 2 lectures ne se mêlent pas au chiffre : le chiffre du jour est la note (POLISH-SIM-188)
     expect(detailSource('wellbeing', { value: 3.2, note: 3, noteText: '3', readings: 2 })).toBe('votre note')
   })
+  it('POLISH-REVUE-2 : 1 ou 2 lectures sans note, le chiffre des lectures du jour, comme l’Accueil', () => {
+    expect(detailSource('wellbeing', { value: 3.1, note: null, readings: 2, faceNote: 3.2, observed: false }))
+      .toBe('d’après 2 lectures du visage (la courbe en attend 3)')
+    expect(detailSource('wellbeing', { value: 3.1, note: null, readings: 1, faceNote: 3.4, observed: false }))
+      .toBe('d’après 1 lecture du visage (la courbe en attend 3)')
+    // une note passe avant les lectures (POLISH-SIM-188)
+    expect(detailSource('wellbeing', { value: 3.2, note: 3, noteText: '3', readings: 2, faceNote: 3.4 })).toBe('votre note')
+  })
   it('confort digestif : noté ou estimé, l’échelle est dite sous la courbe (POLISH-SIM-54)', () => {
     expect(detailSource('digestion', { value: 2, gut: 'Gêné', observed: true })).toBe('noté « Gêné »')
     expect(detailSource('digestion', { value: 2, observed: false })).toBe('estimé')
@@ -209,6 +217,11 @@ describe('detailValue (POLISH-SIM-188) : un jour noté montre la note, la courbe
   })
   it('bien-être noté avec assez de lectures du visage : l’estimation, avec la note dite à part', () => {
     expect(detailValue('wellbeing', { value: 3.9, note: 4, readings: 4 })).toBe(3.9)
+  })
+  it('POLISH-REVUE-2 : 1 ou 2 lectures sans note, le chiffre des lectures du jour', () => {
+    expect(detailValue('wellbeing', { value: 3.1, note: null, readings: 2, faceNote: 3.2 })).toBe(3.2)
+    expect(detailValue('wellbeing', { value: 3.1, note: 3, readings: 2, faceNote: 3.2 })).toBe(3)
+    expect(detailValue('wellbeing', { value: 3.1, note: null, readings: 3, faceNote: 3.2 })).toBe(3.1)
   })
   it('sans note, le chiffre reste l’estimation', () => {
     expect(detailValue('wellbeing', { value: 3.2, note: null, readings: 0 })).toBe(3.2)
