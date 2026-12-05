@@ -1,0 +1,38 @@
+== Documents
+total 2080
+drwxr-xr-x  8 runner  staff     256 Dec  5 15:06 .
+drwxr-xr-x@ 7 runner  staff     224 Dec  5 14:47 ..
+drwxr-xr-x  5 runner  staff     160 Dec  5 14:52 capture
+drwxr-xr-x@ 2 runner  staff      64 Dec  5 15:07 Copie de secours
+-rw-r--r--@ 1 runner  staff  506894 Dec  5 15:05 halcya-export-2026-12-05 2.json
+-rw-r--r--  1 runner  staff  506894 Dec  5 15:05 halcya-export-2026-12-05.json
+-rw-r--r--@ 1 runner  staff   24154 Dec  5 15:06 Halcya-rapport-2026-12-05 2.pdf
+-rw-r--r--  1 runner  staff   24154 Dec  5 15:06 Halcya-rapport-2026-12-05.pdf
+== Documents/Copie de secours
+total 0
+drwxr-xr-x@ 2 runner  staff   64 Dec  5 15:07 .
+drwxr-xr-x  8 runner  staff  256 Dec  5 15:06 ..
+== Library/WebKit
+Library/WebKit
+Library/WebKit/fr.jpesquet.sante
+Library/WebKit/fr.jpesquet.sante/WebsiteData
+Library/WebKit/fr.jpesquet.sante/WebsiteData/SearchHistory
+Library/WebKit/fr.jpesquet.sante/WebsiteData/IndexedDB
+Library/WebKit/fr.jpesquet.sante/WebsiteData/MediaKeysHashSalts
+Library/WebKit/fr.jpesquet.sante/WebsiteData/MediaKeys
+Library/WebKit/fr.jpesquet.sante/WebsiteData/MediaKeys/v1
+Library/WebKit/fr.jpesquet.sante/WebsiteData/MediaKeys/v1/salt
+Library/WebKit/fr.jpesquet.sante/WebsiteData/DeviceIdHashSalts
+Library/WebKit/fr.jpesquet.sante/WebsiteData/Default
+Library/WebKit/fr.jpesquet.sante/WebsiteData/Default/DnChmO3FkHliRExSTaEl9_lKtDcbg_KJVdAcv5FXpYQ
+Library/WebKit/fr.jpesquet.sante/WebsiteData/Default/DnChmO3FkHliRExSTaEl9_lKtDcbg_KJVdAcv5FXpYQ/DnChmO3FkHliRExSTaEl9_lKtDcbg_KJVdAcv5FXpYQ
+Library/WebKit/fr.jpesquet.sante/WebsiteData/Default/DnChmO3FkHliRExSTaEl9_lKtDcbg_KJVdAcv5FXpYQ/DnChmO3FkHliRExSTaEl9_lKtDcbg_KJVdAcv5FXpYQ/IndexedDB
+Library/WebKit/fr.jpesquet.sante/WebsiteData/Default/DnChmO3FkHliRExSTaEl9_lKtDcbg_KJVdAcv5FXpYQ/DnChmO3FkHliRExSTaEl9_lKtDcbg_KJVdAcv5FXpYQ/LocalStorage
+Library/WebKit/fr.jpesquet.sante/WebsiteData/Default/DnChmO3FkHliRExSTaEl9_lKtDcbg_KJVdAcv5FXpYQ/DnChmO3FkHliRExSTaEl9_lKtDcbg_KJVdAcv5FXpYQ/origin
+Library/WebKit/fr.jpesquet.sante/WebsiteData/Default/salt
+Library/WebKit/fr.jpesquet.sante/WebsiteData/ResourceMonitorThrottler
+Library/WebKit/fr.jpesquet.sante/WebsiteData/LocalStorage
+Library/WebKit/fr.jpesquet.sante/WebsiteData/ResourceLoadStatistics
+Library/WebKit/fr.jpesquet.sante/WebsiteData/ResourceLoadStatistics/observations.db-wal
+Library/WebKit/fr.jpesquet.sante/WebsiteData/ResourceLoadStatistics/observations.db-shm
+Library/WebKit/fr.jpesquet.sante/WebsiteData/ResourceLoadStatistics/observations.db
