@@ -438,6 +438,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 ## 5. Historique
 
 - **05/12 10:30** — **POLISH-SIM-222** : dans la fiche d'un jour de Tendances, le grand chiffre d'un jour noté est la note, pour le bien-être comme pour la digestion ; l'estimation se dit à côté. En PR, un build iPhone, merge au run suivant.
+- **05/12 13:30** — **POLISH-SIM-223** : après « Noter maintenant » puis un repas, « Terminé » ne rouvre plus « Ma digestion » ; une seule feuille après un repas (le repère de calories, une fois). #1455 mergée. En PR, un build iPhone, merge au run suivant.
 - **05/12 12:30** — **POLISH-REVUE-6** : à l'accueil, après « Non, pas pour l'instant » à la question de la montre, « Ce que Halcya a trouvé » ne liste plus les mesures de montre « pas partagées » (variabilité cardiaque, cœur au repos, tension). #1454 mergée. En PR, un build iPhone, merge au run suivant.
 - **05/12 11:30** — **POLISH-SIM-221** : dans Objectifs, la phrase de tendance dit qu'elle compare les 3 derniers jours aux 4 d'avant, ne dit plus « stable » au lendemain d'une note très différente, et Pilou ne parle de bonne semaine qu'au niveau de la moyenne habituelle. #1453 mergée. En PR, un build iPhone, merge au run suivant.
 - **05/12 09:30** — **POLISH-SIM-220** : non reproduit comme compte faux (les deux écrans disent 13 sur 14 avant la note, le score après) ; le jour où la note atteint le palier, la page de l'objectif dit « Votre note d'aujourd'hui débloque votre premier score. Voir dans Objectifs ». En PR, un build iPhone, merge au run suivant.

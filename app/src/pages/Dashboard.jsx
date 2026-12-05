@@ -1,6 +1,6 @@
 import SeeExample from '../components/SeeExample'
 import { useState, useEffect, useCallback, useMemo } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { eveningNotePlugin } from '../services/eveningNote'
 import WellbeingPrompt from '../components/WellbeingPrompt'
 import CigaretteQuickAdd from '../components/CigaretteQuickAdd'
@@ -58,6 +58,13 @@ export default function Dashboard({ view = 'home' }) {
   // « Noter maintenant » d'Analyses › Digestion arrive ici avec la fenêtre « Ma digestion » ouverte (ORG-4)
   const location = useLocation()
   const [addOpen, setAddOpen] = useState(() => (location.state?.open === 'digestion' ? 'digestion' : null))
+  // POLISH-SIM-223 : l'état reste sur l'entrée de l'historique ; « Terminé » d'un repas (retour arrière) rouvrait
+  // « Ma digestion ». Lu une fois à l'arrivée, il est effacé.
+  const navigate = useNavigate()
+  const arrivedOpen = location.state?.open
+  useEffect(() => {
+    if (arrivedOpen) navigate(`${location.pathname}${location.search}${location.hash}`, { replace: true, state: null })
+  }, [arrivedOpen]) // eslint-disable-line react-hooks/exhaustive-deps
   const [details, toggleDetails] = useDetailsMode()
   // L'objectif choisi règle l'Accueil : la carte des pistes parle sommeil avec « énergie et sommeil » (I155), la
   // carte ventre n'apparaît qu'avec « Mon ventre » (POL-4 ; aucune note effacée)

@@ -509,4 +509,23 @@ describe('Dashboard', () => {
     renderDashboard('day')
     expect(await screen.findByRole('button', { name: 'Règles' })).toBeInTheDocument()
   })
+  // POLISH-SIM-223 : « Noter maintenant » arrive avec { open: 'digestion' } ; l'état reste sur l'entrée de l'historique,
+  // et « Terminé » d'un repas (retour arrière) rouvrait « Ma digestion ». Lu une fois, il est effacé.
+  it('POLISH-SIM-223 : « Ma digestion » ouverte par l’état de navigation, puis l’état est effacé de l’historique', async () => {
+    window.history.pushState({ usr: { open: 'digestion' }, key: 'sim223', idx: 1 }, '', '/ma-journee')
+    navigateMock.mockClear()
+    renderDashboard('day')
+    await loaded()
+    await waitFor(() => expect(navigateMock).toHaveBeenCalledWith('/ma-journee', { replace: true, state: null }))
+    window.history.replaceState(null, '', '/')
+  })
+
+  it('POLISH-SIM-223 : sans état d’ouverture, l’historique n’est pas touché', async () => {
+    window.history.replaceState(null, '', '/ma-journee')
+    navigateMock.mockClear()
+    renderDashboard('day')
+    await loaded()
+    expect(navigateMock).not.toHaveBeenCalled()
+    window.history.replaceState(null, '', '/')
+  })
 })
