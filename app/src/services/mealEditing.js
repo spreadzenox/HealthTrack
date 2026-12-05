@@ -124,6 +124,22 @@ export function isDrink(name) {
   return !/à diluer/i.test(n) || /^boisson préparée/i.test(n)
 }
 
+const FAT_START = /^(huile|beurre|margarine|matière grasse)(?!\p{L})/iu
+const CONDIMENT_START = /^(mayonnaise|ketchup|moutarde|vinaigrette|confiture|miel|pâte à tartiner|sauce (pesto|soja|crudités|aïoli|algérienne|andalouse|barbecue|burger|cocktail|samouraï|tartare|béarnaise|hollandaise|kebab|pommes frites|teriyaki|d'huître|nuoc))(?!\p{L})/iu
+
+/**
+ * POLISH-SIM-PESTO : portion proposée pour un ingrédient ajouté à la main. 100 g d'un pesto ou d'une huile faisait
+ * 370 à 900 kcal d'un coup : une cuillère (10 g) pour l'huile et le beurre, 20 g pour un condiment ou une pâte à
+ * tartiner. Une sauce de plat (tomate, carbonara…) garde 100 g. La personne corrige avec − / +.
+ */
+export function defaultGrams(name) {
+  const n = String(name ?? '').trim().replace(/’/g, "'")
+  if (/^beurre de |pâte d'arachide/i.test(n)) return 20
+  if (FAT_START.test(n)) return 10
+  if (CONDIMENT_START.test(n)) return 20
+  return 100
+}
+
 /** Unité affichée : « ml » pour une boisson (1 ml ≈ 1 g, la valeur stockée reste `quantity_g`), sinon « g ». */
 export function quantityUnit(name) {
   return isDrink(name) ? 'ml' : 'g'

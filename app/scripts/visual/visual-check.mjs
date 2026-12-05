@@ -86,6 +86,7 @@
  *   npm run visual -- --routes=/repas/nouveau --meal-text       # repas décrit en texte, réponse Gemini factice
  *   npm run visual -- --routes=/repas/nouveau --meal-text=form  # formulaire de description, avant l'envoi
  *   npm run visual -- --routes=/repas/nouveau --meal-text --search=ail  # … recherche d'un aliment dans l'éditeur du repas
+ *                                          --search=pesto --search-pick="Sauce pesto, préemballée" : l'ajoute (portion par défaut)
  *   npm run visual -- --play --routes=/food --food-analysis  # variante play : relais Halcya factice, accord accepté ;
  *                                                  --ai-consent=ask : s'arrête sur la divulgation avant l'envoi (6a-2)
  *   npm run visual -- --play --routes=/premium [--billing=none]  # paywall : faux plugin Play Billing (formules
@@ -1710,7 +1711,15 @@ async function main() {
           const field = page.locator('input.mei-search').first()
           if (await field.count()) {
             await field.fill(String(args.search))
-            await field.evaluate((el) => el.scrollIntoView({ block: 'start' }))
+            if (args['search-pick']) {
+              // ajoute l'aliment proposé (POLISH-SIM-PESTO : portion par défaut), puis montre sa ligne
+              await page.getByRole('option', { name: String(args['search-pick']) }).click()
+              await page.waitForTimeout(300)
+              await page.locator('.mei-row, li').filter({ hasText: String(args['search-pick']) }).last()
+                .evaluate((el) => el.scrollIntoView({ block: 'center' }))
+            } else {
+              await field.evaluate((el) => el.scrollIntoView({ block: 'start' }))
+            }
             await page.waitForTimeout(300)
           }
         }

@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **05/12 17:30** — **POLISH-SIM-PESTO** : un aliment ajouté à la main dans un repas part de 10 g (huile, beurre) ou 20 g (pesto, mayonnaise, confiture…) au lieu de 100 g ; une sauce de plat garde 100 g. #1459 mergée (POLISH-SIM-216). En PR, un build iPhone, merge au run suivant.
 - **05/12 16:30** — **POLISH-SIM-216** : dans Ma journée, « Encore N choses aujourd'hui » sous Pilou se touche et dit ce qui reste (calories face au repère, bilan de digestion avec son heure). #1458 mergée (POLISH-SIM-224). En PR, un build iPhone, merge au run suivant.
 - **05/12 10:30** — **POLISH-SIM-222** : dans la fiche d'un jour de Tendances, le grand chiffre d'un jour noté est la note, pour le bien-être comme pour la digestion ; l'estimation se dit à côté. En PR, un build iPhone, merge au run suivant.
 - **05/12 15:30** — **POLISH-SIM-224** : le nombre de repas nomme sa période : « 18 repas ces 14 derniers jours » (Objectifs › Votre bien-être) et « 7 derniers jours · 8 repas sur 5 jours » (Vos apports, au lieu d'une plage de dates). #1457 déjà mergée (v1043). En PR, un build iPhone, merge au run suivant.

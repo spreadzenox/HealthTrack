@@ -81,6 +81,16 @@ describe('MealEditor', () => {
     expect(screen.getByLabelText(/Ajouter un ingrédient/i).value).toBe('')
   })
 
+  it('propose 20 g pour un pesto ajouté à la main, pas 100 g (POLISH-SIM-PESTO)', () => {
+    const onChange = vi.fn()
+    render(<Harness initial={[]} onChange={onChange} />)
+    fireEvent.change(screen.getByLabelText(/Ajouter un ingrédient/i), { target: { value: 'pesto' } })
+    fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'Sauce pesto, préemballée' }))
+    expect(onChange).toHaveBeenLastCalledWith([
+      { ingredient: 'Sauce pesto, préemballée', quantity: '20 g', quantity_g: 20 },
+    ])
+  })
+
   it('signale un ingrédient absent de la base et permet de le remplacer en gardant les grammes', () => {
     const onChange = vi.fn()
     render(<Harness initial={[{ ingredient: 'Abricot sec bio', quantity: '30 g', quantity_g: 30, unknown: true }]} onChange={onChange} />)

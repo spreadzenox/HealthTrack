@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
+  defaultGrams,
   matchIngredientName,
   searchIngredients,
   normalizeMealItem,
@@ -233,5 +234,22 @@ describe('displayQuantity (POLISH-BOISSON-ML)', () => {
     expect(displayQuantity({ ingredient: 'Abondance', quantity: '50 g' })).toBe('50 g')
     expect(displayQuantity({ ingredient: 'Café', quantity: '1 tasse' })).toBe('1 tasse')
     expect(displayQuantity({ ingredient: 'Café' })).toBeUndefined()
+  })
+})
+
+describe('portion par défaut d’un ingrédient ajouté à la main (POLISH-SIM-PESTO)', () => {
+  it('une cuillère pour les matières grasses, 20 g pour un condiment, 100 g sinon', () => {
+    expect(defaultGrams('Huile d\'olive vierge extra')).toBe(10)
+    expect(defaultGrams('Beurre à 82% MG, doux')).toBe(10)
+    expect(defaultGrams('Sauce pesto, préemballée')).toBe(20)
+    expect(defaultGrams('Mayonnaise (70% MG min.), préemballée')).toBe(20)
+    expect(defaultGrams('Ketchup, préemballé')).toBe(20)
+    expect(defaultGrams('Sauce soja, préemballée')).toBe(20)
+    expect(defaultGrams('Confiture de fraise (extra ou classique)')).toBe(20)
+    // une sauce de plat garde la portion d’un plat
+    expect(defaultGrams('Sauce tomate')).toBe(100)
+    expect(defaultGrams('Sauce carbonara, préemballée')).toBe(100)
+    expect(defaultGrams('Abricot, dénoyauté, sec')).toBe(100)
+    expect(defaultGrams('Beurre de cacahuète ou pâte d\'arachide')).toBe(20)
   })
 })
