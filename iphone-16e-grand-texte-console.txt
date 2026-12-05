@@ -1,0 +1,473 @@
+2026-12-05 03:16:11.433 App[4482:278376] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/4C9BE871-7F26-4E9B-A796-E113372DC092/data/Containers/Data/Application/4515F1BD-5A1A-4523-84E3-CCF7D92A3EDF/Library/Cookies/fr.jpesquet.sante.binarycookies
+⚡️  Loading app at capacitor://localhost...
+⚡️  WebView loaded
+⚡️  To Native ->  BackupMarker marker 21922998
+⚡️  TO JS {"id":"75f8202a-0846-439c-bce7-9c59eb2dd024"}
+⚡️  To Native ->  SystemBars setStyle 21922999
+⚡️  TO JS undefined
+⚡️  To Native ->  PortionReminder takeOpen 21923000
+⚡️  To Native ->  FaceSense list 21923001
+⚡️  To Native ->  EveningNote list 21923002
+⚡️  TO JS {"open":false}
+⚡️  To Native ->  GutEvening list 21923003
+⚡️  TO JS {"notes":[]}
+⚡️  To Native ->  PortionReminder schedule 21923004
+⚡️  TO JS {"notes":[]}
+⚡️  TO JS {"bursts":[]}
+⚡️  To Native ->  GutEvening configure 21923005
+⚡️  TO JS {"notifications":false,"count":0}
+⚡️  To Native ->  AppStoreBilling addListener 21923006
+⚡️  To Native ->  AppStoreBilling queryPurchases 21923007
+⚡️  TO JS {"notifications":false,"answers":0,"nextAt":0,"absence":true,"minuteOfDay":1200,"midday":true,"noteDay":null,"enabled":false,"pending":0}
+⚡️  TO JS {"purchases":[]}
+⚡️  To Native ->  AppStoreBilling removeListener 21923008
+⚡️  To Native ->  App addListener 21923009
+⚡️  To Native ->  EveningNote configure 21923010
+⚡️  TO JS {"enabled":false,"noteDay":null,"minuteOfDay":1260,"midday":true,"pending":0,"absence":true,"answers":0,"nextAt":0,"notifications":false}
+⚡️  To Native ->  EveningNote status 21923011
+⚡️  To Native ->  GutEvening status 21923012
+⚡️  TO JS {"noteDay":null,"minuteOfDay":1260,"answers":0,"absence":true,"notifications":false,"pending":0,"midday":true,"enabled":false,"nextAt":0}
+⚡️  TO JS {"enabled":false,"noteDay":null,"minuteOfDay":1200,"midday":true,"pending":0,"absence":true,"answers":0,"nextAt":0,"notifications":false}
+⚡️  To Native ->  PhoneUsage checkAccess 21923013
+⚡️  To Native ->  Filesystem readdir 21923014
+⚡️  TO JS {"granted":false,"supported":false}
+⚡️  TO JS {"files":[]}
+⚡️  To Native ->  Filesystem readdir 21923015
+⚡️  TO JS {"files":[{"size":128,"mtime":1796440567834,"name":"capture","uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/4C9BE871-7F26-4E9B-A796-E113372DC092\/data\/Containers\/Data\/Application\/4515F1BD-5A1A-4523-84E3-CCF7D92A3EDF\/Docum
+⚡️  [log] - [capture] page vierge-onboarding
+⚡️  To Native ->  Filesystem writeFile 21923016
+⚡️  TO JS {"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/4C9BE871-7F26-4E9B-A796-E113372DC092\/data\/Containers\/Data\/Application\/4515F1BD-5A1A-4523-84E3-CCF7D92A3EDF\/Documents\/capture\/ready.txt"}
+⚡️  To Native ->  Filesystem readFile 21923017
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923018
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923019
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923020
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923021
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923022
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923023
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923024
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923025
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923026
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923027
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923028
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923029
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923030
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923031
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923032
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923033
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem writeFile 21923034
+⚡️  TO JS {"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/4C9BE871-7F26-4E9B-A796-E113372DC092\/data\/Containers\/Data\/Application\/4515F1BD-5A1A-4523-84E3-CCF7D92A3EDF\/Documents\/Copie%20de%20secours\/Halcya-copie-de-secours.json"}
+⚡️  To Native ->  Filesystem readdir 21923035
+⚡️  TO JS {"files":[{"type":"directory","mtime":1796440579998,"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/4C9BE871-7F26-4E9B-A796-E113372DC092\/data\/Containers\/Data\/Application\/4515F1BD-5A1A-4523-84E3-CCF7D92A3EDF\/Documents\/cap
+⚡️  To Native ->  Filesystem readFile 21923036
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923037
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923038
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923039
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923040
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923041
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923042
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923043
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923044
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923045
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923046
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923047
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923048
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923049
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923050
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923051
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923052
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923053
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923054
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923055
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923056
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923057
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923058
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923059
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923060
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923061
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923062
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923063
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923064
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923065
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923066
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923067
+⚡️  TO JS {"data":""}
+⚡️  To Native ->  Filesystem readFile 21923068
+⚡️  TO JS {"data":"vierge-onboarding"}
+⚡️  WebView loaded
+⚡️  To Native ->  BackupMarker marker 107921660
+⚡️  To Native ->  SystemBars setStyle 107921661
+⚡️  TO JS {"id":"75f8202a-0846-439c-bce7-9c59eb2dd024"}
+⚡️  TO JS undefined
+⚡️  To Native ->  App addListener 107921662
+⚡️  To Native ->  PortionReminder takeOpen 107921663
+⚡️  TO JS {"open":false}
+⚡️  To Native ->  FaceSense list 107921664
+⚡️  To Native ->  EveningNote list 107921665
+⚡️  To Native ->  GutEvening list 107921666
+⚡️  To Native ->  PortionReminder schedule 107921667
+⚡️  TO JS {"notes":[]}
+⚡️  TO JS {"notes":[]}
+⚡️  TO JS {"bursts":[]}
+⚡️  To Native ->  GutEvening configure 107921668
+⚡️  To Native ->  AppStoreBilling addListener 107921669
+⚡️  To Native ->  AppStoreBilling queryPurchases 107921670
+⚡️  TO JS {"count":0,"notifications":false}
+⚡️  TO JS {"midday":true,"enabled":false,"pending":0,"nextAt":0,"absence":true,"noteDay":null,"answers":0,"minuteOfDay":1200,"notifications":false}
+⚡️  TO JS {"purchases":[]}
+⚡️  To Native ->  App addListener 107921671
+⚡️  To Native ->  App addListener 107921672
+⚡️  To Native ->  GutEvening configure 107921673
+⚡️  To Native ->  PortionReminder schedule 107921674
+⚡️  [log] - [capture] page demo-clair-accueil
+⚡️  To Native ->  Filesystem writeFile 107921675
+⚡️  TO JS {"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/4C9BE871-7F26-4E9B-A796-E113372DC092\/data\/Containers\/Data\/Application\/4515F1BD-5A1A-4523-84E3-CCF7D92A3EDF\/Documents\/capture\/ready.txt"}
+⚡️  TO JS {"enabled":false,"noteDay":null,"absence":true,"midday":true,"pending":0,"minuteOfDay":1200,"notifications":false,"nextAt":0,"answers":0}
+⚡️  TO JS {"count":0,"notifications":false}
+⚡️  To Native ->  Filesystem readFile 107921676
+⚡️  To Native ->  EveningNote configure 107921677
+⚡️  TO JS {"data":"vierge-onboarding"}
+⚡️  TO JS {"enabled":false,"noteDay":"2026-12-04","absence":true,"midday":true,"pending":0,"minuteOfDay":1290,"notifications":false,"nextAt":0,"answers":0}
+⚡️  To Native ->  EveningNote status 107921678
+⚡️  To Native ->  GutEvening status 107921679
+⚡️  TO JS {"enabled":false,"noteDay":"2026-12-04","minuteOfDay":1290,"midday":true,"pending":0,"absence":true,"answers":0,"nextAt":0,"notifications":false}
+⚡️  TO JS {"pending":0,"absence":true,"nextAt":0,"midday":true,"minuteOfDay":1200,"enabled":false,"answers":0,"notifications":false,"noteDay":null}
+⚡️  To Native ->  App removeListener 107921680
+⚡️  To Native ->  App removeListener 107921681
+⚡️  To Native ->  Filesystem readFile 107921682
+⚡️  TO JS {"data":"vierge-onboarding"}
+⚡️  To Native ->  EveningNote configure 107921683
+⚡️  TO JS {"enabled":false,"noteDay":"2026-12-04","absence":true,"midday":true,"pending":0,"minuteOfDay":1290,"notifications":false,"nextAt":0,"answers":0}
+⚡️  To Native ->  Filesystem readFile 107921684
+⚡️  TO JS {"data":"vierge-onboarding"}
+⚡️  To Native ->  Filesystem writeFile 107921685
+⚡️  TO JS {"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/4C9BE871-7F26-4E9B-A796-E113372DC092\/data\/Containers\/Data\/Application\/4515F1BD-5A1A-4523-84E3-CCF7D92A3EDF\/Documents\/Copie%20de%20secours\/Halcya-copie-de-secours.json"}
+⚡️  To Native ->  Filesystem readdir 107921686
+⚡️  TO JS {"files":[{"name":"capture","size":160,"ctime":1796440567573,"mtime":1796440579998,"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/4C9BE871-7F26-4E9B-A796-E113372DC092\/data\/Containers\/Data\/Application\/4515F1BD-5A1A-4523-84
+⚡️  To Native ->  Filesystem readFile 107921687
+⚡️  TO JS {"data":"vierge-onboarding"}
+⚡️  To Native ->  Filesystem readFile 107921688
+⚡️  TO JS {"data":"vierge-onboarding"}
+⚡️  To Native ->  Filesystem readFile 107921689
+⚡️  TO JS {"data":"demo-clair-accueil"}
+⚡️  WebView loaded
+⚡️  To Native ->  BackupMarker marker 111626396
+⚡️  To Native ->  SystemBars setStyle 111626397
+⚡️  TO JS {"id":"75f8202a-0846-439c-bce7-9c59eb2dd024"}
+⚡️  TO JS undefined
+⚡️  To Native ->  App addListener 111626398
+⚡️  To Native ->  PortionReminder takeOpen 111626399
+⚡️  To Native ->  FaceSense list 111626400
+⚡️  To Native ->  EveningNote list 111626401
+⚡️  TO JS {"open":false}
+⚡️  To Native ->  GutEvening list 111626402
+⚡️  To Native ->  PortionReminder schedule 111626403
+⚡️  TO JS {"notes":[]}
+⚡️  To Native ->  AppStoreBilling addListener 111626404
+⚡️  To Native ->  AppStoreBilling queryPurchases 111626405
+⚡️  TO JS {"notes":[]}
+⚡️  TO JS {"bursts":[]}
+⚡️  TO JS {"count":0,"notifications":false}
+⚡️  To Native ->  GutEvening configure 111626406
+⚡️  TO JS {"pending":0,"notifications":false,"minuteOfDay":1200,"answers":0,"absence":true,"enabled":false,"noteDay":null,"nextAt":0,"midday":true}
+⚡️  TO JS {"purchases":[]}
+⚡️  To Native ->  EveningNote configure 111626407
+⚡️  To Native ->  GutEvening status 111626408
+⚡️  TO JS {"midday":true,"enabled":false,"pending":0,"nextAt":0,"absence":true,"noteDay":"2026-12-04","answers":0,"minuteOfDay":1290,"notifications":false}
+⚡️  TO JS {"pending":0,"absence":true,"enabled":false,"nextAt":0,"minuteOfDay":1200,"notifications":false,"midday":true,"answers":0,"noteDay":null}
+⚡️  To Native ->  EveningNote status 111626409
+⚡️  To Native ->  GutEvening status 111626410
+⚡️  TO JS {"absence":true,"notifications":false,"nextAt":0,"minuteOfDay":1290,"enabled":false,"pending":0,"answers":0,"midday":true,"noteDay":"2026-12-04"}
+⚡️  TO JS {"pending":0,"notifications":false,"minuteOfDay":1200,"answers":0,"absence":true,"enabled":false,"noteDay":null,"nextAt":0,"midday":true}
+⚡️  To Native ->  Filesystem writeFile 111626411
+⚡️  [log] - [capture] page demo-clair-ma-journee
+⚡️  TO JS {"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/4C9BE871-7F26-4E9B-A796-E113372DC092\/data\/Containers\/Data\/Application\/4515F1BD-5A1A-4523-84E3-CCF7D92A3EDF\/Documents\/capture\/ready.txt"}
+⚡️  To Native ->  Filesystem readFile 111626412
+⚡️  TO JS {"data":"demo-clair-accueil"}
+⚡️  To Native ->  Filesystem readFile 111626413
+⚡️  TO JS {"data":"demo-clair-accueil"}
+⚡️  To Native ->  Filesystem readFile 111626414
+⚡️  TO JS {"data":"demo-clair-accueil"}
+⚡️  To Native ->  Filesystem readFile 111626415
+⚡️  TO JS {"data":"demo-clair-accueil"}
+⚡️  To Native ->  Filesystem readFile 111626416
+⚡️  TO JS {"data":"demo-clair-accueil"}
+⚡️  To Native ->  Filesystem readFile 111626417
+⚡️  TO JS {"data":"demo-clair-accueil"}
+⚡️  To Native ->  Filesystem readFile 111626418
+⚡️  TO JS {"data":"demo-clair-ma-journee"}
+⚡️  WebView loaded
+⚡️  To Native ->  BackupMarker marker 55863336
+⚡️  To Native ->  SystemBars setStyle 55863337
+⚡️  TO JS {"id":"75f8202a-0846-439c-bce7-9c59eb2dd024"}
+⚡️  TO JS undefined
+⚡️  To Native ->  App addListener 55863338
+⚡️  To Native ->  PortionReminder takeOpen 55863339
+⚡️  TO JS {"open":false}
+⚡️  To Native ->  FaceSense list 55863340
+⚡️  To Native ->  EveningNote list 55863341
+⚡️  TO JS {"notes":[]}
+⚡️  TO JS {"bursts":[]}
+⚡️  To Native ->  GutEvening list 55863342
+⚡️  TO JS {"notes":[]}
+⚡️  To Native ->  PortionReminder schedule 55863343
+⚡️  To Native ->  AppStoreBilling addListener 55863344
+⚡️  To Native ->  AppStoreBilling queryPurchases 55863345
+⚡️  TO JS {"count":0,"notifications":false}
+⚡️  TO JS {"purchases":[]}
+⚡️  To Native ->  GutEvening configure 55863346
+⚡️  TO JS {"midday":true,"enabled":false,"pending":0,"nextAt":0,"absence":true,"noteDay":null,"answers":0,"minuteOfDay":1200,"notifications":false}
+⚡️  To Native ->  EveningNote configure 55863347
+⚡️  TO JS {"absence":true,"answers":0,"nextAt":0,"enabled":false,"noteDay":"2026-12-04","pending":0,"minuteOfDay":1290,"notifications":false,"midday":true}
+⚡️  To Native ->  EveningNote status 55863348
+⚡️  To Native ->  GutEvening status 55863349
+⚡️  TO JS {"absence":true,"answers":0,"nextAt":0,"enabled":false,"noteDay":"2026-12-04","pending":0,"minuteOfDay":1290,"notifications":false,"midday":true}
+⚡️  TO JS {"midday":true,"enabled":false,"pending":0,"nextAt":0,"absence":true,"noteDay":null,"answers":0,"minuteOfDay":1200,"notifications":false}
+⚡️  To Native ->  Filesystem writeFile 55863350
+⚡️  [log] - [capture] page demo-clair-tendances
+⚡️  TO JS {"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/4C9BE871-7F26-4E9B-A796-E113372DC092\/data\/Containers\/Data\/Application\/4515F1BD-5A1A-4523-84E3-CCF7D92A3EDF\/Documents\/capture\/ready.txt"}
+⚡️  To Native ->  Filesystem readFile 55863351
+⚡️  TO JS {"data":"demo-clair-ma-journee"}
+⚡️  To Native ->  Filesystem readFile 55863352
+⚡️  TO JS {"data":"demo-clair-ma-journee"}
+⚡️  To Native ->  Filesystem readFile 55863353
+⚡️  TO JS {"data":"demo-clair-ma-journee"}
+⚡️  To Native ->  Filesystem readFile 55863354
+⚡️  TO JS {"data":"demo-clair-ma-journee"}
+⚡️  To Native ->  Filesystem readFile 55863355
+⚡️  TO JS {"data":"demo-clair-tendances"}
+⚡️  WebView loaded
+⚡️  To Native ->  BackupMarker marker 71775824
+⚡️  To Native ->  SystemBars setStyle 71775825
+⚡️  TO JS {"id":"75f8202a-0846-439c-bce7-9c59eb2dd024"}
+⚡️  TO JS undefined
+⚡️  To Native ->  App addListener 71775826
+⚡️  To Native ->  PortionReminder takeOpen 71775827
+⚡️  To Native ->  FaceSense list 71775828
+⚡️  To Native ->  EveningNote list 71775829
+⚡️  To Native ->  GutEvening list 71775830
+⚡️  To Native ->  PortionReminder schedule 71775831
+⚡️  TO JS {"open":false}
+⚡️  TO JS {"notes":[]}
+⚡️  TO JS {"notes":[]}
+⚡️  TO JS {"bursts":[]}
+⚡️  To Native ->  PortionReminder takeOpen 71775832
+⚡️  TO JS {"open":false}
+⚡️  To Native ->  PortionReminder schedule 71775833
+⚡️  TO JS {"count":0,"notifications":false}
+⚡️  TO JS {"notifications":false,"count":0}
+⚡️  To Native ->  GutEvening configure 71775834
+⚡️  To Native ->  GutEvening configure 71775835
+⚡️  To Native ->  AppStoreBilling addListener 71775836
+⚡️  To Native ->  AppStoreBilling queryPurchases 71775837
+⚡️  TO JS {"pending":0,"noteDay":null,"absence":true,"answers":0,"notifications":false,"midday":true,"minuteOfDay":1200,"enabled":false,"nextAt":0}
+⚡️  TO JS {"purchases":[]}
+⚡️  To Native ->  EveningNote configure 71775838
+⚡️  TO JS {"enabled":false,"midday":true,"absence":true,"pending":0,"nextAt":0,"notifications":false,"noteDay":null,"minuteOfDay":1200,"answers":0}
+⚡️  To Native ->  EveningNote configure 71775839
+⚡️  TO JS {"notifications":false,"enabled":false,"pending":0,"midday":true,"nextAt":0,"absence":true,"minuteOfDay":1290,"answers":0,"noteDay":"2026-12-04"}
+⚡️  To Native ->  EveningNote status 71775840
+⚡️  To Native ->  GutEvening status 71775841
+⚡️  TO JS {"notifications":false,"enabled":false,"pending":0,"midday":true,"nextAt":0,"absence":true,"minuteOfDay":1290,"answers":0,"noteDay":"2026-12-04"}
+⚡️  TO JS {"nextAt":0,"answers":0,"midday":true,"absence":true,"minuteOfDay":1290,"notifications":false,"enabled":false,"pending":0,"noteDay":"2026-12-04"}
+⚡️  TO JS {"nextAt":0,"answers":0,"midday":true,"absence":true,"minuteOfDay":1200,"notifications":false,"enabled":false,"pending":0,"noteDay":null}
+⚡️  To Native ->  EveningNote status 71775842
+⚡️  To Native ->  GutEvening status 71775843
+⚡️  TO JS {"nextAt":0,"answers":0,"midday":true,"absence":true,"minuteOfDay":1290,"notifications":false,"enabled":false,"pending":0,"noteDay":"2026-12-04"}
+⚡️  TO JS {"notifications":false,"noteDay":null,"absence":true,"enabled":false,"answers":0,"minuteOfDay":1200,"nextAt":0,"midday":true,"pending":0}
+⚡️  To Native ->  Filesystem writeFile 71775844
+⚡️  [log] - [capture] page demo-clair-recommendations
+⚡️  TO JS {"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/4C9BE871-7F26-4E9B-A796-E113372DC092\/data\/Containers\/Data\/Application\/4515F1BD-5A1A-4523-84E3-CCF7D92A3EDF\/Documents\/capture\/ready.txt"}
+⚡️  To Native ->  Filesystem readFile 71775845
+⚡️  TO JS {"data":"demo-clair-tendances"}
+⚡️  To Native ->  Filesystem readFile 71775846
+⚡️  TO JS {"data":"demo-clair-tendances"}
+⚡️  To Native ->  Filesystem readFile 71775847
+⚡️  TO JS {"data":"demo-clair-tendances"}
+⚡️  To Native ->  Filesystem readFile 71775848
+⚡️  TO JS {"data":"demo-clair-tendances"}
+⚡️  To Native ->  Filesystem readFile 71775849
+⚡️  TO JS {"data":"demo-clair-recommendations"}
+⚡️  WebView loaded
+⚡️  To Native ->  BackupMarker marker 63644799
+⚡️  To Native ->  SystemBars setStyle 63644800
+⚡️  TO JS {"id":"75f8202a-0846-439c-bce7-9c59eb2dd024"}
+⚡️  TO JS undefined
+⚡️  To Native ->  PortionReminder takeOpen 63644801
+⚡️  To Native ->  FaceSense ⚡️  TO JS list {"open":false}
+63644802
+⚡️  To Native ->  EveningNote list 63644803
+⚡️  TO JS {"notes":[]}
+⚡️  TO JS {"bursts":[]}
+⚡️  To Native ->  GutEvening list 63644804
+⚡️  To Native ->  PortionReminder schedule 63644805
+⚡️  TO JS {"notes":[]}
+⚡️  To Native ->  App addListener 63644806
+⚡️  To Native ->  GutEvening configure 63644807
+⚡️  TO JS {"count":0,"notifications":false}
+⚡️  TO JS {"pending":0,"enabled":false,"absence":true,"answers":0,"nextAt":0,"noteDay":null,"minuteOfDay":1200,"midday":true,"notifications":false}
+⚡️  To Native ->  AppStoreBilling addListener 63644808
+⚡️  To Native ->  AppStoreBilling queryPurchases 63644809
+⚡️  TO JS {"purchases":[]}
+⚡️  To Native ->  EveningNote configure 63644810
+⚡️  TO JS {"notifications":false,"enabled":false,"pending":0,"midday":true,"nextAt":0,"absence":true,"minuteOfDay":1290,"answers":0,"noteDay":"2026-12-04"}
+⚡️  To Native ->  EveningNote status 63644811
+⚡️  To Native ->  GutEvening status 63644812
+⚡️  TO JS {"answers":0,"midday":true,"notifications":false,"enabled":false,"pending":0,"minuteOfDay":1290,"nextAt":0,"absence":true,"noteDay":"2026-12-04"}
+⚡️  TO JS {"notifications":false,"enabled":false,"pending":0,"midday":true,"nextAt":0,"absence":true,"minuteOfDay":1200,"answers":0,"noteDay":null}
+⚡️  To Native ->  Filesystem writeFile 63644813
+⚡️  [log] - [capture] page demo-clair-agir
+⚡️  TO JS {"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/4C9BE871-7F26-4E9B-A796-E113372DC092\/data\/Containers\/Data\/Application\/4515F1BD-5A1A-4523-84E3-CCF7D92A3EDF\/Documents\/capture\/ready.txt"}
+⚡️  To Native ->  Filesystem readFile 63644814
+⚡️  TO JS {"data":"demo-clair-recommendations"}
+⚡️  To Native ->  Filesystem readFile 63644815
+⚡️  TO JS {"data":"demo-clair-recommendations"}
+⚡️  To Native ->  Filesystem readFile 63644816
+⚡️  TO JS {"data":"demo-clair-recommendations"}
+⚡️  To Native ->  Filesystem readFile 63644817
+⚡️  TO JS {"data":"demo-clair-recommendations"}
+⚡️  To Native ->  Filesystem readFile 63644818
+⚡️  TO JS {"data":"demo-clair-agir"}
+⚡️  WebView loaded
+⚡️  To Native ->  BackupMarker marker 13951967
+⚡️  To Native ->  SystemBars setStyle 13951968
+⚡️  TO JS {"id":"75f8202a-0846-439c-bce7-9c59eb2dd024"}
+⚡️  TO JS undefined
+⚡️  To Native ->  App addListener 13951969
+⚡️  To Native ->  PortionReminder takeOpen 13951970
+⚡️  TO JS {"open":false}
+⚡️  To Native ->  FaceSense list 13951971
+⚡️  TO JS {"bursts":[]}
+⚡️  To Native ->  EveningNote list 13951972
+⚡️  To Native ->  GutEvening list 13951973
+⚡️  TO JS {"notes":[]}
+⚡️  TO JS {"notes":[]}
+⚡️  To Native ->  PortionReminder schedule 13951974
+⚡️  To Native ->  GutEvening configure 13951975
+⚡️  TO JS {"notifications":false,"count":0}
+⚡️  To Native ->  AppStoreBilling addListener 13951976
+⚡️  To Native ->  AppStoreBilling queryPurchases 13951977
+⚡️  TO JS {"notifications":false,"pending":0,"answers":0,"enabled":false,"nextAt":0,"absence":true,"noteDay":null,"minuteOfDay":1200,"midday":true}
+⚡️  TO JS {"purchases":[]}
+⚡️  To Native ->  EveningNote configure 13951978
+⚡️  TO JS {"notifications":false,"pending":0,"answers":0,"enabled":false,"nextAt":0,"absence":true,"noteDay":"2026-12-04","minuteOfDay":1290,"midday":true}
+⚡️  To Native ->  EveningNote status 13951979
+⚡️  To Native ->  GutEvening status 13951980
+⚡️  TO JS {"notifications":false,"noteDay":"2026-12-04","absence":true,"enabled":false,"answers":0,"minuteOfDay":1290,"nextAt":0,"midday":true,"pending":0}
+⚡️  TO JS {"notifications":false,"noteDay":null,"absence":true,"enabled":false,"answers":0,"minuteOfDay":1200,"nextAt":0,"midday":true,"pending":0}
+⚡️  To Native ->  FaceSense list 13951981
+⚡️  TO JS {"bursts":[]}
+⚡️  To Native ->  FaceSense status 13951982
+⚡️  To Native ->  EveningNote status 13951983
+⚡️  TO JS {"notifications":false,"pending":0,"answers":0,"enabled":false,"nextAt":0,"absence":true,"noteDay":"2026-12-04","minuteOfDay":1290,"midday":true}
+⚡️  TO JS {"release":"26.2","pending":0,"manufacturer":"Apple","model":"arm64","rejected":{},"unlockAvailable":false,"outcomes":{},"batteryExempt":true,"affectModel":false,"affectDownloading":false,"affectModel2":false,"mode":"app_open","sdk":26,"enabled":false,"run
+⚡️  To Native ->  Filesystem writeFile 13951984
+⚡️  [log] - [capture] page demo-clair-connectors
+⚡️  TO JS {"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/4C9BE871-7F26-4E9B-A796-E113372DC092\/data\/Containers\/Data\/Application\/4515F1BD-5A1A-4523-84E3-CCF7D92A3EDF\/Documents\/capture\/ready.txt"}
+⚡️  To Native ->  Filesystem readFile 13951985
+⚡️  TO JS {"data":"demo-clair-agir"}
+⚡️  To Native ->  Filesystem readFile 13951986
+⚡️  TO JS {"data":"demo-clair-agir"}
+⚡️  To Native ->  Filesystem readFile 13951987
+⚡️  TO JS {"data":"demo-clair-connectors"}
+⚡️  WebView loaded
+⚡️  To Native ->  BackupMarker marker 64585642
+⚡️  To Native ->  SystemBars setStyle 64585643
+⚡️  TO JS {"id":"75f8202a-0846-439c-bce7-9c59eb2dd024"}
+⚡️  TO JS undefined
+⚡️  To Native ->  App addListener 64585644
+⚡️  To Native ->  PortionReminder takeOpen 64585645
+⚡️  TO JS {"open":false}
+⚡️  To Native ->  FaceSense list 64585646
+⚡️  To Native ->  EveningNote list 64585647
+⚡️  To Native ->  GutEvening list 64585648
+⚡️  To Native ->  PortionReminder schedule 64585649
+⚡️  TO JS {"notes":[]}
+⚡️  TO JS {"bursts":[]}
+⚡️  TO JS {"notes":[]}
+⚡️  To Native ->  AppStoreBilling addListener 64585650
+⚡️  To Native ->  AppStoreBilling queryPurchases 64585651
+⚡️  TO JS {"count":0,"notifications":false}
+⚡️  TO JS {"purchases":[]}
+⚡️  To Native ->  GutEvening configure 64585652
+⚡️  TO JS {"pending":0,"noteDay":null,"absence":true,"answers":0,"notifications":false,"midday":true,"minuteOfDay":1200,"enabled":false,"nextAt":0}
+⚡️  To Native ->  EveningNote configure 64585653
+⚡️  TO JS {"enabled":false,"noteDay":"2026-12-04","minuteOfDay":1290,"midday":true,"pending":0,"absence":true,"answers":0,"nextAt":0,"notifications":false}
+⚡️  To Native ->  EveningNote status 64585654
+⚡️  TO JS {"midday":true,"noteDay":"2026-12-04","minuteOfDay":1290,"answers":0,"nextAt":0,"absence":true,"notifications":false,"pending":0,"enabled":false}
+⚡️  To Native ->  GutEvening status 64585655
+⚡️  TO JS {"enabled":false,"noteDay":null,"minuteOfDay":1200,"midday":true,"pending":0,"absence":true,"answers":0,"nextAt":0,"notifications":false}
+⚡️  To Native ->  EveningNote status 64585656
+⚡️  To Native ->  GutEvening status 64585657
+⚡️  To Native ->  FaceSense status 64585658
+⚡️  TO JS {"pending":0,"sdk":26,"affectModel":false,"mode":"app_open","rejected":{},"running":false,"batteryExempt":true,"permission":true,"outcomes":{},"models":true,"enabled":false,"manufacturer":"Apple","model":"arm64","unlockAvailable":false,"affectDownloading":
+⚡️  TO JS {"enabled":false,"noteDay":"2026-12-04","minuteOfDay":1290,"midday":true,"pending":0,"absence":true,"answers":0,"nextAt":0,"notifications":false}
+⚡️  TO JS {"pending":0,"absence":true,"nextAt":0,"midday":true,"minuteOfDay":1200,"enabled":false,"answers":0,"notifications":false,"noteDay":null}
+⚡️  To Native ->  AppStoreBilling queryPurchases 64585659
+⚡️  TO JS {"purchases":[]}
+⚡️  To Native ->  Filesystem writeFile 64585660
+⚡️  [log] - [capture] page demo-clair-settings
+⚡️  TO JS {"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/4C9BE871-7F26-4E9B-A796-E113372DC092\/data\/Containers\/Data\/Application\/4515F1BD-5A1A-4523-84E3-CCF7D92A3EDF\/Documents\/capture\/ready.txt"}
+⚡️  To Native ->  Filesystem readFile 64585661
+⚡️  TO JS {"data":"demo-clair-connectors"}
+⚡️  To Native ->  Filesystem readFile 64585662
+⚡️  TO JS {"data":"demo-clair-connectors"}
+⚡️  To Native ->  Filesystem readFile 64585663
+⚡️  TO JS {"data":"demo-clair-connectors"}
+⚡️  To Native ->  Filesystem readFile 64585664
+⚡️  TO JS {"data":"demo-clair-settings"}
+⚡️  To Native ->  Filesystem writeFile 64585665
+⚡️  [log] - [capture] fin
+⚡️  TO JS {"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/4C9BE871-7F26-4E9B-A796-E113372DC092\/data\/Containers\/Data\/Application\/4515F1BD-5A1A-4523-84E3-CCF7D92A3EDF\/Documents\/capture\/ready.txt"}
+⚡️  To Native ->  Filesystem writeFile 64585666
+⚡️  TO JS {"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/4C9BE871-7F26-4E9B-A796-E113372DC092\/data\/Containers\/Data\/Application\/4515F1BD-5A1A-4523-84E3-CCF7D92A3EDF\/Documents\/Copie%20de%20secours\/Halcya-copie-de-secours.json"}
+⚡️  To Native ->  Filesystem readdir 64585667
+⚡️  TO JS {"files":[{"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/4C9BE871-7F26-4E9B-A796-E113372DC092\/data\/Containers\/Data\/Application\/4515F1BD-5A1A-4523-84E3-CCF7D92A3EDF\/Documents\/capture\/","name":"capture","ctime":17964405
+fr.jpesquet.sante: 4482
