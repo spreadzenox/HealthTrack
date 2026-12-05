@@ -136,7 +136,9 @@ describe('Réintroduction guidée — écrans (jalon 7b)', () => {
     renderPage(store)
     expect(await screen.findByText('Lait · jour 1')).toBeInTheDocument()
     expect(screen.getByText('carte ventre')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'J’ai mangé ma portion (125 ml)' }))
+    // R29-PORTION-PRISE : du lait se boit ; « pris » vaut pour un aliment comme pour une boisson
+    expect(screen.queryByText(/mangé ma portion/)).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'J’ai pris ma portion (125 ml)' }))
     await waitFor(() => expect(store.update).toHaveBeenCalledTimes(1))
     const [id, payload] = store.update.mock.calls[0]
     expect(id).toBe(7)
@@ -149,7 +151,7 @@ describe('Réintroduction guidée — écrans (jalon 7b)', () => {
     const store = makeStore({ challenges: [challengeEntry(c)], gutEntries: [...calm(4, 3, 2), gut(1, 'discomfort', 18)] })
     renderPage(store)
     expect(await screen.findByText(/C’est supportable/)).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /J’ai mangé ma portion/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /J’ai pris ma portion/ })).not.toBeInTheDocument()
     // POL-PLAY-71 : deux réponses courtes, sur une ligne chacune à 360 px
     expect(screen.getByRole('button', { name: 'Oui, continuer' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Non, arrêter' }))
@@ -207,7 +209,7 @@ describe('Réintroduction guidée — écrans (jalon 7b)', () => {
 
     const c = startChallenge({ group: 'lactose', food: 'milk' }, new Date(2026, 9, 26, 8))
     renderPage(makeStore({ challenges: [challengeEntry(c)], gutEntries: calm(3, 2, 1) }))
-    expect(await screen.findByRole('button', { name: /J’ai mangé ma portion/ })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: /J’ai pris ma portion/ })).toBeInTheDocument()
   })
 
   it('variante play en premium (période de lancement) : le choix des groupes', async () => {

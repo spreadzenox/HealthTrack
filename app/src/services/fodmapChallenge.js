@@ -302,7 +302,7 @@ function verdictFor(stoppedAt) {
   return VERDICTS.tolerated
 }
 
-/** « J'ai mangé ma portion » : ajoute la portion du jour si c'est permis, sinon renvoie le test inchangé. */
+/** « J'ai pris ma portion » : ajoute la portion du jour si c'est permis, sinon renvoie le test inchangé. */
 export function recordDose(challenge, gutEntries, now = new Date()) {
   const s = challengeStatus(challenge, gutEntries, now)
   if (!s.canTakeDose) return challenge

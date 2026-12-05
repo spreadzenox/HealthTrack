@@ -1,7 +1,7 @@
 /**
  * Réintroduction FODMAP guidée (jalon 7, I174 étape 7b) : les écrans au-dessus de la machine pure
  * `services/fodmapChallenge.js`. ① choix du groupe (étiquette d'état par groupe) → ② préparation (portions des 3 jours
- * modifiables, conseils, « Commencer » seulement après 3 jours de ventre calme) → ③ jour en cours (frise, « J'ai mangé
+ * modifiables, conseils, « Commencer » seulement après 3 jours de ventre calme) → ③ jour en cours (frise, « J'ai pris
  * ma portion », « C'est supportable ? », reprise après une pause) → ④ résultat en une phrase, puis pause jusqu'à
  * 3 jours calmes. L'état et le verdict sont toujours recalculés depuis les notes du ventre ; l'entrée
  * `fodmap_challenge` ne garde que ce que la personne a fait. Jamais « intolérance », « allergie » ni « traitement ».
@@ -278,7 +278,7 @@ function Running({ challenge, status, busy, onDose, onAnswer, onRestart, onAband
         )}
         {status.canTakeDose && (
           <button type="button" className="btn fodmap-cta" disabled={busy} onClick={onDose}>
-            J’ai mangé ma portion ({fmt(portion, challenge.plan)})
+            J’ai pris ma portion ({fmt(portion, challenge.plan)})
           </button>
         )}
         {status.doseTakenToday && status.state !== 'question' && (
