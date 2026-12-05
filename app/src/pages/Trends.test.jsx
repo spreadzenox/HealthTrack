@@ -691,3 +691,26 @@ describe('POLISH-SIM-158 : une mesure d’une troisième unité reste visible da
     expect(screen.queryByRole('img', { name: `Courbe de ${third}` })).toBeNull()
   })
 })
+
+describe('POLISH-SIM-218 : jour 1, la première note de bien-être ne vide plus la Semaine', () => {
+  const steps = [4, 5, 6, 7].map((d) => ({ dateKey: `2026-11-0${d}`, summary: { steps: 6000 + d } }))
+  const firstNote = {
+    showDigestiveCurve: false,
+    days: [{ date: '2026-11-07', future: false, observed: { wellbeing: true, digestion: false }, wellbeing: band(3), digestion: null, digestionOwn: null }],
+  }
+  const open = (dayStates) => render(
+    <MemoryRouter initialEntries={['/tendances']}>
+      <Trends now={NOW} readDays={async () => steps} readDayStates={async () => dayStates}
+        readFaceEntries={async () => [{ type: 'wellbeing', at: new Date(2026, 10, 7, 9).toISOString(), payload: { score: 3 } }]}
+        readDayContributions={async () => null} readDayChanges={async () => null} />
+    </MemoryRouter>,
+  )
+  beforeEach(() => sessionStorage.clear())
+  it('en Semaine, la courbe des pas reste, et le bien-être dit quand la sienne arrive', async () => {
+    open(firstNote)
+    fireEvent.click(await screen.findByRole('button', { name: 'Semaine' }))
+    expect(screen.getByRole('img', { name: 'Courbe de Pas' })).toBeInTheDocument()
+    expect(screen.getByText('Bien-être : la courbe arrive après 3 jours de mesures.')).toBeInTheDocument()
+    expect(screen.queryByText('Choisissez une courbe')).toBeNull()
+  })
+})

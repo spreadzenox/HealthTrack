@@ -1701,8 +1701,15 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       2 340 kcal » sur la ligne.
     - [x] **POLISH-SIM-217 — Bienvenue : « Pour l'instant, vous notez vous-même » quand le téléphone envoie déjà des pas** — 04/12 22:30 : artefact de l’outil, voir PERSONAS-OUTIL-9
       (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), `onboarding-vous-notez.png`) : contredit « votre téléphone suffit » de l'étape 2. Dire ce qui arrive déjà.
-    - [ ] **POLISH-SIM-218 — Tendances › Semaine vide après la première note de bien-être** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), Tout mesurer J1) :
+    - [x] **POLISH-SIM-218 — Tendances › Semaine vide après la première note de bien-être** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), Tout mesurer J1) :
       avant, la courbe des pas ; après, rien. Reproduire.
+      FAIT (05/12 04:30, #PR du run) : reproduit en test. La première note fait ouvrir Tendances en Jour avec le seul
+      bien-être (`defaultTrendsView`, `hasWellbeing`) ; en touchant Semaine, le bien-être n'a pas sa courbe (3 jours)
+      et l'écran tombait sur « Choisissez une courbe ». `TrendsViewer` garde alors la première courbe qui existe (les
+      pas), avec « Bien-être : la courbe arrive après 3 jours de mesures. » au-dessus ; seulement quand le choix est le
+      bien-être par défaut (un « Poids » demandé garde son sélecteur, POLISH-SIM-151). Test `Trends.test.jsx`, rouge
+      avant. Capture : l'outil ne sait pas faire un jour 1 avec des pas et une seule note (les démos gardent des
+      estimations du visage) : la capture montre le cas courant inchangé ; à ajouter à PERSONAS-OUTIL-9.
     - [x] **POLISH-SIM-219 — Réglages › Sauvegarde : la barre du haut part au défilement** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md)) : comparer avec les
       autres pages de Réglages, garder la même tenue.
       VU (04/12 21:30), rien à changer seul : Paramètres et Sauvegarde ont la même tenue (la barre du haut défile avec
@@ -1714,6 +1721,8 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       04/12 22:30 : POLISH-SIM-217 en vient (3ᵉ relevé) : au jour 1, le web n'a pas de `healthConnector()`, le temps 2
       passe à « unavailable » et le temps 3 dit « vous notez vous-même » alors que 30 jours de pas sont injectés. Simuler
       un connecteur disponible et accordé au jour 1, ou n'injecter l'import qu'une fois l'accès donné.
+      05/12 04:30 : il manque aussi un jour 1 « des pas et une seule note de bien-être, sans visage » pour capturer
+      POLISH-SIM-218 (`--history-days=3 --wellbeing-gap=week --no-face` garde des estimations d'avant).
     - [ ] **PROP-SIM-24 — Oxygène du sang et cœur dans Tendances** (proposition, mode polish : maquette avant code) :
       Sources dit « cœur, oxygène du sang » reçus (Zepp), le « + » de Tendances ne les propose pas.
       04/12 20:30 : relevé aussi pour la dépense (kcal) du téléphone, à comparer aux calories mangées (Tout
@@ -2918,6 +2927,7 @@ textes exacts dans [`maquettes/accueil/`](maquettes/accueil/) (`TEXTES.md`, `maq
   « Play — Alpha » à la main) : autoriser le run horaire de 23:30 à lancer par `workflow_dispatch` les envois du soir
   quand le cron n'est pas parti, ou un déclencheur externe. Le lancement manuel de TestFlight a aussi été refusé par
   les permissions de la session à 07:30.
+  05/12 04:30 (03:40 UTC) : « Play — Alpha » du 04/12 toujours pas parti (+4,9 h) ; build 1497.1497 soumise à l'examen bêta.
   05/12 03:30 : « iOS — TestFlight » du 04/12 parti à 02:27 UTC (+6,1 h, sur efb2fb8) ; « Play — Alpha » pas encore parti à 02:35 UTC (+3,8 h).
   05/12 02:30 (01:31 UTC) : toujours aucun des deux (TestFlight +5,2 h, Alpha +2,8 h).
   05/12 00:30 (23:35 UTC) : ni TestFlight (20:20 UTC, +3,2 h) ni l'Alpha (22:45 UTC) du 04/12 partis ; « Play — Alpha »

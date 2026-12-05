@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **05/12 04:30** — #1446 (journal) mergée ; build TestFlight 1497.1497 soumise à l'examen bêta. **POLISH-SIM-218** : après la première note de bien-être, Tendances › Semaine garde la courbe des pas et dit quand celle du bien-être arrive, au lieu de « Choisissez une courbe ». En PR, un build iPhone, merge au run suivant.
 - **05/12 01:30** — **POLISH-SIM-215** : la feuille « Votre repère de calories » ne s'ouvre plus en touchant l'onglet Ma journée ; elle vient seulement dans les 10 minutes qui suivent un repas noté dans l'app (« Terminé » ramène sur Ma journée). En PR, un build iPhone, merge au run suivant.
 - **04/12 21:30** — POLISH-SIM-212 et 213 non reproduits (captures avant et après la note, Accueil et Tendances d'accord) ; POLISH-SIM-219 vu, même tenue que Paramètres. **POLISH-SIM-214** : Tendances › Jour nomme le bilan du jour à côté de la crise qui fait le chiffre. En PR, un build iPhone, merge au run suivant.
 - **04/12 20:30** — #1441 mergée (R29-REGLAGES-CHEMIN). Run « idées » : deux personas (Tout mesurer J1 Android, Ventre et données J14 iPhone + Apple Watch + Withings) ; étapes **POLISH-SIM-212 à 219**, **PERSONAS-OUTIL-9**, PROP-SIM-24 élargie (dépense, tension) ; 12ᵉ et 13ᵉ personas troublées par les délais (PROP-SIM-22).
