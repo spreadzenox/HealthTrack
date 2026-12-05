@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-05",
+  "kind": "correctif",
+  "title": "Objectifs dit sur quoi porte la tendance",
+  "items": [
+    "Sous le score, la phrase compare les 3 derniers jours aux 4 d’avant et le dit. Elle ne dit plus « stable » au lendemain d’une note très différente.",
+    "Pilou ne parle plus de bonne semaine quand le score reste sous votre moyenne habituelle."
+  ]
+}

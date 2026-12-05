@@ -44,8 +44,8 @@ describe('objectiveCard (refonte « Compagnon », étape 6a)', () => {
     expect(objectiveCard('wellbeing', states([3, 3, 3, 3, 4, 4, 4]), NOW).trend).toBe('up')
     expect(objectiveCard('wellbeing', states([4, 4, 4, 4, 3, 3, 3]), NOW).trend).toBe('down')
     expect(objectiveCard('wellbeing', states([4, 4, 4, 4, 4.1, 4, 3.9]), NOW).trend).toBe('flat')
-    expect(TREND_WORDS.up).toBe('Plutôt en hausse cette semaine')
-    expect(TREND_WORDS.down).toBe('Un peu en baisse cette semaine')
+    expect(TREND_WORDS.up).toBe('En hausse ces 3 derniers jours')
+    expect(TREND_WORDS.down).toBe('Un peu en baisse ces 3 derniers jours')
     expect(TREND_WORDS.flat).toBe('Plutôt stable cette semaine')
   })
 
@@ -105,6 +105,29 @@ describe('objectiveCard : semaine trop peu notée (POLISH-SEMAINE-NOTEE)', () =>
   it('bien-être : trois jours notés cette semaine suffisent (leçon 17)', () => {
     const values = [...new Array(10).fill(4), null, null, null, null, 3, 3, 3]
     expect(objectiveCard('wellbeing', states(values), NOW)).toMatchObject({ state: 'score', weekNoted: 3 })
+  })
+})
+
+describe('POLISH-SIM-221 : la tendance dit sur quoi elle porte', () => {
+  it('« stable » jamais au lendemain d’une note très en dessous de la semaine', () => {
+    const s = states(new Array(14).fill(4))
+    // La courbe lissée reste à 4, mais la note d’hier est une douleur (1/5)
+    s.days[12].noted = { digestion: 'pain' }
+    const c = objectiveCard('digestion', s, NOW)
+    expect(c.bars[5].note).toBe(1)
+    expect(c.trend).toBeNull()
+  })
+
+  it('une note proche de la semaine garde « stable »', () => {
+    const s = states([4, 4, 4, 4, 4, 4, 4])
+    s.days[5].noted = { wellbeing: fromDisplay(3.6) }
+    expect(objectiveCard('wellbeing', s, NOW).trend).toBe('flat')
+  })
+
+  it('la carte porte la moyenne habituelle (30 derniers jours) pour situer le score', () => {
+    const c = objectiveCard('wellbeing', states([...new Array(20).fill(4), 2.5, 2.5, 2.5, 2.5, 3, 3, 3]), NOW)
+    expect(c.trend).toBe('up')
+    expect(c.score).toBeLessThan(c.usual)
   })
 })
 

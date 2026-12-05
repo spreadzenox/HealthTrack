@@ -1754,10 +1754,14 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       FAIT (05/12 09:30) : aucun compte faux (13 avant la note sur les deux écrans, score après) ; la note qui atteint
       le palier dit désormais « Votre note d'aujourd'hui débloque votre premier score. Voir dans Objectifs »
       ([après](runs/captures/2026-12-05-0930/confort-apres-note.png)).
-    - [ ] **POLISH-SIM-221 — Objectifs : « Plutôt stable » malgré une douleur hier ; « Plutôt une bonne semaine » à
+    - [x] **POLISH-SIM-221 — Objectifs : « Plutôt stable » malgré une douleur hier ; « Plutôt une bonne semaine » à
       2,9/5** (05/12 08:30, [synthèse](simulations/2026-12-05-0830-synthese.md), les deux personas) : la phrase de tendance est lue comme un jugement du jour. Vérifier
       sur quoi elle porte (moyenne 7 jours contre semaine d'avant ?) et la rattacher visiblement au chiffre ; pas de
       phrase positive sous la moyenne personnelle.
+      FAIT (05/12 11:30) : elle comparait les 3 derniers jours aux 4 d'avant (courbe lissée). Elle le dit : « En hausse
+      ces 3 derniers jours » ; « Plutôt stable » se tait quand une note des 3 derniers jours s'écarte d'1 point du
+      score ; Pilou ne dit « Plutôt une bonne semaine. » qu'au niveau de la moyenne des 30 jours ou au-dessus (sinon
+      « Ça remonte ces derniers jours. ») ([capture](runs/captures/2026-12-05-1130/objectifs-tendance.png)).
     - [x] **POLISH-SIM-222 — Tendances › Jour : le grand chiffre change de sens selon la ligne** (05/12 08:30, [synthèse](simulations/2026-12-05-0830-synthese.md),
       `detail-jour.png`) : bien-être = l'estimation (3,2 quand la note est 3,4), confort digestif = la note (1,0, estimation
       2,4 à côté). Une seule règle : la note quand il y en a une, l'estimation sinon, et le dire en petit.
