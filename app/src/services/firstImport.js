@@ -19,6 +19,7 @@ import { totalOf } from './activityTotals'
 import { oneSourcePerWorkout } from './workoutSources'
 import { oneSleepSourcePerNight } from './sleepSources'
 import { FEATURES } from '../config/distribution'
+import { DEVIATION_MIN_PAST_DAYS, DEVIATION_WINDOW_DAYS } from './dayDeviations'
 
 const DAY_MS = 24 * 3600 * 1000
 
@@ -56,6 +57,12 @@ function formatDuration(minutes) {
   const h = Math.floor(minutes / 60)
   const m = Math.round(minutes % 60)
   return m ? `${h} h ${String(m).padStart(2, '0')}` : `${h} h`
+}
+
+function median(values) {
+  const s = [...values].sort((a, b) => a - b)
+  const n = s.length
+  return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2
 }
 
 const fmtInt = (n) => Math.round(n).toLocaleString(appLocale())
@@ -101,7 +108,21 @@ export function summarizeImport(entries, now = new Date()) {
   for (const e of steps) byDay.set(localDateKey(e.at), [...(byDay.get(localDateKey(e.at)) || []), e])
   // Une source par heure, total du jour compris (activityTotals.js) : jamais montre + téléphone additionnés
   const stepDays = [...byDay.values()].map((list) => totalOf(list, 'steps')).filter((v) => v > 0)
-  if (stepDays.length) {
+  // POLISH-SIM-226 : dès que la carte Pas de l'Accueil a son « d'habitude » (médiane des 14 jours avant aujourd'hui,
+  // dayDeviations.js), l'accueil donne le même chiffre, sur la même période, plutôt qu'une moyenne de 30 jours.
+  const today = localDateKey(now.toISOString())
+  const windowFrom = localDateKey(new Date(now.getTime() - DEVIATION_WINDOW_DAYS * DAY_MS).toISOString())
+  const usualDays = [...byDay.entries()]
+    .filter(([key]) => key >= windowFrom && key < today)
+    .map(([, list]) => totalOf(list, 'steps')).filter((v) => v > 0)
+  if (usualDays.length >= DEVIATION_MIN_PAST_DAYS) {
+    facts.push({
+      key: 'steps',
+      value: fmtInt(median(usualDays)),
+      label: `pas par jour d’habitude, ces ${DEVIATION_WINDOW_DAYS} derniers jours`,
+      source: sourceLine(steps),
+    })
+  } else if (stepDays.length) {
     facts.push({
       key: 'steps',
       value: fmtInt(stepDays.reduce((s, v) => s + v, 0) / stepDays.length),

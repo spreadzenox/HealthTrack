@@ -54,6 +54,25 @@ describe('summarizeImport — le « aha » des 30 derniers jours', () => {
     expect(facts).toEqual([{ key: 'steps', value: (7000).toLocaleString('fr-FR'), label: 'pas par jour en moyenne, sur 2 jours', source: 'Health Connect' }])
   })
 
+  it('pas : dès 7 jours sur les 14 derniers, le même « d’habitude » que l’Accueil (POLISH-SIM-226)', () => {
+    // 14 jours avant aujourd'hui (9 → 22/10) : médiane 6 000 ; des jours plus anciens et aujourd'hui tirent la moyenne vers le haut
+    const days = []
+    for (let d = 9; d <= 22; d++) days.push(hc('steps', `2026-10-${String(d).padStart(2, '0')}T12:00:00`, { value: d % 2 ? 5000 : 7000 }))
+    for (let d = 1; d <= 8; d++) days.push(hc('steps', `2026-10-0${d}T12:00:00`, { value: 15000 }))
+    days.push(hc('steps', '2026-10-23T09:00:00', { value: 20000 }))
+    const facts = summarizeImport(days, NOW)
+    expect(facts).toEqual([{ key: 'steps', value: (6000).toLocaleString('fr-FR'), label: 'pas par jour d’habitude, ces 14 derniers jours', source: 'Health Connect' }])
+  })
+
+  it('le « d’habitude » des pas est celui de la carte Pas de l’Accueil', async () => {
+    const { measureNorms } = await import('./dayDeviations')
+    const { buildDailyJournal } = await import('./dailyJournal')
+    const entries = []
+    for (let d = 1; d <= 23; d++) entries.push(hc('steps', `2026-10-${String(d).padStart(2, '0')}T12:00:00`, { value: 3000 + ((d * 1777) % 6000) }))
+    const usual = measureNorms(buildDailyJournal(entries), NOW).norms.steps.usualValue
+    expect(summarizeImport(entries, NOW)[0].value).toBe(usual)
+  })
+
   it('VFC de nuit seulement ; au plus 4 chiffres ; ignore ce qui a plus de 30 jours ou une autre source', () => {
     const facts = summarizeImport([
       night(22),
