@@ -1818,6 +1818,30 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       FAIT (05/12 18:30) : marqueurs `__DATE__` (titre du rapport, tiré du simid « AAAA-MM-JJ-HHMM-… ») et
       `__CAPDIR__` (`mkdir -p` et `cp`, chemin absolu en ligne de commande) dans `brief.md` ; simid sans date refusé.
       Tests `consigne.test.mjs` (4 rouges avant, 10 verts).
+    - Personas du 05/12 20:30 ([synthèse](simulations/2026-12-05-2030-synthese.md) : Stressé et pressé J1, Android
+      seul ; Prendre soin de soi J45, Android + Xiaomi) :
+    - [ ] **POLISH-SIM-226 — Deux moyennes de pas au jour 1** (`pas-accueil.png`) : l'accueil annonce 7 561 pas/jour
+      sur 30 jours, la carte Pas de l'Accueil « d'habitude 6 386 par jour ». Trouver la période de chacune ; une
+      seule moyenne, ou la période dite (comme POLISH-SIM-224). Reproduire : `--day=1 --equipment=phone`.
+    - [ ] **POLISH-SIM-227 — La dépense du téléphone annoncée, jamais montrée** (`sources.png`) : Sources dit
+      « pas, dépense » reçus de Samsung Health, l'accueil « Bien reçu : pas. », l'Accueil ne montre que les pas.
+      Les deux écrans d'accord sur ce qui est reçu ; la courbe de la dépense relève de PROP-SIM-24.
+    - [ ] **POLISH-SIM-228 — « Un arbuste pour l'îlot ! » sans arbuste visible** (`accueil.png`, J1) : vérifier en
+      captures que le cadeau du jour apparaît sur l'îlot au jour 1.
+    - [ ] **POLISH-SIM-229 — Habitudes de l'accueil : Méditation pré-cochée, « environ 1 minute » fixe**
+      (`objectif.png`) : à vérifier ; pour une persona qui ne veut rien noter, rien de pré-coché, et la durée suit
+      les cases.
+    - Relevés sans nouvelle étape : délais contradictoires (« Jour 1 sur 7 », « dans 13 jours », « 6 jours notés »,
+      « 14ᵉ jour noté ») → **PROP-SIM-22** ; poids sans objectif ni saisie rapide, repère 2 250 kcal qui ne dit pas
+      « pour garder votre poids » → **PROP-SIM-23** et **PROP-SIM-19** (7ᵉ persona « Prendre soin de soi ») ;
+      « Encore 2 choses » non touché par la persona J45 (la liste s'ouvre en touchant, POLISH-SIM-216) ; feuille du
+      repère de calories après le premier repas au jour 1 (voulue, POLISH-SIM-215, 2ᵉ persona qui la trouve tôt) ;
+      Tendances › Mois à deux courbes jugée chargée ; Valider puis Continuer pour garder le nom de Pilou ; IA du
+      repas expliquée trois fois. Une persona chacun, à revoir s'ils reviennent.
+    - [ ] **PERSONAS-OUTIL-10 — Artefacts du matériel simulé** : `--source="Mi Fitness"` reçoit l'oxygène du sang
+      (injecté pour tout `--equipment=watch`), alors que Xiaomi ne l'envoie pas (PERSONAS.md, config 6) ; au jour 1,
+      Sources dit Health Connect « Non disponible / Non demandé » après « Connecté. » de l'accueil (à vérifier : outil
+      ou app).
     - [ ] **PROP-SIM-23 — Le poids pour qui veut maigrir** (proposition, mode polish : maquette avant code, accord du
       propriétaire) : « Noter mon poids » dans « Autre chose » et un objectif « Poids » (poids visé facultatif) ; la
       persona « Prendre soin de soi, maigrir » n'a ni l'un ni l'autre. À trancher avec le périmètre du brief § 3.1.

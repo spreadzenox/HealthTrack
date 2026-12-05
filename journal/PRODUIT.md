@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **05/12 20:30** — run « idées » : deux personas (Stressé et pressé J1, Android seul ; Prendre soin de soi J45, Android + Xiaomi) ; POLISH-SIM-226 à 229 et PERSONAS-OUTIL-10 au BACKLOG ; PROP-SIM-22, 23 et 19 relevées encore. #1462 mergée après son build iPhone, relancé (brouillon → prête).
 - **05/12 19:30** — #1461 déjà sur main. Revue en captures de la réintroduction guidée (abonné, clair et sombre) : **POLISH-REVUE-7**, le bouton du jour dit « J'ai pris ma portion » (il disait « mangé » pour 250 ml de lait) et « Vos portions » s'aligne sur le titre. PR, un build iPhone, merge au run suivant.
 - **05/12 18:30** — **#1460 mergée** (POLISH-SIM-PESTO, captures Android et iPhone lues). **PERSONAS-OUTIL-8** : la consigne des personas date le titre du rapport avec le run et donne aux captures un chemin absolu (outillage, rien dans l'app).
 - **05/12 17:30** — **POLISH-SIM-PESTO** : un aliment ajouté à la main dans un repas part de 10 g (huile, beurre) ou 20 g (pesto, mayonnaise, confiture…) au lieu de 100 g ; une sauce de plat garde 100 g. #1459 mergée (POLISH-SIM-216). En PR, un build iPhone, merge au run suivant.
