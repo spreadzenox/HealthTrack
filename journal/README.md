@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔀🩹 05/12 16:30 : #1458 mergée (POLISH-SIM-224, captures Android et iPhone lues) ; « Encore 2 choses » dit lesquelles (POLISH-SIM-216).** Trois personas lisaient « Encore 2 choses » ou « Encore 3 choses » sous Pilou sans savoir quoi faire : un repas noté sous le repère de calories, ou une gêne du matin alors que le bilan de digestion n'ouvre qu'à 18 h. En touchant la ligne, la liste s'ouvre : « Calories du jour : 533 kcal sur 2 250 kcal », « Bien-être », « Votre digestion ce soir, à partir de 18 h » ([capture](runs/captures/2026-12-05-1630/ce-qui-reste.png)). En PR, un build iPhone ; merge au run suivant. [Compte rendu](runs/2026-12-05-1630-ce-qui-reste.md)
+
 **🩹 05/12 15:30 : le nombre de repas dit sur quelle période il porte (POLISH-SIM-224) ; #1457 déjà sur main (release v1043, APK 35,7 Mo).** Une persona lisait « 19 repas en 14 jours » dans Objectifs › Votre bien-être et « 9 repas · 6 jours » dans Vos apports, sans savoir lequel croire. Les deux disent maintenant leur période : « 18 repas ces 14 derniers jours » ([capture](runs/captures/2026-12-05-1530/bien-etre-repas.png)) et « 7 derniers jours · 8 repas sur 5 jours » à la place de la plage de dates ([capture](runs/captures/2026-12-05-1530/vos-apports-periode.png)). Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. TestFlight : **1497.1497** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-05-1530-periode-repas.md).
 
 **🔀🩹 05/12 14:30 : #1456 mergée (release v1042, APK 35,7 Mo) ; la sauvegarde ne suppose plus une montre (POLISH-SIM-225).** main 659ee25 : après un repas, « Ma digestion » ne se rouvre plus (captures Android et iPhone lues). Correctif du run : sans montre, Réglages › Sauvegarde disait « mesures de vos montres » (export CSV) et « mesures (montre, balance…) » (aperçu d'import) ; les deux disent « mesures importées » ([CSV](runs/captures/2026-12-05-1430/sauvegarde-csv.png), [aperçu](runs/captures/2026-12-05-1430/sauvegarde-apercu-import.png)). Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. TestFlight : **1497.1497** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-05-1430-mesures-importees.md).
@@ -277,6 +279,8 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 05/12 16:30 — [Ce qui reste](runs/2026-12-05-1630-ce-qui-reste.md) | 🔀🩹 | #1458 mergée ; POLISH-SIM-216 en PR (« Encore N choses » touchée dit lesquelles). |
+| 05/12 15:30 — [Période des repas](runs/2026-12-05-1530-periode-repas.md) | 🩹 | POLISH-SIM-224 en PR (le nombre de repas nomme sa période). |
 | 05/12 14:30 — [Mesures importées](runs/2026-12-05-1430-mesures-importees.md) | 🔀🩹 | #1456 mergée ; POLISH-SIM-225 en PR (« mesures importées » dans Sauvegarde, sans montre supposée). |
 | 05/12 13:30 — [Une feuille après un repas](runs/2026-12-05-1330-une-feuille-apres-repas.md) | 🔀🩹 | #1455 mergée ; POLISH-SIM-223 en PR (« Ma digestion » ne se rouvre plus après un repas). |
 | 05/12 12:30 — [Accueil sans montre](runs/2026-12-05-1230-trouve-sans-montre.md) | 🔀🩹 | #1454 mergée ; POLISH-REVUE-6 en PR (plus de mesures de montre « pas partagées » sans montre). |

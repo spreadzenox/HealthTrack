@@ -50,6 +50,18 @@ const remainingText = (n) => `Encore ${n} ${n > 1 ? 'choses' : 'chose'} aujourd�
 const kcalText = (n) => `${Math.round(n).toLocaleString(appLocale())}\u00a0kcal`
 
 /**
+ * Ce qui reste, en mots, pour « Encore N choses » touchée (POLISH-SIM-216) : les calories disent où l'on en est du
+ * repère, le bilan du soir dit son heure. Seulement ce qui compte dans N.
+ */
+function todoLabels(tasks) {
+  return tasks.filter((t) => !t.done && !t.optional).map((t) => {
+    if (t.id === 'calories') return t.target ? `Calories du jour : ${kcalText(t.kcal)} sur ${kcalText(t.target)}` : metaOf(t).title
+    if (t.id === 'gut' && !t.available) return `Votre digestion ce soir, à partir de ${GUT_EVENING_FROM_HOUR} h`
+    return metaOf(t).title
+  })
+}
+
+/**
  * R29-REPAS-CALORIES (décision du 29/11) : « Calories du jour » à la place des trois cercles. Le total, une barre vers
  * le repère (sans couleur ni message au-delà : règle 6), les repas notés avec leurs kcal, puis « Photographier » et
  * « Décrire ». Un repas aux grammes inconnus dit « grammes à préciser ». Sans calories comptées : les repas seuls.
@@ -195,7 +207,7 @@ export default function DayChecklist({ entries, askGut = false, habits = [], now
       {offerTarget && <CalorieTargetSheet onClose={() => setGoalVersion((v) => v + 1)} />}
       {!finished && (
         <PilouBanner entries={entries} tasks={list.tasks} remaining={list.allDone ? 0 : list.remaining}
-          todayKey={localDateKey(at.toISOString())} now={at} />
+          todayKey={localDateKey(at.toISOString())} now={at} todo={todoLabels(list.tasks)} />
       )}
       {shown.map((t) => {
         const gone = t.done

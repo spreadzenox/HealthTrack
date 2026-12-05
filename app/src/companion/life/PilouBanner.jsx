@@ -20,7 +20,8 @@ const MEDITATE_THEN_MS = 2900
 
 /**
  * @param {{ entries: object[], tasks: { id: string, done: boolean }[], remaining: number, todayKey: string,
- *   now?: Date }} props
+ *   now?: Date, todo?: string[] }} props
+ * `todo` : ce qui reste, en mots ; « Encore N choses » touchée le montre (POLISH-SIM-216).
  */
 /**
  * Un point par chose du compte (les calories du jour comptent pour une, R29-REPAS-CALORIES ; hors du compte quand on
@@ -32,13 +33,14 @@ const dotsOf = (tasks) => {
   return [...dots.filter((d) => d.done), ...dots.filter((d) => !d.done)]
 }
 
-export default function PilouBanner({ entries, tasks, remaining, todayKey, now }) {
+export default function PilouBanner({ entries, tasks, remaining, todayKey, now, todo = [] }) {
   const name = useCompanionName()
   const hour = (now || new Date()).getHours()
   // « Bon retour » : une fois, à la première ouverture de la journée après une absence
   const [welcome] = useState(() => welcomeBackLine(openDay(todayKey)))
   const [reaction, setReaction] = useState(welcome)
   const [phase, setPhase] = useState(0)
+  const [todoOpen, setTodoOpen] = useState(false)
   const timers = useRef([])
 
   useEffect(() => {
@@ -75,12 +77,18 @@ export default function PilouBanner({ entries, tasks, remaining, todayKey, now }
         <p className="pilou-says" aria-live="polite">{text}</p>
         {reaction?.sub && <p className="pilou-sub">{reaction.sub}</p>}
         {remaining > 0 && (
-          <p className="pilou-remaining">
+          <button type="button" className="pilou-remaining" aria-expanded={todoOpen}
+            onClick={() => setTodoOpen((o) => !o)} disabled={!todo.length}>
             <span>{remainingText(remaining)}</span>
             <span className="day-dots" aria-hidden="true">
               {dotsOf(tasks).map((d) => <span key={d.id} className={d.done ? 'day-dot' : 'day-dot is-todo'} />)}
             </span>
-          </p>
+          </button>
+        )}
+        {remaining > 0 && todoOpen && todo.length > 0 && (
+          <ul className="pilou-todo" aria-label="Ce qui reste">
+            {todo.map((t) => <li key={t}>{t}</li>)}
+          </ul>
         )}
       </div>
     </div>

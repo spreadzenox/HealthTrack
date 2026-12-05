@@ -1696,12 +1696,17 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       `--first-meal` simule le geste, `--first-meal=earlier` l'arrivée sans geste ([sans feuille](runs/captures/2026-12-05-0130/ma-journee-sans-feuille.png),
       [après le repas](runs/captures/2026-12-05-0130/feuille-apres-repas.png)). Tests `DayChecklist.test.jsx`,
       `CalorieTargetSheet.test.jsx`, rouges avant.
-    - [ ] **POLISH-SIM-216 — « Encore 6 choses » devient 7 après le repère** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), Tout mesurer J1) : un point plein
+    - [x] **POLISH-SIM-216 — « Encore 6 choses » devient 7 après le repère** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), Tout mesurer J1) : un point plein
       disparaît alors que le repas reste ; 2ᵉ fois après POLISH-SIM-195. Garder le repas compté, ou dire « 231 sur
       2 340 kcal » sur la ligne.
       05/12 08:30 ([synthèse](simulations/2026-12-05-0830-synthese.md)) : 3ᵉ et 4ᵉ fois. « Prendre soin de soi » J14 : repas enregistré (533 sur 2 250 kcal), Pilou
       garde « Encore 2 choses » et rien ne dit lesquelles. « Ventre et données » J14 : une gêne notée à 08:32 laisse
       « Encore 3 choses » (le bilan du soir n'ouvre qu'à 18 h). Dire ce qui reste en touchant les ronds.
+      FAIT (05/12 16:30) : aucun compte faux (les calories comptent jusqu'à 90 % du repère, R29 ; le bilan du soir
+      reste à faire après une gêne du matin, POLISH-SIM-123). « Encore N choses aujourd'hui » devient un bouton (44 px)
+      qui ouvre « Ce qui reste » : « Calories du jour : 533 kcal sur 2 250 kcal », « Bien-être », « Votre digestion ce
+      soir, à partir de 18 h », les habitudes par leur nom ([capture](runs/captures/2026-12-05-1630/ce-qui-reste.png)).
+      Tests `PilouBanner.test.jsx`, `DayChecklist.test.jsx`, rouges avant.
     - [x] **POLISH-SIM-217 — Bienvenue : « Pour l'instant, vous notez vous-même » quand le téléphone envoie déjà des pas** — 04/12 22:30 : artefact de l’outil, voir PERSONAS-OUTIL-9
       (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), `onboarding-vous-notez.png`) : contredit « votre téléphone suffit » de l'étape 2. Dire ce qui arrive déjà.
     - [x] **POLISH-SIM-218 — Tendances › Semaine vide après la première note de bien-être** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), Tout mesurer J1) :
