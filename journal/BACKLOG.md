@@ -1731,6 +1731,18 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       tôt. Capture du correctif POLISH-SIM-218 lue ([clair](runs/captures/2026-12-05-0630/tendances-semaine-jour1.png),
       [sombre](runs/captures/2026-12-05-0630/tendances-semaine-jour1-sombre.png)). Reste : connecteur simulé
       disponible et accordé au jour 1 (POLISH-SIM-217), source Samsung avec Health Connect coupé, Apple Watch nommée.
+      05/12 07:30 : **connecteur du jour 1 fait** : `persona-browse.mjs` met le connecteur simulé de l'accueil
+      (`window.__healthtrackFakeHealthConnect`) au jour 1 (`fakeHealthStore`, `--health=none` pour un téléphone sans
+      Health Connect). Parcours rejoué (téléphone seul, « Non, pas pour l'instant ») : le temps 2 propose « Connecter
+      Health Connect » puis « Connecté. », le temps 3 dit « Pas (votre téléphone) » et « Ce que Halcya a trouvé » montre
+      Samsung Health et 7 729 pas par jour sur 29 jours ([temps 2](runs/captures/2026-12-05-0730/accueil-temps2-health-connect.png),
+      [temps 3](runs/captures/2026-12-05-0730/accueil-temps3-trouve.png)). Plus de « vous notez vous-même ». Test
+      `personaData.test.mjs`, rouge avant. Reste : source Samsung avec Health Connect coupé (jour > 1), Apple Watch nommée.
+    - [ ] **POLISH-REVUE-6 — Accueil sans montre : « votre montre la mesure »** (relevé 05/12 07:30 en rejouant le jour 1,
+      téléphone seul, après « Non, pas pour l'instant ») : sous « Ce que Halcya a trouvé », la ligne « Variabilité
+      cardiaque » dit « votre montre la mesure, Samsung ne la partage pas avec Health Connect », et « Cœur au repos »,
+      « Tension » sont listés « pas partagée », alors que la personne vient de dire qu'elle n'a pas de montre. Sans
+      montre, ne garder que ce que le téléphone mesure (ou rien). À reproduire en test (`measureStatuses`, `FoundStep`).
     - [ ] **PROP-SIM-24 — Oxygène du sang et cœur dans Tendances** (proposition, mode polish : maquette avant code) :
       Sources dit « cœur, oxygène du sang » reçus (Zepp), le « + » de Tendances ne les propose pas.
       04/12 20:30 : relevé aussi pour la dépense (kcal) du téléphone, à comparer aux calories mangées (Tout

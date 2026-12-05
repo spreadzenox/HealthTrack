@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🧰 05/12 07:30 : l'outil des personas trouve Health Connect au jour 1 (PERSONAS-OUTIL-9) ; TestFlight 1497.1497 approuvée.** Au premier jour, l'accueil disait aux personas « Health Connect n'est pas sur ce téléphone » puis « Pour l'instant, vous notez vous-même » alors que 30 jours de pas étaient là (POLISH-SIM-217). L'outil simule maintenant Health Connect : « Connecter Health Connect », « Connecté. », puis « Pas (votre téléphone) » et ce que Halcya a trouvé ([temps 2](runs/captures/2026-12-05-0730/accueil-temps2-health-connect.png), [temps 3](runs/captures/2026-12-05-0730/accueil-temps3-trouve.png)). Relevé en passant : sans montre, ce même écran dit encore « Variabilité cardiaque : votre montre la mesure » (POLISH-REVUE-6). Pas de changement dans l'app. TestFlight : **1497.1497** approuvée, chez « Testeurs Halcya » ; 1473.1473 expirée. [Compte rendu](runs/2026-12-05-0730-outil-connecteur-jour1.md).
+
 **🧰 05/12 06:30 : l'outil des captures sait montrer un jour 1 (PERSONAS-OUTIL-9, en partie) ; correctif POLISH-SIM-218 vu en vrai.** `--wellbeing-today=first` garde les mesures importées et retire tout ce qui a été noté dans l'app ou lu par le visage avant la note du jour. Tendances › Semaine montre alors la courbe du sommeil et « Bien-être : la courbe arrive après 3 jours de mesures. » ([clair](runs/captures/2026-12-05-0630/tendances-semaine-jour1.png), [sombre](runs/captures/2026-12-05-0630/tendances-semaine-jour1-sombre.png)). Pas de changement dans l'app. TestFlight : **1497.1497** toujours en examen bêta. [Compte rendu](runs/2026-12-05-0630-outil-jour1.md).
 
 **🔀 05/12 05:30 : #1447 mergée (release v1035, APK 35,7 Mo) : Tendances › Semaine ne se vide plus après votre première note de bien-être.** main 059436b (POLISH-SIM-218, captures Android et iPhone lues). L'Alpha du 04/12 est partie à 03:51 UTC (+4,1 h) : **101498** sur la piste des testeurs, Google l'examine. TestFlight : **1497.1497** en examen bêta. Pas de code à ce run (Build & Release en cours sur main). [Compte rendu](runs/2026-12-05-0530-merge-1447.md).
@@ -259,6 +261,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 05/12 07:30 — [Outil : Health Connect au jour 1](runs/2026-12-05-0730-outil-connecteur-jour1.md) | 🧰 | Connecteur simulé à l'accueil des personas (POLISH-SIM-217) ; 1497.1497 approuvée, 1473.1473 expirée ; POLISH-REVUE-6 relevé. |
 | 05/12 06:30 — [Outil : jour 1](runs/2026-12-05-0630-outil-jour1.md) | 🧰 | `--wellbeing-today=first` ; capture du correctif POLISH-SIM-218 (clair et sombre). |
 | 05/12 05:30 — [#1447 mergée](runs/2026-12-05-0530-merge-1447.md) | 🔀 | #1447 mergée ; Alpha 101498 partie à 03:51 UTC ; 1497.1497 en examen bêta. |
 | 05/12 04:30 — [Tendances › Semaine après la 1re note](runs/2026-12-05-0430-tendances-semaine.md) | 🩹 | POLISH-SIM-218 en PR ; #1446 mergée ; 1497.1497 soumise à l'examen bêta. |

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { personaEntries, keepForEquipment, freshOnboarding } from './personaData.mjs'
+import { personaEntries, keepForEquipment, freshOnboarding, fakeHealthStore, HEALTH } from './personaData.mjs'
 import { migrateGoals } from '../../src/settings/onboarding.js'
 import { generateDemoEntries } from '../visual/demoData.mjs'
 import { buildDailyJournal } from '../../src/services/dailyJournal.js'
@@ -292,5 +292,25 @@ describe('freshOnboarding (PERSONAS-OUTIL-1)', () => {
     const o = freshOnboarding({ goals: ['all'], doneAt })
     const gut = (goals) => personaEntries(demo, { day: 14, equipment: 'full', goals, now }).filter((e) => e.type === 'gut').length
     expect(gut(o.goals)).toBeGreaterThan(gut(['wellbeing']))
+  })
+})
+
+describe('fakeHealthStore (PERSONAS-OUTIL-9, POLISH-SIM-217)', () => {
+  it('jour 1 : Health Connect (ou Santé) est sur le téléphone, accès à donner à l\'accueil', () => {
+    expect(fakeHealthStore({ day: 1 })).toBe(true)
+    expect(fakeHealthStore({ day: 1, health: 'on' })).toBe(true)
+  })
+
+  it('--health=none : téléphone sans Health Connect (l\'accueil dit « pas sur ce téléphone »)', () => {
+    expect(fakeHealthStore({ day: 1, health: 'none' })).toBe(false)
+  })
+
+  it('après le jour 1, l\'accueil est fait : rien à simuler', () => {
+    expect(fakeHealthStore({ day: 14 })).toBe(false)
+  })
+
+  it('refuse une valeur inconnue', () => {
+    expect(HEALTH).toEqual(['on', 'none'])
+    expect(() => fakeHealthStore({ day: 1, health: 'off' })).toThrow(/Health Connect inconnu/)
   })
 })
