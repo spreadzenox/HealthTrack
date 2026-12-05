@@ -1853,7 +1853,14 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       (`faceOn`, `moodFaceBursts`) : « Pas de note de bien-être ce jour-là ». Phrase de « + » en Jour : « Une valeur par
       jour : ces courbes s’ouvrent en Semaine (ou en Mois) ». Tests vus rouges puis verts ; capture `--no-face`
       relue. Reste possible (proposition, pas codé) : la note digestive du jour en losange pêche dans la vue Jour.
-    - À vérifier encore en run de code : pesto à 100 g et sans fructanes.
+    - [x] **POLISH-SIM-PESTO — Pesto ajouté à 100 g, sans fructanes** (29/11 08:30, Ventre et données J14) : vérifié
+      05/12 17:30. Portion : `MealEditor` ajoutait tout aliment à 100 g (pesto 370 kcal). FAIT : `defaultGrams`
+      (`mealEditing.js`) : 10 g pour huile et beurre, 20 g pour un condiment (pesto, mayonnaise, ketchup, moutarde,
+      sauces froides, soja, confiture, miel, beurre de cacahuète), 100 g sinon (sauce tomate, carbonara : plat)
+      ([capture](runs/captures/2026-12-05-1730/pesto-20g.png)). Tests `mealEditing.test.js` (rouge avant) et
+      `MealEditor.test.jsx`. Fructanes : laissés « inconnus » pour le pesto : aucune mesure publiée du pesto ni part
+      d'ail documentée pour la sauce Ciqual 11179 ; une analogie depuis l'ail cru demanderait d'inventer cette part
+      (règle « jamais inventée »). À reprendre si une source publiée la donne (runs « idées »).
     - Relevées encore : PROP-SIM-20 (« évitez / ça va » en mots simples, « sans technique » J1).
     - Écartés dans la synthèse : « Midi » à 08:35 (POLISH-SIM-122) ; « Encore 5 choses » après une douleur du matin
       (POLISH-SIM-123) ; Méditation cochée (POLISH-SIM-140) ; « Matin » ouvre la caméra (brief § 4) ; Santé et visage

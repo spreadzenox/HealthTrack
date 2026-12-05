@@ -1,11 +1,10 @@
 import { useId, useState } from 'react'
-import { itemKcal, mealKcal, mealUncounted, quantityUnit, searchIngredients, setItemGrams } from '../services/mealEditing'
+import { defaultGrams, itemKcal, mealKcal, mealUncounted, quantityUnit, searchIngredients, setItemGrams } from '../services/mealEditing'
 import './MealEditor.css'
 import { frenchLigatures } from '../utils/format'
 import { appLocale } from '../i18n/locale.js'
 
 const STEP_G = 10
-const DEFAULT_G = 100
 /** Au-delà, une portion fait demander « c'est bien ça ? », sans rien bloquer (POLISH-SIM-153). */
 export const IMPLAUSIBLE_G = 2000
 
@@ -49,7 +48,7 @@ export default function MealEditor({ items, onChange, disabled = false }) {
       const next = { ...rest, ingredient: name }
       update(replaceIndex, rest.quantity_g != null ? setItemGrams(next, rest.quantity_g) : next)
     } else {
-      onChange([...items, setItemGrams({ ingredient: name }, DEFAULT_G)])
+      onChange([...items, setItemGrams({ ingredient: name }, defaultGrams(name))])
     }
     setQuery('')
     setReplaceIndex(null)
