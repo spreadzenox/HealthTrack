@@ -1758,9 +1758,12 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       2,9/5** (05/12 08:30, [synthèse](simulations/2026-12-05-0830-synthese.md), les deux personas) : la phrase de tendance est lue comme un jugement du jour. Vérifier
       sur quoi elle porte (moyenne 7 jours contre semaine d'avant ?) et la rattacher visiblement au chiffre ; pas de
       phrase positive sous la moyenne personnelle.
-    - [ ] **POLISH-SIM-222 — Tendances › Jour : le grand chiffre change de sens selon la ligne** (05/12 08:30, [synthèse](simulations/2026-12-05-0830-synthese.md),
+    - [x] **POLISH-SIM-222 — Tendances › Jour : le grand chiffre change de sens selon la ligne** (05/12 08:30, [synthèse](simulations/2026-12-05-0830-synthese.md),
       `detail-jour.png`) : bien-être = l'estimation (3,2 quand la note est 3,4), confort digestif = la note (1,0, estimation
       2,4 à côté). Une seule règle : la note quand il y en a une, l'estimation sinon, et le dire en petit.
+      FAIT (05/12 10:30) : `detailValue` rend la note du bien-être même avec 3 lectures du visage ou plus ; la ligne dit
+      « votre note · estimation du jour 3,2 avec le visage » quand l'estimation s'en écarte ([clair](runs/captures/2026-12-05-1030/fiche-jour-note.png)).
+      `noteText` (UPG-6, « vous avez noté 2,6 ») retiré : la note est le grand chiffre. Tests `trendsData.test.js`, rouges avant.
     - [ ] **POLISH-SIM-223 — Après « Terminé » d'un repas, deux feuilles s'enchaînent** (05/12 08:30, [synthèse](simulations/2026-12-05-0830-synthese.md),
       `modale-calories.png`) : « Ma digestion » se rouvre seule, puis « Votre repère de calories » bloque l'écran (voulu
       après le 1ᵉʳ repas, POLISH-SIM-215, mais la persona ventre ne compte pas ses calories). Une feuille au plus après
