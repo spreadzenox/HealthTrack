@@ -59,6 +59,7 @@
  *                                          --habits=history : « Méditation » répondue chaque jour noté (Objectifs, 4b)
  *   npm run visual -- --empty --routes=/nutrition --first-meal  # un seul repas, noté aujourd'hui (POLISH-SIM-97)
  *   npm run visual -- --routes=/ma-journee --first-meal  # … et la feuille « Votre repère du jour » (R29-REPAS-CALORIES)
+ *   npm run visual -- --routes=/ma-journee --first-meal=earlier  # repas noté plus tôt : l'onglet n'ouvre pas la feuille (POLISH-SIM-215)
  *   npm run visual -- --routes=/tendances --cycle --click="Jour > Jour précédent"  # règles d'hier : ligne « Règles » (CYCLE-1b, 7a)
  *   npm run visual -- --routes=/ --calibration  # notes de bien-être d'hier seulement : calibration de départ
  *                                          en cours (BE-BIAIS-2, 1 jour sur 3, note du jour demandée)
@@ -618,6 +619,10 @@ async function main() {
     if (startAt) {
       await context.clock.install({ time: startAt })
       await context.clock.resume()
+    }
+    if (args['first-meal'] && args['first-meal'] !== 'earlier') {
+      // POLISH-SIM-215 : la feuille du repère ne vient que juste après un repas noté ; on simule ce geste.
+      await context.addInitScript(() => sessionStorage.setItem('healthtrack_meal_noted_at', String(Date.now())))
     }
     if (args['day-done']) {
       // La feuille du repère (R29-REPAS-CALORIES) s'ouvre au premier repas : déjà vue, pour voir la journée finie.

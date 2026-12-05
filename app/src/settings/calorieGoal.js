@@ -52,7 +52,7 @@ export function setCalorieGoal(patch) {
 }
 
 /**
- * La feuille « Votre repère de calories » est proposée une seule fois, au premier repas noté sans repère (maquette
+ * La feuille « Votre repère de calories » est proposée une seule fois, juste après le premier repas noté sans repère (maquette
  * calories-du-jour, capture 2). Fermée, acceptée ou refusée : elle ne revient plus ; le repère se règle ensuite dans
  * Paramètres › « Calories du jour ». Marque locale, hors de l'export (ce n'est pas une donnée de la personne).
  */
@@ -72,10 +72,37 @@ export function markCalorieOfferSeen() {
   } catch { /* ignore */ }
 }
 
-/** La feuille s'ouvre si l'on compte, sans repère, avec au moins un repas aujourd'hui, et jamais deux fois. */
-export function shouldOfferCalorieTarget(task) {
+/**
+ * POLISH-SIM-215 : la feuille suit le geste. Elle s'ouvrait en touchant l'onglet Ma journée dès qu'un repas du jour
+ * existait (« je n'avais rien demandé »). Elle ne s'ouvre plus que dans les minutes qui suivent un repas noté dans
+ * l'app (« Terminé » ramène sur Ma journée). Heure gardée pour la session seulement (sessionStorage), hors de l'export.
+ */
+export const MEAL_OFFER_WINDOW_MS = 10 * 60 * 1000
+export const MEAL_NOTED_KEY = 'healthtrack_meal_noted_at'
+
+/** Un repas vient d'être noté (Food, NewMealForm) ; `null` oublie (tests). */
+export function markMealNoted(at = Date.now()) {
+  try {
+    if (at == null) sessionStorage.removeItem(MEAL_NOTED_KEY)
+    else sessionStorage.setItem(MEAL_NOTED_KEY, String(at))
+  } catch { /* ignore */ }
+}
+
+function mealNotedAt() {
+  try {
+    const v = Number(sessionStorage.getItem(MEAL_NOTED_KEY))
+    return Number.isFinite(v) && v > 0 ? v : null
+  } catch {
+    return null
+  }
+}
+
+/** La feuille s'ouvre si l'on compte, sans repère, juste après un repas noté, et jamais deux fois. */
+export function shouldOfferCalorieTarget(task, now = Date.now()) {
+  const at = mealNotedAt()
+  const justNoted = at != null && now >= at && now - at <= MEAL_OFFER_WINDOW_MS
   return Boolean(task && task.id === 'calories' && task.counting && !task.target && task.meals?.length > 0
-    && !calorieOfferSeen())
+    && justNoted && !calorieOfferSeen())
 }
 
 /** Point de départ de « Choisir un nombre » quand le profil manque. */

@@ -6,6 +6,7 @@ import { MEAL_ADD_PATH } from '../components/MealPhotoButton'
 import { takePendingMealPhoto } from '../services/mealPhotoHandoff'
 import '../Food.css'
 import { listEntries, createEntry } from '../storage/localHealthStorage'
+import { markMealNoted } from '../settings/calorieGoal'
 import AiCreditsHint from '../components/AiCreditsHint'
 import { aiPrivacyHint, analyzeMealPhoto, canAnalyzeMeals, MISSING_KEY_MESSAGE, needsAiConsent, rememberAiConsent } from '../services/mealAi'
 import useDisclosure from '../hooks/useDisclosure'
@@ -250,6 +251,7 @@ export default function Food({ add = false }) {
         },
       })
       setSavedId(id)
+      markMealNoted()
       loadRecent()
       window.dispatchEvent(new CustomEvent('health-entries-updated'))
     } catch (err) {
