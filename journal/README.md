@@ -9,7 +9,7 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
-**🩹 05/12 01:30 : la feuille « Votre repère de calories » ne s'ouvre plus en touchant l'onglet Ma journée (POLISH-SIM-215).** Une persona au 14ᵉ jour la voyait surgir sans rien avoir demandé : un repas du matin suffisait. Elle vient maintenant seulement juste après le repas que vous notez, une seule fois ([sans feuille](runs/captures/2026-12-05-0130/ma-journee-sans-feuille.png), [après un repas](runs/captures/2026-12-05-0130/feuille-apres-repas.png)). Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. Envois du 04/12 au soir (TestFlight, Alpha) toujours pas partis à 00:30 UTC. [Compte rendu](runs/2026-12-05-0130-repere-apres-repas.md).
+**🩹 05/12 01:30 : la feuille « Votre repère de calories » ne s'ouvre plus en touchant l'onglet Ma journée (POLISH-SIM-215).** Une persona au 14ᵉ jour la voyait surgir sans rien avoir demandé : un repas du matin suffisait. Elle vient maintenant seulement juste après le repas que vous notez, une seule fois ([sans feuille](runs/captures/2026-12-05-0130/ma-journee-sans-feuille.png), [après un repas](runs/captures/2026-12-05-0130/feuille-apres-repas.png)). Android et iPhone (code partagé) ; **#1445**, un build iPhone, merge au run suivant. Envois du 04/12 au soir (TestFlight, Alpha) toujours pas partis à 00:30 UTC. [Compte rendu](runs/2026-12-05-0130-repere-apres-repas.md).
 
 **🔀 05/12 00:30 : #1443 mergée, le merge repasse (release v1033, APK 35,7 Mo).** main ab60d9f : Tendances › Jour dit « noté « douleur », la plus forte · bilan du jour « gêne » » (captures Android et iPhone lues au run de 22:30). Envois du 04/12 au soir pas encore partis à 23:35 UTC (TestFlight +3,2 h, Alpha +0,8 h ; CD-CRON-RETARD) ; le lancement manuel de TestFlight est refusé par les permissions de la session. TestFlight : **1473.1473** chez « Testeurs Halcya ». Parité 70 % (33/47). [Compte rendu](runs/2026-12-05-0030-merge-1443.md).
 
@@ -249,7 +249,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
-| 05/12 01:30 — [Repère après le repas](runs/2026-12-05-0130-repere-apres-repas.md) | 🩹 | POLISH-SIM-215 : la feuille du repère de calories ne s'ouvre plus en touchant l'onglet, seulement juste après un repas noté (tests rouges avant) ; en PR. |
+| 05/12 01:30 — [Repère après le repas](runs/2026-12-05-0130-repere-apres-repas.md) | 🩹 | POLISH-SIM-215 : la feuille du repère de calories ne s'ouvre plus en touchant l'onglet, seulement juste après un repas noté (tests rouges avant) ; #1445. |
 | 05/12 00:30 — [#1443 mergée](runs/2026-12-05-0030-merge-1443.md) | 🔀 | #1443 mergée, release v1033 ; envois du soir en retard. |
 | 04/12 23:30 — [Merge refusé](runs/2026-12-04-2330-merge-refuse.md) | ⛔ | Merge de #1443 refusé une 2ᵉ fois. |
 | 04/12 22:30 — [Build iPhone de #1443](runs/2026-12-04-2230-build-ios-1443.md) | 🔍⛔ | Build iPhone relancé, vert ; merge refusé ; POLISH-SIM-217 rattaché à PERSONAS-OUTIL-9. |

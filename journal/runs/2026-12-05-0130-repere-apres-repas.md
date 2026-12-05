@@ -30,6 +30,6 @@ J14 qui voyait « Votre repère de calories » s'ouvrir toute seule en touchant 
   (CD-CRON-RETARD) ; aucune nouvelle build à soumettre à l'examen bêta.
 
 ## Suite proposée
-1. Build iPhone de la PR (passée « prête »), lire la capture iPhone de Ma journée, merger au run suivant.
+1. Build iPhone de **#1445** (passée « prête »), lire la capture iPhone de Ma journée, merger au run suivant.
 2. POLISH-SIM-216 (« Encore 6 choses » devient 7 après le repère), 218, PERSONAS-OUTIL-9.
 3. Relever le départ de TestFlight et de l'Alpha du 04/12 ; soumettre la build à l'examen bêta dès qu'Apple l'a traitée.
