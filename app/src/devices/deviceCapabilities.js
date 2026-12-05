@@ -10,6 +10,9 @@ import { matchHealthApp } from './healthApps'
 /** Mesures montrées, dans l'ordre, avec leur thème (couleur de DESIGN.md). */
 export const MEASURES = [
   { id: 'steps', label: 'Pas', theme: 'activity' },
+  // POLISH-SIM-227 : Sources dit « dépense » reçue ; l'accueil le dit aussi. Tout téléphone l'estime : jamais
+  // rangée dans « pas mesuré par vos appareils »
+  { id: 'calories', label: 'Dépense', theme: 'activity', onlyIfReceived: true },
   { id: 'sleep', label: 'Durée du sommeil', theme: 'sleep' },
   { id: 'stages', label: 'Phases du sommeil', theme: 'sleep' },
   { id: 'heartRate', label: 'Fréquence cardiaque', theme: 'body' },
@@ -88,6 +91,8 @@ export function measuresOf(entry) {
   switch (entry?.type) {
     case 'steps':
       return ['steps']
+    case 'calories':
+      return ['calories']
     case 'sleep':
       return SLEEP_STAGES.has(p.sleepState) ? ['sleep', 'stages'] : ['sleep']
     case 'heart_rate': {
@@ -138,7 +143,7 @@ export function measureStatuses({ entries = [], appIds = [], watch }) {
   const groups = THEMES.map((t) => ({ theme: t.id, label: t.label, items: items.filter((i) => i.theme === t.id && i.status !== 'none') }))
     .filter((g) => g.items.length)
   // Sans montre, la liste de ce que le téléphone ne mesure pas n'apprend rien
-  const notMeasured = watch === false ? [] : items.filter((i) => i.status === 'none').map((i) => i.label)
+  const notMeasured = watch === false ? [] : items.filter((i) => i.status === 'none' && !i.onlyIfReceived).map((i) => i.label)
   return { groups, notMeasured }
 }
 

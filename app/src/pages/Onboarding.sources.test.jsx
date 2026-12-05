@@ -276,6 +276,14 @@ describe('Nouvel accueil (ACC-5) : mesures par thème', () => {
     expect(screen.queryByRole('heading', { name: /Vos 30 derniers jours/ })).toBeNull()
   })
 
+  it('POLISH-SIM-227 : la dépense que Sources dit reçue est aussi dans « Bien reçu »', async () => {
+    const sam = (type, payload = {}) => ({ type, source: 'health_connect', at: new Date(Date.now() - 86400000).toISOString(), payload: { sourceName: 'com.sec.android.app.shealth', ...payload } })
+    stored.entries = [sam('steps', { count: 8000 }), sam('calories', { value: 2100 })]
+    saveOnboarding({ flow: FLOW_VERSION, lastScreen: 'auto', watch: 'no', health: 'granted', imported: true })
+    renderAt()
+    expect(await screen.findByText('Bien reçu : pas, dépense.')).toBeInTheDocument()
+  })
+
   it('REFONTE-5b-2 : ce qui est reçu tient en une ligne, sans répéter les tuiles ; seules les limites gardent leur ligne', async () => {
     const sam = (type, payload = {}) => ({ type, source: 'health_connect', at: new Date(Date.now() - 86400000).toISOString(), payload: { sourceName: 'com.sec.android.app.shealth', ...payload } })
     stored.entries = [sam('steps', { count: 8000 }), sam('heart_rate', { bpm: 70 })]

@@ -1831,9 +1831,14 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       relisant la capture de #1464) : FAIT (05/12 22:30), le titre des chiffres devient « Vos chiffres », chaque
       tuile dit sa période. Test `Onboarding.sources.test.jsx` (rouge avant) ;
       [capture](runs/captures/2026-12-05-2230/trouve-vos-chiffres.png). Sur main (#1465, 05/12 23:30).
-    - [ ] **POLISH-SIM-227 — La dépense du téléphone annoncée, jamais montrée** (`sources.png`) : Sources dit
+    - [x] **POLISH-SIM-227 — La dépense du téléphone annoncée, jamais montrée** (`sources.png`) : Sources dit
       « pas, dépense » reçus de Samsung Health, l'accueil « Bien reçu : pas. », l'Accueil ne montre que les pas.
       Les deux écrans d'accord sur ce qui est reçu ; la courbe de la dépense relève de PROP-SIM-24.
+      FAIT (06/12 00:30) : « Dépense » rejoint les mesures de l'accueil (activité, après les pas) : « Bien reçu : pas,
+      dépense. » ; jamais dans « pas mesuré par vos appareils » (tout téléphone l'estime). Tests
+      `deviceCapabilities.test.js` et `Onboarding.sources.test.jsx` (3 rouges avant) ;
+      [capture](runs/captures/2026-12-06-0030/trouve-depense.png). La montrer ailleurs que dans l'export et les
+      analyses reste PROP-SIM-24.
     - [ ] **POLISH-SIM-228 — « Un arbuste pour l'îlot ! » sans arbuste visible** (`accueil.png`, J1) : vérifier en
       captures que le cadeau du jour apparaît sur l'îlot au jour 1.
     - [ ] **POLISH-SIM-229 — Habitudes de l'accueil : Méditation pré-cochée, « environ 1 minute » fixe**

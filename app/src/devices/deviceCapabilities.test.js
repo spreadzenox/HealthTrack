@@ -26,7 +26,20 @@ describe('catalogue des mesures par app (ACC-5)', () => {
     expect(measuresOf(e('sleep', { sleepState: 'asleep' }))).toEqual(['sleep'])
     expect(measuresOf(e('heart_rate', { subtype: 'heartRateVariability' }))).toEqual(['hrv'])
     expect(measuresOf(e('heart_rate'))).toEqual(['heartRate'])
-    expect(measuresOf(e('calories'))).toEqual([])
+    expect(measuresOf(e('calories'))).toEqual(['calories'])
+  })
+})
+
+describe('POLISH-SIM-227 : la dépense reçue est dite, comme dans Sources', () => {
+  it('reçue : « Dépense » dans l’activité, juste après les pas', () => {
+    const res = measureStatuses({ entries: [e('steps'), e('calories')], watch: false })
+    expect(res.groups[0].items.map((i) => [i.label, i.status])).toEqual([['Pas', 'received'], ['Dépense', 'received']])
+  })
+
+  it('pas reçue : jamais dans « pas mesuré par vos appareils »', () => {
+    const res = measureStatuses({ entries: [e('steps')] })
+    expect(res.notMeasured).not.toContain('Dépense')
+    expect(statusOf(res, 'calories')).toBeUndefined()
   })
 })
 
@@ -64,7 +77,7 @@ describe('measureStatuses : ce qui est arrivé d’abord, la raison ensuite', ()
   it('téléphone seul : seulement les pas, tout le reste en une ligne', () => {
     const res = measureStatuses({ entries: [e('steps', { sourceName: 'Google Fit' })] })
     expect(res.groups).toHaveLength(1)
-    expect(res.notMeasured).toHaveLength(MEASURES.length - 1)
+    expect(res.notMeasured).toHaveLength(MEASURES.filter((m) => !m.onlyIfReceived).length - 1)
   })
 
   // POLISH-REVUE-6 : « Non, pas pour l'instant » à la question de la montre ; Samsung Health envoie les pas du téléphone
