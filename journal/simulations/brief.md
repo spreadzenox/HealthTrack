@@ -21,7 +21,7 @@ TA MISSION : fais 4 à 6 tâches concrètes que TA persona voudrait faire (ex. c
 
 RAPPORT : écris un fichier Markdown à OUTFILE avec exactement ce modèle :
 
-# Simulation — <Persona> — J<n> — 2026-11-08 03:40
+# Simulation — <Persona> — J<n> — __DATE__
 
 - **Persona** : <n° et nom> — <description>
 - **Configuration** : <n° et nom> (<appareils>, poids <x> %) — données reçues / absentes
@@ -39,4 +39,4 @@ RAPPORT : écris un fichier Markdown à OUTFILE avec exactement ce modèle :
 ## Constats → étapes POLISH au BACKLOG
 - [ ] <constat concret et actionnable : écran, élément, problème, proposition courte>
 
-Copie 4 à 6 captures clés (celles citées) avec : cp <shot> journal/simulations/captures/SIMID/<nom-court>.png (crée le dossier avec mkdir -p ; c'est la seule écriture autorisée, avec le rapport). Ta réponse finale : les 5 constats les plus importants, une ligne chacun.
+Copie 4 à 6 captures clés (celles citées) avec : cp <shot> __CAPDIR__/<nom-court>.png (crée le dossier avant : mkdir -p __CAPDIR__ ; c'est la seule écriture autorisée, avec le rapport). Ta réponse finale : les 5 constats les plus importants, une ligne chacun.

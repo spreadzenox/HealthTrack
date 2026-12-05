@@ -8,6 +8,7 @@
  *     --day=14 --port=7811 --simid=2026-12-03-0830-ventre-sans-technique-J14 --out=/tmp/sim-1/consigne.txt \
  *     [--notes="Health Connect, le sommeil estimé et la lecture du visage n'existent pas dans cette version web."]
  *
+ * Le titre du rapport prend la date du simid et les captures un chemin absolu (PERSONAS-OUTIL-8, 05/12).
  * Sort en erreur (code 1) si un marqueur reste, si le port n'est pas le bon ou si la consigne est plus courte que le
  * brief. Personas : journal/PERSONAS.md (4 et 5 retirées le 13/11, brief de la refonte § 3.1).
  */
@@ -23,15 +24,26 @@ export const PERSONAS = {
   7: { name: 'Stressé et pressé', description: 'Veut se sentir mieux, ne notera presque rien.' },
 }
 
-const MARKERS = /__PORT__|\bOUTFILE\b|\bSIMID\b/g
+const MARKERS = /__PORT__|__DATE__|__CAPDIR__|\bOUTFILE\b|\bSIMID\b/g
 
-export function buildConsigne({ brief, persona, equipment, day, port, simid, outfile, notes }) {
+/** « 2026-12-03-1930-… » → « 2026-12-03 19:30 » (PERSONAS-OUTIL-8 : le titre du rapport porte la date du run). */
+export function simidDate(simid) {
+  const m = /^(\d{4}-\d{2}-\d{2})-(\d{2})(\d{2})-/.exec(simid || '')
+  return m ? `${m[1]} ${m[2]}:${m[3]}` : null
+}
+
+export function buildConsigne({ brief, persona, equipment, day, port, simid, outfile, capdir, notes }) {
   const p = PERSONAS[persona]
   if (!p) throw new Error(`persona inconnue ou retirée : ${persona} (choix : ${Object.keys(PERSONAS).join(', ')})`)
   if (!brief || !equipment || !day || !port || !simid) throw new Error('brief, equipment, day, port et simid sont requis')
+  const date = simidDate(simid)
+  if (!date) throw new Error(`simid sans date AAAA-MM-JJ-HHMM- en tête : ${simid}`)
   const report = outfile || `journal/simulations/${simid}.md`
+  const captures = capdir || `journal/simulations/captures/${simid}`
   const body = brief
     .replaceAll('__PORT__', String(port))
+    .replaceAll('__DATE__', date)
+    .replaceAll('__CAPDIR__', captures)
     .replace(/\bOUTFILE\b/g, report)
     .replace(/\bSIMID\b/g, simid)
   const moment = Number(day) === 1
@@ -71,6 +83,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     const text = buildConsigne({
       brief, persona: Number(o.persona), equipment: o.equipment, day: Number(o.day), port: Number(o.port),
       simid: o.simid, notes: o.notes, outfile: o.simid && resolve(root, `journal/simulations/${o.simid}.md`),
+      capdir: o.simid && resolve(root, `journal/simulations/captures/${o.simid}`),
     })
     const problems = checkConsigne(text, { port: Number(o.port), briefLength: brief.length })
     if (problems.length) throw new Error(problems.join(' ; '))

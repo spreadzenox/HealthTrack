@@ -30,8 +30,9 @@ prorata des poids, moment uniforme parmi 1, 14, 45 ; une configuration iPhone es
 `node scripts/persona/consigne.mjs --persona=2 --equipment="Samsung + Galaxy Watch (config 4)" --day=14 --port=7811
 --simid=AAAA-MM-JJ-HHMM-<persona>-J<n> --out=<dossier>/consigne.txt [--notes="…"]` écrit le brief avec la persona
 (n°, nom, description de `../PERSONAS.md`), le matériel et le moment en tête, le port, le rapport et le dossier des
-captures substitués. Il refuse (code 1) une persona retirée (4, 5), un marqueur resté, un autre port ou un brief
-tronqué. On colle ensuite **tout le contenu du fichier** dans le message de lancement de l'agent. Tests :
+captures substitués ; le titre du rapport prend la date du simid et la commande `cp` le chemin absolu du dossier
+des captures (PERSONAS-OUTIL-8, 05/12). Il refuse (code 1) une persona retirée (4, 5), un simid sans date, un
+marqueur resté, un autre port ou un brief tronqué. On colle ensuite **tout le contenu du fichier** dans le message de lancement de l'agent. Tests :
 `consigne.test.mjs`.
 
 **Mise à jour depuis la version des testeurs (`--legacy`, 16/11, REFONTE-UPG-0)** : pour un jour > 1, rejoue un
