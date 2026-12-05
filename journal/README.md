@@ -9,7 +9,7 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
-**🔀 05/12 23:30 : #1465 mergée (captures Android et iPhone lues) ; « Vos chiffres » part ce soir avec la version des testeurs.** Run court : la PR du run précédent avait tous ses checks verts, y compris le build iPhone. TestFlight : **1497.1497** chez « Testeurs Halcya » (build du soir pas encore partie à 23:30) ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-05-2330-merge-vos-chiffres.md)
+**🔀 05/12 23:30 : #1465 mergée (release v1050, APK 35,7 Mo ; captures Android et iPhone lues) ; « Vos chiffres » part ce soir avec la version des testeurs.** Run court : la PR du run précédent avait tous ses checks verts, y compris le build iPhone. TestFlight : **1497.1497** chez « Testeurs Halcya » (build du soir pas encore partie à 23:30) ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-05-2330-merge-vos-chiffres.md)
 
 **🔀🩹 05/12 22:30 : #1464 mergée (release v1049, APK 35,7 Mo ; captures Android et iPhone lues) ; au-dessus de vos pas, le titre ne contredit plus le chiffre (POLISH-SIM-226b).** En relisant la capture de #1464, « Ce que Halcya a trouvé » titrait « Vos 30 derniers jours » au-dessus de « 6 386 pas par jour d'habitude, ces 14 derniers jours ». Le titre devient « Vos chiffres » ; chaque chiffre dit sa période ([capture](runs/captures/2026-12-05-2230/trouve-vos-chiffres.png)). Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. TestFlight : **1497.1497** chez « Testeurs Halcya » (build du soir pas encore partie à ce run) ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-05-2230-vos-chiffres.md)
 
@@ -293,7 +293,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
-| 05/12 23:30 — [Merge Vos chiffres](runs/2026-12-05-2330-merge-vos-chiffres.md) | 🔀 | #1465 mergée (e4b1d19) ; captures Android et iPhone lues. |
+| 05/12 23:30 — [Merge Vos chiffres](runs/2026-12-05-2330-merge-vos-chiffres.md) | 🔀 | #1465 mergée (v1050) ; captures Android et iPhone lues. |
 | 05/12 22:30 — [Vos chiffres](runs/2026-12-05-2230-vos-chiffres.md) | 🔀🩹 | #1464 mergée (v1049) ; POLISH-SIM-226b en PR (titre « Vos chiffres » au-dessus des chiffres de l'accueil). |
 | 05/12 21:30 — [Pas d'habitude](runs/2026-12-05-2130-pas-habitude.md) | 🩹 | POLISH-SIM-226 en PR (au jour 1, l'accueil donne la médiane des pas de l'Accueil, « ces 14 derniers jours »). |
 | 05/12 19:30 — [Portion prise](runs/2026-12-05-1930-portion-prise.md) | 🩹 | #1461 déjà sur main ; POLISH-REVUE-7 en PR (réintroduction : « J'ai pris ma portion », légende « Vos portions » alignée). |

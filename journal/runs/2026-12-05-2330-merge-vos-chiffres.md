@@ -1,7 +1,7 @@
 # 05/12 23:30 — #1465 mergée (POLISH-SIM-226b)
 
 **Type** : 🔀 · **Contrôle d'intégrité** : empreinte conforme (dd430fbd…) · **Android** : main au départ **5fc0dde**,
-puis **e4b1d19** après le merge de #1465 · **TestFlight** : 1497.1497 chez « Testeurs Halcya » ; build iOS du soir
+puis **e4b1d19** après le merge de #1465 (Build & Release vert, release **v1050**, APK 35 721 273 octets) · **TestFlight** : 1497.1497 chez « Testeurs Halcya » ; build iOS du soir
 pas encore lancée à 23:30 · **Parité** : 70 % (33/47, inchangée : code partagé)
 
 ## Pourquoi
@@ -16,8 +16,7 @@ Priorité (b) : la PR #1465 du run de 22:30 attendait son build iPhone. Tous ses
 - Le correctif part avec la version Alpha de 23:45.
 
 ## Vérifications
-- Checks de la PR verts ; « Build & Release » de e4b1d19 lancé sur main (résultat noté au run suivant si ce run
-  se termine avant).
+- Checks de la PR verts ; « Build & Release » de e4b1d19 vert : release v1050, APK 35 721 273 octets.
 
 ## Suite proposée
 1. Vérifier la release de e4b1d19 et l'envoi Alpha du soir ; la build TestFlight du soir et sa soumission au groupe
