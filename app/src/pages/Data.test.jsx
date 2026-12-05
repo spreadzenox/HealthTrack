@@ -300,6 +300,13 @@ describe('Data page — import (aperçu puis choix)', () => {
     expect(importFromJson).not.toHaveBeenCalled()
   })
 
+  // POLISH-SIM-225 : sans montre, l'aperçu ne parle pas de montre
+  it('names imported measures without assuming a watch', async () => {
+    await chooseFile()
+    const line = screen.getByText(/2 mesures importées/)
+    expect(line.textContent).toBe('1 repas · 2 mesures importées')
+  })
+
   // POLISH-SIM-73 : la sauvegarde porte le nom de la marque ; l'import ne regarde jamais le nom du fichier.
   it.each(['healthtrack-export-2026-10-01.json', 'halcya-export-2026-11-14.json', 'sauvegarde (2).json'])(
     'imports « %s » whatever its name',

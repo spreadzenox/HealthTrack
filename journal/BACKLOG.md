@@ -1787,8 +1787,13 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       (05/12 08:30, [synthèse](simulations/2026-12-05-0830-synthese.md), `bien-etre-familles.png`) : deux périodes sans le dire ; « Moyen terme (de 2 à 6 jours avant) :
       14 jours sur 35… encore 21 » incompris. Nommer la période sur les deux écrans ; la ligne des délais relève de
       PROP-SIM-22.
-    - [ ] **POLISH-SIM-225 — Réglages › Sauvegarde parle des « mesures de vos montres » sans montre** (05/12 08:30,
+    - [x] **POLISH-SIM-225 — Réglages › Sauvegarde parle des « mesures de vos montres » sans montre** (05/12 08:30,
       [synthèse](simulations/2026-12-05-0830-synthese.md)) : dire « vos mesures importées » quand aucune montre n'est connue.
+      FAIT (05/12 14:30) : « mesures importées » vaut avec ou sans montre, donc partout, sans détecter la montre :
+      carte « Exporter pour un tableur » et aperçu d'une sauvegarde à importer (« 1 402 mesures importées », au lieu de
+      « mesures (montre, balance…) ») ([CSV](runs/captures/2026-12-05-1430/sauvegarde-csv.png),
+      [aperçu](runs/captures/2026-12-05-1430/sauvegarde-apercu-import.png)). Tests `CsvExportCard.test.jsx` et
+      `Data.test.jsx`, rouges avant.
     - [ ] **PROP-SIM-24 — Oxygène du sang et cœur dans Tendances** (proposition, mode polish : maquette avant code) :
       Sources dit « cœur, oxygène du sang » reçus (Zepp), le « + » de Tendances ne les propose pas.
       04/12 20:30 : relevé aussi pour la dépense (kcal) du téléphone, à comparer aux calories mangées (Tout

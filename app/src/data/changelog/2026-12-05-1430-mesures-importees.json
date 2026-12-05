@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-05",
+  "kind": "correctif",
+  "title": "La sauvegarde ne suppose plus que vous avez une montre",
+  "items": [
+    "Dans Réglages › Sauvegarde, l'export pour un tableur et l'aperçu d'une sauvegarde parlent de « mesures importées » : celles du téléphone, d'une montre ou d'une balance."
+  ]
+}

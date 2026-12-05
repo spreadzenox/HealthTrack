@@ -46,7 +46,7 @@ function formatDay(at) {
   return localeDate(at, { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
-/** « 12 repas · 30 notes de bien-être · 2 cigarettes · 1 200 mesures (montre, balance…) » */
+/** « 12 repas · 30 notes de bien-être · 2 cigarettes · 1 200 mesures importées » (POLISH-SIM-225) */
 function describeBackupContent(byType) {
   const { food = 0, wellbeing = 0, cigarette = 0, face_burst: face = 0, cycle = 0, ...rest } = byType
   const measures = Object.values(rest).reduce((a, b) => a + b, 0)
@@ -55,7 +55,7 @@ function describeBackupContent(byType) {
   if (wellbeing) parts.push(plural(wellbeing, 'note de bien-être', 'notes de bien-être'))
   if (cigarette) parts.push(plural(cigarette, 'cigarette'))
   if (cycle) parts.push(plural(cycle, 'note de cycle', 'notes de cycle'))
-  if (measures) parts.push(`${plural(measures, 'mesure')} (montre, balance…)`)
+  if (measures) parts.push(`${plural(measures, 'mesure importée', 'mesures importées')}`)
   if (face) parts.push(plural(face, 'lecture du visage', 'lectures du visage'))
   return parts.join(' · ')
 }
