@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔀🩹 05/12 22:30 : #1464 mergée (release v1049, APK 35,7 Mo ; captures Android et iPhone lues) ; au-dessus de vos pas, le titre ne contredit plus le chiffre (POLISH-SIM-226b).** En relisant la capture de #1464, « Ce que Halcya a trouvé » titrait « Vos 30 derniers jours » au-dessus de « 6 386 pas par jour d'habitude, ces 14 derniers jours ». Le titre devient « Vos chiffres » ; chaque chiffre dit sa période ([capture](runs/captures/2026-12-05-2230/trouve-vos-chiffres.png)). Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. TestFlight : **1497.1497** chez « Testeurs Halcya » (build du soir pas encore partie à ce run) ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-05-2230-vos-chiffres.md)
+
 **🩹 05/12 21:30 : au premier lancement, vos pas ont le même chiffre à l'accueil et sur l'Accueil (POLISH-SIM-226).** Une persona lisait 7 561 pas par jour dans « Ce que Halcya a trouvé », puis « d'habitude 6 386 » sur la carte Pas : une moyenne de 30 jours contre votre jour habituel des 14 derniers jours. L'accueil reprend le second : « 6 386 pas par jour d'habitude, ces 14 derniers jours » ([capture](runs/captures/2026-12-05-2130/trouve-pas-habitude.png)). Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. TestFlight : **1497.1497** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-05-2130-pas-habitude.md)
 
 **💡 05/12 20:30 : deux personas du soir ; #1462 mergée (POLISH-REVUE-7, capture iPhone de la réintroduction lue).** « Stressé et pressé » (jour 1, Android seul) passe l'accueil vite, note son bien-être en 3 gestes et un repas, mais lit 7 561 pas par jour sur 30 jours à l'accueil puis « d'habitude 6 386 » sur l'Accueil ([capture](simulations/captures/2026-12-05-2030-stresse-et-presse-J1/pas-accueil.png)), ne trouve pas la dépense que Sources dit recevoir, et se perd dans quatre délais différents. « Prendre soin de soi » (jour 45, Android + Xiaomi) note un repas, mais ne trouve ni objectif de poids ni saisie rapide de sa pesée : 7ᵉ fois. Étapes POLISH-SIM-226 à 229. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Synthèse](simulations/2026-12-05-2030-synthese.md), [compte rendu](runs/2026-12-05-2030-personas-soir.md).
@@ -289,6 +291,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 05/12 22:30 — [Vos chiffres](runs/2026-12-05-2230-vos-chiffres.md) | 🔀🩹 | #1464 mergée (v1049) ; POLISH-SIM-226b en PR (titre « Vos chiffres » au-dessus des chiffres de l'accueil). |
 | 05/12 21:30 — [Pas d'habitude](runs/2026-12-05-2130-pas-habitude.md) | 🩹 | POLISH-SIM-226 en PR (au jour 1, l'accueil donne la médiane des pas de l'Accueil, « ces 14 derniers jours »). |
 | 05/12 19:30 — [Portion prise](runs/2026-12-05-1930-portion-prise.md) | 🩹 | #1461 déjà sur main ; POLISH-REVUE-7 en PR (réintroduction : « J'ai pris ma portion », légende « Vos portions » alignée). |
 | 05/12 18:30 — [Consigne datée](runs/2026-12-05-1830-consigne-date.md) | 🔀🧰 | #1460 mergée ; PERSONAS-OUTIL-8 en PR (date du run et chemin absolu des captures dans la consigne des personas). |

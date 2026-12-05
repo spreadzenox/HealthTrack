@@ -638,7 +638,8 @@ function FoundStep({ health, imported, onImported, installed, huawei, watch }) {
       )}
       {facts?.length > 0 && (
         <>
-          <h2 className="onb-leaves-group">Vos {IMPORT_SPAN}</h2>
+          {/* POLISH-SIM-226b : chaque tuile dit sa période (« ces 14 derniers jours », « sur 12 nuits ») */}
+          <h2 className="onb-leaves-group">Vos chiffres</h2>
           <ul className="onb-facts">
             {facts.map((f) => (
               <li key={f.key} className={`onb-fact onb-fact--${f.key}`}>
