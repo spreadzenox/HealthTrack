@@ -167,6 +167,22 @@ describe('DayChecklist (refonte étape 3)', () => {
     expect(props.onGut).toHaveBeenCalled()
   })
 
+  it('« Encore 3 choses » touchée dit lesquelles, calories du repère et heure du bilan comprises (POLISH-SIM-216)', () => {
+    localStorage.setItem('healthtrack_calorie_goal', JSON.stringify({ enabled: true, targetKcal: 2250 }))
+    const gene = { id: 'g1', type: 'gut', at: at(8, 32), payload: { level: 'discomfort' } }
+    const salade = { id: 'm1', type: 'food', at: at(8), payload: { dish: 'Tartine', items: [{ ingredient: 'Abondance', quantity_g: 100 }] } }
+    show({ askGut: true, entries: [gene, salade], now: new Date(2026, 10, 15, 9, 0) })
+    fireEvent.click(screen.getByRole('button', { name: /Encore 3 choses aujourd’hui/ }))
+    const todo = screen.getByRole('list', { name: 'Ce qui reste' })
+    const items = [...todo.querySelectorAll('li')].map((li) => li.textContent)
+    expect(items[0]).toMatch(/^Calories du jour : \d+\u00a0kcal sur 2\s250\u00a0kcal$/)
+    expect(items.slice(1)).toEqual([
+      'Bien-être',
+      'Votre digestion ce soir, à partir de 18 h',
+    ])
+    localStorage.clear()
+  })
+
   it('une ligne faite part de la liste et passe dans « Déjà noté », que l’on ouvre pour modifier', async () => {
     const { again, props } = show({ entries: [] })
     again({ entries: [note] })

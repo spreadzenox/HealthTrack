@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import PilouBanner from './PilouBanner'
 import { saveCompanion, setCompanionName } from './companionState'
 
@@ -39,6 +39,19 @@ describe('PilouBanner', () => {
     const { container } = show([], { tasks: [{ id: 'calories', done: false }, { id: 'wellbeing', done: true }], remaining: 1 })
     const dots = [...container.querySelectorAll('.day-dot')].map((d) => d.classList.contains('is-todo'))
     expect(dots).toEqual([false, true])
+  })
+
+  it('touchée, la ligne « Encore 2 choses » dit lesquelles (POLISH-SIM-216)', () => {
+    show([], { todo: ['Calories du jour : 533 sur 2 250 kcal', 'Bien-être'] })
+    const toggle = screen.getByRole('button', { name: /Encore 2 choses aujourd’hui/ })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByText('Bien-être')).not.toBeInTheDocument()
+    fireEvent.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByText('Calories du jour : 533 sur 2 250 kcal')).toBeInTheDocument()
+    expect(screen.getByText('Bien-être')).toBeInTheDocument()
+    fireEvent.click(toggle)
+    expect(screen.queryByText('Bien-être')).not.toBeInTheDocument()
   })
 
   it('un repas noté le nourrit, avec son nom', () => {
