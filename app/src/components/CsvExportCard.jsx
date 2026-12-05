@@ -44,7 +44,7 @@ export default function CsvExportCard({ disabled = false }) {
     <div className="data-block" data-testid="csv-export">
       <h3 className="section-title">Exporter pour un tableur</h3>
       <p className="data-hint">
-        Un fichier CSV, une ligne par saisie : repas, digestion, bien-être et mesures de vos montres. Pour restaurer vos
+        Un fichier CSV, une ligne par saisie : repas, digestion, bien-être et mesures importées. Pour restaurer vos
         données, gardez la sauvegarde JSON.
       </p>
       <button type="button" className="btn btn-secondary" onClick={handleExport} disabled={disabled || busy}>

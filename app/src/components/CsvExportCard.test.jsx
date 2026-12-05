@@ -47,9 +47,11 @@ describe('CsvExportCard (EXPORT-CSV)', () => {
     expect((await screen.findByTestId('csv-contents')).textContent).toBe('3 lignes, du 20/11/2026 au 22/11/2026 : Cœur 2\u00a0· Oxygène du sang 1')
   })
 
-  it('le texte de la carte dit que les mesures des montres sont dedans', () => {
+  it('le texte de la carte dit que les mesures importées sont dedans, sans supposer une montre (POLISH-SIM-225)', () => {
     render(<CsvExportCard />)
-    expect(screen.getByText(/mesures de vos montres/)).toBeInTheDocument()
+    const hint = screen.getByText(/mesures importées/)
+    expect(hint).toBeInTheDocument()
+    expect(hint.textContent).not.toMatch(/montre/i)
   })
 
   it('Android : « dans Documents » ; iPhone : « dans l’app Fichiers »', async () => {
