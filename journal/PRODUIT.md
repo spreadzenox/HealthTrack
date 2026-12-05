@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **05/12 07:30** — **PERSONAS-OUTIL-9** (outillage) : au jour 1, l'outil des personas simule Health Connect (accès à donner à l'accueil) ; plus de « vous notez vous-même » avec 30 jours de pas importés. TestFlight : 1497.1497 approuvée, 1473.1473 expirée. POLISH-REVUE-6 relevé (« votre montre la mesure » sans montre).
 - **05/12 06:30** — **PERSONAS-OUTIL-9** (outillage, rien dans l'app) : `npm run visual -- --wellbeing-today=first` simule un jour 1 (mesures importées, rien de noté avant la note du jour) ; capture du correctif POLISH-SIM-218 lue, clair et sombre.
 - **05/12 05:30** — #1447 mergée (POLISH-SIM-218 sur main, 059436b). Alpha du 04/12 : 101498 placée à 03:55 UTC, en examen chez Google.
 - **05/12 04:30** — #1446 (journal) mergée ; build TestFlight 1497.1497 soumise à l'examen bêta. **POLISH-SIM-218** : après la première note de bien-être, Tendances › Semaine garde la courbe des pas et dit quand celle du bien-être arrive, au lieu de « Choisissez une courbe ». En PR, un build iPhone, merge au run suivant.

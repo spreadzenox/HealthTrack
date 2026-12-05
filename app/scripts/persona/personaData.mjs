@@ -267,3 +267,19 @@ export function freshOnboarding({ goals, doneAt }) {
   const gut = goals.some((g) => GUT_CHOICES.has(g))
   return { done: true, endedBy: 'completed', doneAt, step: 6, maxStep: 6, goals: ['wellbeing', ...(gut ? ['gut'] : [])], goalsVersion: 2, flow: 2 }
 }
+
+// --- Health Connect (ou Santé) à l'accueil du jour 1 (PERSONAS-OUTIL-9) ---
+
+/** `--health` : `on` (défaut) = le téléphone a Health Connect, ou Santé sur iPhone ; `none` = il ne l'a pas. */
+export const HEALTH = ['on', 'none']
+
+/**
+ * Faut-il le connecteur simulé de l'accueil (`window.__healthtrackFakeHealthConnect`, `healthConnector()`) ?
+ * Au jour 1, le navigateur n'a pas de Health Connect : le temps 2 disait « pas sur ce téléphone » et le temps 3
+ * « vous notez vous-même » alors que 30 jours de mesures étaient importés (POLISH-SIM-217). Le connecteur simulé
+ * demande l'accès (« Autoriser ») comme le vrai, puis « Ce que Halcya a trouvé » relit les mesures déjà injectées.
+ */
+export function fakeHealthStore({ day, health = 'on' }) {
+  if (!HEALTH.includes(health)) throw new Error(`Health Connect inconnu : ${health} (attendu : ${HEALTH.join(', ')})`)
+  return day <= 1 && health === 'on'
+}

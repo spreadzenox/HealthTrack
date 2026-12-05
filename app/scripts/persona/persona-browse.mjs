@@ -21,6 +21,9 @@
  *                             « Apple Watch », jamais Samsung Health ; PERSONAS-OUTIL-3). L'écran garde l'apparence web ;
  *                             l'app se croit sur iOS (« Santé », PERSONAS-OUTIL-6), sans plugins natifs
  *     [--platform=web]        avec --store=appstore : plateforme web comme avant le 29/11
+ *     [--health=none]         jour 1 : téléphone sans Health Connect (ni Santé). Par défaut, l'accueil trouve Health
+ *                             Connect (ou Santé) et demande l'accès ; « Ce que Halcya a trouvé » montre alors les
+ *                             30 jours de mesures injectés (PERSONAS-OUTIL-9, POLISH-SIM-217)
  *
  * Gestes (GET, réponse JSON { shot, url } ; la capture est un PNG à lire) :
  *   /start                     capture de l'écran actuel
@@ -42,7 +45,7 @@ import { createRequire } from 'node:module'
 import { execSync } from 'node:child_process'
 import { generateDemoEntries } from '../visual/demoData.mjs'
 import { gotoRoute } from '../visual/navigate.mjs'
-import { personaEntries, latestSeenFor, legacyLastSeen, legacyOnboarding, legacyTrial, freshOnboarding } from './personaData.mjs'
+import { personaEntries, latestSeenFor, legacyLastSeen, legacyOnboarding, legacyTrial, freshOnboarding, fakeHealthStore } from './personaData.mjs'
 import { buildIndex, fakeMealFromDescription, DEFAULT_MEAL } from './fakeMeal.mjs'
 
 const APP_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
@@ -137,6 +140,10 @@ if (day === 1) {
       localStorage.setItem('healthtrack_onboarding', JSON.stringify({ done: false, step: 0, maxStep: 1 }))
     }
   })
+}
+// Jour 1 : Health Connect (ou Santé) simulé, accès à donner au temps 2 comme sur le téléphone (PERSONAS-OUTIL-9)
+if (fakeHealthStore({ day, health: String(args.health || 'on') })) {
+  await context.addInitScript(() => { window.__healthtrackFakeHealthConnect = true })
 }
 if (day > 1) {
   await context.addInitScript(({ doneAt, latestId, goals, mealConsent, onboarding }) => {
