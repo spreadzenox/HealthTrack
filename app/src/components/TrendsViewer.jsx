@@ -330,7 +330,17 @@ export default function TrendsViewer({
     () => buildTrendSeries({ states, days, period: period === 'day' ? 'month' : period, now: now || new Date() }),
     [states, days, period, now],
   )
-  const shown = keys.filter((k) => data.available.includes(k))
+  const month = useMemo(
+    () => buildTrendSeries({ states, days, period: 'month', now: now || new Date() }),
+    [states, days, now],
+  )
+  const chosen = keys.filter((k) => data.available.includes(k))
+  // POLISH-SIM-218 : au jour 1, la première note de bien-être ouvre Jour ; en Semaine ou Mois, le bien-être n'a pas
+  // encore sa courbe (3 jours). Plutôt que « Choisissez une courbe » sur un graphique vide, la première courbe qui
+  // existe (les pas) reste affichée, et le bien-être dit quand la sienne arrive.
+  const filled = period !== 'day' && !chosen.length && keys.length > 0 && keys.every((k) => k === 'wellbeing')
+    && !month.available.includes('wellbeing') && data.available.length > 0
+  const shown = filled ? data.available.slice(0, 1) : chosen
   const addable = data.available.filter((k) => canAdd(shown, k))
   // POLISH-SIM-158 : une mesure d'une troisième unité ne disparaît plus de « + » : grisée, avec la raison
   const blocked = data.available.filter((k) => !shown.includes(k) && !canAdd(shown, k))
@@ -353,10 +363,6 @@ export default function TrendsViewer({
   // POLISH-SIM-81b : en Semaine, une mesure choisie qui n'a de courbe qu'en Mois reste dans les puces, grisée ;
   // la toucher ramène au Mois (elle disparaissait sans un mot, jusqu'à « Choisissez une courbe »)
   const absent = period === 'week' ? keys.filter((k) => !data.available.includes(k)) : []
-  const month = useMemo(
-    () => buildTrendSeries({ states, days, period: 'month', now: now || new Date() }),
-    [states, days, now],
-  )
   const monthOnly = absent.filter((k) => month.available.includes(k))
   // POLISH-SIM-94 : mesures relevées (au moins une valeur ce mois-ci) qui n'ont pas encore leurs 3 points
   const pending = TREND_MEASURES.filter((m) => !m.state && !month.available.includes(m.key)
@@ -387,7 +393,7 @@ export default function TrendsViewer({
   const requested = keys.filter((k) => trendMeasure(k) && !month.available.includes(k))
   // Aucune courbe du tout : les mesures en attente disent aussi quand elles arrivent (une seule pesée, POLISH-SIM-94)
   const waiting = data.available.length ? requested : [...new Set([...requested, ...pending])]
-  const waitingNote = !isDay && !shown.length && waiting.length ? (
+  const waitingNote = !isDay && (!shown.length || filled) && waiting.length ? (
     <ul className="trends-waiting">
       {waiting.map((k) => (
         <li key={k}>{trendMeasure(k).label} : la courbe arrive {waitText(k)}.</li>
@@ -526,6 +532,7 @@ export default function TrendsViewer({
         </>
       ) : shown.length ? (
         <>
+          {filled && waitingNote}
           <Chart data={chartData} keys={shown} selected={sel} onSelect={setSelected} marks={marks} />
           {noteTone && (
             <ul className="trends-legend is-period" aria-label="Légende" data-tone={noteTone}>

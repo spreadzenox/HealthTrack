@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🩹 05/12 04:30 : Tendances › Semaine ne se vide plus après votre première note de bien-être (POLISH-SIM-218).** Au jour 1, une persona voyait la courbe des pas, notait son bien-être, puis touchait Semaine : plus de graphique, seulement « Choisissez une courbe ». Le bien-être n'a sa courbe qu'au 3ᵉ jour ; d'ici là, la courbe des pas reste et une ligne dit « Bien-être : la courbe arrive après 3 jours de mesures. ». Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. TestFlight : **1497.1497** (envoi du 04/12) ajoutée au groupe « Testeurs Halcya » et soumise à l'examen bêta. L'Alpha du 04/12 n'est toujours pas partie à 03:40 UTC (+4,9 h, CD-CRON-RETARD). [Compte rendu](runs/2026-12-05-0430-tendances-semaine.md).
+
 **🔀 05/12 03:30 : #1445 mergée, le merge repasse (release v1034, APK 35,7 Mo) ; dans Ma journée, la feuille « Votre repère de calories » ne vient plus qu'après le repas que vous notez.** main 002be35 (POLISH-SIM-215, captures lues au run de 02:30). L'envoi TestFlight du 04/12 est parti à 02:27 UTC (+6,1 h, sur efb2fb8, donc sans ce correctif) ; l'Alpha du 04/12 pas encore. Pas de code à ce run (Build & Release en cours sur main). [Compte rendu](runs/2026-12-05-0330-merge-1445.md).
 
 **⛔ 05/12 02:30 : #1445 verte, merge refusé par les permissions de la session ; à faire par l'orchestrateur : merger #1445 (POLISH-SIM-215, repère de calories après un repas), puis ce journal.** Tous les checks verts, branche à jour, captures lues. Envois du 04/12 au soir toujours pas partis à 01:31 UTC (TestFlight +5,2 h, Alpha +2,8 h). [Compte rendu](runs/2026-12-05-0230-merge-1445-refuse.md).
@@ -224,7 +226,7 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v1030** (#1439, 04/12 18:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101472** (b5dbbec, partie le 03/12 à 21:50 UTC) en examen chez Google | **1473.1473** (build du 03/12) chez « Testeurs Halcya », approuvée le 04/12 ; 1462.1462 et 1444.1444 expirées ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
+| Dernière version | release **v1034** (#1445, 05/12 03:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101472** (b5dbbec, partie le 03/12 à 21:50 UTC), celle du 04/12 pas encore partie | **1497.1497** (build du 04/12) soumise à l'examen bêta le 05/12 à 03:31 UTC ; **1473.1473** chez « Testeurs Halcya », approuvée le 04/12 ; 1462.1462 et 1444.1444 expirées ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -253,6 +255,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 05/12 04:30 — [Tendances › Semaine après la 1re note](runs/2026-12-05-0430-tendances-semaine.md) | 🩹 | POLISH-SIM-218 en PR ; #1446 mergée ; 1497.1497 soumise à l'examen bêta. |
 | 05/12 03:30 — [#1445 mergée](runs/2026-12-05-0330-merge-1445.md) | 🔀 | #1445 mergée ; TestFlight du 04/12 parti à 02:27 UTC, Alpha en retard. |
 | 05/12 02:30 — [Merge de #1445 refusé](runs/2026-12-05-0230-merge-1445-refuse.md) | ⛔ | #1445 verte, merge refusé ; envois du soir toujours en retard. |
 | 05/12 00:30 — [#1443 mergée](runs/2026-12-05-0030-merge-1443.md) | 🔀 | #1443 mergée, release v1033 ; envois du soir en retard. |
