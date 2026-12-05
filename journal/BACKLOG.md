@@ -1827,6 +1827,10 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       les 14, l'accueil donne la médiane de l'Accueil, « pas par jour d'habitude, ces 14 derniers jours » ; sinon la
       moyenne comme avant. Tests `firstImport.test.js` (2 rouges avant) ;
       [capture](runs/captures/2026-12-05-2130/trouve-pas-habitude.png).
+    - [x] **POLISH-SIM-226b — Titre « Vos 30 derniers jours » au-dessus de « ces 14 derniers jours »** (relevé en
+      relisant la capture de #1464) : FAIT (05/12 22:30), le titre des chiffres devient « Vos chiffres », chaque
+      tuile dit sa période. Test `Onboarding.sources.test.jsx` (rouge avant) ;
+      [capture](runs/captures/2026-12-05-2230/trouve-vos-chiffres.png).
     - [ ] **POLISH-SIM-227 — La dépense du téléphone annoncée, jamais montrée** (`sources.png`) : Sources dit
       « pas, dépense » reçus de Samsung Health, l'accueil « Bien reçu : pas. », l'Accueil ne montre que les pas.
       Les deux écrans d'accord sur ce qui est reçu ; la courbe de la dépense relève de PROP-SIM-24.

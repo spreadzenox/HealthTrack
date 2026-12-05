@@ -3,6 +3,7 @@
   "kind": "correctif",
   "title": "Vos pas : le même chiffre à l'accueil et sur l'Accueil",
   "items": [
-    "Au premier lancement, « Ce que Halcya a trouvé » donnait une moyenne de pas sur 30 jours, et la carte Pas de l'Accueil un autre chiffre « d'habitude ». Les deux disent maintenant votre jour habituel des 14 derniers jours."
+    "Au premier lancement, « Ce que Halcya a trouvé » donnait une moyenne de pas sur 30 jours, et la carte Pas de l'Accueil un autre chiffre « d'habitude ». Les deux disent maintenant votre jour habituel des 14 derniers jours.",
+    "Le titre au-dessus de ces chiffres devient « Vos chiffres » : chacun dit sa période."
   ]
 }

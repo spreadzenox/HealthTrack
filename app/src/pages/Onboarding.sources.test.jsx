@@ -266,6 +266,16 @@ describe('Nouvel accueil (ACC-5) : mesures par thème', () => {
     expect(screen.getByText(/Pas mesuré par vos appareils : durée du sommeil/)).toBeInTheDocument()
   })
 
+  it('POLISH-SIM-226b : le titre des chiffres n’annonce pas 30 jours au-dessus d’un « ces 14 derniers jours »', async () => {
+    const day = (n) => ({ type: 'steps', source: 'health_connect', at: new Date(Date.now() - n * 86400000).toISOString(), payload: { value: 6000 + n, sourceName: 'com.sec.android.app.shealth' } })
+    stored.entries = Array.from({ length: 10 }, (_, i) => day(i + 1))
+    saveOnboarding({ flow: FLOW_VERSION, lastScreen: 'auto', watch: 'yes', health: 'granted', imported: true })
+    renderAt()
+    expect(await screen.findByText('pas par jour d’habitude, ces 14 derniers jours')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Vos chiffres' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /Vos 30 derniers jours/ })).toBeNull()
+  })
+
   it('REFONTE-5b-2 : ce qui est reçu tient en une ligne, sans répéter les tuiles ; seules les limites gardent leur ligne', async () => {
     const sam = (type, payload = {}) => ({ type, source: 'health_connect', at: new Date(Date.now() - 86400000).toISOString(), payload: { sourceName: 'com.sec.android.app.shealth', ...payload } })
     stored.entries = [sam('steps', { count: 8000 }), sam('heart_rate', { bpm: 70 })]
