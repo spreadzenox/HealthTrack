@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🩹 05/12 19:30 : dans la réintroduction guidée, le bouton du jour dit « J'ai pris ma portion » (POLISH-REVUE-7) ; #1461 déjà sur main.** Revue en captures d'un écran peu revu : pendant le test du lactose, le bouton disait « J'ai mangé ma portion (250 ml) » pour du lait. Il vaut maintenant pour un aliment comme pour une boisson ([capture sombre](runs/captures/2026-12-05-1930/portion-prise-sombre.png)) ; « Vos portions » s'aligne aussi sur le titre de l'aliment ([capture](runs/captures/2026-12-05-1930/vos-portions-aligne.png)). Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. TestFlight : **1497.1497** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-05-1930-portion-prise.md)
+
 **🔀🧰 05/12 18:30 : #1460 mergée (POLISH-SIM-PESTO, captures Android et iPhone lues) ; la consigne des personas porte la date du run (PERSONAS-OUTIL-8).** Rien ne change dans l'app : le pesto à 20 g part ce soir avec la version des testeurs. Outillage : la consigne donnée aux agents des personas mettait une date d'exemple du 8/11 dans le titre du rapport et un chemin relatif pour copier les captures ; elle prend maintenant la date du run et le chemin complet du dossier. TestFlight : **1497.1497** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-05-1830-consigne-date.md)
 
 **🔀🩹 05/12 17:30 : #1459 mergée (POLISH-SIM-216, captures Android et iPhone lues) ; un pesto ajouté à un repas compte 20 g, pas 100 g (POLISH-SIM-PESTO).** En ajoutant un aliment à la main, tout partait de 100 g : un pesto faisait 370 kcal d'un geste, une huile 900. L'huile et le beurre partent maintenant de 10 g, un pesto, une mayonnaise ou une confiture de 20 g ; une sauce tomate garde 100 g ([capture](runs/captures/2026-12-05-1730/pesto-20g.png)). Les fructanes du pesto restent « inconnus » : aucune mesure publiée ne dit combien d'ail il contient. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-05-1730-portion-condiment.md)
@@ -283,6 +285,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 05/12 19:30 — [Portion prise](runs/2026-12-05-1930-portion-prise.md) | 🩹 | #1461 déjà sur main ; POLISH-REVUE-7 en PR (réintroduction : « J'ai pris ma portion », légende « Vos portions » alignée). |
 | 05/12 18:30 — [Consigne datée](runs/2026-12-05-1830-consigne-date.md) | 🔀🧰 | #1460 mergée ; PERSONAS-OUTIL-8 en PR (date du run et chemin absolu des captures dans la consigne des personas). |
 | 05/12 17:30 — [Portion d'un condiment](runs/2026-12-05-1730-portion-condiment.md) | 🔀🩹 | #1459 mergée ; POLISH-SIM-PESTO en PR (pesto 20 g, huile 10 g). |
 | 05/12 16:30 — [Ce qui reste](runs/2026-12-05-1630-ce-qui-reste.md) | 🔀🩹 | #1458 mergée ; POLISH-SIM-216 en PR (« Encore N choses » touchée dit lesquelles). |

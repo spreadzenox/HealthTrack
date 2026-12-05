@@ -1609,6 +1609,11 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       de la digestion. `DoctorReportCard` prend `tone="neutral"` dans `Data.jsx` (allure `data-block`) et garde le pêche
       dans « Votre confort digestif ». Test `DoctorReportCard.test.jsx` (rouge d'abord) ; capture
       `runs/captures/2026-12-04-1430/sauvegarde-rapport-clair.png`.
+    - [x] **POLISH-REVUE-7 — Réintroduction : « J'ai mangé ma portion (250 ml) » pour du lait** (FAIT 05/12 19:30, revue
+      en captures `--play --subscription=active --routes=/reintroduction --fodmap` et `--fodmap=day2`, clair et sombre) :
+      le bouton du jour dit « J'ai pris ma portion », pour un aliment comme pour une boisson ; « Vos portions » (légende
+      du plan) perd les 2 px de marge intérieure du navigateur et s'aligne sur le titre. Test `Reintroduction.test.jsx`
+      (rouge d'abord) ; captures `runs/captures/2026-12-05-1930/`.
     - [ ] **POLISH-REVUE-4 — Vos repas : 560 + 224 kcal, « ≈ 783 kcal » pour la journée** (relevé 04/12 13:30, décision
       à prendre, pas un correctif) : le total du jour est la somme exacte arrondie une fois (`mealKcalExact`, choix
       gardé par POLISH-SIM-210 pour que Ma journée, Nutrition et « Vos apports jusqu'ici » donnent le même chiffre) ;
