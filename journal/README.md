@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**⛔ 05/12 02:30 : #1445 verte, merge refusé par les permissions de la session ; à faire par l'orchestrateur : merger #1445 (POLISH-SIM-215, repère de calories après un repas), puis ce journal.** Tous les checks verts, branche à jour, captures lues. Envois du 04/12 au soir toujours pas partis à 01:31 UTC (TestFlight +5,2 h, Alpha +2,8 h). [Compte rendu](runs/2026-12-05-0230-merge-1445-refuse.md).
+
 **🔀 05/12 00:30 : #1443 mergée, le merge repasse (release v1033, APK 35,7 Mo).** main ab60d9f : Tendances › Jour dit « noté « douleur », la plus forte · bilan du jour « gêne » » (captures Android et iPhone lues au run de 22:30). Envois du 04/12 au soir pas encore partis à 23:35 UTC (TestFlight +3,2 h, Alpha +0,8 h ; CD-CRON-RETARD) ; le lancement manuel de TestFlight est refusé par les permissions de la session. TestFlight : **1473.1473** chez « Testeurs Halcya ». Parité 70 % (33/47). [Compte rendu](runs/2026-12-05-0030-merge-1443.md).
 
 **⛔ 04/12 23:30 : merge refusé une 2ᵉ fois ; à faire par l'orchestrateur : rendre aux sessions de la routine le droit de merger, ou merger #1443 puis #1444.** #1443 (Tendances › Jour : « noté « douleur », la plus forte · bilan du jour « gêne » ») est verte, à jour sur main et ses captures sont lues des deux côtés. Pas de nouvelle PR tant que rien ne peut se merger. Envoi TestFlight du soir pas encore parti à 23:30. [Compte rendu](runs/2026-12-04-2330-merge-refuse.md).
@@ -247,6 +249,8 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 05/12 02:30 — [Merge de #1445 refusé](runs/2026-12-05-0230-merge-1445-refuse.md) | ⛔ | #1445 verte, merge refusé ; envois du soir toujours en retard. |
+| 05/12 00:30 — [#1443 mergée](runs/2026-12-05-0030-merge-1443.md) | 🔀 | #1443 mergée, release v1033 ; envois du soir en retard. |
 | 04/12 21:30 — [Bilan du jour dans Tendances](runs/2026-12-04-2130-bilan-du-jour.md) | 🩹🔍 | POLISH-SIM-214 : la fiche du jour nomme le bilan à côté de la crise (tests rouges avant) ; 212 et 213 non reproduits, 219 vu (même tenue que Paramètres) ; en PR. |
 | 04/12 20:30 — [#1441 mergée ; personas du soir](runs/2026-12-04-2030-personas-soir.md) | 🔀💡 | #1441 mergée ; Tout mesurer J1 (Android) et Ventre et données J14 (iPhone + Apple Watch + Withings) ; POLISH-SIM-212 à 219, PERSONAS-OUTIL-9. |
 | 04/12 19:30 — [#1440 mergée ; chemin des réglages](runs/2026-12-04-1930-reglages-chemin.md) | 🔀🩹 | #1440 mergée ; R29-REGLAGES-CHEMIN : la feuille du repère de calories dit « Réglages › Paramètres » (test rouge avant) ; job émulateur de main en panne d'infrastructure, refait ; en PR. |
