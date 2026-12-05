@@ -146,6 +146,7 @@ export default function DayChecklist({ entries, askGut = false, habits = [], now
   const [notedOpen, setNotedOpen] = useState(false)
   const tab = useCurrentTab()
   // R29-REPAS-CALORIES : au premier repas noté sans repère, la feuille du repère s'ouvre une fois.
+  // POLISH-SIM-215 : seulement juste après le repas noté, jamais en touchant l'onglet.
   // POLISH-SIM-185 : une seule feuille à la fois ; si une autre est ouverte, celle du repère attend qu'elle se ferme.
   const [, setGoalVersion] = useState(0)
   const offerTarget = !sheetOpen && shouldOfferCalorieTarget(list.tasks.find((t) => t.id === 'calories'))
