@@ -1771,10 +1771,18 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       FAIT (05/12 10:30) : `detailValue` rend la note du bien-être même avec 3 lectures du visage ou plus ; la ligne dit
       « votre note · estimation du jour 3,2 avec le visage » quand l'estimation s'en écarte ([clair](runs/captures/2026-12-05-1030/fiche-jour-note.png)).
       `noteText` (UPG-6, « vous avez noté 2,6 ») retiré : la note est le grand chiffre. Tests `trendsData.test.js`, rouges avant.
-    - [ ] **POLISH-SIM-223 — Après « Terminé » d'un repas, deux feuilles s'enchaînent** (05/12 08:30, [synthèse](simulations/2026-12-05-0830-synthese.md),
+    - [x] **POLISH-SIM-223 — Après « Terminé » d'un repas, deux feuilles s'enchaînent** (05/12 08:30, [synthèse](simulations/2026-12-05-0830-synthese.md),
       `modale-calories.png`) : « Ma digestion » se rouvre seule, puis « Votre repère de calories » bloque l'écran (voulu
       après le 1ᵉʳ repas, POLISH-SIM-215, mais la persona ventre ne compte pas ses calories). Une feuille au plus après
       un repas ; vérifier pourquoi « Ma digestion » se rouvre.
+      FAIT (05/12 13:30) : « Noter maintenant » (Objectifs › confort digestif) arrive sur Ma journée avec l'état
+      `{ open: 'digestion' }`, resté sur l'entrée de l'historique ; « Terminé » (retour arrière) remontait la page avec
+      cet état. `Dashboard` l'efface (`navigate(…, { replace: true, state: null })`) une fois lu. Après « Terminé », une
+      seule feuille : le repère de calories, proposé une fois avec « Ne pas compter les calories » ; « Plus tard » ne
+      rouvre rien ([après Terminé](runs/captures/2026-12-05-1330/apres-termine.png),
+      [après Plus tard](runs/captures/2026-12-05-1330/apres-plus-tard.png)). Tests `Dashboard.test.jsx`, rouges avant.
+      Laissé tel quel : le repère proposé à qui ne vise que le ventre (choix R29, POLISH-SIM-215 ; une proposition
+      au propriétaire si une autre persona le relève).
     - [ ] **POLISH-SIM-224 — « Votre bien-être » : « 19 repas en 14 jours » contre « 9 repas · 6 jours » dans Nutrition**
       (05/12 08:30, [synthèse](simulations/2026-12-05-0830-synthese.md), `bien-etre-familles.png`) : deux périodes sans le dire ; « Moyen terme (de 2 à 6 jours avant) :
       14 jours sur 35… encore 21 » incompris. Nommer la période sur les deux écrans ; la ligne des délais relève de
