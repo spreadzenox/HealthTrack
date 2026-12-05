@@ -1741,11 +1741,14 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       Samsung Health et 7 729 pas par jour sur 29 jours ([temps 2](runs/captures/2026-12-05-0730/accueil-temps2-health-connect.png),
       [temps 3](runs/captures/2026-12-05-0730/accueil-temps3-trouve.png)). Plus de « vous notez vous-même ». Test
       `personaData.test.mjs`, rouge avant. Reste : source Samsung avec Health Connect coupé (jour > 1), Apple Watch nommée.
-    - [ ] **POLISH-REVUE-6 — Accueil sans montre : « votre montre la mesure »** (relevé 05/12 07:30 en rejouant le jour 1,
+    - [x] **POLISH-REVUE-6 — Accueil sans montre : « votre montre la mesure »** (relevé 05/12 07:30 en rejouant le jour 1,
       téléphone seul, après « Non, pas pour l'instant ») : sous « Ce que Halcya a trouvé », la ligne « Variabilité
       cardiaque » dit « votre montre la mesure, Samsung ne la partage pas avec Health Connect », et « Cœur au repos »,
       « Tension » sont listés « pas partagée », alors que la personne vient de dire qu'elle n'a pas de montre. Sans
       montre, ne garder que ce que le téléphone mesure (ou rien). À reproduire en test (`measureStatuses`, `FoundStep`).
+      FAIT (05/12 12:30) : `measureStatuses({ watch: false })` ne dit plus « pas partagée » et vide la ligne « Pas
+      mesuré par vos appareils » ; reçu et « en partie » restent. `FoundStep` reçoit la réponse à la question de la
+      montre. Tests `deviceCapabilities.test.js`, rouges avant ([capture](runs/captures/2026-12-05-1230/trouve-sans-montre.png)).
     - [x] **POLISH-SIM-220 — « Premier score dans 1 jour noté » à côté de 3,4/5, 3ᵉ fois et 1ʳᵉ sur Android** (05/12 08:30,
       [synthèse](simulations/2026-12-05-0830-synthese.md), Ventre et données J14, `premier-score.png`, `objectifs-stable.png`) : « Votre confort digestif »
       dit « 13 sur 14 jours notés » et « Premier score dans 1 jour noté » quand Objectifs affiche 3,4/5 et 7 barres.

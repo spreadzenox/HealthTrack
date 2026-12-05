@@ -111,10 +111,11 @@ export function measuresOf(entry) {
 /**
  * Statut de chaque mesure : « reçu » (arrivé ces 30 jours), « en partie » (arrivé, ou annoncé, avec une limite),
  * « pas partagée » (l'appareil la mesure, son app ne la donne pas), sinon « pas mesuré ».
- * @param {{ entries: object[], appIds?: string[] }} p appIds : apps qui envoient ou qui sont installées
+ * @param {{ entries: object[], appIds?: string[], watch?: boolean }} p appIds : apps qui envoient ou qui sont installées ;
+ *   watch false : la personne a dit ne pas avoir de montre
  * @returns {{ groups: Array<{ theme: string, label: string, items: Array<{ id, label, status, reason }> }>, notMeasured: string[] }}
  */
-export function measureStatuses({ entries = [], appIds = [] }) {
+export function measureStatuses({ entries = [], appIds = [], watch }) {
   const received = new Set()
   const senders = new Set()
   for (const e of entries) {
@@ -130,12 +131,15 @@ export function measureStatuses({ entries = [], appIds = [] }) {
     const hidden = notes.find((n) => n[0] === NOT_SHARED)
     if (received.has(m.id)) return { ...m, status: partial ? 'partial' : 'received', reason: partial?.[1] ?? null }
     if (partial) return { ...m, status: 'partial', reason: partial[1] }
-    if (hidden) return { ...m, status: 'not_shared', reason: hidden[1] }
+    // POLISH-REVUE-6 : « pas partagée » parle de ce que mesure une montre ; sans montre, on ne le dit pas
+    if (hidden && watch !== false) return { ...m, status: 'not_shared', reason: hidden[1] }
     return { ...m, status: 'none', reason: null }
   })
   const groups = THEMES.map((t) => ({ theme: t.id, label: t.label, items: items.filter((i) => i.theme === t.id && i.status !== 'none') }))
     .filter((g) => g.items.length)
-  return { groups, notMeasured: items.filter((i) => i.status === 'none').map((i) => i.label) }
+  // Sans montre, la liste de ce que le téléphone ne mesure pas n'apprend rien
+  const notMeasured = watch === false ? [] : items.filter((i) => i.status === 'none').map((i) => i.label)
+  return { groups, notMeasured }
 }
 
 /** Libellé court du statut. */
