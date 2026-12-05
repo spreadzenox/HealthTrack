@@ -51,6 +51,8 @@
  *   npm run visual -- --routes=/tendances?vue=jour --no-face --wellbeing-today  # sans caméra : la note seule en Jour
  *   npm run visual -- --routes=/agir --history-days=2 --wellbeing-today  # Agir vide, bien-être noté il y a une heure
  *                                          --wellbeing-today=low : « Bof » il y a une minute (Accueil, jour difficile)
+ *   npm run visual -- --routes=/tendances --wellbeing-today=first --click=Semaine  # jour 1 : les mesures importées
+ *                                          restent, rien de noté dans l'app ni lu par le visage avant cette note (POLISH-SIM-218)
  *   npm run visual -- --routes=/ma-journee --day-done --tz=Pacific/Kiritimati  # Ma journée finie : « Plus rien à
  *                                          faire » (refonte étape 3 ; un fuseau où il est tard) ; =partial : un repas
  *                                          et le bien-être notés, « Déjà noté (2) »
@@ -1398,6 +1400,11 @@ async function main() {
       // --wellbeing-today=low : « Bof » noté il y a une minute, la note la plus récente du jour (jour difficile,
       // POLISH-PILOU-JOUR-DIFFICILE : la jauge de Pilou dit « Près de vous »).
       const low = args['wellbeing-today'] === 'low'
+      // --wellbeing-today=first : jour 1 d'une persona qui vient d'importer ses mesures. Rien de noté dans l'app
+      // (sources app_*) ni de lecture du visage : la note du jour est la toute première. Sinon les notes du ventre
+      // et des selles d'avant donnent au modèle des jours passés, et le bien-être a déjà sa courbe
+      // (Tendances › Semaine, POLISH-SIM-218, PERSONAS-OUTIL-9).
+      if (args['wellbeing-today'] === 'first') entries = entries.filter((e) => !String(e.source).startsWith('app_') && e.source !== 'face_sense')
       entries.push({ type: 'wellbeing', source: 'app_wellbeing', at: new Date(Date.now() - (low ? 60_000 : 3600_000)).toISOString(), payload: { score: low ? 1.25 : 4 } })
     }
     if (args.calibration) {
