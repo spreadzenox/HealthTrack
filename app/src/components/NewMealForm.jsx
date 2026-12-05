@@ -14,6 +14,7 @@ import MealFodmapLine from './MealFodmapLine'
 import { gutCardMode } from '../settings/onboarding'
 import AiCreditsHint from './AiCreditsHint'
 import NutritionTableGate from './NutritionTableGate'
+import { markMealNoted } from '../settings/calorieGoal'
 
 /**
  * Saisie d'un repas sans photo : vide (ingrédients ajoutés par recherche, ou déduits par l'IA
@@ -119,6 +120,7 @@ function NewMealFormForm({ title, dish, initialItems, onSaved, onCancel, autoFoc
         ...(slot && unchanged ? { slot } : {}),
       }
       await createEntry({ type: 'food', source: 'app_food', at, payload })
+      markMealNoted()
       window.dispatchEvent(new CustomEvent('health-entries-updated'))
       // POLISH-SIM-202 : le repas enregistré, pour que la confirmation le redise
       onSaved?.(payload)

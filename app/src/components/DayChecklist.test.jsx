@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent, within, waitFor } from '@testing-library/react'
 import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom'
 import DayChecklist from './DayChecklist'
+import { markMealNoted } from '../settings/calorieGoal'
 
 const at = (h, m = 0) => new Date(2026, 10, 15, h, m).toISOString()
 const meal = (h, dish) => ({ id: `m${h}`, type: 'food', at: at(h), payload: { dish } })
@@ -35,11 +36,13 @@ describe('DayChecklist (refonte étape 3)', () => {
 
   it('POLISH-SIM-185 : une autre feuille ouverte, celle du repère attend qu’elle se ferme', () => {
     localStorage.clear()
+    markMealNoted()
     const { again } = show({ entries: [meal(8, 'Tartines')], now: EVENING, sheetOpen: true })
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     again({ sheetOpen: false })
     expect(screen.getByRole('dialog', { name: 'Votre repère de calories' })).toBeInTheDocument()
     localStorage.clear()
+    markMealNoted(null)
   })
 
   it('une seule chose restante s’écrit au singulier', () => {
@@ -49,6 +52,7 @@ describe('DayChecklist (refonte étape 3)', () => {
 
   it('premier repas sans repère : la feuille « Votre repère de calories » s’ouvre une fois', async () => {
     localStorage.clear()
+    markMealNoted()
     const { unmount } = show({ entries: [meal(8, 'Tartines')], now: EVENING })
     expect(screen.getByRole('dialog', { name: 'Votre repère de calories' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Ne pas compter les calories' }))
@@ -56,6 +60,15 @@ describe('DayChecklist (refonte étape 3)', () => {
     expect(screen.getByRole('group', { name: 'Repas' })).toBeInTheDocument()
     unmount()
     localStorage.removeItem('healthtrack_calorie_goal')
+    show({ entries: [meal(8, 'Tartines')], now: EVENING })
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    localStorage.clear()
+    markMealNoted(null)
+  })
+
+  it('POLISH-SIM-215 : en touchant l’onglet avec un repas noté plus tôt, la feuille ne s’ouvre pas toute seule', () => {
+    localStorage.clear()
+    markMealNoted(null)
     show({ entries: [meal(8, 'Tartines')], now: EVENING })
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     localStorage.clear()

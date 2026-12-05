@@ -1687,9 +1687,15 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       du jour 2,1 ». Le chiffre reste celui du modèle (la note la plus marquée du jour, `stateSpace.observations`)
       ([capture](runs/captures/2026-12-04-2130/tendances-jour-bilan.png)). Tests `trendsDay.test.js`,
       `trendsData.test.js`, rouges avant.
-    - [ ] **POLISH-SIM-215 — Feuille du repère de calories ouverte en arrivant sur Ma journée** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md),
+    - [x] **POLISH-SIM-215 — Feuille du repère de calories ouverte en arrivant sur Ma journée** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md),
       `repere-calories-surprise.png`) : vérifier le déclencheur (après le premier repas ?) ; l'ouvrir sur le geste
       « Choisir mon repère », ou la proposer sans l'imposer.
+      FAIT (05/12 01:30) : cause, la feuille s'ouvrait dès qu'un repas du jour existait, donc en touchant l'onglet
+      (la persona J14 avait un repas du matin). Elle suit maintenant le geste : seulement dans les 10 min qui suivent un
+      repas noté dans l'app (`markMealNoted`, heure en sessionStorage, hors export), toujours une seule fois. Visuel :
+      `--first-meal` simule le geste, `--first-meal=earlier` l'arrivée sans geste ([sans feuille](runs/captures/2026-12-05-0130/ma-journee-sans-feuille.png),
+      [après le repas](runs/captures/2026-12-05-0130/feuille-apres-repas.png)). Tests `DayChecklist.test.jsx`,
+      `CalorieTargetSheet.test.jsx`, rouges avant.
     - [ ] **POLISH-SIM-216 — « Encore 6 choses » devient 7 après le repère** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), Tout mesurer J1) : un point plein
       disparaît alors que le repas reste ; 2ᵉ fois après POLISH-SIM-195. Garder le repas compté, ou dire « 231 sur
       2 340 kcal » sur la ligne.
@@ -2912,6 +2918,7 @@ textes exacts dans [`maquettes/accueil/`](maquettes/accueil/) (`TEXTES.md`, `maq
   « Play — Alpha » à la main) : autoriser le run horaire de 23:30 à lancer par `workflow_dispatch` les envois du soir
   quand le cron n'est pas parti, ou un déclencheur externe. Le lancement manuel de TestFlight a aussi été refusé par
   les permissions de la session à 07:30.
+  05/12 03:30 : « iOS — TestFlight » du 04/12 parti à 02:27 UTC (+6,1 h, sur efb2fb8) ; « Play — Alpha » pas encore parti à 02:35 UTC (+3,8 h).
   05/12 02:30 (01:31 UTC) : toujours aucun des deux (TestFlight +5,2 h, Alpha +2,8 h).
   05/12 00:30 (23:35 UTC) : ni TestFlight (20:20 UTC, +3,2 h) ni l'Alpha (22:45 UTC) du 04/12 partis ; « Play — Alpha »
   du 03/12 n'était parti que le 04/12 à 11:17 UTC (un 2ᵉ passage après celui de 21:50 UTC). Lancement manuel de

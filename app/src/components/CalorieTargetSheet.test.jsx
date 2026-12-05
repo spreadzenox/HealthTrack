@@ -2,23 +2,39 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import CalorieTargetSheet from './CalorieTargetSheet'
 import { IN_APP_SETTINGS } from '../config/distribution'
-import { profileComplete, getCalorieGoal, calorieOfferSeen, shouldOfferCalorieTarget } from '../settings/calorieGoal'
+import {
+  profileComplete, getCalorieGoal, calorieOfferSeen, shouldOfferCalorieTarget, markMealNoted, MEAL_OFFER_WINDOW_MS,
+} from '../settings/calorieGoal'
 
 const known = { sex: 'manual', age: 'manual', height: 'manual', weight: 'manual', activity: 'manual' }
 const full = { weightKg: 70, heightCm: 175, sex: 'M', age: 40, activity: 'moderate', origins: known }
 const empty = { weightKg: 70, heightCm: 170, activity: 'light', origins: { sex: 'default', age: 'default', height: 'default', weight: 'default', activity: 'default' } }
 
 describe('Feuille « Votre repère de calories » (R29-REPAS-CALORIES, 2e partie)', () => {
-  beforeEach(() => localStorage.clear())
+  beforeEach(() => {
+    localStorage.clear()
+    markMealNoted(null)
+  })
 
   it('s’ouvre une seule fois : au premier repas noté, si l’on compte sans repère', () => {
     const task = { id: 'calories', counting: true, target: null, meals: [{}] }
+    markMealNoted()
     expect(shouldOfferCalorieTarget(task)).toBe(true)
     expect(shouldOfferCalorieTarget({ ...task, meals: [] })).toBe(false)
     expect(shouldOfferCalorieTarget({ ...task, target: 1800 })).toBe(false)
     expect(shouldOfferCalorieTarget({ ...task, counting: false })).toBe(false)
     localStorage.setItem('healthtrack_calorie_offer_seen', '1')
     expect(shouldOfferCalorieTarget(task)).toBe(false)
+  })
+
+  it('ne s’ouvre pas en arrivant sur Ma journée sans repas noté à l’instant (POLISH-SIM-215)', () => {
+    const task = { id: 'calories', counting: true, target: null, meals: [{}] }
+    const t0 = Date.parse('2026-12-05T12:00:00')
+    // repas du matin, onglet touché plus tard : pas de feuille
+    expect(shouldOfferCalorieTarget(task, t0)).toBe(false)
+    markMealNoted(t0)
+    expect(shouldOfferCalorieTarget(task, t0 + 60_000)).toBe(true)
+    expect(shouldOfferCalorieTarget(task, t0 + MEAL_OFFER_WINDOW_MS + 1)).toBe(false)
   })
 
   it('profil complet : repère estimé, réglable par 50, gardé par « C’est mon repère »', async () => {
