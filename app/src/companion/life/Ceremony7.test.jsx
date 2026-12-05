@@ -62,7 +62,10 @@ describe('cérémonie du jour 7', () => {
 
 describe('Pilou guide dans Objectifs', () => {
   it('jamais triste, aucun chiffre de score', () => {
-    expect(guideLine({ state: 'score', trend: 'up' }).text).toBe('Plutôt une bonne semaine.')
+    expect(guideLine({ state: 'score', trend: 'up', score: 4, usual: 3.5 }).text).toBe('Plutôt une bonne semaine.')
+    // POLISH-SIM-221 : pas de phrase positive sous la moyenne habituelle
+    expect(guideLine({ state: 'score', trend: 'up', score: 2.9, usual: 3.5 }).text).toBe('Ça remonte ces derniers jours.')
+    expect(guideLine({ state: 'score', trend: null, score: 3.5 }).text).toBe('Je regarde vos semaines avec vous.')
     expect(guideLine({ state: 'score', trend: 'down' }).expr).toBe('reconfortant')
     expect(guideLine({ state: 'waiting', daysLeft: 1 }).text).toBe('Encore 1 jour noté pour votre premier score.')
     expect(guideLine({ state: 'waiting', daysLeft: 3 }).text).toBe('Encore 3 jours notés pour votre premier score.')

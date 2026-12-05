@@ -4,7 +4,7 @@
  */
 import { objectiveCard } from '../../services/objectivesOverview'
 
-/** @param {{ state: string, trend?: string|null, daysLeft?: number }|undefined} card la carte Bien-être */
+/** @param {{ state: string, trend?: string|null, daysLeft?: number, score?: number|null, usual?: number|null }|undefined} card la carte Bien-être */
 export function guideLine(card) {
   if (!card) return { expr: 'tranquille', text: 'Je regarde vos semaines avec vous.' }
   if (card.state === 'waiting') {
@@ -12,9 +12,15 @@ export function guideLine(card) {
     return { expr: 'curieux', text: `Encore ${n} jour${n > 1 ? 's' : ''} noté${n > 1 ? 's' : ''} pour votre premier score.` }
   }
   if (card.state === 'quiet') return { expr: 'tranquille', text: 'Notez votre bien-être quand vous voulez.' }
-  if (card.trend === 'up') return { expr: 'content', text: 'Plutôt une bonne semaine.' }
+  // POLISH-SIM-221 : pas de phrase positive sous la moyenne habituelle ; sans tendance nette, rien de jugé
+  if (card.trend === 'up') {
+    return Number.isFinite(card.usual) && card.score < card.usual
+      ? { expr: 'tranquille', text: 'Ça remonte ces derniers jours.' }
+      : { expr: 'content', text: 'Plutôt une bonne semaine.' }
+  }
   if (card.trend === 'down') return { expr: 'reconfortant', text: 'Une semaine plus chargée. Je reste près de vous.' }
-  return { expr: 'tranquille', text: 'Une semaine plutôt régulière.' }
+  if (card.trend === 'flat') return { expr: 'tranquille', text: 'Une semaine plutôt régulière.' }
+  return { expr: 'tranquille', text: 'Je regarde vos semaines avec vous.' }
 }
 
 /** Le bien-être a son premier score (7 jours notés) : la cérémonie du jour 7 peut avoir lieu. */

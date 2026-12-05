@@ -35,7 +35,7 @@ describe('Objectifs, vue d’ensemble (refonte « Compagnon », étape 6a)', () 
     const card = await screen.findByTestId('objective-wellbeing')
     expect(card).toHaveTextContent('Bien-être')
     expect(card).toHaveTextContent('3,4 / 5')
-    expect(card).toHaveTextContent('Plutôt en hausse cette semaine')
+    expect(card).toHaveTextContent('En hausse ces 3 derniers jours')
     expect(card).toHaveAttribute('href', '/recommendations/bien-etre')
   })
 
