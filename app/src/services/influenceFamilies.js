@@ -150,7 +150,7 @@ export function familyUsuals(days, now = new Date()) {
   const out = {}
   if (sleep != null) out.sleep = `${formatDuration(sleep)} par nuit`
   if (steps != null) out.activity = stepsText(steps)
-  if (meals > 0) out.nutrition = `${meals} repas en ${DEVIATION_WINDOW_DAYS} jours`
+  if (meals > 0) out.nutrition = `${meals} repas ces ${DEVIATION_WINDOW_DAYS} derniers jours`
   return out
 }
 

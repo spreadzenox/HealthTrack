@@ -151,6 +151,16 @@ describe('Nutrition page', () => {
     expect(legend).not.toMatch(/\bbas\b/)
   })
 
+  it('nomme la période : « 7 derniers jours », pas une plage de dates (POLISH-SIM-224)', async () => {
+    loadNutritionEntries.mockResolvedValueOnce([
+      { type: 'food', at: yesterdayNoon(), payload: { items: [{ ingredient: 'Abat, cuit (aliment moyen)', quantity_g: 200 }] } },
+    ])
+    const { container } = render(<MemoryRouter><Nutrition /></MemoryRouter>)
+    await screen.findByText(/1\s*jour\b/)
+    const intro = container.querySelector('.nutrition-intro').textContent.replace(/\u00a0/g, ' ')
+    expect(intro).toBe('Moyenne par jour saisi · 7 derniers jours · 1 repas sur 1 jour')
+  })
+
   it('premier repas du jour, rien les jours d’avant : « journée en cours », sans « des repas manquent » (POLISH-SIM-97)', async () => {
     // Minuit du jour en cours : toujours aujourd'hui et jamais dans le futur, quelle que soit l'heure du test.
     const todayStart = new Date()

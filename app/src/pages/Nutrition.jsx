@@ -145,8 +145,9 @@ export default function Nutrition() {
       ) : comparison ? (
         <>
           <p className="nutrition-intro">
-            Moyenne <strong>par jour saisi</strong>{'\u00a0· '}{comparison.periodLabel}{'\u00a0· '}
-            {comparison.mealCount}{'\u00a0'}repas{'\u00a0· '}{comparison.loggedDays}{'\u00a0'}jour
+            {/* POLISH-SIM-224 : la période nommée, comme « 19 repas ces 14 derniers jours » dans Votre bien-être. */}
+            Moyenne <strong>par jour saisi</strong>{'\u00a0· '}{comparison.windowDays}{'\u00a0'}derniers jours{'\u00a0· '}
+            {comparison.mealCount}{'\u00a0'}repas sur {comparison.loggedDays}{'\u00a0'}jour
             {comparison.loggedDays > 1 ? 's' : ''}
           </p>
           {/* Jours incomplets : le compte de repères atteints serait trompeur, l'avertissement le remplace */}

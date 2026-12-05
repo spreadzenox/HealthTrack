@@ -123,7 +123,6 @@ export function compareRecentIntake(entries, profile, { days = RECENT_WINDOW_DAY
 
   const energyPerDay = (totals.energy_kcal ?? 0) / divisor
   const energyTarget = dailyTargets.energy_kcal || 0
-  const fmt = new Intl.DateTimeFormat(appLocale(), { day: 'numeric', month: 'short' })
   const likelyIncomplete = mealCount > 0 && isLikelyIncompleteEnergy(energyPerDay, energyTarget)
   // POL-PLAY-75 : des repas manquent → « bas » ou « proche » ne voudraient rien dire (l'apport réel est plus élevé) ;
   // « atteint » et « limite dépassée » restent vrais malgré les repas manquants ; « sous la limite » non (POL-PLAY-97).
@@ -149,6 +148,5 @@ export function compareRecentIntake(entries, profile, { days = RECENT_WINDOW_DAY
     dayInProgress,
     // Statuts présents (légende sans entrée inutile)
     statuses: [...new Set(rows.filter((r) => !r.unmeasured).map((r) => r.status))].sort(),
-    periodLabel: `${fmt.format(start)} – ${fmt.format(now)}`,
   }
 }
