@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **05/12 06:30** — **PERSONAS-OUTIL-9** (outillage, rien dans l'app) : `npm run visual -- --wellbeing-today=first` simule un jour 1 (mesures importées, rien de noté avant la note du jour) ; capture du correctif POLISH-SIM-218 lue, clair et sombre.
 - **05/12 05:30** — #1447 mergée (POLISH-SIM-218 sur main, 059436b). Alpha du 04/12 : 101498 placée à 03:55 UTC, en examen chez Google.
 - **05/12 04:30** — #1446 (journal) mergée ; build TestFlight 1497.1497 soumise à l'examen bêta. **POLISH-SIM-218** : après la première note de bien-être, Tendances › Semaine garde la courbe des pas et dit quand celle du bien-être arrive, au lieu de « Choisissez une courbe ». En PR, un build iPhone, merge au run suivant.
 - **05/12 01:30** — **POLISH-SIM-215** : la feuille « Votre repère de calories » ne s'ouvre plus en touchant l'onglet Ma journée ; elle vient seulement dans les 10 minutes qui suivent un repas noté dans l'app (« Terminé » ramène sur Ma journée). En PR, un build iPhone, merge au run suivant.

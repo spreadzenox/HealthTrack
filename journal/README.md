@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🧰 05/12 06:30 : l'outil des captures sait montrer un jour 1 (PERSONAS-OUTIL-9, en partie) ; correctif POLISH-SIM-218 vu en vrai.** `--wellbeing-today=first` garde les mesures importées et retire tout ce qui a été noté dans l'app ou lu par le visage avant la note du jour. Tendances › Semaine montre alors la courbe du sommeil et « Bien-être : la courbe arrive après 3 jours de mesures. » ([clair](runs/captures/2026-12-05-0630/tendances-semaine-jour1.png), [sombre](runs/captures/2026-12-05-0630/tendances-semaine-jour1-sombre.png)). Pas de changement dans l'app. TestFlight : **1497.1497** toujours en examen bêta. [Compte rendu](runs/2026-12-05-0630-outil-jour1.md).
+
 **🔀 05/12 05:30 : #1447 mergée (release v1035, APK 35,7 Mo) : Tendances › Semaine ne se vide plus après votre première note de bien-être.** main 059436b (POLISH-SIM-218, captures Android et iPhone lues). L'Alpha du 04/12 est partie à 03:51 UTC (+4,1 h) : **101498** sur la piste des testeurs, Google l'examine. TestFlight : **1497.1497** en examen bêta. Pas de code à ce run (Build & Release en cours sur main). [Compte rendu](runs/2026-12-05-0530-merge-1447.md).
 
 **🩹 05/12 04:30 : Tendances › Semaine ne se vide plus après votre première note de bien-être (POLISH-SIM-218).** Au jour 1, une persona voyait la courbe des pas, notait son bien-être, puis touchait Semaine : plus de graphique, seulement « Choisissez une courbe ». Le bien-être n'a sa courbe qu'au 3ᵉ jour ; d'ici là, la courbe des pas reste et une ligne dit « Bien-être : la courbe arrive après 3 jours de mesures. ». Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. TestFlight : **1497.1497** (envoi du 04/12) ajoutée au groupe « Testeurs Halcya » et soumise à l'examen bêta. L'Alpha du 04/12 n'est toujours pas partie à 03:40 UTC (+4,9 h, CD-CRON-RETARD). [Compte rendu](runs/2026-12-05-0430-tendances-semaine.md).
@@ -257,6 +259,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 05/12 06:30 — [Outil : jour 1](runs/2026-12-05-0630-outil-jour1.md) | 🧰 | `--wellbeing-today=first` ; capture du correctif POLISH-SIM-218 (clair et sombre). |
 | 05/12 05:30 — [#1447 mergée](runs/2026-12-05-0530-merge-1447.md) | 🔀 | #1447 mergée ; Alpha 101498 partie à 03:51 UTC ; 1497.1497 en examen bêta. |
 | 05/12 04:30 — [Tendances › Semaine après la 1re note](runs/2026-12-05-0430-tendances-semaine.md) | 🩹 | POLISH-SIM-218 en PR ; #1446 mergée ; 1497.1497 soumise à l'examen bêta. |
 | 05/12 03:30 — [#1445 mergée](runs/2026-12-05-0330-merge-1445.md) | 🔀 | #1445 mergée ; TestFlight du 04/12 parti à 02:27 UTC, Alpha en retard. |

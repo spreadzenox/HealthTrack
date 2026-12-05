@@ -1710,6 +1710,8 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       bien-être par défaut (un « Poids » demandé garde son sélecteur, POLISH-SIM-151). Test `Trends.test.jsx`, rouge
       avant. Capture : l'outil ne sait pas faire un jour 1 avec des pas et une seule note (les démos gardent des
       estimations du visage) : la capture montre le cas courant inchangé ; à ajouter à PERSONAS-OUTIL-9.
+      Capture du jour 1 faite le 05/12 06:30 (`--wellbeing-today=first --click=Semaine`) : la courbe du sommeil et la
+      phrase d'attente, clair et sombre.
     - [x] **POLISH-SIM-219 — Réglages › Sauvegarde : la barre du haut part au défilement** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md)) : comparer avec les
       autres pages de Réglages, garder la même tenue.
       VU (04/12 21:30), rien à changer seul : Paramètres et Sauvegarde ont la même tenue (la barre du haut défile avec
@@ -1723,6 +1725,12 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       un connecteur disponible et accordé au jour 1, ou n'injecter l'import qu'une fois l'accès donné.
       05/12 04:30 : il manque aussi un jour 1 « des pas et une seule note de bien-être, sans visage » pour capturer
       POLISH-SIM-218 (`--history-days=3 --wellbeing-gap=week --no-face` garde des estimations d'avant).
+      05/12 06:30 : **jour 1 fait** : `--wellbeing-today=first` retire tout ce qui est noté dans l'app (sources
+      `app_*`) et les lectures du visage, puis ajoute la note du jour ; les mesures importées restent. La cause des
+      « estimations d'avant » : les notes du ventre et des selles des jours passés faisaient démarrer le modèle plus
+      tôt. Capture du correctif POLISH-SIM-218 lue ([clair](runs/captures/2026-12-05-0630/tendances-semaine-jour1.png),
+      [sombre](runs/captures/2026-12-05-0630/tendances-semaine-jour1-sombre.png)). Reste : connecteur simulé
+      disponible et accordé au jour 1 (POLISH-SIM-217), source Samsung avec Health Connect coupé, Apple Watch nommée.
     - [ ] **PROP-SIM-24 — Oxygène du sang et cœur dans Tendances** (proposition, mode polish : maquette avant code) :
       Sources dit « cœur, oxygène du sang » reçus (Zepp), le « + » de Tendances ne les propose pas.
       04/12 20:30 : relevé aussi pour la dépense (kcal) du téléphone, à comparer aux calories mangées (Tout
