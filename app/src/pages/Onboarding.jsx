@@ -545,7 +545,7 @@ const splitMeasures = (m) => {
 
 const pct = (p) => (p && p.total ? Math.round((p.done / p.total) * 100) : 0)
 
-function FoundStep({ health, imported, onImported, installed, huawei }) {
+function FoundStep({ health, imported, onImported, installed, huawei, watch }) {
   const [progress, setProgress] = useState(importProgressNow)
   const [entries, setEntries] = useState(null)
   const [error, setError] = useState(false)
@@ -582,7 +582,7 @@ function FoundStep({ health, imported, onImported, installed, huawei }) {
   const devices = entries ? foundDevices(entries, installed) : []
   // Apps installées dont on connaît les limites ; la montre Huawei seulement si elle est reliée ou à relier
   const appIds = (installed || []).filter((app) => !app.directWatch || huawei === 'pair').map((app) => app.id)
-  const measures = entries ? splitMeasures(measureStatuses({ entries, appIds })) : null
+  const measures = entries ? splitMeasures(measureStatuses({ entries, appIds, watch: watch === 'no' ? false : undefined })) : null
   const sharedSource = facts?.length && facts.every((f) => f.source === facts[0].source) ? facts[0].source : null
 
   return (
@@ -1071,6 +1071,7 @@ export default function Onboarding() {
               onImported={() => update({ imported: true })}
               installed={installed}
               huawei={state.huawei}
+              watch={state.watch}
             />
           </AutoStep>
         )}

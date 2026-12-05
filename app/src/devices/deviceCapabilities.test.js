@@ -67,6 +67,22 @@ describe('measureStatuses : ce qui est arrivé d’abord, la raison ensuite', ()
     expect(res.notMeasured).toHaveLength(MEASURES.length - 1)
   })
 
+  // POLISH-REVUE-6 : « Non, pas pour l'instant » à la question de la montre ; Samsung Health envoie les pas du téléphone
+  it('sans montre : aucune mesure « pas partagée » propre à une montre, pas de ligne « pas mesuré »', () => {
+    const res = measureStatuses({ entries: [e('steps'), e('sleep')], appIds: ['samsung_health'], watch: false })
+    expect(res.groups.flatMap((g) => g.items).map((i) => i.status)).toEqual(['received', 'received'])
+    expect(statusOf(res, 'hrv')).toBeUndefined()
+    expect(statusOf(res, 'restingHeartRate')).toBeUndefined()
+    expect(statusOf(res, 'bloodPressure')).toBeUndefined()
+    expect(res.notMeasured).toEqual([])
+  })
+
+  it('sans montre, une mesure reçue reste reçue, et une limite « en partie » reste dite (balance Withings)', () => {
+    const res = measureStatuses({ entries: [e('weight', { sourceName: 'Withings' })], appIds: ['samsung_health'], watch: false })
+    expect(statusOf(res, 'weight').status).toBe('partial')
+    expect(statusOf(res, 'hrv')).toBeUndefined()
+  })
+
   it('montre Huawei à relier : « en partie », en cours chez Halcya', () => {
     const res = measureStatuses({ entries: [], appIds: ['huawei_health'] })
     expect(statusOf(res, 'hrv')).toMatchObject({ status: 'partial', reason: 'en cours chez Halcya' })
