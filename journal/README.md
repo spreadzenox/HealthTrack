@@ -9,7 +9,7 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
-**🔀 05/12 05:30 : #1447 mergée : Tendances › Semaine ne se vide plus après votre première note de bien-être.** main 059436b (POLISH-SIM-218, captures Android et iPhone lues). L'Alpha du 04/12 est partie à 03:51 UTC (+4,1 h) : **101498** sur la piste des testeurs, Google l'examine. TestFlight : **1497.1497** en examen bêta. Pas de code à ce run (Build & Release en cours sur main). [Compte rendu](runs/2026-12-05-0530-merge-1447.md).
+**🔀 05/12 05:30 : #1447 mergée (release v1035, APK 35,7 Mo) : Tendances › Semaine ne se vide plus après votre première note de bien-être.** main 059436b (POLISH-SIM-218, captures Android et iPhone lues). L'Alpha du 04/12 est partie à 03:51 UTC (+4,1 h) : **101498** sur la piste des testeurs, Google l'examine. TestFlight : **1497.1497** en examen bêta. Pas de code à ce run (Build & Release en cours sur main). [Compte rendu](runs/2026-12-05-0530-merge-1447.md).
 
 **🩹 05/12 04:30 : Tendances › Semaine ne se vide plus après votre première note de bien-être (POLISH-SIM-218).** Au jour 1, une persona voyait la courbe des pas, notait son bien-être, puis touchait Semaine : plus de graphique, seulement « Choisissez une courbe ». Le bien-être n'a sa courbe qu'au 3ᵉ jour ; d'ici là, la courbe des pas reste et une ligne dit « Bien-être : la courbe arrive après 3 jours de mesures. ». Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. TestFlight : **1497.1497** (envoi du 04/12) ajoutée au groupe « Testeurs Halcya » et soumise à l'examen bêta. L'Alpha du 04/12 n'est toujours pas partie à 03:40 UTC (+4,9 h, CD-CRON-RETARD). [Compte rendu](runs/2026-12-05-0430-tendances-semaine.md).
 
