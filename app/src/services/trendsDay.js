@@ -10,7 +10,7 @@
 import { localDateKey } from './analysisEngine'
 import { moodFaceBursts } from './faceBursts'
 import { expressionMix, habitualMix, habitShifts, pointDetail, wellbeingHistory } from './mood/wellbeingHistory'
-import { formatNote, toDisplay } from './mood/wellbeingScale'
+import { toDisplay } from './mood/wellbeingScale'
 import { faceMoodEstimate } from './mood/faceMood'
 import { FACE_MOOD_MIN_READINGS } from './mood/faceMoodDays'
 import { gutLevelLabel, isGutDayNote } from './today'
@@ -109,9 +109,6 @@ export function dayFaceDetail(entries, dateKey) {
     gutNotes: gutLevels.filter((l) => l in GUT_SCORE).length,
     gutDay,
     note: lastNote ? toDisplay(lastNote.payload.score) : null,
-    // POLISH-SIM-90, UPG-6 : la note écrite comme dans « Vos saisies » (« 3 » pour un choix de 1 à 5, « 2,6 » pour
-    // une note de l'ancienne échelle), pour que la fiche du jour ne la contredise pas
-    noteText: lastNote ? formatNote(lastNote.payload.score) : null,
     mix: withHabit,
     shifts: shiftsSentence(habitShifts(withHabit)),
     points,

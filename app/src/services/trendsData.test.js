@@ -157,19 +157,11 @@ describe('detailSource (POLISH-SIM-4) : d’où vient le chiffre d’un jour pas
   it('bien-être égal à la note arrondie : « votre note », sans second chiffre', () => {
     expect(detailSource('wellbeing', { value: 3.42, note: 3.4, readings: 2 })).toBe('votre note')
   })
-  it('bien-être différent de la note : dit ce qui s’y mêle (visage ou jours voisins)', () => {
-    expect(detailSource('wellbeing', { value: 3.2, note: 3, noteText: '3', readings: 3 })).toBe('vous avez noté 3 · estimé avec le visage')
-    expect(detailSource('wellbeing', { value: 3.2, note: 3, noteText: '3', readings: 3 })).toBe('vous avez noté 3 · estimé avec le visage')
-  })
-  it('POLISH-SIM-90 : une note choisie de 1 à 5 se dit telle qu’elle a été donnée', () => {
-    expect(detailSource('wellbeing', { value: 3.9, note: 4, noteText: '4', readings: 4 })).toBe('vous avez noté 4 · estimé avec le visage')
-  })
-  it('UPG-6, POLISH-SIM-103 : une note à décimale (ancienne échelle) se dit comme dans « Vos saisies », jamais arrondie', () => {
-    // fiche du 12/11 : 2,8 en tête, la saisie dit 2,6 / 5 ; la ligne disait « vous avez noté 3 »
-    expect(detailSource('wellbeing', { value: 2.8, note: 2.6, noteText: '2,6', readings: 3 })).toBe('vous avez noté 2,6 · estimé avec le visage')
-    // sans le texte (ancien appelant), la note s'écrit à une décimale
-    expect(detailSource('wellbeing', { value: 4.0, note: 4.2, readings: 3 })).toBe('vous avez noté 4,2 · estimé avec le visage')
-    expect(detailSource('wellbeing', { value: 3.2, note: 4, readings: 5 })).toBe('vous avez noté 4 · estimé avec le visage')
+  it('POLISH-SIM-222 : bien-être noté avec le visage, le chiffre est la note ; l’estimation se dit à côté, avec le visage', () => {
+    expect(detailSource('wellbeing', { value: 3.2, note: 3, readings: 3 })).toBe('votre note · estimation du jour 3,2 avec le visage')
+    expect(detailSource('wellbeing', { value: 3.9, note: 4, readings: 4 })).toBe('votre note · estimation du jour 3,9 avec le visage')
+    expect(detailSource('wellbeing', { value: 3.2, note: 4, readings: 5 })).toBe('votre note · estimation du jour 3,2 avec le visage')
+    expect(detailSource('wellbeing', { value: 4.04, note: 4, readings: 5 })).toBe('votre note')
   })
   it('bien-être sans note : lu sur le visage, ou estimé', () => {
     expect(detailSource('wellbeing', { value: 3.2, note: null, readings: 3 })).toBe('d’après le visage')
@@ -184,7 +176,7 @@ describe('detailSource (POLISH-SIM-4) : d’où vient le chiffre d’un jour pas
       .toBe('estimé avec les jours voisins (il faut 3 lectures)')
     // avec une note, 2 lectures ne se mêlent pas au chiffre : le chiffre du jour est la note (POLISH-SIM-188) ;
     // le point plein de la courbe, lui, est dit à côté quand il s'en écarte (POLISH-SIM-207)
-    expect(detailSource('wellbeing', { value: 3.2, note: 3, noteText: '3', readings: 2 })).toBe('votre note · estimation du jour 3,2')
+    expect(detailSource('wellbeing', { value: 3.2, note: 3, readings: 2 })).toBe('votre note · estimation du jour 3,2')
   })
   it('POLISH-REVUE-2 : 1 ou 2 lectures sans note, le chiffre des lectures du jour, comme l’Accueil', () => {
     expect(detailSource('wellbeing', { value: 3.1, note: null, readings: 2, faceNote: 3.2, observed: false }))
@@ -192,7 +184,7 @@ describe('detailSource (POLISH-SIM-4) : d’où vient le chiffre d’un jour pas
     expect(detailSource('wellbeing', { value: 3.1, note: null, readings: 1, faceNote: 3.4, observed: false }))
       .toBe('d’après 1 lecture du visage (la courbe en attend 3)')
     // une note passe avant les lectures (POLISH-SIM-188)
-    expect(detailSource('wellbeing', { value: 3.2, note: 3, noteText: '3', readings: 2, faceNote: 3.4 })).toBe('votre note · estimation du jour 3,2')
+    expect(detailSource('wellbeing', { value: 3.2, note: 3, readings: 2, faceNote: 3.4 })).toBe('votre note · estimation du jour 3,2')
   })
   it('confort digestif : noté ou estimé, l’échelle est dite sous la courbe (POLISH-SIM-54)', () => {
     expect(detailSource('digestion', { value: 2, gut: 'Gêné', observed: true })).toBe('noté « Gêné »')
@@ -222,11 +214,14 @@ describe('detailValue (POLISH-SIM-188) : un jour noté montre la note, la courbe
   it('bien-être noté sans lecture du visage qui compte : le chiffre est la note', () => {
     expect(detailValue('wellbeing', { value: 2.2, note: 2, readings: 0 })).toBe(2)
     expect(detailValue('wellbeing', { value: 4.0, note: 4.2, readings: 2 })).toBe(4.2)
-    expect(detailSource('wellbeing', { value: 2.2, note: 2, noteText: '2', readings: 0 })).toBe('votre note · estimation du jour 2,2')
-    expect(detailSource('wellbeing', { value: 2.04, note: 2, noteText: '2', readings: 0 })).toBe('votre note')
+    expect(detailSource('wellbeing', { value: 2.2, note: 2, readings: 0 })).toBe('votre note · estimation du jour 2,2')
+    expect(detailSource('wellbeing', { value: 2.04, note: 2, readings: 0 })).toBe('votre note')
   })
-  it('bien-être noté avec assez de lectures du visage : l’estimation, avec la note dite à part', () => {
-    expect(detailValue('wellbeing', { value: 3.9, note: 4, readings: 4 })).toBe(3.9)
+  it('POLISH-SIM-222 : bien-être noté avec assez de lectures du visage, le chiffre est aussi la note (comme la digestion)', () => {
+    // fiche du 04/12 (Ventre et données J14) : bien-être 3,2 (l'estimation) quand la note était 3,4, confort digestif
+    // 1,0 (la note) avec l'estimation 2,4 à côté. Une seule règle : la note quand il y en a une.
+    expect(detailValue('wellbeing', { value: 3.9, note: 4, readings: 4 })).toBe(4)
+    expect(detailValue('wellbeing', { value: 3.2, note: 3.4, readings: 5 })).toBe(3.4)
   })
   it('POLISH-REVUE-2 : 1 ou 2 lectures sans note, le chiffre des lectures du jour', () => {
     expect(detailValue('wellbeing', { value: 3.1, note: null, readings: 2, faceNote: 3.2 })).toBe(3.2)

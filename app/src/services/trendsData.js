@@ -222,13 +222,14 @@ export function defaultTrendsView({ asked = null, askedDay = false, available = 
 }
 
 /**
- * POLISH-SIM-188 : chiffre d'un jour passé dans la fiche du jour. Un jour noté sans lecture du visage qui compte montre
- * la note telle qu'elle a été donnée (« 2 », pas l'estimation lissée « 2,2 ») ; la courbe garde l'estimation lissée.
- * Avec assez de lectures du visage, le chiffre mêle note et visage : l'estimation, la note étant dite à part.
+ * POLISH-SIM-188 : chiffre d'un jour passé dans la fiche du jour. Un jour noté montre la note telle qu'elle a été
+ * donnée (« 2 », pas l'estimation lissée « 2,2 ») ; la courbe garde l'estimation lissée.
+ * POLISH-SIM-222 : y compris avec assez de lectures du visage. Une seule règle pour le bien-être et la digestion : la
+ * note quand il y en a une, l'estimation sinon (l'estimation se dit à côté, detailSource).
  */
 export function detailValue(key, { value, note = null, readings = 0, gutScore = null, faceNote = null }) {
   if (key === 'digestion') return gutScore != null ? gutScore : value
-  if (key === 'wellbeing' && note != null && readings < FACE_MOOD_MIN_READINGS) return note
+  if (key === 'wellbeing' && note != null) return note
   // POLISH-REVUE-2 : 1 ou 2 lectures sans note, le chiffre des lectures du jour (celui de l'Accueil)
   if (key === 'wellbeing' && faceNote != null && readings > 0 && readings < FACE_MOOD_MIN_READINGS) return faceNote
   return value
@@ -247,15 +248,13 @@ function curvePoint(value, shown) {
  * POLISH-SIM-4 : ce que dit la ligne d'un jour passé à côté de son chiffre, pour qu'un bien-être de 3,2 à côté d'une
  * note de 3,4 se comprenne (l'estimation du jour mêle la note au visage, ou aux jours voisins quand il n'a pas de
  * lecture). Le sens de l'échelle digestive est dit sous la courbe (POLISH-SIM-54).
- * POLISH-SIM-90 : quand le chiffre s'écarte de la note, la note se dit d'abord, telle qu'elle a été donnée (un choix
- * de 1 à 5, « douleur » avec sa valeur), puis ce qui fait l'estimation.
- * UPG-6, POLISH-SIM-103 : la note s'écrit comme dans « Vos saisies » (`noteText`, « 2,6 » pour une ancienne note),
- * jamais arrondie à un autre chiffre.
+ * POLISH-SIM-222 : le chiffre d'un jour noté est toujours la note (detailValue) ; la ligne dit « votre note » et,
+ * quand il s'en écarte, le point plein de la courbe (« estimation du jour 3,2 avec le visage »).
  * @param {'wellbeing'|'digestion'} key
- * @param {{ value: number, note?: number|null, noteText?: string|null, readings?: number, gut?: string|null,
+ * @param {{ value: number, note?: number|null, readings?: number, gut?: string|null,
  *   gutScore?: number|null, gutNotes?: number, gutDay?: string|null, observed?: boolean, faceNote?: number|null }} d
  */
-export function detailSource(key, { value, note = null, noteText = null, readings = 0, gut = null, gutScore = null, gutNotes = 0, gutDay = null, observed = false, faceNote = null }) {
+export function detailSource(key, { value, note = null, readings = 0, gut = null, gutScore = null, gutNotes = 0, gutDay = null, observed = false, faceNote = null }) {
   // POLISH-SIM-54 : l'échelle est dite une fois sous la courbe (gloss), plus à chaque jour
   if (key === 'digestion') {
     // POLISH-SIM-71 : « 2,0 /5, noté « douleur » » contredisait l'échelle (douleur = 1)
@@ -270,11 +269,10 @@ export function detailSource(key, { value, note = null, noteText = null, reading
   // n'observe pas ce jour-là) : le chiffre vient des jours voisins, jamais « d'après le visage ».
   const faceCounts = readings >= FACE_MOOD_MIN_READINGS
   if (note != null) {
-    // POLISH-SIM-188 : sans lecture du visage qui compte, le chiffre du jour est la note elle-même (detailValue)
-    if (!faceCounts) return 'votre note' + curvePoint(value, note)
-    if (Math.round(value * 10) === Math.round(note * 10)) return 'votre note'
-    const n = noteText ?? String(Math.round(note * 10) / 10).replace('.', ',')
-    return `vous avez noté ${n} · estimé avec ${faceCounts ? 'le visage' : 'les jours voisins'}`
+    // POLISH-SIM-188, POLISH-SIM-222 : le chiffre du jour est la note (detailValue) ; l'estimation, quand elle s'en
+    // écarte, se dit à côté, avec le visage s'il y entre
+    const est = curvePoint(value, note)
+    return 'votre note' + (est && faceCounts ? `${est} avec le visage` : est)
   }
   if (faceCounts) return 'd’après le visage'
   // POLISH-REVUE-2 : le chiffre est celui des lectures du jour (detailValue) ; la courbe, elle, attend 3 lectures
