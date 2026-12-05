@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **05/12 08:30** — Run « idées » : #1450 mergée (outil des personas). Deux personas au jour 14, Android seul (« Ventre et données », « Prendre soin de soi ») : POLISH-SIM-220 à 225 ; « Premier score dans 1 jour noté » à côté de 3,4/5 reproduit sur Android (3ᵉ fois) ; POLISH-SIM-216 et PROP-SIM-19 relevés de nouveau.
 - **05/12 07:30** — **PERSONAS-OUTIL-9** (outillage) : au jour 1, l'outil des personas simule Health Connect (accès à donner à l'accueil) ; plus de « vous notez vous-même » avec 30 jours de pas importés. TestFlight : 1497.1497 approuvée, 1473.1473 expirée. POLISH-REVUE-6 relevé (« votre montre la mesure » sans montre).
 - **05/12 06:30** — **PERSONAS-OUTIL-9** (outillage, rien dans l'app) : `npm run visual -- --wellbeing-today=first` simule un jour 1 (mesures importées, rien de noté avant la note du jour) ; capture du correctif POLISH-SIM-218 lue, clair et sombre.
 - **05/12 05:30** — #1447 mergée (POLISH-SIM-218 sur main, 059436b). Alpha du 04/12 : 101498 placée à 03:55 UTC, en examen chez Google.

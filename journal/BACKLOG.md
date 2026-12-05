@@ -1699,6 +1699,9 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - [ ] **POLISH-SIM-216 — « Encore 6 choses » devient 7 après le repère** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), Tout mesurer J1) : un point plein
       disparaît alors que le repas reste ; 2ᵉ fois après POLISH-SIM-195. Garder le repas compté, ou dire « 231 sur
       2 340 kcal » sur la ligne.
+      05/12 08:30 ([synthèse](simulations/2026-12-05-0830-synthese.md)) : 3ᵉ et 4ᵉ fois. « Prendre soin de soi » J14 : repas enregistré (533 sur 2 250 kcal), Pilou
+      garde « Encore 2 choses » et rien ne dit lesquelles. « Ventre et données » J14 : une gêne notée à 08:32 laisse
+      « Encore 3 choses » (le bilan du soir n'ouvre qu'à 18 h). Dire ce qui reste en touchant les ronds.
     - [x] **POLISH-SIM-217 — Bienvenue : « Pour l'instant, vous notez vous-même » quand le téléphone envoie déjà des pas** — 04/12 22:30 : artefact de l’outil, voir PERSONAS-OUTIL-9
       (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), `onboarding-vous-notez.png`) : contredit « votre téléphone suffit » de l'étape 2. Dire ce qui arrive déjà.
     - [x] **POLISH-SIM-218 — Tendances › Semaine vide après la première note de bien-être** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md), Tout mesurer J1) :
@@ -1743,6 +1746,28 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       cardiaque » dit « votre montre la mesure, Samsung ne la partage pas avec Health Connect », et « Cœur au repos »,
       « Tension » sont listés « pas partagée », alors que la personne vient de dire qu'elle n'a pas de montre. Sans
       montre, ne garder que ce que le téléphone mesure (ou rien). À reproduire en test (`measureStatuses`, `FoundStep`).
+    - [ ] **POLISH-SIM-220 — « Premier score dans 1 jour noté » à côté de 3,4/5, 3ᵉ fois et 1ʳᵉ sur Android** (05/12 08:30,
+      [synthèse](simulations/2026-12-05-0830-synthese.md), Ventre et données J14, `premier-score.png`, `objectifs-stable.png`) : « Votre confort digestif »
+      dit « 13 sur 14 jours notés » et « Premier score dans 1 jour noté » quand Objectifs affiche 3,4/5 et 7 barres.
+      POLISH-SIM-212 n'avait pas reproduit sur iPhone ; ici `--day=14 --equipment=phone --goals=gut`, avant toute
+      note du jour. Reproduire en test (même source de vérité pour le score et le compte à rebours), puis corriger.
+    - [ ] **POLISH-SIM-221 — Objectifs : « Plutôt stable » malgré une douleur hier ; « Plutôt une bonne semaine » à
+      2,9/5** (05/12 08:30, [synthèse](simulations/2026-12-05-0830-synthese.md), les deux personas) : la phrase de tendance est lue comme un jugement du jour. Vérifier
+      sur quoi elle porte (moyenne 7 jours contre semaine d'avant ?) et la rattacher visiblement au chiffre ; pas de
+      phrase positive sous la moyenne personnelle.
+    - [ ] **POLISH-SIM-222 — Tendances › Jour : le grand chiffre change de sens selon la ligne** (05/12 08:30, [synthèse](simulations/2026-12-05-0830-synthese.md),
+      `detail-jour.png`) : bien-être = l'estimation (3,2 quand la note est 3,4), confort digestif = la note (1,0, estimation
+      2,4 à côté). Une seule règle : la note quand il y en a une, l'estimation sinon, et le dire en petit.
+    - [ ] **POLISH-SIM-223 — Après « Terminé » d'un repas, deux feuilles s'enchaînent** (05/12 08:30, [synthèse](simulations/2026-12-05-0830-synthese.md),
+      `modale-calories.png`) : « Ma digestion » se rouvre seule, puis « Votre repère de calories » bloque l'écran (voulu
+      après le 1ᵉʳ repas, POLISH-SIM-215, mais la persona ventre ne compte pas ses calories). Une feuille au plus après
+      un repas ; vérifier pourquoi « Ma digestion » se rouvre.
+    - [ ] **POLISH-SIM-224 — « Votre bien-être » : « 19 repas en 14 jours » contre « 9 repas · 6 jours » dans Nutrition**
+      (05/12 08:30, [synthèse](simulations/2026-12-05-0830-synthese.md), `bien-etre-familles.png`) : deux périodes sans le dire ; « Moyen terme (de 2 à 6 jours avant) :
+      14 jours sur 35… encore 21 » incompris. Nommer la période sur les deux écrans ; la ligne des délais relève de
+      PROP-SIM-22.
+    - [ ] **POLISH-SIM-225 — Réglages › Sauvegarde parle des « mesures de vos montres » sans montre** (05/12 08:30,
+      [synthèse](simulations/2026-12-05-0830-synthese.md)) : dire « vos mesures importées » quand aucune montre n'est connue.
     - [ ] **PROP-SIM-24 — Oxygène du sang et cœur dans Tendances** (proposition, mode polish : maquette avant code) :
       Sources dit « cœur, oxygène du sang » reçus (Zepp), le « + » de Tendances ne les propose pas.
       04/12 20:30 : relevé aussi pour la dépense (kcal) du téléphone, à comparer aux calories mangées (Tout
@@ -2863,6 +2888,9 @@ textes exacts dans [`maquettes/accueil/`](maquettes/accueil/) (`TEXTES.md`, `maq
   (dernier poids repris, ± 100 g), Tendances › Poids avec ligne lissée et bande de marge ; ni cible, ni IMC jugé,
   ni rappel. Réponse attendue : « PROP-SIM-19 oui », « saisie seulement » ou « non » (dans ce cas, retirer
   « poids » de `handNotes`, l'accueil ne doit plus le promettre).
+  05/12 08:30 ([synthèse](simulations/2026-12-05-0830-synthese.md)) : 6ᵉ persona « Prendre soin de soi » qui cherche où noter son poids (J14, Android seul) : « Autre
+  chose » n'a que « Décrire un repas » et « Je fume », le lien « Noter mon poids » de Tendances ouvre Nutrition puis
+  tout le profil ; elle demande aussi si 2 250 kcal sert à maintenir ou à perdre (`repere-2250.png`).
 - [ ] **PROP-SIM-16** (proposition avec maquette, pas de code sans accord ; Tout mesurer J45) Tendances n'offre que 5
   mesures (FC, dépense, oxygène, poids, calories absents) ; Journal › Jours sans saut à une date ; carte d'appareil
   de Sources sans la liste complète de ses mesures (température, phases). Rappels PROP-SIM-10 confirmés : essai lancé
