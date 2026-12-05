@@ -9,7 +9,7 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
-**🔀 05/12 03:30 : #1445 mergée, le merge repasse ; dans Ma journée, la feuille « Votre repère de calories » ne vient plus qu'après le repas que vous notez.** main 002be35 (POLISH-SIM-215, captures lues au run de 02:30). L'envoi TestFlight du 04/12 est parti à 02:27 UTC (+6,1 h, sur efb2fb8, donc sans ce correctif) ; l'Alpha du 04/12 pas encore. Pas de code à ce run (Build & Release en cours sur main). [Compte rendu](runs/2026-12-05-0330-merge-1445.md).
+**🔀 05/12 03:30 : #1445 mergée, le merge repasse (release v1034, APK 35,7 Mo) ; dans Ma journée, la feuille « Votre repère de calories » ne vient plus qu'après le repas que vous notez.** main 002be35 (POLISH-SIM-215, captures lues au run de 02:30). L'envoi TestFlight du 04/12 est parti à 02:27 UTC (+6,1 h, sur efb2fb8, donc sans ce correctif) ; l'Alpha du 04/12 pas encore. Pas de code à ce run (Build & Release en cours sur main). [Compte rendu](runs/2026-12-05-0330-merge-1445.md).
 
 **⛔ 05/12 02:30 : #1445 verte, merge refusé par les permissions de la session ; à faire par l'orchestrateur : merger #1445 (POLISH-SIM-215, repère de calories après un repas), puis ce journal.** Tous les checks verts, branche à jour, captures lues. Envois du 04/12 au soir toujours pas partis à 01:31 UTC (TestFlight +5,2 h, Alpha +2,8 h). [Compte rendu](runs/2026-12-05-0230-merge-1445-refuse.md).
 
