@@ -1820,9 +1820,13 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       Tests `consigne.test.mjs` (4 rouges avant, 10 verts).
     - Personas du 05/12 20:30 ([synthèse](simulations/2026-12-05-2030-synthese.md) : Stressé et pressé J1, Android
       seul ; Prendre soin de soi J45, Android + Xiaomi) :
-    - [ ] **POLISH-SIM-226 — Deux moyennes de pas au jour 1** (`pas-accueil.png`) : l'accueil annonce 7 561 pas/jour
+    - [x] **POLISH-SIM-226 — Deux moyennes de pas au jour 1** (`pas-accueil.png`) : l'accueil annonce 7 561 pas/jour
       sur 30 jours, la carte Pas de l'Accueil « d'habitude 6 386 par jour ». Trouver la période de chacune ; une
       seule moyenne, ou la période dite (comme POLISH-SIM-224). Reproduire : `--day=1 --equipment=phone`.
+      FAIT (05/12 21:30) : moyenne de 30 jours contre médiane des 14 jours avant aujourd'hui. Dès 7 jours de pas sur
+      les 14, l'accueil donne la médiane de l'Accueil, « pas par jour d'habitude, ces 14 derniers jours » ; sinon la
+      moyenne comme avant. Tests `firstImport.test.js` (2 rouges avant) ;
+      [capture](runs/captures/2026-12-05-2130/trouve-pas-habitude.png).
     - [ ] **POLISH-SIM-227 — La dépense du téléphone annoncée, jamais montrée** (`sources.png`) : Sources dit
       « pas, dépense » reçus de Samsung Health, l'accueil « Bien reçu : pas. », l'Accueil ne montre que les pas.
       Les deux écrans d'accord sur ce qui est reçu ; la courbe de la dépense relève de PROP-SIM-24.
