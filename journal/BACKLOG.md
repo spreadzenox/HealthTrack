@@ -1808,8 +1808,11 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       Sources dit « cœur, oxygène du sang » reçus (Zepp), le « + » de Tendances ne les propose pas.
       04/12 20:30 : relevé aussi pour la dépense (kcal) du téléphone, à comparer aux calories mangées (Tout
       mesurer J1), et pour la tension du tensiomètre Withings (Ventre et données J14).
-    - [ ] **PERSONAS-OUTIL-8 — Brief : date et chemin des captures** : le titre d'exemple porte « 2026-11-08 03:40 » et
+    - [x] **PERSONAS-OUTIL-8 — Brief : date et chemin des captures** : le titre d'exemple porte « 2026-11-08 03:40 » et
       le `cp` un chemin relatif ; `consigne.mjs` peut substituer la date du run et le chemin absolu du dossier.
+      FAIT (05/12 18:30) : marqueurs `__DATE__` (titre du rapport, tiré du simid « AAAA-MM-JJ-HHMM-… ») et
+      `__CAPDIR__` (`mkdir -p` et `cp`, chemin absolu en ligne de commande) dans `brief.md` ; simid sans date refusé.
+      Tests `consigne.test.mjs` (4 rouges avant, 10 verts).
     - [ ] **PROP-SIM-23 — Le poids pour qui veut maigrir** (proposition, mode polish : maquette avant code, accord du
       propriétaire) : « Noter mon poids » dans « Autre chose » et un objectif « Poids » (poids visé facultatif) ; la
       persona « Prendre soin de soi, maigrir » n'a ni l'un ni l'autre. À trancher avec le périmètre du brief § 3.1.

@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔀🧰 05/12 18:30 : #1460 mergée (POLISH-SIM-PESTO, captures Android et iPhone lues) ; la consigne des personas porte la date du run (PERSONAS-OUTIL-8).** Rien ne change dans l'app : le pesto à 20 g part ce soir avec la version des testeurs. Outillage : la consigne donnée aux agents des personas mettait une date d'exemple du 8/11 dans le titre du rapport et un chemin relatif pour copier les captures ; elle prend maintenant la date du run et le chemin complet du dossier. TestFlight : **1497.1497** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-05-1830-consigne-date.md)
+
 **🔀🩹 05/12 17:30 : #1459 mergée (POLISH-SIM-216, captures Android et iPhone lues) ; un pesto ajouté à un repas compte 20 g, pas 100 g (POLISH-SIM-PESTO).** En ajoutant un aliment à la main, tout partait de 100 g : un pesto faisait 370 kcal d'un geste, une huile 900. L'huile et le beurre partent maintenant de 10 g, un pesto, une mayonnaise ou une confiture de 20 g ; une sauce tomate garde 100 g ([capture](runs/captures/2026-12-05-1730/pesto-20g.png)). Les fructanes du pesto restent « inconnus » : aucune mesure publiée ne dit combien d'ail il contient. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-05-1730-portion-condiment.md)
 
 **🔀🩹 05/12 16:30 : #1458 mergée (POLISH-SIM-224, captures Android et iPhone lues) ; « Encore 2 choses » dit lesquelles (POLISH-SIM-216).** Trois personas lisaient « Encore 2 choses » ou « Encore 3 choses » sous Pilou sans savoir quoi faire : un repas noté sous le repère de calories, ou une gêne du matin alors que le bilan de digestion n'ouvre qu'à 18 h. En touchant la ligne, la liste s'ouvre : « Calories du jour : 533 kcal sur 2 250 kcal », « Bien-être », « Votre digestion ce soir, à partir de 18 h » ([capture](runs/captures/2026-12-05-1630/ce-qui-reste.png)). En PR, un build iPhone ; merge au run suivant. [Compte rendu](runs/2026-12-05-1630-ce-qui-reste.md)
@@ -281,6 +283,8 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 05/12 18:30 — [Consigne datée](runs/2026-12-05-1830-consigne-date.md) | 🔀🧰 | #1460 mergée ; PERSONAS-OUTIL-8 en PR (date du run et chemin absolu des captures dans la consigne des personas). |
+| 05/12 17:30 — [Portion d'un condiment](runs/2026-12-05-1730-portion-condiment.md) | 🔀🩹 | #1459 mergée ; POLISH-SIM-PESTO en PR (pesto 20 g, huile 10 g). |
 | 05/12 16:30 — [Ce qui reste](runs/2026-12-05-1630-ce-qui-reste.md) | 🔀🩹 | #1458 mergée ; POLISH-SIM-216 en PR (« Encore N choses » touchée dit lesquelles). |
 | 05/12 15:30 — [Période des repas](runs/2026-12-05-1530-periode-repas.md) | 🩹 | POLISH-SIM-224 en PR (le nombre de repas nomme sa période). |
 | 05/12 14:30 — [Mesures importées](runs/2026-12-05-1430-mesures-importees.md) | 🔀🩹 | #1456 mergée ; POLISH-SIM-225 en PR (« mesures importées » dans Sauvegarde, sans montre supposée). |
