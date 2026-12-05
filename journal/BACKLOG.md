@@ -1746,11 +1746,14 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       cardiaque » dit « votre montre la mesure, Samsung ne la partage pas avec Health Connect », et « Cœur au repos »,
       « Tension » sont listés « pas partagée », alors que la personne vient de dire qu'elle n'a pas de montre. Sans
       montre, ne garder que ce que le téléphone mesure (ou rien). À reproduire en test (`measureStatuses`, `FoundStep`).
-    - [ ] **POLISH-SIM-220 — « Premier score dans 1 jour noté » à côté de 3,4/5, 3ᵉ fois et 1ʳᵉ sur Android** (05/12 08:30,
+    - [x] **POLISH-SIM-220 — « Premier score dans 1 jour noté » à côté de 3,4/5, 3ᵉ fois et 1ʳᵉ sur Android** (05/12 08:30,
       [synthèse](simulations/2026-12-05-0830-synthese.md), Ventre et données J14, `premier-score.png`, `objectifs-stable.png`) : « Votre confort digestif »
       dit « 13 sur 14 jours notés » et « Premier score dans 1 jour noté » quand Objectifs affiche 3,4/5 et 7 barres.
       POLISH-SIM-212 n'avait pas reproduit sur iPhone ; ici `--day=14 --equipment=phone --goals=gut`, avant toute
       note du jour. Reproduire en test (même source de vérité pour le score et le compte à rebours), puis corriger.
+      FAIT (05/12 09:30) : aucun compte faux (13 avant la note sur les deux écrans, score après) ; la note qui atteint
+      le palier dit désormais « Votre note d'aujourd'hui débloque votre premier score. Voir dans Objectifs »
+      ([après](runs/captures/2026-12-05-0930/confort-apres-note.png)).
     - [ ] **POLISH-SIM-221 — Objectifs : « Plutôt stable » malgré une douleur hier ; « Plutôt une bonne semaine » à
       2,9/5** (05/12 08:30, [synthèse](simulations/2026-12-05-0830-synthese.md), les deux personas) : la phrase de tendance est lue comme un jugement du jour. Vérifier
       sur quoi elle porte (moyenne 7 jours contre semaine d'avant ?) et la rattacher visiblement au chiffre ; pas de

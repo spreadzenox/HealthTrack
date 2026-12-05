@@ -456,6 +456,23 @@ describe('Analyses sur le contrat de la méthode (ORG-4, ORG-6)', () => {
     fireEvent.click(within(card).getByRole('button', { name: 'Noter maintenant' }))
     expect(screen.getByTestId('where')).toHaveTextContent('/ma-journee digestion')
   })
+  it('POLISH-SIM-220 : la note du jour qui débloque le premier score le dit, avec le chemin vers Objectifs', async () => {
+    const at = new Date().toISOString()
+    const gutToday = async () => [{ type: 'gut', at, payload: { level: 'discomfort' } }]
+    const digestion = (daysHave) => lockedOutcome(daysHave, { horizons: { short: h('short', 'Court terme', 'locked', [], daysHave, 28) }, daysToFirst: 28 - daysHave })
+    const { unmount } = renderPage({ view: 'gut', readGut: gutToday }, { outcomes: { wellbeing: lockedOutcome(9), digestion: digestion(14) } })
+    const card = await screen.findByTestId('reco-countdown-digestion')
+    await within(card).findByTestId('reco-noted-today')
+    const unlocked = within(card).getByTestId('reco-score-unlocked')
+    expect(unlocked).toHaveTextContent('Votre note d’aujourd’hui débloque votre premier score.')
+    expect(within(unlocked).getByRole('link', { name: 'Voir dans Objectifs' })).toHaveAttribute('href', '/recommendations')
+    unmount()
+    // Le lendemain (15e jour noté) ou sans note du jour : rien ne le redit (POLISH-SIM-208)
+    renderPage({ view: 'gut', readGut: gutToday }, { outcomes: { wellbeing: lockedOutcome(9), digestion: digestion(15) } })
+    const later = await screen.findByTestId('reco-countdown-digestion')
+    await within(later).findByTestId('reco-noted-today')
+    expect(within(later).queryByTestId('reco-score-unlocked')).toBeNull()
+  })
   it('POLISH-SIM-53 et 54 : en digestion, l’unité dit le sens du « + » et la note de chaque niveau', async () => {
     const gut = structuredClone(readyResults.outcomes.wellbeing)
     for (const hz of Object.values(gut.horizons)) for (const x of hz.factors) x.outcome = 'digestion'

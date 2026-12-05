@@ -141,6 +141,9 @@ function Countdown({ outcome, view, onNote, onReminder, notedToday = [], canNote
     ? `Premier score dans ${notedDays(scoreDay - have)}`
     : n != null && n > 0 ? `Vos pistes dans ${notedDays(n)}` : 'Vos pistes arrivent bientôt'
   const bar = beforeScore ? { have, need: scoreDay } : view.progress
+  // POLISH-SIM-220 : la note du jour est celle qui atteint le palier du premier score ; sans cette ligne, « Premier
+  // score dans 1 jour noté » vu avant la note puis un score dans Objectifs se lisaient comme une contradiction.
+  const unlockedToday = canNote && notedToday.length > 0 && have === scoreDay
   return (
     <section className="today-card reco-countdown" data-testid={`reco-countdown-${outcome}`} aria-labelledby={`reco-cd-${outcome}`}>
       <h3 id={`reco-cd-${outcome}`} className="today-card-title">{keepWhole(title)}</h3>
@@ -169,6 +172,11 @@ function Countdown({ outcome, view, onNote, onReminder, notedToday = [], canNote
       {!canNote ? null : notedToday.length > 0 ? (
         <>
           <p className="reco-noted" role="status" data-testid="reco-noted-today">Noté aujourd’hui : {outcome === 'wellbeing' ? <span className="mono">{notedToday.join(', ')}</span> : notedToday.join(', ')}</p>
+          {unlockedToday && (
+            <p className="today-card-text reco-unlocked" data-testid="reco-score-unlocked">
+              Votre note d’aujourd’hui débloque votre premier score. <Link to="/recommendations">Voir dans Objectifs</Link>
+            </p>
+          )}
           <button type="button" className="reco-cta is-secondary" onClick={onNote}>Ajouter une note</button>
         </>
       ) : (
