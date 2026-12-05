@@ -143,7 +143,8 @@ describe('REFONTE-6b-2 : la valeur habituelle de chaque famille (SPEC comprendre
     expect(u.sleep).toBe('7 h 05 par nuit')
     expect(u.activity).toMatch(/^8\s?075 pas par jour$/)
     // aujourd'hui compte pour les repas (13 jours passés + aujourd'hui) : 7 impairs entre 1 et 13, plus 2
-    expect(u.nutrition).toBe('9 repas en 14 jours')
+    // POLISH-SIM-224 : la période est nommée, comme « 7 derniers jours » dans Vos apports.
+    expect(u.nutrition).toBe('9 repas ces 14 derniers jours')
   })
 
   it('rien sans 7 jours de mesure, ni sans repas ; les jours plus anciens que 14 jours sont ignorés', () => {
@@ -155,7 +156,7 @@ describe('REFONTE-6b-2 : la valeur habituelle de chaque famille (SPEC comprendre
   })
 
   it('un seul repas : au singulier', () => {
-    expect(familyUsuals([day(2, { meals: 1 })], now)).toEqual({ nutrition: '1 repas en 14 jours' })
+    expect(familyUsuals([day(2, { meals: 1 })], now)).toEqual({ nutrition: '1 repas ces 14 derniers jours' })
   })
 
   it('REFONTE-6c-3 (SPEC § 6.5, « Vos 14 dernières nuits · en moyenne 7 h 05 ») : la ligne d’en-tête du détail d’une famille', () => {

@@ -438,6 +438,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 ## 5. Historique
 
 - **05/12 10:30** — **POLISH-SIM-222** : dans la fiche d'un jour de Tendances, le grand chiffre d'un jour noté est la note, pour le bien-être comme pour la digestion ; l'estimation se dit à côté. En PR, un build iPhone, merge au run suivant.
+- **05/12 15:30** — **POLISH-SIM-224** : le nombre de repas nomme sa période : « 18 repas ces 14 derniers jours » (Objectifs › Votre bien-être) et « 7 derniers jours · 8 repas sur 5 jours » (Vos apports, au lieu d'une plage de dates). #1457 déjà mergée (v1043). En PR, un build iPhone, merge au run suivant.
 - **05/12 14:30** — **POLISH-SIM-225** : Réglages › Sauvegarde dit « mesures importées » (export CSV, aperçu d'import) au lieu de « mesures de vos montres ». #1456 mergée. En PR, un build iPhone, merge au run suivant.
 - **05/12 13:30** — **POLISH-SIM-223** : après « Noter maintenant » puis un repas, « Terminé » ne rouvre plus « Ma digestion » ; une seule feuille après un repas (le repère de calories, une fois). #1455 mergée. En PR, un build iPhone, merge au run suivant.
 - **05/12 12:30** — **POLISH-REVUE-6** : à l'accueil, après « Non, pas pour l'instant » à la question de la montre, « Ce que Halcya a trouvé » ne liste plus les mesures de montre « pas partagées » (variabilité cardiaque, cœur au repos, tension). #1454 mergée. En PR, un build iPhone, merge au run suivant.

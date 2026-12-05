@@ -1783,10 +1783,15 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       [après Plus tard](runs/captures/2026-12-05-1330/apres-plus-tard.png)). Tests `Dashboard.test.jsx`, rouges avant.
       Laissé tel quel : le repère proposé à qui ne vise que le ventre (choix R29, POLISH-SIM-215 ; une proposition
       au propriétaire si une autre persona le relève).
-    - [ ] **POLISH-SIM-224 — « Votre bien-être » : « 19 repas en 14 jours » contre « 9 repas · 6 jours » dans Nutrition**
+    - [x] **POLISH-SIM-224 — « Votre bien-être » : « 19 repas en 14 jours » contre « 9 repas · 6 jours » dans Nutrition**
       (05/12 08:30, [synthèse](simulations/2026-12-05-0830-synthese.md), `bien-etre-familles.png`) : deux périodes sans le dire ; « Moyen terme (de 2 à 6 jours avant) :
       14 jours sur 35… encore 21 » incompris. Nommer la période sur les deux écrans ; la ligne des délais relève de
       PROP-SIM-22.
+      FAIT (05/12 15:30) : `familyUsuals` dit « 18 repas ces 14 derniers jours » ; Vos apports dit « Moyenne par jour
+      saisi · 7 derniers jours · 8 repas sur 5 jours » (la plage « 29 nov. – 5 déc. » ne disait pas 7 jours ;
+      `periodLabel` retiré de `compareRecentIntake`) ([bien-être](runs/captures/2026-12-05-1530/bien-etre-repas.png),
+      [apports](runs/captures/2026-12-05-1530/vos-apports-periode.png)). Tests `influenceFamilies.test.js` et
+      `Nutrition.test.jsx`, rouges avant. La ligne « Moyen terme… encore 21 » reste à PROP-SIM-22.
     - [x] **POLISH-SIM-225 — Réglages › Sauvegarde parle des « mesures de vos montres » sans montre** (05/12 08:30,
       [synthèse](simulations/2026-12-05-0830-synthese.md)) : dire « vos mesures importées » quand aucune montre n'est connue.
       FAIT (05/12 14:30) : « mesures importées » vaut avec ou sans montre, donc partout, sans détecter la montre :
