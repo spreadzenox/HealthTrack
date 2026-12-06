@@ -1632,6 +1632,12 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       `--play --routes=/pilou/studio,/licences`, clair et sombre) : ces pages s'ouvrent depuis les Réglages, mais le
       bouton Réglages n'y était pas allumé (aucun onglet du bas non plus). `SETTINGS_PATHS` prend `/licences` et
       `/pilou`. Test `SettingsButton.test.jsx` (rouge d'abord) ; captures `runs/captures/2026-12-06-1930/`.
+    - [x] **POLISH-REVUE-11 — Calories du jour : « Proposer un repère » collé à sa case** (FAIT 07/12 00:30, revue en
+      captures `--play --routes=/settings,/connectors,/agir`, clair et sombre) : dans Paramètres, le bouton suivait la
+      case « Compter mes calories » à 4 px, quand la rangée − / + qui le remplace s'en écarte de 12 px. Il prend le même
+      écart (`.calorie-goal-propose`). Test `CalorieGoalSetting.css.spacing.test.js` (rouge d'abord) ; capture
+      `runs/captures/2026-12-07-0030/`. Sources et Agir relus sans défaut ; « renouvellement le 1er janvier » gardé tel
+      que le donne le format de date français.
     - [ ] **POLISH-REVUE-4 — Vos repas : 560 + 224 kcal, « ≈ 783 kcal » pour la journée** (relevé 04/12 13:30, décision
       à prendre, pas un correctif) : le total du jour est la somme exacte arrondie une fois (`mealKcalExact`, choix
       gardé par POLISH-SIM-210 pour que Ma journée, Nutrition et « Vos apports jusqu'ici » donnent le même chiffre) ;

@@ -1017,6 +1017,10 @@ label.pastel-tile { cursor: pointer; }
   margin: 12px 0 4px;
 }
 
+.calorie-goal-propose {
+  margin-top: 12px;
+}
+
 .calorie-goal-step {
   width: var(--tap-min);
   height: var(--tap-min);
