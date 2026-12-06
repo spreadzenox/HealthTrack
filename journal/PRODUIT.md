@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **06/12 08:30** — Run « idées » : deux personas (Tout mesurer J14, Stressé et pressé J45, Android seul). **POLISH-SIM-230 à 236** au BACKLOG (carte Agir vide alors qu'une piste existe, « Plus rien à faire » pendant un essai pas tenu, liste « Encore N choses » instable, note « 3,4 /5 », lien circulaire du confort digestif, source des pas, « Calories » de l'export) ; PROP-SIM-24 relevée encore. Rien ne change dans l'app.
 - **06/12 07:30** — #1471 (journal) mergée. **PERSONAS-OUTIL-10** (outillage, rien dans l'app) : Mi Fitness ne reçoit plus l'oxygène du sang dans l'outil (PERSONAS.md config. 6) ; le brief dit que l'îlot est une image fixe et que l'état de Health Connect dans Sources n'est pas simulé. Heures de Mac S49 : 40,5 h (5,8 h/jour, cible 3 h).
 - **06/12 04:30** — **POLISH-SIM-228b** : au palier « bas » (téléphone lent), les cadeaux de la première semaine se posent sur l'image fixe de l'îlot (42 calques rendus par la vraie scène, 4 saisons, soir, nuit ; rien au-delà de 30 jours). Avec **POLISH-SIM-229** (03:30 : « … décochez les autres. ») dans la PR #1470, passée en « prête ».
 - **06/12 02:30** — **INFRA-HC-BUSY** : 3ᵉ échec de l'émulateur API 36 sur main (`SQLITE_BUSY` à l'insertion des données synthétiques de `HealthConnectTest`) ; le test réessaie deux fois sur conflit ou base verrouillée. Aucun changement de l'app.

@@ -1898,6 +1898,35 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       substitués sans toucher « RAPPORT » ; refus d'une persona retirée, d'un marqueur resté, d'un autre port ou d'un
       brief tronqué). Tests `consigne.test.mjs` (7, rouges d'abord) ; mode d'emploi dans `simulations/README.md`.
       Pas de script npm : `package.json` relancerait un build iPhone (CI économe).
+    - Personas du 06/12 08:30 ([synthèse](simulations/2026-12-06-0830-synthese.md) : Tout mesurer J14, Android seul
+      Samsung ; Stressé et pressé J45, Android seul Pixel) :
+    - [ ] **POLISH-SIM-230 — Accueil › Agir « Pas encore de piste à essayer » alors qu'Agir en propose une**
+      (`accueil-agir-vide.png`, `agir-piste.png`, confirmé) : au jour 45, la carte Agir de l'accueil dit « Pas encore
+      de piste », la page Agir montre « Faire au moins 8 300 pas » avec « Commencer ». La carte doit lire la même
+      source que la page (titre de la piste proposée). Reproduire : `--day=45 --equipment=phone --goals=stress
+      --notes=few`, test rouge d'abord.
+    - [ ] **POLISH-SIM-231 — « Plus rien à faire aujourd'hui » pendant un essai pas tenu**
+      (`accueil-plus-rien-a-faire.png`, confirmé) : essai « Faire au moins 8 300 pas », jour 1 sur 10, jour avec, 111
+      pas ; l'îlot dit « Plus rien à faire aujourd'hui ». Soit l'essai du jour compte dans la liste tant que la
+      consigne n'est pas tenue, soit la phrase ne dit plus « rien à faire ». À trancher sur le code de la liste.
+    - [ ] **POLISH-SIM-232 — « Encore N choses » qui bouge sans explication** (`accueil-apres.png`, à reproduire) :
+      J14, repas noté (coché), puis repère de 2 600 kcal validé : le repas se décoche (« Encore 3 »). Une digestion
+      notée à 08:34 laisse la bulle « Digestion » du soir (« Encore 2 »). Vérifier les deux ; si voulu, le dire d'une
+      ligne dans la liste (« ce soir », « 2 340 kcal »).
+    - [ ] **POLISH-SIM-233 — Tendances › détail d'un jour : « 3,4 /5 votre note »** (`tendances-pas.png`, à
+      vérifier) : la note se donne en entiers ; si c'est la moyenne de plusieurs notes, le dire (« moyenne de 3
+      notes »).
+    - [ ] **POLISH-SIM-234 — Confort digestif : lien circulaire et barres muettes** (`pistes-ventre.png`) : « Voir
+      dans Objectifs » ramène à Objectifs d'où l'on vient ; les 7 barres n'ont ni jour ni valeur au toucher.
+    - [ ] **POLISH-SIM-235 — Carte Pas : « D'après votre téléphone » contre Samsung Health dans Sources**
+      (`sources.png`) : nommer la même source aux deux endroits.
+    - [ ] **POLISH-SIM-236 — Export CSV : « Calories » sans dire mangé ou dépensé** (`export-csv.png`) : 13 lignes
+      « Calories » à côté de « Repas » ; libellé « Dépense » pour la mesure importée.
+    - Relevés sans nouvelle étape : Tendances › « + » ne propose que « Pas » (dépense, calories, météo reçues) →
+      **PROP-SIM-24** ; feuille du repère de calories ouverte d'elle-même au premier repas, 2 personas sur 2 ce matin
+      (voulue, POLISH-SIM-215 ; au propriétaire si elle revient) ; essai d'Agir en jargon (« Avec / Sans / Écart »,
+      « jour avec ») et sans confirmation de durée ; consentement IA du repas répété ; ovale violet sans légende dans
+      « Par famille ». Une persona chacun. Écartés : sommeil et visage absents de la version web.
     - Relevés le 02/12 : « go courbes » (4ᵉ persona qui cherche cœur et oxygène de la montre ; « Tout mesurer » veut
       superposer pas et calories) ; PROP-SIM-22 (6ᵉ persona sur les délais). Une persona chacun, à revoir s'ils
       reviennent : feuille du repère de calories non fermée au premier repas (voulue), dépli « liens pas encore
