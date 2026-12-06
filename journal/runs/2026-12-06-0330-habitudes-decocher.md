@@ -26,7 +26,7 @@ backlog, POLISH-SIM-228 et 229 (personas du 05/12 au soir).
   **PERSONAS-OUTIL-10** (dire aux personas que l'îlot est une image fixe).
 
 ## Vérifications
-- `npm run test` : voir la PR (Tests) ; `Onboarding.test.jsx` 43/43 en local.
+- `npm run test` en local : 469 fichiers verts (3 sautés) ; eslint propre sur les deux fichiers touchés. PR #1470.
 - `npm run visual -- --routes=/bienvenue --onboarding=notes` : capture lue, texte sur deux lignes, rien ne déborde.
 - PR ouverte **en brouillon** : un seul build iPhone quand elle sera prête (CI économe). Le run suivant peut y
   ajouter POLISH-SIM-228b pour partager ce build, ou la passer en « prête » telle quelle.
