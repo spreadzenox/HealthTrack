@@ -27,7 +27,7 @@ import {
   ANALYSIS_LIMITS,
   countAllEntries,
   countEntries,
-  countUserNotes,
+  countUserNotesByType,
   isUserNoteSource,
   upsertEntries,
   getLatestEntryAt,
@@ -223,18 +223,30 @@ describe('countAllEntries', () => {
   })
 })
 
-describe('countUserNotes (POLISH-SAUVEGARDE-COMPTE)', () => {
-  it('compte ce que la personne a noté, sans les mesures reçues ni le fuseau horaire', async () => {
+describe('countUserNotesByType (POLISH-SAUVEGARDE-COMPTE, POLISH-SIM-239)', () => {
+  it('compte vos notes par type, sans mesure reçue ni fuseau horaire (POLISH-SIM-239)', async () => {
     await createEntry({ type: 'food', source: 'app_food', payload: {} })
+    await createEntry({ type: 'food', source: 'food_photo', payload: {} })
     await createEntry({ type: 'wellbeing', source: 'app_wellbeing', payload: { score: 4 } })
     await createEntry({ type: 'weight', source: 'manual', payload: { valueKg: 70 } })
-    await createEntry({ type: 'note', source: 'app', payload: { text: 'x' } })
     await createEntry({ type: 'steps', source: 'health_connect', payload: { value: 1200 } })
-    await createEntry({ type: 'sleep', source: 'huawei_watch', payload: {} })
-    await createEntry({ type: 'face_burst', source: 'face_sense', payload: {} })
     await createEntry({ type: 'context', source: 'app_context', payload: { tz: 'Europe/Paris' } })
-    expect(await countAllEntries()).toBe(8)
-    expect(await countUserNotes()).toBe(4)
+    expect(await countUserNotesByType(['food', 'wellbeing', 'steps'])).toEqual({ food: 2, wellbeing: 1, other: 1 })
+  })
+
+  it('compte par les clés, sans ouvrir une seule entrée (budget de lectures de /data)', async () => {
+    await createEntry({ type: 'food', source: 'app_food', payload: {} })
+    await createEntry({ type: 'food', source: 'health_connect', payload: {} })
+    const cursor = vi.spyOn(IDBIndex.prototype, 'openCursor')
+    const getAll = vi.spyOn(IDBIndex.prototype, 'getAll')
+    try {
+      expect(await countUserNotesByType(['food'])).toEqual({ food: 1 })
+      expect(cursor).not.toHaveBeenCalled()
+      expect(getAll).not.toHaveBeenCalled()
+    } finally {
+      cursor.mockRestore()
+      getAll.mockRestore()
+    }
   })
 
   it('reconnaît les sources des saisies', () => {

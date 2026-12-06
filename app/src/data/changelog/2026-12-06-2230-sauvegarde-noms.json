@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-06",
+  "kind": "correctif",
+  "title": "Sauvegarde : vos notes nommées",
+  "items": [
+    "Dans Réglages › Sauvegarde, la ligne au-dessus de « Exporter » nomme ce que vous avez noté, comme le fichier CSV : « 1 repas, 3 notes de bien-être, 59 mesures importées » au lieu de « 4 notes »."
+  ]
+}

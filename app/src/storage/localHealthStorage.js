@@ -454,31 +454,39 @@ export function isUserNoteSource(source) {
 }
 
 /**
- * Nombre d'entrées notées par la personne (`isUserNoteSource`), compté par l'index `source` sans rien désérialiser.
- * @returns {Promise<number>}
+ * Vos notes par type (`{ food: 12, wellbeing: 30, other: 2 }`) pour les types demandés, le reste de vos notes dans
+ * `other` ; jamais les mesures reçues ni le fuseau horaire (POLISH-SIM-239 : l'aperçu de la sauvegarde nomme ce qu'il
+ * compte). Lu par les clés des index `source` et `type`, sans désérialiser une seule entrée (budget de lectures).
+ * @param {string[]} types
+ * @returns {Promise<Record<string, number>>}
  */
-export async function countUserNotes() {
-  if (isExampleMode()) return exampleEntries().filter((e) => isUserNoteSource(e.source)).length
+export async function countUserNotesByType(types = []) {
+  const counts = {}
+  const add = (key, n) => { if (n > 0) counts[key] = (counts[key] || 0) + n }
+  if (isExampleMode()) {
+    for (const e of exampleEntries()) if (isUserNoteSource(e.source)) add(types.includes(e.type) ? e.type : 'other', 1)
+    return counts
+  }
   const db = await openDB()
-  const ranges = [
-    IDBKeyRange.only('app'),
-    IDBKeyRange.bound('app_', 'app_\uffff'),
-    ...NOTE_SOURCES.map((s) => IDBKeyRange.only(s)),
-    IDBKeyRange.only('app_context'),
-  ]
-  return new Promise((resolve, reject) => {
-    const index = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).index('source')
-    const counts = []
-    let pending = ranges.length
-    ranges.forEach((range, i) => {
-      const req = index.count(range)
-      req.onerror = () => reject(req.error)
-      req.onsuccess = () => {
-        counts[i] = req.result
-        if (--pending === 0) resolve(Math.max(0, counts.slice(0, -1).reduce((a, b) => a + b, 0) - counts.at(-1)))
-      }
-    })
+  const store = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME)
+  const keys = (index, range) => new Promise((resolve, reject) => {
+    const req = store.index(index).getAllKeys(range)
+    req.onerror = () => reject(req.error)
+    req.onsuccess = () => resolve(req.result)
   })
+  const ranges = [IDBKeyRange.only('app'), IDBKeyRange.bound('app_', 'app_\uffff'), ...NOTE_SOURCES.map((s) => IDBKeyRange.only(s))]
+  const [contextKeys, ...noteKeys] = await Promise.all([keys('source', IDBKeyRange.only('app_context')), ...ranges.map((r) => keys('source', r))])
+  const notes = new Set(noteKeys.flat())
+  for (const k of contextKeys) notes.delete(k)
+  let named = 0
+  const byType = await Promise.all(types.map((t) => keys('type', IDBKeyRange.only(t))))
+  types.forEach((t, i) => {
+    const n = byType[i].reduce((acc, k) => acc + (notes.has(k) ? 1 : 0), 0)
+    add(t, n)
+    named += n
+  })
+  add('other', notes.size - named)
+  return counts
 }
 
 /** Séries lues dans les agrégats : « type » (toutes ses entrées) ou « type:sous-type ». */
