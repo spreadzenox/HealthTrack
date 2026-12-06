@@ -114,3 +114,8 @@
   font-size: 0.9rem;
   line-height: 1.45;
 }
+
+/* Une seule phrase : un paragraphe, sans puce de liste (POLISH-REVUE-9). */
+.whats-new-text {
+  padding-left: 0;
+}

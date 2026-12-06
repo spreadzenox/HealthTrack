@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-06",
+  "kind": "correctif",
+  "title": "Nouveautés : une phrase sans puce",
+  "items": [
+    "Quand une note tient en une phrase, elle s'affiche sous son titre, sans puce de liste. Les notes en plusieurs points gardent leurs puces."
+  ]
+}

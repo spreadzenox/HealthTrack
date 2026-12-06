@@ -1622,6 +1622,12 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       un nom sur deux lignes non. `a.licences-tag` garde ses 44 px, pris dans la marge intérieure de la ligne
       (`margin-block: -12px`). Test `Licences.css.spacing.test.js` (rouge d'abord) ; captures
       `runs/captures/2026-12-06-1730/`. Le paywall (`/premium`, play, sans abonnement) relu sans défaut.
+    - [x] **POLISH-REVUE-9 — Nouveautés : une seule phrase sous une puce** (FAIT 06/12 18:30, revue en captures
+      `--play --routes=/nouveautes`, clair et sombre) : presque toutes les notes n'ont qu'une phrase, affichée en liste à
+      une puce, décalée de 18 px sous le titre : on lisait une liste d'un seul point. Une phrase seule devient un
+      paragraphe aligné sur le titre (`WhatsNew.jsx`, `.whats-new-text`) ; plusieurs points gardent leurs puces. Test
+      `WhatsNew.test.jsx` (rouge d'abord) ; captures `runs/captures/2026-12-06-1830/`. Relevé sans correctif : neuf
+      cartes « Correctif · 6 décembre 2026 » de suite (grouper par jour serait un changement de structure : maquette d'abord).
     - [ ] **POLISH-REVUE-4 — Vos repas : 560 + 224 kcal, « ≈ 783 kcal » pour la journée** (relevé 04/12 13:30, décision
       à prendre, pas un correctif) : le total du jour est la somme exacte arrondie une fois (`mealKcalExact`, choix
       gardé par POLISH-SIM-210 pour que Ma journée, Nutrition et « Vos apports jusqu'ici » donnent le même chiffre) ;

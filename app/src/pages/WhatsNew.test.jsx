@@ -113,6 +113,24 @@ describe('WhatsNewBanner', () => {
   })
 })
 
+describe('WhatsNew page, une seule phrase (POLISH-REVUE-9)', () => {
+  beforeEach(() => localStorage.clear())
+
+  it('shows a lone item as a paragraph, and several items as a list', () => {
+    const log = [
+      { id: 'c', date: '2026-10-12', kind: 'amélioration', title: 'Deux points', items: ['Premier point.', 'Second point.'] },
+      ...LOG,
+    ]
+    renderAt('/nouveautes', <WhatsNew changelog={log} />)
+    const lone = screen.getByText('Les dates ne se chevauchent plus.')
+    expect(lone.tagName).toBe('P')
+    expect(lone.closest('ul')).toBeNull()
+    const first = screen.getByText('Premier point.')
+    expect(first.tagName).toBe('LI')
+    expect(first.closest('ul')).toHaveClass('whats-new-items')
+  })
+})
+
 describe('WhatsNew page, note à la une (POLISH-SIM-101)', () => {
   beforeEach(() => localStorage.clear())
 
