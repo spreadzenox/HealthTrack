@@ -1841,11 +1841,37 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       `deviceCapabilities.test.js` et `Onboarding.sources.test.jsx` (3 rouges avant) ;
       [capture](runs/captures/2026-12-06-0030/trouve-depense.png). La montrer ailleurs que dans l'export et les
       analyses reste PROP-SIM-24.
-    - [ ] **POLISH-SIM-228 — « Un arbuste pour l'îlot ! » sans arbuste visible** (`accueil.png`, J1) : vérifier en
-      captures que le cadeau du jour apparaît sur l'îlot au jour 1.
-    - [ ] **POLISH-SIM-229 — Habitudes de l'accueil : Méditation pré-cochée, « environ 1 minute » fixe**
-      (`objectif.png`) : à vérifier ; pour une persona qui ne veut rien noter, rien de pré-coché, et la durée suit
-      les cases.
+    - [x] **POLISH-SIM-228 — « Un arbuste pour l'îlot ! » sans arbuste visible** (VÉRIFIÉ le 06/12 03:30, cause
+      trouvée, correctif en POLISH-SIM-228b) (`accueil.png`, J1) : rejoué au jour 1 (`npm run persona -- --day=1`),
+      « Ouvrir » : la bulle dit « Un arbuste pour l'îlot ! » et rien n'apparaît. La scène 3D pose bien l'arbuste (banc
+      `banc.html?gifts=1` capturé dans le même Chromium : arbuste, lanterne, galets, écharpe, nuage, arc-en-ciel
+      visibles). Mais le Chromium sans GPU des personas mesure des images lentes : `createFrameMeter` passe la scène au
+      palier « bas », qui montre une image fixe (`scene/stills`, « les cadeaux ne sont pas dans les images »). Même
+      chose sur un téléphone d'entrée de gamme : le cadeau promis ne se voit pas. Les personas ne voient donc jamais
+      l'îlot en 3D (cadeaux, croissance, fleurs) : à dire dans leur brief (PERSONAS-OUTIL-10).
+    - [x] **POLISH-SIM-228b — Palier « bas » : les cadeaux reçus se voient sur l'image fixe** (FAIT le 06/12 04:30,
+      test d'abord ; code partagé, un build iPhone). Un calque par cadeau (`src/companion/scene/stills/cadeaux/`,
+      42 WebP de 1 à 3 Ko), rendu par `scripts/companion/render-gift-stills.mjs` : la scène du banc rendue avec et
+      sans le cadeau, au cadrage des images fixes, ne garde que les pixels qui changent (le cadeau, son ombre,
+      l'écharpe et le papillon sur Pilou, où qu'il soit). Îlot nu des 4 saisons, soir et nuit ; superposés dans
+      l'ordre des jours (`giftLayerKeys`, `stills.js`), en fondu de 400 ms (aucun en mouvements réduits). **Tranché** :
+      rien au-delà de 30 jours (l'îlot voisin change le cadrage ; l'arbuste y devient arbre à 45 jours : à refaire
+      par étape s'il le faut). Tests `stills.test.js`, `CompanionScene.test.jsx`. Spécification d'origine : rendre chaque cadeau seul, fond transparent, au cadrage exact des images fixes
+      (`scripts/companion/render-scene-stills.mjs`, étape 0 : la première semaine est toujours avant 30 jours),
+      et les superposer à l'image fixe dans l'ordre des jours (arbuste au J1…). Écharpe et papillon sont portés par
+      Pilou : absents de l'image de nuit si Pilou dort ailleurs, à vérifier. Au-delà de 30 jours (îlot plus large),
+      soit des calques par étape, soit rien : à trancher sur captures. Test : palier « bas » + cadeau ouvert →
+      calque présent ; captures jour et nuit.
+    - [ ] **PERSONAS-OUTIL-10 — Brief : l'îlot est en image fixe** : dire à l'agent que le téléphone simulé montre
+      l'îlot en image fixe (palier « bas », sans GPU) : les fleurs et l'animation n'y sont pas (les cadeaux de la
+      première semaine y sont depuis POLISH-SIM-228b, l'étape de croissance aussi).
+    - [x] **POLISH-SIM-229 — Habitudes de l'accueil : Méditation pré-cochée, « environ 1 minute » fixe** (FAIT le
+      06/12 03:30, en partie, test d'abord) (`objectif.png`) : rejoué au jour 1 (capture). Le texte au-dessus disait
+      « Cochez les habitudes qui vous parlent. » avec Méditation déjà cochée : il dit maintenant « Cochez les
+      habitudes qui vous parlent, décochez les autres. » (vrai dans les deux états ; POLISH-SIM-140 tenu : jamais
+      « Décochez… » seul). **Écartés** : décocher Méditation d'office (la SPEC « comprendre » § 4 la propose
+      cochée ; on la décoche d'un geste) ; une durée qui suit les cases (une habitude est un oui ou non de deux
+      secondes : « environ 1 minute » reste vrai, et le résumé change déjà, « Repas, bien-être et 1 habitude »).
     - Relevés sans nouvelle étape : délais contradictoires (« Jour 1 sur 7 », « dans 13 jours », « 6 jours notés »,
       « 14ᵉ jour noté ») → **PROP-SIM-22** ; poids sans objectif ni saisie rapide, repère 2 250 kcal qui ne dit pas
       « pour garder votre poids » → **PROP-SIM-23** et **PROP-SIM-19** (7ᵉ persona « Prendre soin de soi ») ;

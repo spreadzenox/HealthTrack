@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **06/12 04:30** — **POLISH-SIM-228b** : au palier « bas » (téléphone lent), les cadeaux de la première semaine se posent sur l'image fixe de l'îlot (42 calques rendus par la vraie scène, 4 saisons, soir, nuit ; rien au-delà de 30 jours). Avec **POLISH-SIM-229** (03:30 : « … décochez les autres. ») dans la PR #1470, passée en « prête ».
 - **06/12 02:30** — **INFRA-HC-BUSY** : 3ᵉ échec de l'émulateur API 36 sur main (`SQLITE_BUSY` à l'insertion des données synthétiques de `HealthConnectTest`) ; le test réessaie deux fois sur conflit ou base verrouillée. Aucun changement de l'app.
 - **05/12 20:30** — run « idées » : deux personas (Stressé et pressé J1, Android seul ; Prendre soin de soi J45, Android + Xiaomi) ; POLISH-SIM-226 à 229 et PERSONAS-OUTIL-10 au BACKLOG ; PROP-SIM-22, 23 et 19 relevées encore. #1462 mergée après son build iPhone, relancé (brouillon → prête).
 - **05/12 19:30** — #1461 déjà sur main. Revue en captures de la réintroduction guidée (abonné, clair et sombre) : **POLISH-REVUE-7**, le bouton du jour dit « J'ai pris ma portion » (il disait « mangé » pour 250 ml de lait) et « Vos portions » s'aligne sur le titre. PR, un build iPhone, merge au run suivant.
