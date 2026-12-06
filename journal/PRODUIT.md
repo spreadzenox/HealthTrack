@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **06/12 23:30** — **#1485** : « Budget de lectures (perf) » rouge (/data, 4 099 lectures) ; `countUserNotesByType` compte par clés d'index (3 lectures). Merge dès le build iPhone vert.
 - **06/12 22:30** — **#1484 sur main** (POLISH-SIM-237 et 238). **POLISH-SIM-239** : l'aperçu de Réglages › Sauvegarde nomme vos notes comme le CSV (« 1 repas, 59 mesures importées » au lieu de « 1 note ») ; `countUserNotesByType` remplace `countUserNotes`. PR « prête » : un build iPhone, merge au run suivant.
 - **06/12 21:30** — **POLISH-SIM-237** : au dernier écran de l'accueil, le résumé « Repas, bien-être et N habitudes » passe dans le pied collant, juste au-dessus de « C'est parti ! ». **POLISH-SIM-238** : ligne « Inclus : le bien-être + 1 objectif » retirée. PR « prête » : un build iPhone, merge au run suivant.
 - **06/12 20:30** — Run « idées » : deux personas (Tout mesurer J1, Prendre soin de soi J14, Android seul). **POLISH-SIM-237 à 239** au BACKLOG (résumé de l'accueil caché par « C'est parti ! », « Inclus : le bien-être + 1 objectif », aperçu de la sauvegarde qui dit « note » pour un repas) ; PROP-SIM-19, 22, 23 et 24 relevées encore, plus un point pour le propriétaire : la carte Calories pousse à manger le soir qui veut maigrir. Rien ne change dans l'app.

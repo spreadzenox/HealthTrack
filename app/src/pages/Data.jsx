@@ -118,7 +118,7 @@ export default function Data() {
       .then(() => Promise.all([
         countAllEntries(),
         Promise.resolve(countEntries({ type: 'context' })).catch(() => 0),
-        Promise.resolve(countUserNotesByType()).catch(() => null),
+        Promise.resolve(countUserNotesByType(NOTE_NAMES.map(([type]) => type))).catch(() => null),
       ]))
       .then(([n, auto, notes]) => {
         const total = typeof n === 'number' ? Math.max(0, n - (Number(auto) || 0)) : null

@@ -454,30 +454,38 @@ export function isUserNoteSource(source) {
 }
 
 /**
- * Vos notes par type (`{ food: 12, wellbeing: 30 }`), lues par l'index `source` : seulement les saisies, jamais les
- * mesures reçues ni le fuseau horaire (POLISH-SIM-239 : l'aperçu de la sauvegarde nomme ce qu'il compte).
+ * Vos notes par type (`{ food: 12, wellbeing: 30, other: 2 }`) pour les types demandés, le reste de vos notes dans
+ * `other` ; jamais les mesures reçues ni le fuseau horaire (POLISH-SIM-239 : l'aperçu de la sauvegarde nomme ce qu'il
+ * compte). Lu par les clés des index `source` et `type`, sans désérialiser une seule entrée (budget de lectures).
+ * @param {string[]} types
  * @returns {Promise<Record<string, number>>}
  */
-export async function countUserNotesByType() {
-  const tally = (entries) => entries.reduce((acc, e) => {
-    if (isUserNoteSource(e.source)) acc[e.type] = (acc[e.type] || 0) + 1
-    return acc
-  }, {})
-  if (isExampleMode()) return tally(exampleEntries())
-  const db = await openDB()
-  const ranges = [IDBKeyRange.only('app'), IDBKeyRange.bound('app_', 'app_\uffff'), ...NOTE_SOURCES.map((s) => IDBKeyRange.only(s))]
+export async function countUserNotesByType(types = []) {
   const counts = {}
-  await Promise.all(ranges.map((range) => new Promise((resolve, reject) => {
-    const req = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).index('source').openCursor(range)
+  const add = (key, n) => { if (n > 0) counts[key] = (counts[key] || 0) + n }
+  if (isExampleMode()) {
+    for (const e of exampleEntries()) if (isUserNoteSource(e.source)) add(types.includes(e.type) ? e.type : 'other', 1)
+    return counts
+  }
+  const db = await openDB()
+  const store = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME)
+  const keys = (index, range) => new Promise((resolve, reject) => {
+    const req = store.index(index).getAllKeys(range)
     req.onerror = () => reject(req.error)
-    req.onsuccess = () => {
-      const cursor = req.result
-      if (!cursor) return resolve()
-      const { type, source } = cursor.value
-      if (isUserNoteSource(source)) counts[type] = (counts[type] || 0) + 1
-      cursor.continue()
-    }
-  })))
+    req.onsuccess = () => resolve(req.result)
+  })
+  const ranges = [IDBKeyRange.only('app'), IDBKeyRange.bound('app_', 'app_\uffff'), ...NOTE_SOURCES.map((s) => IDBKeyRange.only(s))]
+  const [contextKeys, ...noteKeys] = await Promise.all([keys('source', IDBKeyRange.only('app_context')), ...ranges.map((r) => keys('source', r))])
+  const notes = new Set(noteKeys.flat())
+  for (const k of contextKeys) notes.delete(k)
+  let named = 0
+  const byType = await Promise.all(types.map((t) => keys('type', IDBKeyRange.only(t))))
+  types.forEach((t, i) => {
+    const n = byType[i].reduce((acc, k) => acc + (notes.has(k) ? 1 : 0), 0)
+    add(t, n)
+    named += n
+  })
+  add('other', notes.size - named)
   return counts
 }
 

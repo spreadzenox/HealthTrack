@@ -1992,6 +1992,8 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       (`export-csv.png`) : le même écran compte avec deux langues ; « note » désigne le repas. Reprendre les noms du
       récapitulatif du CSV dans l'aperçu de la sauvegarde (« 1 repas, 59 mesures importées »).
       **Fait le 06/12 à 22:30** : `countUserNotesByType` (remplace `countUserNotes`), noms dans `Data.jsx`.
+      **06/12 23:30** : comptage par `getAllKeys` des index `source` et `type` (le curseur dépassait le budget de
+      lectures de /data : 4 099 pour 50).
     - Relevés sans nouvelle étape : PROP-SIM-24 (dépense reçue mais pas de courbe, « Tout mesurer ») ; PROP-SIM-19
       (7ᵉ « Prendre soin de soi » : ni objectif ni saisie du poids) ; PROP-SIM-23 (repère « pour garder votre
       poids »), avec un point nouveau pour le propriétaire : à 20:32, dîner noté (408 kcal sur 1 950), « Encore 1

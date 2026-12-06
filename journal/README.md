@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔧 06/12 23:30 : #1485 corrigée pour le budget de lectures.** Le nouveau comptage de la Sauvegarde ouvrait chacune de vos notes (4 099 lectures sur /data, budget 50) ; il compte maintenant par les index, sans rien ouvrir (3 lectures). Même texte à l'écran. Merge dès son build iPhone vert. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-2330-sauvegarde-budget.md)
+
 **🩹 06/12 22:30 : Sauvegarde, vos notes nommées comme dans le CSV (POLISH-SIM-239).** La ligne au-dessus d'« Exporter » disait « 1 note, 59 mesures importées » quand le CSV disait « Repas 1 » : elle dit maintenant « 1 repas, 59 mesures importées » (bien-être, digestion, selles, pesées… nommés de même). #1484 (accueil) déjà sur main. Build iPhone et TestFlight du soir pas encore partis à 21:30 UTC (cron de GitHub en retard, comme la veille). **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-2230-sauvegarde-noms.md)
 
 **🩹 06/12 21:30 : au dernier écran de l'accueil, le résumé reste lisible (POLISH-SIM-237 et 238).** La ligne « Repas, bien-être et 1 habitude · environ 1 minute » se place juste au-dessus de « C'est parti ! » au lieu de passer sous lui ([capture](runs/captures/2026-12-06-2130/resume-clair.png)) ; au premier écran, « Inclus : le bien-être + 1 objectif », qui se lisait comme une limite d'offre, est retiré. PR prête, merge au run suivant après son build iPhone. TestFlight : **1521.1521** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-2130-accueil-resume.md)
@@ -340,6 +342,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 | Run | Type | Résultat |
 |---|---|---|
 | 06/12 21:30 — [Accueil, le résumé au-dessus du bouton](runs/2026-12-06-2130-accueil-resume.md) | 🩹 | POLISH-SIM-237 et 238 : résumé du 4ᵉ écran dans le pied collant ; ligne « Inclus » retirée. PR prête. |
+| 06/12 23:30 — [Sauvegarde, budget de lectures](runs/2026-12-06-2330-sauvegarde-budget.md) | 🔧 | #1485 : comptage par clés d'index (/data : 3 lectures au lieu de 4 099). |
 | 06/12 22:30 — [Sauvegarde, vos notes nommées](runs/2026-12-06-2230-sauvegarde-noms.md) | 🩹 | POLISH-SIM-239 : « 1 repas, 59 mesures importées » au lieu de « 1 note ». |
 | 06/12 18:30 — [Merge #1480, Nouveautés sans puce](runs/2026-12-06-1830-nouveautes-phrase.md) | 🔀🩹 | #1480 mergée (v1061) ; POLISH-REVUE-9 : une note de Nouveautés d'une phrase s'affiche en paragraphe, sans puce. |
 | 06/12 17:30 — [Licences, la note suit son nom](runs/2026-12-06-1730-licences-espacement.md) | 🩹 | POLISH-REVUE-8 : dans Licences, la cible de 44 px du lien n'écarte plus la note de son nom ; paywall relu. |
