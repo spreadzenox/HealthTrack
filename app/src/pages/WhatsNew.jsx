@@ -51,7 +51,8 @@ export default function WhatsNew({ changelog = CHANGELOG }) {
                 {unseenIds.has(entry.id) && <span className="whats-new-dot" aria-label="non lu" />}
               </div>
               <h3 className="whats-new-entry-title">{entry.title}</h3>
-              {entry.items?.length > 0 && (
+              {entry.items?.length === 1 && <p className="whats-new-items whats-new-text">{entry.items[0]}</p>}
+              {entry.items?.length > 1 && (
                 <ul className="whats-new-items">
                   {entry.items.map((item) => (
                     <li key={item}>{item}</li>
