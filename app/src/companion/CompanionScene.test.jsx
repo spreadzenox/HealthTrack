@@ -25,6 +25,15 @@ describe('<CompanionScene> (CONTRAT.md § 2)', () => {
     expect(screen.getByText('Pilou est tranquille')).toBeTruthy()
   })
 
+  it('palier bas : les cadeaux reçus se posent sur l’image fixe, dans l’ordre des jours (POLISH-SIM-228b)', () => {
+    const { container } = render(<CompanionScene now={NOON} />)
+    expect(container.querySelectorAll('img.companion-scene__gift')).toHaveLength(0)
+    act(() => bus.emit(EVENTS.GIFT_PLACED, { day: 2, item: 'lanterne', items: ['arbuste', 'lanterne'] }))
+    const layers = [...container.querySelectorAll('img.companion-scene__gift')]
+    expect(layers.map((i) => i.getAttribute('src'))).toEqual([expect.stringMatching(/j0-[a-z-]+--arbuste/), expect.stringMatching(/j0-[a-z-]+--lanterne/)])
+    expect(layers.every((i) => i.getAttribute('aria-hidden') === 'true')).toBe(true)
+  })
+
   it('l’étiquette suit l’humeur du bus, et le nom choisi', () => {
     render(<CompanionScene name="Nuage" now={NOON} />)
     expect(screen.getByText('Nuage est tranquille')).toBeTruthy()

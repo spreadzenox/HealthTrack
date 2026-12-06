@@ -19,13 +19,19 @@ import { createGestureRecognizer } from './scene/gestures'
 import { GOLDEN } from './scene/light'
 import { weatherNow } from './scene/weatherNow'
 import { getWeatherSettings } from '../services/weatherSync'
-import { stillKey } from './scene/stills.js'
+import { giftLayerKeys, stillKey } from './scene/stills.js'
 import './CompanionScene.css'
 
 // images fixes de l'îlot (palier bas et attente du premier rendu) : étape de croissance × saison, le soir et la nuit
 const STILLS = Object.fromEntries(
   Object.entries(import.meta.glob('./scene/stills/*.webp', { eager: true, import: 'default', query: '?url' }))
     .map(([file, url]) => [file.replace('./scene/stills/', '').replace('.webp', ''), url]),
+)
+
+// POLISH-SIM-228b : un calque par cadeau reçu, posé sur l'image fixe (îlot nu, soir, nuit)
+const GIFT_STILLS = Object.fromEntries(
+  Object.entries(import.meta.glob('./scene/stills/cadeaux/*.webp', { eager: true, import: 'default', query: '?url' }))
+    .map(([file, url]) => [file.replace('./scene/stills/cadeaux/', '').replace('.webp', ''), url]),
 )
 
 const pilouModules = import.meta.glob('./pilou/index.js')
@@ -110,6 +116,12 @@ export default function CompanionScene({
   tapRef.current = onPilouTap
 
   useEffect(() => bus.on(EVENTS.MOOD_CHANGED, (p) => setBusMood(Number(p?.value) || 0), { replay: true }), [])
+  // les cadeaux reçus, pour l'image fixe (la scène 3D les pose elle-même)
+  const [gifts, setGifts] = useState([])
+  useEffect(() => bus.on(EVENTS.GIFT_PLACED, (p) => {
+    const items = [...(Array.isArray(p?.items) ? p.items : []), ...(p?.item ? [p.item] : [])]
+    setGifts((prev) => (items.every((it) => prev.includes(it)) ? prev : [...new Set([...prev, ...items])]))
+  }, { replay: true }), [])
 
   // la couche avant voit une scène stable, au palier bas aussi (même caméra que l'image fixe)
   const stage = useMemo(() => {
@@ -550,6 +562,9 @@ export default function CompanionScene({
         {showFallback && (
           <img className="companion-scene__still" src={STILLS[stillKey({ ...look, night: asleep, evening })]} alt="" aria-hidden="true" draggable="false" />
         )}
+        {showFallback && giftLayerKeys(stillKey({ ...look, night: asleep, evening }), gifts).filter((k) => GIFT_STILLS[k]).map((k) => (
+          <img key={k} className="companion-scene__still companion-scene__gift" src={GIFT_STILLS[k]} alt="" aria-hidden="true" draggable="false" />
+        ))}
         {tier !== 'bas' && (
           <canvas
             ref={canvasRef}

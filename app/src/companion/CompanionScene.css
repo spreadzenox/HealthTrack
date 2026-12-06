@@ -27,6 +27,10 @@
   -webkit-touch-callout: none;
 }
 .companion-scene__still { object-fit: contain; }
+/* POLISH-SIM-228b : un cadeau reçu paraît en fondu sur l'image fixe (palier bas) */
+.companion-scene__gift { animation: cs-gift-in 400ms cubic-bezier(.4, 0, .2, 1) both; }
+@keyframes cs-gift-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .companion-scene__gift { animation: none; } }
 .companion-scene__canvas {
   opacity: 0;
   transition: opacity 240ms cubic-bezier(.4, 0, .2, 1);

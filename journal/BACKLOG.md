@@ -1849,16 +1849,22 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       palier « bas », qui montre une image fixe (`scene/stills`, « les cadeaux ne sont pas dans les images »). Même
       chose sur un téléphone d'entrée de gamme : le cadeau promis ne se voit pas. Les personas ne voient donc jamais
       l'îlot en 3D (cadeaux, croissance, fleurs) : à dire dans leur brief (PERSONAS-OUTIL-10).
-    - [ ] **POLISH-SIM-228b — Palier « bas » : les cadeaux reçus se voient sur l'image fixe** (moyen ; code partagé,
-      un build iPhone) : rendre chaque cadeau seul, fond transparent, au cadrage exact des images fixes
+    - [x] **POLISH-SIM-228b — Palier « bas » : les cadeaux reçus se voient sur l'image fixe** (FAIT le 06/12 04:30,
+      test d'abord ; code partagé, un build iPhone). Un calque par cadeau (`src/companion/scene/stills/cadeaux/`,
+      42 WebP de 1 à 3 Ko), rendu par `scripts/companion/render-gift-stills.mjs` : la scène du banc rendue avec et
+      sans le cadeau, au cadrage des images fixes, ne garde que les pixels qui changent (le cadeau, son ombre,
+      l'écharpe et le papillon sur Pilou, où qu'il soit). Îlot nu des 4 saisons, soir et nuit ; superposés dans
+      l'ordre des jours (`giftLayerKeys`, `stills.js`), en fondu de 400 ms (aucun en mouvements réduits). **Tranché** :
+      rien au-delà de 30 jours (l'îlot voisin change le cadrage ; l'arbuste y devient arbre à 45 jours : à refaire
+      par étape s'il le faut). Tests `stills.test.js`, `CompanionScene.test.jsx`. Spécification d'origine : rendre chaque cadeau seul, fond transparent, au cadrage exact des images fixes
       (`scripts/companion/render-scene-stills.mjs`, étape 0 : la première semaine est toujours avant 30 jours),
       et les superposer à l'image fixe dans l'ordre des jours (arbuste au J1…). Écharpe et papillon sont portés par
       Pilou : absents de l'image de nuit si Pilou dort ailleurs, à vérifier. Au-delà de 30 jours (îlot plus large),
       soit des calques par étape, soit rien : à trancher sur captures. Test : palier « bas » + cadeau ouvert →
       calque présent ; captures jour et nuit.
     - [ ] **PERSONAS-OUTIL-10 — Brief : l'îlot est en image fixe** : dire à l'agent que le téléphone simulé montre
-      l'îlot en image fixe (palier « bas », sans GPU) : cadeaux, fleurs et croissance n'y sont pas, artefact de
-      l'outil tant que POLISH-SIM-228b n'est pas fait.
+      l'îlot en image fixe (palier « bas », sans GPU) : les fleurs et l'animation n'y sont pas (les cadeaux de la
+      première semaine y sont depuis POLISH-SIM-228b, l'étape de croissance aussi).
     - [x] **POLISH-SIM-229 — Habitudes de l'accueil : Méditation pré-cochée, « environ 1 minute » fixe** (FAIT le
       06/12 03:30, en partie, test d'abord) (`objectif.png`) : rejoué au jour 1 (capture). Le texte au-dessus disait
       « Cochez les habitudes qui vous parlent. » avec Méditation déjà cochée : il dit maintenant « Cochez les

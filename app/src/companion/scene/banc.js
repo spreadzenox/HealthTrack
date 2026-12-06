@@ -17,6 +17,8 @@ if (Q.get('flowers') === '1') {
 }
 if (Q.get('gifts') === '1') stage.gifts.setItems(['arbuste', 'lanterne', 'echarpe', 'galets', 'papillon', 'nuage', ...(Q.get('j7') === '1' ? [] : ['arc-en-ciel'])])
 if (Q.get('j7') === '1') stage.gifts.place('arc-en-ciel', 0)
+// POLISH-SIM-228b : des cadeaux choisis, posés sans animation (calques des images fixes)
+if (Q.get('cadeaux')) stage.gifts.setItems(Q.get('cadeaux').split(','))
 if (Q.get('soir') === '1') stage.applyLight({ phase: 'soir', sun: { color: '#FF9F72', intensity: 2.2 } })
 if (Q.get('pluie') === '1') stage.setWeather({ effect: 'pluie', particles: { kind: 'pluie', count: 40 } })
 if (Q.get('neige') === '1') stage.setWeather({ effect: 'neige', particles: { kind: 'neige', count: 30 }, accessory: 'echarpe' })
