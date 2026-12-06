@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔀🩹 06/12 11:30 : #1474 mergée (release v1055, APK 35,7 Mo) ; la bulle de digestion dit « Ce soir » (POLISH-SIM-232).** La carte Agir et « Plus rien à noter » pendant un essai (runs de 09:30 et 10:30) partent avec la prochaine version des testeurs ; captures de l'Accueil lues des deux côtés. Une persona avait noté une gêne à 08:34 et voyait toujours une bulle « Digestion » : avant 18 h, cette bulle dit maintenant « Ce soir » (le bilan du jour se note le soir). Le repas qui se décoche quand on choisit un repère de calories est voulu (la ligne devient « 330 kcal sur 2 600 kcal ») et reste tel quel. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. TestFlight : **1521.1521** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-1130-digestion-ce-soir.md)
+
 **🩹 06/12 10:30 : pendant un essai, l'îlot ne dit plus « Plus rien à faire » (POLISH-SIM-231).** Un jour « avec » d'un essai (« Faire au moins 8 300 pas »), quand tout est noté, l'îlot disait « Plus rien à faire aujourd'hui » à 111 pas ; il dit maintenant « Plus rien à noter aujourd'hui », la consigne restant sur la carte Agir. Android et iPhone (code partagé). Ajouté à #1474 (carte Agir, run de 09:30), dont le build iPhone avait échoué sur un test sans rapport (la feuille de partage du simulateur n'a pas proposé « Enregistrer dans Fichiers ») : un seul nouveau build pour les deux, merge au run suivant. TestFlight : **1521.1521** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-1030-essai-du-jour.md)
 
 **🩹 06/12 09:30 : la carte Agir de l'Accueil ne contredit plus la page Agir (POLISH-SIM-230).** Au jour 45, une persona lisait « Pas encore de piste à essayer » en bas de l'Accueil, puis « Faire au moins 8 300 pas » sur la page Agir. Tant que vos analyses n'ont pas été ouvertes, la carte n'affiche plus que « Agir » ; ensuite, elle compte les mêmes pistes que la page ([avant / après](runs/captures/2026-12-06-0930/carte-agir-avant-apres-visite.png)). L'Accueil continue de ne rien calculer à l'ouverture (budget de lectures). Android et iPhone (code partagé) ; PR #1474, un build iPhone, merge au run suivant. TestFlight : **1521.1521** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-0930-carte-agir.md)
@@ -286,7 +288,7 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v1053** (#1470, 06/12 06:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : version du 05/12 (ddc10c9) partie le 06/12 à 03:30 UTC | **1521.1521** soumise le 06/12 à 02:30 UTC, approuvée, chez « Testeurs Halcya » ; 1497.1497 expirée le 06/12 ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
+| Dernière version | release **v1055** (#1474, 06/12 11:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : version du 05/12 (ddc10c9) partie le 06/12 à 03:30 UTC | **1521.1521** soumise le 06/12 à 02:30 UTC, approuvée, chez « Testeurs Halcya » ; 1497.1497 expirée le 06/12 ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -315,6 +317,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 06/12 11:30 — [Merge #1474, « Ce soir »](runs/2026-12-06-1130-digestion-ce-soir.md) | 🔀🩹 | #1474 mergée (v1055) ; POLISH-SIM-232 : bulle de digestion « Ce soir » avant 18 h. |
 | 06/12 10:30 — [Essai : « Plus rien à noter »](runs/2026-12-06-1030-essai-du-jour.md) | 🩹 | POLISH-SIM-231 ajouté à #1474 (build iPhone rouge sur un test de partage sans rapport, relancé par ce push). |
 | 06/12 09:30 — [Carte Agir](runs/2026-12-06-0930-carte-agir.md) | 🩹 | POLISH-SIM-230 : la carte de l'Accueil ne contredit plus Agir ; #1474 prête, merge au run suivant. |
 | 06/12 08:30 — [Personas du matin](runs/2026-12-06-0830-personas-matin.md) | 💡 | POLISH-SIM-230 à 236. |

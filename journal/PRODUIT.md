@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **06/12 11:30** — **#1474 mergée** (POLISH-SIM-230 et 231, release v1055). **POLISH-SIM-232** : avant 18 h, la bulle de digestion de l'îlot dit « Ce soir » au lieu de « Digestion » (une note du matin ne remplace pas le bilan du soir) ; le reste de 232 était déjà dit par la liste de Ma journée.
 - **06/12 10:30** — **POLISH-SIM-231** : un jour « avec » d'un essai, l'îlot dit « Plus rien à noter aujourd'hui » au lieu de « Plus rien à faire » (la consigne du jour reste sur la carte Agir). Ajouté à #1474 (son build iPhone avait échoué sur un test de partage sans rapport) : un seul build pour les deux.
 - **06/12 09:30** — **POLISH-SIM-230** : la carte Agir de l'Accueil ne dit plus « Pas encore de piste à essayer » quand la page Agir en propose une (Stressé et pressé J45) : sans analyse gardée, « Agir » seul ; ensuite le compte de la page. Calcul depuis l'Accueil écarté (budget de lectures, check perf rouge). PR #1474 « prête » : un build iPhone, merge au run suivant.
 - **06/12 08:30** — Run « idées » : deux personas (Tout mesurer J14, Stressé et pressé J45, Android seul). **POLISH-SIM-230 à 236** au BACKLOG (carte Agir vide alors qu'une piste existe, « Plus rien à faire » pendant un essai pas tenu, liste « Encore N choses » instable, note « 3,4 /5 », lien circulaire du confort digestif, source des pas, « Calories » de l'export) ; PROP-SIM-24 relevée encore. Rien ne change dans l'app.
