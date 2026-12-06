@@ -1,7 +1,7 @@
 # 06/12 16:30 — #1478 mergée ; l'export CSV dit « Dépense » (POLISH-SIM-236)
 
 **Type** : 🔀🩹 · **Contrôle d'intégrité** : empreinte conforme (dd430fbd…) · **Android** : main **9eed4ca** (#1478,
-Build & Release __BR__) · **Alpha** : prochain envoi ce soir à 23:45 · **TestFlight** : **1521.1521** chez « Testeurs
+Build & Release vert, release **v1059**, APK 35 748 477 octets) · **Alpha** : prochain envoi ce soir à 23:45 · **TestFlight** : **1521.1521** chez « Testeurs
 Halcya » (rien de nouveau avant le build du soir) · **Parité** : 70 % (33/47, inchangée : code partagé)
 
 ## Pourquoi
@@ -22,7 +22,7 @@ sur main. Ensuite l'étape suivante du BACKLOG : POLISH-SIM-236.
   aucun mot propre à Android). Aucun correctif de `iphone/patches/` ne touche `csvExport.js`.
 
 ## Vérifications
-- `npm run test` : __TESTS__ ; `npm run lint` : __LINT__ ; `npm run build` : __BUILD__.
+- `npm run test` : 469 fichiers verts (3 sautés), 4 956 tests ; `npm run lint` : sans erreur ; `npm run build` : vert.
 - Pas de capture : l'export ne change aucun écran (le décompte « Dépense : N » n'apparaît qu'après un export réel).
 - PR : ouverte « prête » d'emblée, le travail étant fini (règle CI-ECO 1 : un seul build iPhone).
 

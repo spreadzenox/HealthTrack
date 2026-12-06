@@ -9,7 +9,7 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
-**🔀🩹 06/12 16:30 : #1478 mergée (l'Accueil nomme l'app qui compte vos pas ; captures Android et iPhone lues) ; l'export CSV dit « Dépense » (POLISH-SIM-236).** Une persona lisait 13 lignes « Calories » à côté des lignes « Repas » dans le fichier pour tableur, sans savoir si c'était mangé ou dépensé. Les calories reçues de votre montre ou de votre téléphone s'appellent maintenant « Dépense », comme dans Réglages › Sources ; la colonne technique « Type » ne change pas. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. TestFlight : **1521.1521** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-1630-export-depense.md)
+**🔀🩹 06/12 16:30 : #1478 mergée (release v1059, APK 35,7 Mo ; l'Accueil nomme l'app qui compte vos pas ; captures Android et iPhone lues) ; l'export CSV dit « Dépense » (POLISH-SIM-236).** Une persona lisait 13 lignes « Calories » à côté des lignes « Repas » dans le fichier pour tableur, sans savoir si c'était mangé ou dépensé. Les calories reçues de votre montre ou de votre téléphone s'appellent maintenant « Dépense », comme dans Réglages › Sources ; la colonne technique « Type » ne change pas. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. TestFlight : **1521.1521** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-1630-export-depense.md)
 
 **🩹 06/12 15:30 : #1478 (l'Accueil nomme l'app qui compte vos pas) attend son build iPhone.** Le premier build était rouge pour une seule raison : la note de Nouveautés citait « Samsung Health » et s'affichait aussi sur iPhone, où ce changement n'existe pas. Elle est maintenant réservée à Android ; tous les tests verts. Merge au prochain run, captures lues des deux côtés. TestFlight 1521.1521 chez les testeurs ; parité 70 %.
 
@@ -327,7 +327,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
-| 06/12 16:30 — [Merge #1478, export « Dépense »](runs/2026-12-06-1630-export-depense.md) | 🔀🩹 | #1478 mergée ; POLISH-SIM-236 : l'export CSV dit « Dépense » pour les calories reçues. |
+| 06/12 16:30 — [Merge #1478, export « Dépense »](runs/2026-12-06-1630-export-depense.md) | 🔀🩹 | #1478 mergée (v1059) ; POLISH-SIM-236 : l'export CSV dit « Dépense » pour les calories reçues. |
 | 06/12 15:30 — [Note de Nouveautés Android](runs/2026-12-06-1530-nouveaute-android.md) | 🩹 | #1478 : note réservée à Android, build iPhone relancé. |
 | 06/12 14:30 — [Merge #1477, source des pas](runs/2026-12-06-1430-source-des-pas.md) | 🔀🩹 | #1477 mergée (v1058) ; POLISH-SIM-235 : « D'après votre téléphone (Samsung Health) ». |
 | 06/12 13:30 — [Merge #1476, jours d'Objectifs](runs/2026-12-06-1330-jours-objectifs.md) | 🔀🩹 | #1476 mergée (v1057) ; POLISH-SIM-234 : initiales des jours sous les barres, lien « Voir votre score ». |
