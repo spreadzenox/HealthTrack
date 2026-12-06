@@ -9,7 +9,7 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
-**🩹 06/12 09:30 : la carte Agir de l'Accueil dit les mêmes pistes que la page Agir (POLISH-SIM-230).** Au jour 45, une persona lisait « Pas encore de piste à essayer » en bas de l'Accueil, puis « Faire au moins 8 300 pas » sur la page Agir. La carte compte maintenant les mêmes pistes dès l'ouverture : « 1 piste à tester » ([capture](runs/captures/2026-12-06-0930/apres-carte-agir-1-piste.png)). Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. TestFlight : **1521.1521** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-0930-carte-agir.md)
+**🩹 06/12 09:30 : la carte Agir de l'Accueil ne contredit plus la page Agir (POLISH-SIM-230).** Au jour 45, une persona lisait « Pas encore de piste à essayer » en bas de l'Accueil, puis « Faire au moins 8 300 pas » sur la page Agir. Tant que vos analyses n'ont pas été ouvertes, la carte n'affiche plus que « Agir » ; ensuite, elle compte les mêmes pistes que la page ([avant / après](runs/captures/2026-12-06-0930/carte-agir-avant-apres-visite.png)). L'Accueil continue de ne rien calculer à l'ouverture (budget de lectures). Android et iPhone (code partagé) ; PR #1474, un build iPhone, merge au run suivant. TestFlight : **1521.1521** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-0930-carte-agir.md)
 
 **💡 06/12 08:30 : deux personas du matin ; 7 défauts au BACKLOG (POLISH-SIM-230 à 236).** Rien ne change dans l'app. « Tout mesurer » (jour 14, téléphone Samsung) réussit 5 tâches sur 6 ; « Stressé et pressé » (jour 45, Pixel) 4 sur 6. Les deux plus nets : au jour 45, la carte Agir de l'accueil dit « Pas encore de piste à essayer » alors que la page Agir propose « Faire au moins 8 300 pas » ([capture](simulations/captures/2026-12-06-0830-stresse-et-presse-J45/accueil-agir-vide.png)) ; une fois l'essai lancé, l'îlot dit « Plus rien à faire aujourd'hui » à 111 pas sur 8 300 ([capture](simulations/captures/2026-12-06-0830-stresse-et-presse-J45/accueil-plus-rien-a-faire.png)). « Tout mesurer » voudrait comparer sa dépense et la météo dans Tendances (PROP-SIM-24). TestFlight : **1521.1521** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-0830-personas-matin.md)
 
@@ -313,7 +313,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
-| 06/12 09:30 — [Carte Agir](runs/2026-12-06-0930-carte-agir.md) | 🩹 | POLISH-SIM-230 : la carte de l'Accueil compte les pistes de la page Agir ; PR prête, merge au run suivant. |
+| 06/12 09:30 — [Carte Agir](runs/2026-12-06-0930-carte-agir.md) | 🩹 | POLISH-SIM-230 : la carte de l'Accueil ne contredit plus Agir ; #1474 prête, merge au run suivant. |
 | 06/12 07:30 — [Outil : Xiaomi, image fixe](runs/2026-12-06-0730-outil-mi-fitness.md) | 🔀🧰 | #1471 mergée ; PERSONAS-OUTIL-10 ; heures de Mac S49 : 40,5 h. |
 | 06/12 06:30 — [Merge #1470](runs/2026-12-06-0630-merge-1470.md) | 🔀 | #1470 mergée (v1053) ; TestFlight 1521.1521 chez les testeurs, 1497.1497 expirée. |
 | 06/12 05:30 — [Merge refusé](runs/2026-12-06-0530-merge-1470-refuse.md) | ⛔ | #1470 verte, merge refusé par les permissions de la session. |

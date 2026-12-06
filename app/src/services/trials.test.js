@@ -179,8 +179,10 @@ describe('UPG-1 : l’essai en cours sur la carte Agir de l’Accueil', () => {
     expect(homeActIdle([row(1, { ...ten, removedAt: '2026-11-03' })], { outcomes: { wellbeing: { status: 'ready', horizons: {} } } })).toBe('Aucune piste à tester pour l’instant')
     // POLISH-SIM-190 (Stressé J45 : « Vérifier une piste par un essai » menait à « Rien en cours ») : sans analyse
     // connue ni essai, la carte dit ce qui manque, comme la page Agir
-    expect(homeActIdle([], null)).toBe('Pas encore de piste à essayer')
-    expect(homeActIdle([row(1, { ...ten, removedAt: '2026-11-03' })], null)).toBe('Pas encore de piste à essayer')
+    // POLISH-SIM-230 (Stressé J45 : « Pas encore de piste » alors qu'Agir proposait 8 300 pas) : sans analyse connue,
+    // la carte ne dit rien
+    expect(homeActIdle([], null)).toBeNull()
+    expect(homeActIdle([row(1, { ...ten, removedAt: '2026-11-03' })], null)).toBeNull()
     // POLISH-SIM-230 : analyses calculées mais pas encore prêtes (installation neuve) : « Pas encore », pas « Aucune »
     expect(homeActIdle([], { outcomes: { wellbeing: { status: 'locked', daysToFirst: 7 }, digestion: { status: 'locked' } } })).toBe('Pas encore de piste à essayer')
     // un essai fini ou une habitude gardée : la page n'est pas vide
