@@ -316,7 +316,7 @@ function FirstWeekCard({ week, gut, name, onOpenGift }) {
  *   `scene` : false force l'îlot dessiné (tests, captures) ; sinon la scène 3D si elle est là et allumée.
  */
 export default function CompanionHome({ entries, askGut = false, habits = [], wellbeing = null, gut = null,
-  name: nameProp, scene, now, onWellbeing, onHabit }) {
+  name: nameProp, scene, now, onWellbeing, onHabit, trialToday = false }) {
   const navigate = useNavigate()
   const autoName = useCompanionNameSafe()
   const name = nameProp ?? autoName
@@ -461,7 +461,7 @@ export default function CompanionHome({ entries, askGut = false, habits = [], we
   }, [week?.state]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const label = message || (night ? NIGHT_LABEL(name)
-    : `${name} ${moodPhrase(mood)} · ${bubblesLeftText(list.remaining)}`)
+    : `${name} ${moodPhrase(mood)} · ${bubblesLeftText(list.remaining, { trialToday })}`)
   const overlay = (stage) => (
     <BubblesLayer stage={stage} bubbles={list.bubbles} heldRef={heldRef} reduced={reduced || Boolean(stage?.reducedMotion)}
       night={night} onPress={press} popping={popping} positionsRef={positionsRef} />
@@ -510,7 +510,7 @@ export default function CompanionHome({ entries, askGut = false, habits = [], we
       {!use3d && <p className="cmp-island-label">{label}</p>}
       <ScrollBanner targetRef={stageRef} reduced={reduced}
         title={night ? NIGHT_LABEL(name) : `${name} ${moodPhrase(mood)}`}
-        sub={bubblesLeftText(list.remaining)} dots={list.bubbles} />
+        sub={bubblesLeftText(list.remaining, { trialToday })} dots={list.bubbles} />
       <p className="visually-hidden" role="status">{message}</p>
 
       {week && <FirstWeekCard week={week} gut={askGut ? gut : null} name={name} onOpenGift={openTodayGift} />}

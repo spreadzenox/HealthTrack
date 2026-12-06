@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-06",
+  "kind": "correctif",
+  "title": "La carte Agir de l'Accueil ne contredit plus la page Agir",
+  "items": [
+    "En bas de l'Accueil, la carte Agir disait parfois « Pas encore de piste à essayer » alors que la page Agir en proposait une. Tant que vos analyses n'ont pas été ouvertes, elle n'affiche plus que « Agir » ; ensuite, elle compte les mêmes pistes que la page."
+  ]
+}

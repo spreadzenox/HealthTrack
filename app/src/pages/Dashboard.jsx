@@ -162,13 +162,16 @@ export default function Dashboard({ view = 'home' }) {
   const todaySummary = days.find((d) => d.dateKey === todayKey)?.summary ?? null
   // POLISH-SIM-182b : un jour « avec », la carte dit aussi où en est la mesure du jour (« 169 pas jusqu’ici »)
   const trial = trialRows ? homeTrial(trialRows, new Date(), { summary: todaySummary }) : null
+  // POLISH-SIM-230 : sans analyse gardée (aucune visite d'Agir ni de Tendances), la carte ne dit rien plutôt que
+  // « Pas encore de piste » quand Agir en propose une ; l'Accueil ne calcule pas l'analyse (budget de lectures)
+  const actDesc = trial?.detail ?? (trialRows ? homeActIdle(trialRows, lastAnalysis('analysisResults')) : null)
   const actLink = (
     <Link to={trial?.to ?? '/agir'} className="more-item home-act-link">
       <span className="more-text">
         {/* POLISH-SIM-126 : pendant un essai, la carte garde le mot « Agir » au-dessus du titre */}
         {trial && <span className="home-act-kicker">Agir</span>}
         <span className="more-title">{trial?.title ?? 'Agir'}</span>
-        <span className="more-desc">{trial?.detail ?? (trialRows ? homeActIdle(trialRows, lastAnalysis('analysisResults')) : 'Vérifier une piste par un essai')}</span>
+        {actDesc && <span className="more-desc">{actDesc}</span>}
       </span>
       <LineIcon name="chevron" size={20} className="more-chevron" />
     </Link>
@@ -220,7 +223,7 @@ export default function Dashboard({ view = 'home' }) {
       </header>
       {/* Refonte « Compagnon », étapes 8 et 10 : l'îlot (la scène 3D, montée par CompanionHome) et ses bulles. */}
       {home && !loading && !error && (
-        <CompanionHome entries={entries} askGut={askGut} habits={habits}
+        <CompanionHome entries={entries} askGut={askGut} habits={habits} trialToday={Boolean(trial?.withToday)}
           wellbeing={firstWeekInputs.wellbeing} gut={firstWeekInputs.gut}
           onWellbeing={() => { setWellbeingEntry(undefined); setWellbeingOpen(true) }} onHabit={answerHabit} />
       )}

@@ -60,6 +60,14 @@ vi.mock('../components/CigaretteQuickAdd', () => ({
   ),
 }))
 
+// POLISH-SIM-230 : l'analyse que montre Agir (aucun résultat connu par défaut)
+const analysis = { last: null, computed: null }
+vi.mock('../services/analysisRunner', async (orig) => ({
+  ...(await orig()),
+  lastAnalysis: vi.fn(() => analysis.last),
+  getAnalysis: vi.fn(async () => analysis.computed),
+}))
+
 const faceStatus = { value: null }
 vi.mock('../services/faceSense', async (orig) => ({
   ...(await orig()),
@@ -82,6 +90,29 @@ describe('Dashboard', () => {
     const { listEntries, countEntries } = await import('../storage/localHealthStorage')
     listEntries.mockResolvedValue([])
     countEntries.mockResolvedValue(0)
+    analysis.last = null
+    analysis.computed = null
+  })
+
+  it('POLISH-SIM-230 : sans analyse gardée, la carte Agir ne dit rien et l’Accueil ne la calcule pas', async () => {
+    const { getAnalysis } = await import('../services/analysisRunner')
+    getAnalysis.mockClear()
+    renderDashboard()
+    await loaded()
+    const link = await screen.findByRole('link', { name: /^Agir$/ })
+    expect(link.querySelector('.more-desc')).toBeNull()
+    expect(screen.queryByText(/Pas encore de piste|Aucune piste/)).toBeNull()
+    expect(getAnalysis).not.toHaveBeenCalledWith('analysisResults')
+  })
+
+  it('POLISH-SIM-230 : une analyse déjà gardée suffit, l’ouverture de l’Accueil ne calcule rien', async () => {
+    const { getAnalysis } = await import('../services/analysisRunner')
+    getAnalysis.mockClear()
+    analysis.last = { outcomes: { wellbeing: { status: 'ready', horizons: {} } } }
+    renderDashboard()
+    await loaded()
+    expect(await screen.findByRole('link', { name: /Aucune piste à tester pour l’instant/ })).toBeInTheDocument()
+    expect(getAnalysis).not.toHaveBeenCalledWith('analysisResults')
   })
 
   it('Accueil : la date, le bien-être du jour et le lien vers Agir, sans bandeau d’ajout (refonte étape 2)', async () => {

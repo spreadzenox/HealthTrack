@@ -390,8 +390,12 @@ export function homeActIdle(rows, results, now = new Date()) {
   const anyTrial = (rows ?? []).some((e) => e?.type === TRIAL_TYPE && !e.payload?.removedAt)
   if (anyTrial) return 'Vérifier une piste par un essai'
   // POLISH-PISTES-RESUME : sans analyse connue (installation neuve, cache vidé), on n'affirme pas qu'il n'y a rien ;
-  // POLISH-SIM-190 : mais on ne promet pas non plus un essai que la page Agir (« Rien en cours ») ne propose pas
-  return results ? 'Aucune piste à tester pour l’instant' : 'Pas encore de piste à essayer'
+  // POLISH-SIM-190 : ni un essai que la page Agir (« Rien en cours ») ne propose pas. POLISH-SIM-230 : ni « Pas encore
+  // de piste » quand la page en propose une (Stressé J45) : la carte se tait (null) jusqu'à la première analyse.
+  if (!results) return null
+  // POLISH-SIM-230 : analyses calculées mais pas encore prêtes (page Agir : « Vos premières analyses dans N jours »)
+  const compared = Object.values(results?.outcomes ?? {}).some((o) => o && o.status !== 'locked')
+  return compared ? 'Aucune piste à tester pour l’instant' : 'Pas encore de piste à essayer'
 }
 
 /**
