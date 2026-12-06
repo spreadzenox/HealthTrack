@@ -1,0 +1,52 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/_temp/dd-tests/Build/Products/HalcyaUITests_iphonesimulator26.5-arm64-x86_64.xctestrun -destination id=4C9BE871-7F26-4E9B-A796-E113372DC092 "-only-testing:HalcyaUITests/NotificationsUITests/testAutoriserLesNotifications"
+
+2026-12-06 02:10:25.925 xcodebuild[47873:132970] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-06 02:10:25.949 xcodebuild[47873:132970] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:4C9BE871-7F26-4E9B-A796-E113372DC092, OS:26.2, name:iPhone 16e }
+{ platform:iOS Simulator, arch:x86_64, id:4C9BE871-7F26-4E9B-A796-E113372DC092, OS:26.2, name:iPhone 16e }
+2026-12-06 02:10:35.218 xcodebuild[47873:132970] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-06 02:10:40.474117+0000 HalcyaUITests-Runner[48437:134557] [Default] Running tests...
+2026-12-06 02:10:40.665210+0000 HalcyaUITests-Runner[48437:134920] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+2026-12-06 02:10:42.415806+0000 HalcyaUITests-Runner[48437:134922] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2026-12-06 02:10:42.570.
+Test Suite 'HalcyaUITests.xctest' started at 2026-12-06 02:10:42.572.
+Test Suite 'NotificationsUITests' started at 2026-12-06 02:10:42.572.
+Test Case '-[HalcyaUITests.NotificationsUITests testAutoriserLesNotifications]' started.
+    t =     0.00s Start Test at 2026-12-06 02:10:42.574
+    t =     0.24s Set Up
+    t =     0.24s Open fr.jpesquet.sante
+    t =     0.24s     Activate fr.jpesquet.sante
+    t =     0.42s         Wait for fr.jpesquet.sante to idle
+    t =     0.45s Waiting 20.0s for "Autoriser" Button to exist
+    t =     1.46s     Checking `Expect predicate `existsNoRetry == 1` for object "Autoriser" Button`
+    t =     1.46s         Checking existence of `"Autoriser" Button`
+    t =     1.79s Checking existence of `"Autoriser" Button`
+    t =     1.84s Tap "Autoriser" Button
+    t =     1.84s     Wait for com.apple.springboard to idle
+    t =     1.84s     Find the "Autoriser" Button
+    t =     1.90s     Check for interrupting elements affecting "Autoriser" Button
+    t =     2.01s     Synthesize event
+    t =     2.34s     Wait for com.apple.springboard to idle
+    t =     3.89s Checking `Expect predicate `exists == 0` for object "Autoriser" Button`
+    t =     3.89s     Checking existence of `"Autoriser" Button`
+    t =     3.92s Tear Down
+Test Case '-[HalcyaUITests.NotificationsUITests testAutoriserLesNotifications]' passed (3.973 seconds).
+Test Suite 'NotificationsUITests' passed at 2026-12-06 02:10:46.547.
+	 Executed 1 test, with 0 failures (0 unexpected) in 3.973 (3.975) seconds
+Test Suite 'HalcyaUITests.xctest' passed at 2026-12-06 02:10:46.548.
+	 Executed 1 test, with 0 failures (0 unexpected) in 3.973 (3.976) seconds
+Test Suite 'Selected tests' passed at 2026-12-06 02:10:46.549.
+	 Executed 1 test, with 0 failures (0 unexpected) in 3.973 (3.979) seconds
+2026-12-06 02:10:47.284 xcodebuild[47873:132970] [MT] IDETestOperationsObserverDebug: 12.052 elapsed -- Testing started completed.
+2026-12-06 02:10:47.284 xcodebuild[47873:132970] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-06 02:10:47.284 xcodebuild[47873:132970] [MT] IDETestOperationsObserverDebug: 12.052 sec, +12.052 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/HalcyaUITests-dfermtqwftxryigsnitnsrrqofaa/Logs/Test/Test-HalcyaUITests-2026.12.06_02-10-25-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
