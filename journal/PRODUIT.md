@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **06/12 21:30** — **POLISH-SIM-237** : au dernier écran de l'accueil, le résumé « Repas, bien-être et N habitudes » passe dans le pied collant, juste au-dessus de « C'est parti ! ». **POLISH-SIM-238** : ligne « Inclus : le bien-être + 1 objectif » retirée. PR « prête » : un build iPhone, merge au run suivant.
 - **06/12 20:30** — Run « idées » : deux personas (Tout mesurer J1, Prendre soin de soi J14, Android seul). **POLISH-SIM-237 à 239** au BACKLOG (résumé de l'accueil caché par « C'est parti ! », « Inclus : le bien-être + 1 objectif », aperçu de la sauvegarde qui dit « note » pour un repas) ; PROP-SIM-19, 22, 23 et 24 relevées encore, plus un point pour le propriétaire : la carte Calories pousse à manger le soir qui veut maigrir. Rien ne change dans l'app.
 - **06/12 19:30** — **#1481 mergée** (POLISH-REVUE-9, Nouveautés). **POLISH-REVUE-10** : le bouton Réglages s'allume dans le Studio de Pilou et Licences.
 - **06/12 18:30** — **#1480 mergée** (POLISH-REVUE-8, Licences). **POLISH-REVUE-9** (revue en captures de Nouveautés) : une note d'une seule phrase s'affiche en paragraphe sous son titre, sans puce de liste.

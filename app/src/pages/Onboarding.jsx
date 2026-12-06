@@ -151,8 +151,8 @@ function GoalStep({ gut, onGut }) {
           )
         })}
       </fieldset>
-      <p className="onb-fine">Inclus : le bien-être + 1 objectif.</p>
-      <p className="onb-fine">Vous pourrez le changer dans {IN_APP_SETTINGS} › Paramètres (roue en haut à droite).</p>
+      {/* POLISH-SIM-238 : « Inclus : le bien-être + 1 objectif » se lisait comme une limite d'offre ; les badges le disent */}
+      <p className="onb-fine">Vous pourrez changer vos objectifs dans {IN_APP_SETTINGS} › Paramètres (roue en haut à droite).</p>
     </>
   )
 }
@@ -851,9 +851,6 @@ function NotesStep({ gut, habits, onHabits, name, setName }) {
           </button>
         </div>
       )}
-      <p className="onb-summary" role="status">
-        {monoDigits(dailySummary(notes, habits.length))}
-      </p>
       <p className="onb-motto">Partez de ce que vous faites déjà : ce n’est pas une liste de bonnes résolutions.</p>
     </>
   )
@@ -1096,6 +1093,12 @@ export default function Onboarding() {
 
       {showFooter && (
         <div className="onb-footer">
+          {/* POLISH-SIM-237 : en bas d'une longue liste, le résumé passait sous le bouton collant : il le suit */}
+          {step === 'notes' && (
+            <p className="onb-summary" role="status">
+              {monoDigits(dailySummary(dailyNotes(gut), habits.length))}
+            </p>
+          )}
           <button type="button" className="btn onb-continue" onClick={next}>
             {footerLabel}
           </button>
