@@ -37,6 +37,14 @@ describe('Détail d’un jour de Tendances (ORG-3c)', () => {
     expect(d.shifts).toMatch(/^Plus de tristesse/)
     expect(d.vaText).toBe('Éveil plutôt calme, moins que d’habitude')
   })
+
+  it('POLISH-SIM-233 : une note de l’ancienne échelle (0 à 5) se dit comme la saisie la montre, en entier', () => {
+    const at = (h) => new Date(2026, 10, 7, h).toISOString()
+    // score 3 interne = 3,4 affiché ; la saisie pré-remplit 3 : le détail du jour dit 3, jamais « 3,4 votre note »
+    expect(dayFaceDetail([{ type: 'wellbeing', at: at(21), payload: { score: 3 } }], '2026-11-07').note).toBe(3)
+    expect(dayFaceDetail([{ type: 'wellbeing', at: at(21), payload: { score: 4 } }], '2026-11-07').note).toBe(4)
+    expect(dayFaceDetail([{ type: 'wellbeing', at: at(21), payload: { score: 3.75 } }], '2026-11-07').note).toBe(4)
+  })
 })
 
 describe('POLISH-REVUE-2 : 1 ou 2 lectures du visage, le même chiffre que l’Accueil', () => {

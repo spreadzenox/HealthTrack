@@ -44,6 +44,15 @@ export function scoreToChoice(score) {
   return Math.min(5, Math.max(1, Math.round(d)))
 }
 
+/**
+ * POLISH-SIM-233 : une note donnée par la personne, telle que la saisie la montre (un entier de 1 à 5). Une note de
+ * l'ancienne échelle (3 → 3,4) se dit comme le choix qui la pré-remplit ; formatNote reste pour les estimations.
+ */
+export function formatChoice(score) {
+  const c = scoreToChoice(score)
+  return c == null ? '' : String(c)
+}
+
 /** « 3,4 » : valeur interne affichée sur 1–5 à une décimale (entier sans décimale). */
 export function formatNote(score, digits = 1) {
   const d = toDisplay(score)

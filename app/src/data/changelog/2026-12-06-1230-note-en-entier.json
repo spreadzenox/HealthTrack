@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-06",
+  "kind": "correctif",
+  "title": "Tendances : votre note de bien-être s'affiche telle que vous l'avez donnée",
+  "items": [
+    "Dans le détail d'un jour, une note donnée avant le passage à l'échelle de 1 à 5 s'affichait « 3,4 ». Elle s'affiche maintenant en entier, comme dans Ma journée."
+  ]
+}

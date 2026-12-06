@@ -1931,8 +1931,11 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       J14, repas noté (coché), puis repère de 2 600 kcal validé : le repas se décoche (« Encore 3 »). Une digestion
       notée à 08:34 laisse la bulle « Digestion » du soir (« Encore 2 »). Vérifier les deux ; si voulu, le dire d'une
       ligne dans la liste (« ce soir », « 2 340 kcal »).
-    - [ ] **POLISH-SIM-233 — Tendances › détail d'un jour : « 3,4 /5 votre note »** (`tendances-pas.png`, à
-      vérifier) : la note se donne en entiers ; si c'est la moyenne de plusieurs notes, le dire (« moyenne de 3
+    - [x] **POLISH-SIM-233 — Tendances › détail d'un jour : « 3,4 /5 votre note »** — **FAIT 06/12 12:30** : pas
+      une moyenne (dernière note du jour) ; une note de l'ancienne échelle 0 à 5 (score 3 → 3,4). Une note donnée se dit
+      en entier comme la saisie la pré-remplit (`formatChoice`) : détail du jour, « Vos saisies », Bien-être aujourd'hui,
+      « Déjà noté ». Tests `trendsDay.test.js`, `wellbeingScale.test.js` (rouges d'abord).
+      Constat d'origine (`tendances-pas.png`) : la note se donne en entiers ; si c'est la moyenne de plusieurs notes, le dire (« moyenne de 3
       notes »).
     - [ ] **POLISH-SIM-234 — Confort digestif : lien circulaire et barres muettes** (`pistes-ventre.png`) : « Voir
       dans Objectifs » ramène à Objectifs d'où l'on vient ; les 7 barres n'ont ni jour ni valeur au toucher.
