@@ -14,7 +14,7 @@ import { isDaytimeHrv } from './hrv'
 import { appLocale, localeDate } from '../i18n/locale.js'
 import { faceModelTag } from './mood/modelName'
 import { FEATURES } from '../config/distribution'
-import { formatNote } from './mood/wellbeingScale'
+import { formatNote, formatChoice } from './mood/wellbeingScale'
 
 export const GUT_TYPE = 'gut'
 export const GUT_SOURCE = 'app_gut'
@@ -139,7 +139,7 @@ export function dayWellbeing(data, entries = [], now = new Date()) {
     const last = notes[notes.length - 1]
     return {
       source: 'note',
-      value: formatNote(last.payload.score),
+      value: formatChoice(last.payload.score),
       from: notes.length > 1
         ? `Votre dernière note, à ${hhmm(last.at)}`
         : `Votre note de ${hhmm(last.at)}`,
@@ -356,7 +356,7 @@ export function todayBySource({ tiles = [], summary = null, entries = [], now = 
   const day = localDateKey(now.toISOString())
   const noted = []
   const wb = lastOfDay(entries, 'wellbeing', day, (e) => isNum(e.payload?.score))
-  if (wb) noted.push({ key: 'wellbeing', label: 'Bien-être', value: `${formatNote(wb.payload.score)}/5`, when: `à ${hhmm(wb.at)}`, theme: 'mint' })
+  if (wb) noted.push({ key: 'wellbeing', label: 'Bien-être', value: `${formatChoice(wb.payload.score)}/5`, when: `à ${hhmm(wb.at)}`, theme: 'mint' })
   const gut = showGut ? lastOfDay(entries, GUT_TYPE, day, (e) => !isGutDayNote(e) && gutLevelLabel(e.payload?.level)) : null
   if (gut) noted.push({ key: 'gut', label: 'Digestion', value: gutLevelLabel(gut.payload.level), when: `à ${hhmm(gut.at)}`, theme: 'peach' })
   // POLISH-SIM-84 : la pesée du jour (la dernière), avec la balance ; saisie dans l'app, avec vos notes

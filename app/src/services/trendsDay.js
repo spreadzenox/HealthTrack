@@ -10,7 +10,7 @@
 import { localDateKey } from './analysisEngine'
 import { moodFaceBursts } from './faceBursts'
 import { expressionMix, habitualMix, habitShifts, pointDetail, wellbeingHistory } from './mood/wellbeingHistory'
-import { toDisplay } from './mood/wellbeingScale'
+import { toDisplay, scoreToChoice } from './mood/wellbeingScale'
 import { faceMoodEstimate } from './mood/faceMood'
 import { FACE_MOOD_MIN_READINGS } from './mood/faceMoodDays'
 import { gutLevelLabel, isGutDayNote } from './today'
@@ -108,7 +108,9 @@ export function dayFaceDetail(entries, dateKey) {
     // POLISH-SIM-196 : le nombre de notes digestives du jour, pour dire qu'il y en a eu plusieurs
     gutNotes: gutLevels.filter((l) => l in GUT_SCORE).length,
     gutDay,
-    note: lastNote ? toDisplay(lastNote.payload.score) : null,
+    // POLISH-SIM-233 : la note se donne en entiers ; une note de l'ancienne échelle (3 → 3,4) se dit comme la saisie
+    // la pré-remplit (le choix le plus proche), jamais « 3,4 votre note »
+    note: lastNote ? scoreToChoice(lastNote.payload.score) : null,
     mix: withHabit,
     shifts: shiftsSentence(habitShifts(withHabit)),
     points,

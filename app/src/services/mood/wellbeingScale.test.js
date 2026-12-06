@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { NOTE_CHOICES, choiceToScore, scoreToChoice, toDisplay, fromDisplay, gapToDisplay, formatNote } from './wellbeingScale'
+import { NOTE_CHOICES, choiceToScore, scoreToChoice, toDisplay, fromDisplay, gapToDisplay, formatNote, formatChoice } from './wellbeingScale'
 
 describe('échelle visible du bien-être (1 à 5)', () => {
   it('cinq choix avec un milieu', () => {
@@ -42,5 +42,11 @@ describe('échelle visible du bien-être (1 à 5)', () => {
     expect(choiceToScore(6)).toBeNull()
     expect(scoreToChoice(undefined)).toBeNull()
     expect(formatNote(NaN)).toBe('')
+  })
+
+  it('POLISH-SIM-233 : une note donnée se dit en entier, comme la saisie (ancienne échelle comprise)', () => {
+    expect([0, 1, 2, 3, 4, 5].map(formatChoice)).toEqual(['1', '2', '3', '3', '4', '5'])
+    expect(NOTE_CHOICES.map((c) => formatChoice(choiceToScore(c)))).toEqual(['1', '2', '3', '4', '5'])
+    expect(formatChoice(null)).toBe('')
   })
 })
