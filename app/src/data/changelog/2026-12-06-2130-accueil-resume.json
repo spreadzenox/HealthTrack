@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-06",
+  "kind": "correctif",
+  "title": "Accueil : le résumé reste lisible",
+  "items": [
+    "Au dernier écran de l'accueil, la ligne « Repas, bien-être et 1 habitude · environ 1 minute » se place juste au-dessus du bouton « C'est parti ! » et n'est plus cachée par lui.",
+    "Au premier écran, la ligne « Inclus : le bien-être + 1 objectif » est retirée : les cases disent déjà ce qui est suivi."
+  ]
+}

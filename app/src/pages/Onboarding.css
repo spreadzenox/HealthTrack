@@ -799,9 +799,10 @@
 }
 
 /* POLISH-SIM-175 : hauteur du pied collant (.onb-footer : bouton + 12 + 16 px) et un peu d'air, pour que le champ
-   ramené par scrollIntoView ne finisse pas sous « C’est parti ! » */
+   ramené par scrollIntoView ne finisse pas sous « C’est parti ! » ; POLISH-SIM-237 : plus le résumé (2 lignes au
+   plus, 8 px dessous) */
 .onb-habit-input {
-  scroll-margin-bottom: calc(var(--button-height) + 40px);
+  scroll-margin-bottom: calc(var(--button-height) + 48px + 3em);
 }
 
 .onb-habit-input {
@@ -816,8 +817,9 @@
   font: inherit;
 }
 
+/* POLISH-SIM-237 : dans le pied collant, juste au-dessus de « C’est parti ! » */
 .onb-summary {
-  margin: 16px 0 4px;
+  margin: 0 0 8px;
   font-weight: 700;
 }
 

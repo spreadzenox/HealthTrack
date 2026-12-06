@@ -1978,14 +1978,16 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       « Par famille ». Une persona chacun. Écartés : sommeil et visage absents de la version web.
     - Personas du 06/12 20:30 ([synthèse](simulations/2026-12-06-2030-synthese.md) : Tout mesurer J1, Android seul
       Samsung ; Prendre soin de soi J14, Android seul Samsung) :
-    - [ ] **POLISH-SIM-237 — Accueil 4 sur 4 : le résumé caché par « C'est parti ! »** : la ligne « Repas,
+    - [x] **POLISH-SIM-237 — Accueil 4 sur 4 : le résumé caché par « C'est parti ! »** : la ligne « Repas,
       bien-être, digestion et 4 habitudes · environ … » passe sous le bouton collant
       (`simulations/captures/2026-12-06-2030-tout-mesurer-J1/habitudes-resume-cache.png`). Réserver sous le contenu
       la hauteur du bouton (ou mettre le résumé juste au-dessus de lui). Reproduire `npm run persona -- --day=1
       --equipment=phone`, test rouge d'abord.
-    - [ ] **POLISH-SIM-238 — Accueil 1 sur 4 : « Inclus : le bien-être + 1 objectif. »** se lit comme une limite
+    - [x] **POLISH-SIM-238 — Accueil 1 sur 4 : « Inclus : le bien-être + 1 objectif. »** se lit comme une limite
       d'offre (`objectif-inclus.png`), alors qu'il n'y a que deux objectifs. Dire ce qui sera suivi (« Suivis : le
       bien-être et le confort digestif. ») ou retirer la ligne (les cases le montrent déjà).
+      FAIT 06/12 21:30 : 237, le résumé entre dans le pied collant, juste au-dessus du bouton ; 238, ligne retirée,
+      « Vous pourrez changer vos objectifs dans Réglages › Paramètres ».
     - [ ] **POLISH-SIM-239 — Sauvegarde : « 1 note, 59 mesures importées » contre « Pas 30 · Dépense 29 · Repas 1 »**
       (`export-csv.png`) : le même écran compte avec deux langues ; « note » désigne le repas. Reprendre les noms du
       récapitulatif du CSV dans l'aperçu de la sauvegarde (« 1 repas, 59 mesures importées »).

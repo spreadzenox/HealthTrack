@@ -160,7 +160,7 @@ describe('Accueil en 4 temps (refonte étape 5b) : le parcours', () => {
 describe('Temps 1 : « Qu’est-ce qui vous amène ? »', () => {
   beforeEach(() => localStorage.clear())
 
-  it('Bien-être coché et verrouillé (« Toujours suivi »), Confort digestif à cocher (« Ajouté »), la ligne « Inclus »', () => {
+  it('Bien-être coché et verrouillé (« Toujours suivi »), Confort digestif à cocher (« Ajouté »), plus de ligne « Inclus »', () => {
     at('goal')
     renderAt()
     expect(screen.getByText('Choisissez ce que vous voulez améliorer.')).toBeInTheDocument()
@@ -171,7 +171,8 @@ describe('Temps 1 : « Qu’est-ce qui vous amène ? »', () => {
     expect(screen.getByText('Comprendre ce qui influence comment vous vous sentez.')).toBeInTheDocument()
     expect(check(/Confort digestif/)).not.toBeChecked()
     expect(screen.queryByText('Ajouté')).toBeNull()
-    expect(screen.getByText('Inclus : le bien-être + 1 objectif.')).toBeInTheDocument()
+    // POLISH-SIM-238 : « Inclus : le bien-être + 1 objectif » se lisait comme une limite d'offre ; les badges le disent
+    expect(screen.queryByText(/Inclus/)).toBeNull()
     fireEvent.click(check(/Confort digestif/))
     expect(screen.getByText('Ajouté')).toBeInTheDocument()
     expect(loadOnboarding()).toMatchObject({ goals: ['wellbeing', 'gut'], goalsVersion: 2 })
@@ -203,7 +204,7 @@ describe('Temps 1 : « Qu’est-ce qui vous amène ? »', () => {
   it('renvoie au même nom que la roue : « Réglages › Paramètres » (POLISH-SIM-44)', () => {
     at('goal')
     renderAt()
-    expect(screen.getByText('Vous pourrez le changer dans Réglages › Paramètres (roue en haut à droite).')).toBeInTheDocument()
+    expect(screen.getByText('Vous pourrez changer vos objectifs dans Réglages › Paramètres (roue en haut à droite).')).toBeInTheDocument()
   })
 
   it('aucun texte ne renvoie à « Paramètres » seul (POLISH-SIM-44)', () => {
@@ -421,6 +422,16 @@ describe('Temps 4 : « Ce que vous noterez chaque jour »', () => {
     expect(dailySummary(dailyNotes(true), 2)).toBe('Repas, bien-être, digestion et 2 habitudes · environ 1 minute')
     expect(dailySummary(dailyNotes(false), 0)).toBe('Repas et bien-être · environ 1 minute')
     expect(dailySummary(dailyNotes(false), 0)).not.toMatch(/choses/)
+  })
+
+  it('POLISH-SIM-237 : le résumé du jour est dans le pied collant, juste au-dessus de « C’est parti ! »', () => {
+    at('notes', { goals: ['wellbeing'] })
+    renderAt()
+    const summary = screen.getByRole('status')
+    const button = screen.getByRole('button', { name: 'C’est parti !' })
+    // une liste longue d'habitudes passait sous le bouton collant : le résumé suit le bouton, toujours lisible
+    expect(summary.parentElement).toBe(button.parentElement)
+    expect(summary.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('cocher, décocher : le réglage des habitudes suit aussitôt, le résumé aussi', () => {
