@@ -38,13 +38,24 @@ const days = (n, word = '') => `${n} jour${n > 1 ? 's' : ''}${word ? ` ${word}${
 const readStates = () => getAnalysis('dayStates').catch(() => null)
 const readTrialRows = () => listEntries({ type: TRIAL_TYPE, limit: Infinity })
 
+// POLISH-SIM-234 : l'initiale du jour sous chaque barre (« L », « M »…), lue depuis la date locale « AAAA-MM-JJ »
+const dayInitial = (date) => {
+  const [y, m, d] = date.split('-').map(Number)
+  return new Date(y, m - 1, d).toLocaleDateString(appLocale(), { weekday: 'narrow' }).toUpperCase()
+}
+
 function Bars({ bars }) {
   return (
-    <span className="objective-bars" aria-hidden="true">
-      {bars.map((b) => (
-        <span key={b.date} className={`objective-bar${b.value == null ? ' is-empty' : b.observed ? '' : ' is-estimated'}`}
-          style={b.value == null ? undefined : { height: `${Math.max(8, ((b.value - SCALE_MIN) / (SCALE_MAX - SCALE_MIN)) * 100)}%` }} />
-      ))}
+    <span className="objective-week" aria-hidden="true">
+      <span className="objective-bars">
+        {bars.map((b) => (
+          <span key={b.date} className={`objective-bar${b.value == null ? ' is-empty' : b.observed ? '' : ' is-estimated'}`}
+            style={b.value == null ? undefined : { height: `${Math.max(8, ((b.value - SCALE_MIN) / (SCALE_MAX - SCALE_MIN)) * 100)}%` }} />
+        ))}
+      </span>
+      <span className="objective-days">
+        {bars.map((b) => <span key={b.date} className="objective-day">{dayInitial(b.date)}</span>)}
+      </span>
     </span>
   )
 }

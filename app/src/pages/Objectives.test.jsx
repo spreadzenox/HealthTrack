@@ -71,6 +71,17 @@ describe('Objectifs, vue d’ensemble (refonte « Compagnon », étape 6a)', () 
     expect(note.compareDocumentPosition(bars) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
+  it('POLISH-SIM-234 : chaque barre des 7 jours porte l’initiale de son jour (lun. à dim.), le dernier étant aujourd’hui', async () => {
+    goals([])
+    show(states([3, 3, 3, 3, 4, 4, 4]))
+    const card = await screen.findByTestId('objective-wellbeing')
+    const labels = [...card.querySelectorAll('.objective-day')].map((el) => el.textContent)
+    expect(labels).toHaveLength(7)
+    const fmt = (d) => d.toLocaleDateString('fr-FR', { weekday: 'narrow' }).toUpperCase()
+    expect(labels[6]).toBe(fmt(NOW))
+    expect(labels[0]).toBe(fmt(new Date(NOW.getTime() - 6 * DAY)))
+  })
+
   it('le lien « Ce qui va avec » finit par l’icône chevron, pas un « › » texte que Nunito rapetisse (7d-4)', async () => {
     goals([])
     show(states([3, 3, 3, 3, 4, 4, 4]))
