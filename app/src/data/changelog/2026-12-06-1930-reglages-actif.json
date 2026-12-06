@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-06",
+  "kind": "correctif",
+  "title": "Réglages : le bouton reste allumé",
+  "items": [
+    "Dans le Studio de Pilou et la page Licences, le bouton Réglages en haut à droite reste allumé, comme sur les autres pages des Réglages."
+  ]
+}

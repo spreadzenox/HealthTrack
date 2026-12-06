@@ -4,9 +4,10 @@ import { getLastSeenId, getUnseenEntries } from '../services/whatsNew'
 
 /**
  * Pages rangées derrière le bouton « Réglages » (en haut à droite, jalon 2c) ; Sources et les données de la montre
- * depuis la refonte « Compagnon », étape 1.
+ * depuis la refonte « Compagnon », étape 1 ; Licences (ouverte depuis le hub) et le Studio de Pilou (ouvert depuis
+ * Réglages) depuis POLISH-REVUE-10.
  */
-const SETTINGS_PATHS = ['/plus', '/connectors', '/montre', '/data', '/settings', '/nouveautes']
+const SETTINGS_PATHS = ['/plus', '/connectors', '/montre', '/data', '/settings', '/nouveautes', '/licences', '/pilou']
 
 export default function SettingsButton({ changelog: given }) {
   const changelog = useChangelog(given)
