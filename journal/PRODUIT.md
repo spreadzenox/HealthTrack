@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **06/12 13:30** — **#1476 mergée** (POLISH-SIM-233, release v1057). **POLISH-SIM-234** : sous les 7 barres des cartes d'Objectifs, l'initiale de chaque jour ; sur la page Confort digestif, le lien qui suit le déblocage du premier score dit « Voir votre score » et où il est, au lieu de « Voir dans Objectifs ».
 - **06/12 12:30** — **#1475 mergée** (POLISH-SIM-232, release v1056). **POLISH-SIM-233** : une note de bien-être donnée se dit en entier, comme la saisie la montre (« 3 / 5 » au lieu de « 3,4 » pour une note de l'ancienne échelle) dans Tendances, « Vos saisies », Bien-être aujourd'hui et « Déjà noté ».
 - **06/12 11:30** — **#1474 mergée** (POLISH-SIM-230 et 231, release v1055). **POLISH-SIM-232** : avant 18 h, la bulle de digestion de l'îlot dit « Ce soir » au lieu de « Digestion » (une note du matin ne remplace pas le bilan du soir) ; le reste de 232 était déjà dit par la liste de Ma journée.
 - **06/12 10:30** — **POLISH-SIM-231** : un jour « avec » d'un essai, l'îlot dit « Plus rien à noter aujourd'hui » au lieu de « Plus rien à faire » (la consigne du jour reste sur la carte Agir). Ajouté à #1474 (son build iPhone avait échoué sur un test de partage sans rapport) : un seul build pour les deux.

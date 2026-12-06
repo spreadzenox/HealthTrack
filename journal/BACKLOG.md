@@ -1937,7 +1937,12 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       « Déjà noté ». Tests `trendsDay.test.js`, `wellbeingScale.test.js` (rouges d'abord).
       Constat d'origine (`tendances-pas.png`) : la note se donne en entiers ; si c'est la moyenne de plusieurs notes, le dire (« moyenne de 3
       notes »).
-    - [ ] **POLISH-SIM-234 — Confort digestif : lien circulaire et barres muettes** (`pistes-ventre.png`) : « Voir
+    - [x] **POLISH-SIM-234 — Confort digestif : lien circulaire et barres muettes** — **FAIT 06/12 13:30** : le lien
+      dit où est le score (« … votre premier score, sur la carte d'Objectifs. Voir votre score ») ; sous les 7 barres
+      des cartes d'Objectifs, l'initiale du jour (L … D, la dernière = aujourd'hui). Pas de valeur au toucher : la carte
+      entière est un lien (vers « Ce qui va avec ») ; la valeur de chaque jour reste dans Données › Tendances.
+      Tests `Objectives.test.jsx`, `Recommendations.test.jsx` (rouges d'abord).
+      Constat d'origine (`pistes-ventre.png`) : « Voir
       dans Objectifs » ramène à Objectifs d'où l'on vient ; les 7 barres n'ont ni jour ni valeur au toucher.
     - [ ] **POLISH-SIM-235 — Carte Pas : « D'après votre téléphone » contre Samsung Health dans Sources**
       (`sources.png`) : nommer la même source aux deux endroits.

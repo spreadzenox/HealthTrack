@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔀🩹 06/12 13:30 : #1476 mergée (release v1057, APK 35,7 Mo) ; les jours sous les barres d'Objectifs (POLISH-SIM-234).** La note de bien-être en entier part avec la prochaine version des testeurs ; captures de Tendances lues des deux côtés. Une persona ne savait pas à quel jour correspondait chaque barre des cartes d'Objectifs, et le lien « Voir dans Objectifs » de la page Confort digestif la ramenait d'où elle venait. Chaque barre porte maintenant l'initiale de son jour (la dernière est aujourd'hui), et le lien dit « Voir votre score », sur la carte d'Objectifs ([capture](runs/captures/2026-12-06-1330/objectifs-jours.png)). Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. TestFlight : **1521.1521** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-1330-jours-objectifs.md)
+
 **🔀🩹 06/12 12:30 : #1475 mergée (release v1056, APK 35,7 Mo) ; une note de bien-être se dit en entier (POLISH-SIM-233).** La bulle « Ce soir » part avec la prochaine version des testeurs ; captures de l'Accueil lues des deux côtés. Une persona lisait « 3,4 /5 votre note » dans le détail d'un jour, alors qu'on note de 1 à 5 en entiers : c'était une note de l'ancienne échelle, convertie. Une note que vous avez donnée s'affiche maintenant en entier, comme dans la saisie (« Bien-être 3 / 5 »), dans Tendances, Vos saisies et l'Accueil ; les estimations gardent leur décimale ([capture](runs/captures/2026-12-06-1230/tendances-vos-saisies.png)). Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. TestFlight : **1521.1521** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-1230-note-en-entier.md)
 
 **🔀🩹 06/12 11:30 : #1474 mergée (release v1055, APK 35,7 Mo) ; la bulle de digestion dit « Ce soir » (POLISH-SIM-232).** La carte Agir et « Plus rien à noter » pendant un essai (runs de 09:30 et 10:30) partent avec la prochaine version des testeurs ; captures de l'Accueil lues des deux côtés. Une persona avait noté une gêne à 08:34 et voyait toujours une bulle « Digestion » : avant 18 h, cette bulle dit maintenant « Ce soir » (le bilan du jour se note le soir). Le repas qui se décoche quand on choisit un repère de calories est voulu (la ligne devient « 330 kcal sur 2 600 kcal ») et reste tel quel. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. TestFlight : **1521.1521** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-1130-digestion-ce-soir.md)
@@ -290,7 +292,7 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v1056** (#1475, 06/12 12:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : version du 05/12 (ddc10c9) partie le 06/12 à 03:30 UTC | **1521.1521** soumise le 06/12 à 02:30 UTC, approuvée, chez « Testeurs Halcya » ; 1497.1497 expirée le 06/12 ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
+| Dernière version | release **v1057** (#1476, 06/12 13:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : version du 05/12 (ddc10c9) partie le 06/12 à 03:30 UTC | **1521.1521** soumise le 06/12 à 02:30 UTC, approuvée, chez « Testeurs Halcya » ; 1497.1497 expirée le 06/12 ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -319,6 +321,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 06/12 13:30 — [Merge #1476, jours d'Objectifs](runs/2026-12-06-1330-jours-objectifs.md) | 🔀🩹 | #1476 mergée (v1057) ; POLISH-SIM-234 : initiales des jours sous les barres, lien « Voir votre score ». |
 | 06/12 12:30 — [Merge #1475, note en entier](runs/2026-12-06-1230-note-en-entier.md) | 🔀🩹 | #1475 mergée (v1056) ; POLISH-SIM-233 : une note donnée s'affiche en entier (« 3 / 5 »). |
 | 06/12 11:30 — [Merge #1474, « Ce soir »](runs/2026-12-06-1130-digestion-ce-soir.md) | 🔀🩹 | #1474 mergée (v1055) ; POLISH-SIM-232 : bulle de digestion « Ce soir » avant 18 h. |
 | 06/12 10:30 — [Essai : « Plus rien à noter »](runs/2026-12-06-1030-essai-du-jour.md) | 🩹 | POLISH-SIM-231 ajouté à #1474 (build iPhone rouge sur un test de partage sans rapport, relancé par ce push). |

@@ -174,7 +174,7 @@ function Countdown({ outcome, view, onNote, onReminder, notedToday = [], canNote
           <p className="reco-noted" role="status" data-testid="reco-noted-today">Noté aujourd’hui : {outcome === 'wellbeing' ? <span className="mono">{notedToday.join(', ')}</span> : notedToday.join(', ')}</p>
           {unlockedToday && (
             <p className="today-card-text reco-unlocked" data-testid="reco-score-unlocked">
-              Votre note d’aujourd’hui débloque votre premier score. <Link to="/recommendations">Voir dans Objectifs</Link>
+              Votre note d’aujourd’hui débloque votre premier score, sur la carte d’Objectifs. <Link to="/recommendations">Voir votre score</Link>
             </p>
           )}
           <button type="button" className="reco-cta is-secondary" onClick={onNote}>Ajouter une note</button>
