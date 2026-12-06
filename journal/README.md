@@ -9,6 +9,10 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔀 06/12 06:30 : #1470 mergée (release v1053, APK 35,7 Mo) : Méditation se décoche à l'accueil, cadeaux de la première semaine visibles sur l'îlot en image fixe.** Le droit de merger est revenu à cette session. TestFlight : **1521.1521** approuvée par Apple et chez « Testeurs Halcya » ; 1497.1497 expirée. Alpha du 05/12 partie à 03:30 UTC (verte). Parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-0630-merge-1470.md)
+
+**⛔ 06/12 05:30 : #1470 verte (Méditation se décoche, cadeaux sur l'image fixe de l'îlot ; captures Android et iPhone lues), merge refusé par les permissions de la session ; à faire par l'orchestrateur : merger #1470, puis ce journal.** Alpha du 05/12 partie à 03:30 UTC (verte) ; build TestFlight soumise à l'examen bêta à 02:30 UTC. Parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-0530-merge-1470-refuse.md)
+
 **🩹 06/12 04:30 : les cadeaux de la première semaine se voient aussi sur l'îlot en image fixe (POLISH-SIM-228b).** Sur un téléphone lent, l'îlot est une image fixe : l'arbuste promis au jour 1 n'y apparaissait pas. Chaque cadeau a maintenant son calque, de jour (4 saisons), le soir et la nuit ; au jour 3, « Ouvrir » pose l'écharpe sur Pilou endormi ([capture](runs/captures/2026-12-06-0430/j3-echarpe-image-fixe.png)). Au-delà de 30 jours, l'image fixe reste sans cadeaux (tranché). Ajouté à la PR #1470 (Méditation), passée en « prête » : un seul build iPhone, merge au run suivant. Alpha du 05/12 partie à 03:30 UTC ; TestFlight : 1521.1521 en examen bêta ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-0430-cadeaux-image-fixe.md)
 
 **🩹 06/12 03:30 : au premier lancement, Méditation se décoche (POLISH-SIM-229) ; le cadeau du jour 1 invisible : cause trouvée (POLISH-SIM-228).** L'écran des habitudes disait « Cochez les habitudes qui vous parlent. » avec Méditation déjà cochée ; il dit « … décochez les autres. » ([capture](runs/captures/2026-12-06-0330/habitudes-decocher.png)). L'arbuste promis le jour 1 ne se voyait pas : sur un téléphone lent, l'îlot passe en image fixe, qui n'a pas les cadeaux (la 3D les pose bien). Correctif prévu (POLISH-SIM-228b). PR en brouillon : un seul build iPhone. TestFlight : **1521.1521** (envoi du 05/12 au soir) ajoutée à « Testeurs Halcya » et soumise à l'examen bêta ; Alpha du 05/12 pas encore partie à 02:40 UTC (cron en retard) ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-0330-habitudes-decocher.md)
@@ -274,7 +278,7 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release **v1041** (#1455, 05/12 13:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : **101472** (b5dbbec, partie le 03/12 à 21:50 UTC), celle du 04/12 pas encore partie | **1497.1497** (build du 04/12) soumise à l'examen bêta le 05/12 à 03:31 UTC ; **1473.1473** chez « Testeurs Halcya », approuvée le 04/12 ; 1462.1462 et 1444.1444 expirées ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
+| Dernière version | release **v1053** (#1470, 06/12 06:30, APK 35,7 Mo) ; test interne à chaque merge ; Alpha : version du 05/12 (ddc10c9) partie le 06/12 à 03:30 UTC | **1521.1521** soumise le 06/12 à 02:30 UTC, approuvée, chez « Testeurs Halcya » ; 1497.1497 expirée le 06/12 ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -303,6 +307,8 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 06/12 06:30 — [Merge #1470](runs/2026-12-06-0630-merge-1470.md) | 🔀 | #1470 mergée (v1053) ; TestFlight 1521.1521 chez les testeurs, 1497.1497 expirée. |
+| 06/12 05:30 — [Merge refusé](runs/2026-12-06-0530-merge-1470-refuse.md) | ⛔ | #1470 verte, merge refusé par les permissions de la session. |
 | 06/12 04:30 — [Cadeaux sur l'image fixe](runs/2026-12-06-0430-cadeaux-image-fixe.md) | 🩹 | POLISH-SIM-228b ajouté à #1470, passée en « prête » ; Alpha du 05/12 partie (03:30 UTC). |
 | 06/12 03:30 — [Méditation se décoche](runs/2026-12-06-0330-habitudes-decocher.md) | 🩹 | POLISH-SIM-229 en PR brouillon ; POLISH-SIM-228 : îlot en image fixe sur téléphone lent, sans cadeaux (228b) ; 1521.1521 soumise. |
 | 06/12 02:30 — [Réessai Health Connect](runs/2026-12-06-0230-hc-busy-reessai.md) | 🧰 | INFRA-HC-BUSY : le test de l'émulateur API 36 réessaie sur « base verrouillée » (3ᵉ échec sur main). |
