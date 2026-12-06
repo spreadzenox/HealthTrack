@@ -1383,9 +1383,11 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       seul sans texte, « Passer » qui disparaît (2ᵉ fois, 28/11 puis 29/11). Pendant l'éclosion, une carte sous le ciel
       dit « Quelqu’un arrive sur l’îlot » / « Dans un instant, vous choisirez son nom. » dès la première image (sans
       entrée animée) et porte « Passer » en bas, à la place du futur « Valider » (`MeetPilou.jsx`).
-    - [ ] **INFRA-HC-BUSY** (29/11 12:30) : l'émulateur API 36 a échoué sur main (db07bb3) avec `SQLITE_BUSY` dans
+    - [x] **INFRA-HC-BUSY** (29/11 12:30) : l'émulateur API 36 a échoué sur main (db07bb3) avec `SQLITE_BUSY` dans
       Health Connect (`canWriteAndReadSteps`), comme le 05/11 (`canWriteAndReadHeartRate`) ; reverdi par relance. À la
       3ᵉ fois : dans `HealthConnectTest`, réessayer une fois l'écriture sur `SQLiteDatabaseLockedException`.
+      **3ᵉ fois le 06/12 (e044ac9, `readRecordsInSyncRange`)** : les quatre insertions du test passent par
+      `insertTolerantOfConflict`, qui réessaie deux fois sur conflit ou base verrouillée (run du 06/12 02:30).
     - [x] **POLISH-SIM-179 — Accueil › Agir dit « Aucune piste à tester » quand Agir en propose une** (30/11 08:30,
       Stressé et pressé J14, [synthèse](simulations/2026-11-30-0830-synthese.md)) : la carte lit le résumé
       `healthtrack_pistes_summary` (`homeActIdle`, `Dashboard.jsx` l. 160), la page Agir l'analyse en cache
