@@ -804,7 +804,8 @@ function NotesStep({ gut, habits, onHabits, name, setName }) {
   return (
     <>
       <h1 className="onb-title">Ce que vous noterez chaque jour</h1>
-      <p className="onb-lead">Cochez les habitudes qui vous parlent.</p>
+      {/* POLISH-SIM-229 : Méditation est cochée d’office ; le texte dit qu’on peut la décocher */}
+      <p className="onb-lead">Cochez les habitudes qui vous parlent, décochez les autres.</p>
       <ul className="onb-notes" aria-label="Chaque jour">
         {notes.map((n) => (
           <li key={n.id} data-tone={n.tone}>

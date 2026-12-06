@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🩹 06/12 03:30 : au premier lancement, Méditation se décoche (POLISH-SIM-229) ; le cadeau du jour 1 invisible : cause trouvée (POLISH-SIM-228).** L'écran des habitudes disait « Cochez les habitudes qui vous parlent. » avec Méditation déjà cochée ; il dit « … décochez les autres. » ([capture](runs/captures/2026-12-06-0330/habitudes-decocher.png)). L'arbuste promis le jour 1 ne se voyait pas : sur un téléphone lent, l'îlot passe en image fixe, qui n'a pas les cadeaux (la 3D les pose bien). Correctif prévu (POLISH-SIM-228b). PR en brouillon : un seul build iPhone. TestFlight : **1521.1521** (envoi du 05/12 au soir) ajoutée à « Testeurs Halcya » et soumise à l'examen bêta ; Alpha du 05/12 pas encore partie à 02:40 UTC (cron en retard) ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-0330-habitudes-decocher.md)
+
 **🧰 06/12 02:30 : un test de l'émulateur Android qui échouait au hasard réessaie (INFRA-HC-BUSY).** Rien ne change dans l'app. Sur main, l'émulateur Android 16 a échoué pour la 3ᵉ fois (05/11, 29/11, 06/12) parce que Health Connect répondait « base verrouillée » quand le test y écrivait ses données synthétiques. Le test réessaie maintenant deux fois avant d'échouer ; ses vérifications restent entières. Envois du 05/12 au soir (build iOS, TestFlight, Alpha) pas encore partis à 01:35 UTC. TestFlight : **1497.1497** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-0230-hc-busy-reessai.md)
 
 **🔀 06/12 01:30 : #1467 mergée (release v1051, APK 35,7 Mo ; POLISH-SIM-227, captures iPhone lues) ; « Bien reçu : pas, dépense » part avec la prochaine version des testeurs.** Le build iPhone de la PR était rouge : la note de Nouveautés citait « Health Connect », un mot que l'iPhone ne doit jamais afficher. Note reformulée (« Quand votre téléphone envoie votre dépense… »), tous les checks verts, mergée. Envois du 05/12 au soir (build iOS, TestFlight, Alpha) pas encore partis à 00:48 UTC : le cron de GitHub part souvent avec 3 à 4 h de retard (la veille : 02:27 et 03:51 UTC). TestFlight : **1497.1497** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-0130-merge-depense.md)
@@ -299,6 +301,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 06/12 03:30 — [Méditation se décoche](runs/2026-12-06-0330-habitudes-decocher.md) | 🩹 | POLISH-SIM-229 en PR brouillon ; POLISH-SIM-228 : îlot en image fixe sur téléphone lent, sans cadeaux (228b) ; 1521.1521 soumise. |
 | 06/12 02:30 — [Réessai Health Connect](runs/2026-12-06-0230-hc-busy-reessai.md) | 🧰 | INFRA-HC-BUSY : le test de l'émulateur API 36 réessaie sur « base verrouillée » (3ᵉ échec sur main). |
 | 06/12 01:30 — [Merge Dépense](runs/2026-12-06-0130-merge-depense.md) | 🔀 | #1467 mergée (v1051) après correction de sa note de Nouveautés (mot Android sur iPhone). |
 | 06/12 00:30 — [Dépense reçue](runs/2026-12-06-0030-depense-recue.md) | 🩹 | POLISH-SIM-227 en PR (« Bien reçu : pas, dépense. » à l'accueil, comme Sources). |
