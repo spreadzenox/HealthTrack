@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🔀🧰 06/12 07:30 : #1471 (journal) mergée ; l'outil des personas suit le vrai matériel Xiaomi (PERSONAS-OUTIL-10).** Rien ne change dans l'app. Une persona « Xiaomi » ne reçoit plus l'oxygène du sang (Mi Fitness ne l'envoie pas), et le brief dit aux agents que l'îlot est une image fixe sur leur téléphone simulé et que l'étiquette de Health Connect dans Sources n'y est pas simulée. **Heures de Mac de la semaine : 40,5 h** (5,8 h par jour, cible 3 h ; 62,4 h la semaine dernière), dont 33,9 h de builds de PR. TestFlight : **1521.1521** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-0730-outil-mi-fitness.md)
+
 **🔀 06/12 06:30 : #1470 mergée (release v1053, APK 35,7 Mo) : Méditation se décoche à l'accueil, cadeaux de la première semaine visibles sur l'îlot en image fixe.** Le droit de merger est revenu à cette session. TestFlight : **1521.1521** approuvée par Apple et chez « Testeurs Halcya » ; 1497.1497 expirée. Alpha du 05/12 partie à 03:30 UTC (verte). Parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-0630-merge-1470.md)
 
 **⛔ 06/12 05:30 : #1470 verte (Méditation se décoche, cadeaux sur l'image fixe de l'îlot ; captures Android et iPhone lues), merge refusé par les permissions de la session ; à faire par l'orchestrateur : merger #1470, puis ce journal.** Alpha du 05/12 partie à 03:30 UTC (verte) ; build TestFlight soumise à l'examen bêta à 02:30 UTC. Parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-0530-merge-1470-refuse.md)
@@ -307,6 +309,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 06/12 07:30 — [Outil : Xiaomi, image fixe](runs/2026-12-06-0730-outil-mi-fitness.md) | 🔀🧰 | #1471 mergée ; PERSONAS-OUTIL-10 ; heures de Mac S49 : 40,5 h. |
 | 06/12 06:30 — [Merge #1470](runs/2026-12-06-0630-merge-1470.md) | 🔀 | #1470 mergée (v1053) ; TestFlight 1521.1521 chez les testeurs, 1497.1497 expirée. |
 | 06/12 05:30 — [Merge refusé](runs/2026-12-06-0530-merge-1470-refuse.md) | ⛔ | #1470 verte, merge refusé par les permissions de la session. |
 | 06/12 04:30 — [Cadeaux sur l'image fixe](runs/2026-12-06-0430-cadeaux-image-fixe.md) | 🩹 | POLISH-SIM-228b ajouté à #1470, passée en « prête » ; Alpha du 05/12 partie (03:30 UTC). |

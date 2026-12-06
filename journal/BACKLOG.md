@@ -199,7 +199,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
 
 - [x] **CI-ECO** (#1101, mergée le 18/11 vers 18:18 ; build de PR 39 min au lieu d'environ 60) : (1) job macOS de `ios-build.yml` sauté sur une PR en brouillon (vérifié sur #1101) ; (2) build iOS de main et TestFlight une fois par soir (21:20 Paris), sautés sans changement (`iphone/scripts/main-changed.sh`) ; (3) un seul iPhone capturé sur une PR, sans grand texte. À cocher au merge, puis vérifier le premier soir (build fait ou sauté à bon escient).
 - [ ] **CI-ECO-PILE** : #1090 à #1097 regroupées dans `claude/pile-1090-1097` (4 080 tests verts) ; merger après #1101, fermer les huit PR d'origine.
-- [ ] **CI-ECO-HEURES** : chaque dimanche, heures de Mac de la semaine (durées des jobs macos-latest) dans le résumé. Relevé S47 (fait le 23/11 00:30, jobs macOS de `ios-build.yml`, `ios-testflight.yml`, `ios-face-models.yml` filtrés par date) : **147,6 h** ; depuis CI-ECO ≈ 12,8 h/jour, dont ≈ 78 % de builds de PR. Méthode : `actions/workflows/<wf>/runs?created=…` puis `runs/<id>/jobs`, labels `macos` (évite la limite de 1 000 exécutions) ; **outillée le 29/11 07:30** : `journal/outils/heures-mac.sh <début> <fin>` (jours à l'heure de Paris, par origine, 20 s). Relevé S48 au 29/11 07:00 : 57,3 h (8,9 h/jour du 23 au 28/11 ; PR 50,6 h).
+- [ ] **CI-ECO-HEURES** : chaque dimanche, heures de Mac de la semaine (durées des jobs macos-latest) dans le résumé. Relevé S47 (fait le 23/11 00:30, jobs macOS de `ios-build.yml`, `ios-testflight.yml`, `ios-face-models.yml` filtrés par date) : **147,6 h** ; depuis CI-ECO ≈ 12,8 h/jour, dont ≈ 78 % de builds de PR. Méthode : `actions/workflows/<wf>/runs?created=…` puis `runs/<id>/jobs`, labels `macos` (évite la limite de 1 000 exécutions) ; **outillée le 29/11 07:30** : `journal/outils/heures-mac.sh <début> <fin>` (jours à l'heure de Paris, par origine, 20 s). Relevé S48 au 29/11 07:00 : 57,3 h (8,9 h/jour du 23 au 28/11 ; PR 50,6 h). Relevé S49 au 06/12 07:30 : **40,5 h** (5,8 h/jour ; PR 33,9 h sur 146 jobs, soir et TestFlight 6,1 h, manuels 0,5 h) ; S48 complète : 62,4 h.
 - [x] **CI-ECO-RELAIS** (02/12 01:30 ; FAIT : #1394 mergée le 02/12 01:07 UTC, e6c135e, Tests et émulateur verts sur main) : `ios-build.yml` ne lance plus le build iOS sur simulateur pour une PR qui ne change que `relay/src/launch-period.json` et `relay/test/` (filtre `paths` et pathspec de `pr-changed.sh` / `main-changed.sh`). Ni l'app ni ses tests ne lisent ces fichiers (vérifié par grep : `app/src`, `iphone/` ; seul un commentaire cite `relay/test/integrity.test.js`) ; « Tests » (job relay) les vérifie toujours. Simulation sur #1391 (01/12, 1 build iOS de PR) : plus aucun fichier concerné, build sauté.
 - Règles de travail : PR ouvertes en brouillon, passées « prêtes » une fois finies, puis seulement les pushes qui les débloquent ; au plus deux PR ouvertes qui lancent un build iOS.
 
@@ -1862,7 +1862,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       Pilou : absents de l'image de nuit si Pilou dort ailleurs, à vérifier. Au-delà de 30 jours (îlot plus large),
       soit des calques par étape, soit rien : à trancher sur captures. Test : palier « bas » + cadeau ouvert →
       calque présent ; captures jour et nuit.
-    - [ ] **PERSONAS-OUTIL-10 — Brief : l'îlot est en image fixe** : dire à l'agent que le téléphone simulé montre
+    - [x] **PERSONAS-OUTIL-10 — Brief : l'îlot est en image fixe** (FAIT le 06/12 07:30 : une ligne du brief le dit, cadeaux et croissance visibles, animation absente « pas un défaut » ; test `consigne.test.mjs`) : dire à l'agent que le téléphone simulé montre
       l'îlot en image fixe (palier « bas », sans GPU) : les fleurs et l'animation n'y sont pas (les cadeaux de la
       première semaine y sont depuis POLISH-SIM-228b, l'étape de croissance aussi).
     - [x] **POLISH-SIM-229 — Habitudes de l'accueil : Méditation pré-cochée, « environ 1 minute » fixe** (FAIT le
@@ -1879,7 +1879,11 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       repère de calories après le premier repas au jour 1 (voulue, POLISH-SIM-215, 2ᵉ persona qui la trouve tôt) ;
       Tendances › Mois à deux courbes jugée chargée ; Valider puis Continuer pour garder le nom de Pilou ; IA du
       repas expliquée trois fois. Une persona chacun, à revoir s'ils reviennent.
-    - [ ] **PERSONAS-OUTIL-10 — Artefacts du matériel simulé** : `--source="Mi Fitness"` reçoit l'oxygène du sang
+    - [x] **PERSONAS-OUTIL-10 — Artefacts du matériel simulé** (FAIT le 06/12 07:30 : `personaData.mjs`, `NO_SPO2_SOURCES` :
+      Mi Fitness ne reçoit plus l'oxygène du sang, Zepp toujours, test rouge d'abord ; l'étiquette « Non disponible » de
+      Sources est un artefact de l'outil : le faux Health Connect `__healthtrackFakeHealthConnect` ne sert qu'à
+      l'accueil (`onboardingFlow.js`), Sources lit le vrai greffon, absent du navigateur ; dit dans le brief, rien à
+      changer dans l'app) : `--source="Mi Fitness"` reçoit l'oxygène du sang
       (injecté pour tout `--equipment=watch`), alors que Xiaomi ne l'envoie pas (PERSONAS.md, config 6) ; au jour 1,
       Sources dit Health Connect « Non disponible / Non demandé » après « Connecté. » de l'accueil (à vérifier : outil
       ou app).

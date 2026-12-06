@@ -100,8 +100,12 @@ function withSourceName(entry, sourceName) {
  * ✗ Fitbit / Pixel Watch (config. 13), rien pour le téléphone seul. Valeurs fixées par le rang de la nuit. */
 const SPO2_VALUES = [96, 97, 95, 97, 98, 96, 94]
 
+/** Apps qui mesurent l'oxygène du sang sans l'écrire dans Health Connect (PERSONAS.md config. 6 ; PERSONAS-OUTIL-10). */
+const NO_SPO2_SOURCES = new Set(['Mi Fitness'])
+
 function spo2Entries({ from, now, equipment, sourceName }) {
   if (!['watch', 'full', 'huawei', 'apple-watch'].includes(equipment)) return []
+  if (equipment !== 'huawei' && NO_SPO2_SOURCES.has(sourceName)) return []
   const huawei = equipment === 'huawei'
   const out = []
   for (let n = 0; ; n++) {

@@ -94,6 +94,15 @@ describe('personaEntries', () => {
     expect(missingWatchMetrics(watch.metrics)).not.toContain('oxygène du sang')
   })
 
+  it('PERSONAS-OUTIL-10 : Xiaomi (Mi Fitness, config. 6) mesure l’oxygène du sang mais ne l’envoie pas', () => {
+    const spo2 = (sourceName) => personaEntries(demo, { day: 14, equipment: 'watch', sourceName, now })
+      .filter((e) => e.payload?.subtype === 'oxygenSaturation')
+    expect(spo2('Mi Fitness')).toHaveLength(0)
+    expect(spo2('Zepp').length).toBeGreaterThanOrEqual(13)
+    expect(personaEntries(demo, { day: 14, equipment: 'watch', sourceName: 'Mi Fitness', now })
+      .some((e) => e.type === 'steps' && e.payload?.sourceName === 'Mi Fitness')).toBe(true)
+  })
+
   it('PERSONAS-OUTIL-3 : sur iPhone (--store=appstore), les mesures viennent de Santé, jamais de Samsung Health', () => {
     const names = (equipment, extra = {}) => new Set(personaEntries(demo, { day: 14, equipment, now, store: 'appstore', ...extra })
       .filter((e) => e.source === 'health_connect').map((e) => e.payload?.sourceName))
