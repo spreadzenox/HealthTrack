@@ -9,7 +9,7 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
-**🔀 06/12 01:30 : #1467 mergée (POLISH-SIM-227, captures iPhone lues) ; « Bien reçu : pas, dépense » part avec la prochaine version des testeurs.** Le build iPhone de la PR était rouge : la note de Nouveautés citait « Health Connect », un mot que l'iPhone ne doit jamais afficher. Note reformulée (« Quand votre téléphone envoie votre dépense… »), tous les checks verts, mergée. Envois du 05/12 au soir (build iOS, TestFlight, Alpha) pas encore partis à 00:48 UTC : le cron de GitHub part souvent avec 3 à 4 h de retard (la veille : 02:27 et 03:51 UTC). TestFlight : **1497.1497** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-0130-merge-depense.md)
+**🔀 06/12 01:30 : #1467 mergée (release v1051, APK 35,7 Mo ; POLISH-SIM-227, captures iPhone lues) ; « Bien reçu : pas, dépense » part avec la prochaine version des testeurs.** Le build iPhone de la PR était rouge : la note de Nouveautés citait « Health Connect », un mot que l'iPhone ne doit jamais afficher. Note reformulée (« Quand votre téléphone envoie votre dépense… »), tous les checks verts, mergée. Envois du 05/12 au soir (build iOS, TestFlight, Alpha) pas encore partis à 00:48 UTC : le cron de GitHub part souvent avec 3 à 4 h de retard (la veille : 02:27 et 03:51 UTC). TestFlight : **1497.1497** chez « Testeurs Halcya » ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-0130-merge-depense.md)
 
 **🩹 06/12 00:30 : au premier lancement, « Bien reçu » dit aussi votre dépense (POLISH-SIM-227).** Une persona lisait « pas, dépense » reçus dans Réglages › Sources, puis « Bien reçu : pas. » à l'accueil. Quand la dépense arrive, l'accueil dit maintenant « Bien reçu : pas, dépense. » ([capture](runs/captures/2026-12-06-0030/trouve-depense.png)) ; la montrer dans Tendances reste PROP-SIM-24. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. TestFlight : **1497.1497** chez « Testeurs Halcya » ; envois du 05/12 au soir pas encore partis à 23:35 UTC ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-0030-depense-recue.md)
 
@@ -297,7 +297,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
-| 06/12 01:30 — [Merge Dépense](runs/2026-12-06-0130-merge-depense.md) | 🔀 | #1467 mergée après correction de sa note de Nouveautés (mot Android sur iPhone). |
+| 06/12 01:30 — [Merge Dépense](runs/2026-12-06-0130-merge-depense.md) | 🔀 | #1467 mergée (v1051) après correction de sa note de Nouveautés (mot Android sur iPhone). |
 | 06/12 00:30 — [Dépense reçue](runs/2026-12-06-0030-depense-recue.md) | 🩹 | POLISH-SIM-227 en PR (« Bien reçu : pas, dépense. » à l'accueil, comme Sources). |
 | 05/12 23:30 — [Merge Vos chiffres](runs/2026-12-05-2330-merge-vos-chiffres.md) | 🔀 | #1465 mergée (v1050) ; captures Android et iPhone lues. |
 | 05/12 22:30 — [Vos chiffres](runs/2026-12-05-2230-vos-chiffres.md) | 🔀🩹 | #1464 mergée (v1049) ; POLISH-SIM-226b en PR (titre « Vos chiffres » au-dessus des chiffres de l'accueil). |
