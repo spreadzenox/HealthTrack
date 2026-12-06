@@ -1628,6 +1628,10 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       paragraphe aligné sur le titre (`WhatsNew.jsx`, `.whats-new-text`) ; plusieurs points gardent leurs puces. Test
       `WhatsNew.test.jsx` (rouge d'abord) ; captures `runs/captures/2026-12-06-1830/`. Relevé sans correctif : neuf
       cartes « Correctif · 6 décembre 2026 » de suite (grouper par jour serait un changement de structure : maquette d'abord).
+    - [x] **POLISH-REVUE-10 — Studio de Pilou et Licences : rien d'allumé** (FAIT 06/12 19:30, revue en captures
+      `--play --routes=/pilou/studio,/licences`, clair et sombre) : ces pages s'ouvrent depuis les Réglages, mais le
+      bouton Réglages n'y était pas allumé (aucun onglet du bas non plus). `SETTINGS_PATHS` prend `/licences` et
+      `/pilou`. Test `SettingsButton.test.jsx` (rouge d'abord) ; captures `runs/captures/2026-12-06-1930/`.
     - [ ] **POLISH-REVUE-4 — Vos repas : 560 + 224 kcal, « ≈ 783 kcal » pour la journée** (relevé 04/12 13:30, décision
       à prendre, pas un correctif) : le total du jour est la somme exacte arrondie une fois (`mealKcalExact`, choix
       gardé par POLISH-SIM-210 pour que Ma journée, Nutrition et « Vos apports jusqu'ici » donnent le même chiffre) ;
