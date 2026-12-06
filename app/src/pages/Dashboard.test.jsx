@@ -60,6 +60,14 @@ vi.mock('../components/CigaretteQuickAdd', () => ({
   ),
 }))
 
+// POLISH-SIM-230 : l'analyse que montre Agir (aucun résultat connu par défaut)
+const analysis = { last: null, computed: null }
+vi.mock('../services/analysisRunner', async (orig) => ({
+  ...(await orig()),
+  lastAnalysis: vi.fn(() => analysis.last),
+  getAnalysis: vi.fn(async () => analysis.computed),
+}))
+
 const faceStatus = { value: null }
 vi.mock('../services/faceSense', async (orig) => ({
   ...(await orig()),
@@ -82,6 +90,39 @@ describe('Dashboard', () => {
     const { listEntries, countEntries } = await import('../storage/localHealthStorage')
     listEntries.mockResolvedValue([])
     countEntries.mockResolvedValue(0)
+    analysis.last = null
+    analysis.computed = null
+  })
+
+  it('POLISH-SIM-230 : sans analyse gardée, la carte Agir la calcule une fois et dit la piste que la page propose', async () => {
+    const { getAnalysis } = await import('../services/analysisRunner')
+    const fac = { key: 'steps', label: 'Pas', theme: 'activity', actionable: true, outcome: 'wellbeing', horizon: 'short', effect: 0.4, low: 0.3, high: 0.5, net: true, usualChange: { amount: 2000, unit: 'pas', text: '2 000 pas de plus' }, perUnit: 0.0002, center: 6000, days: 30 }
+    analysis.computed = { outcomes: { wellbeing: { status: 'ready', horizons: { short: { id: 'short', label: 'short', window: '', status: 'ready', daysHave: 45, daysNeeded: 14, factors: [fac] } } } } }
+    renderDashboard()
+    const link = await screen.findByRole('link', { name: /1 piste à tester/ })
+    expect(link).toHaveAttribute('href', '/agir')
+    expect(screen.queryByText('Pas encore de piste à essayer')).toBeNull()
+    expect(getAnalysis).toHaveBeenCalledWith('analysisResults')
+  })
+
+  it('POLISH-SIM-230 : après une écriture (import au lancement), la carte recalcule au lieu de garder « Aucune piste »', async () => {
+    const fac = { key: 'steps', label: 'Pas', theme: 'activity', actionable: true, outcome: 'wellbeing', horizon: 'short', effect: 0.4, low: 0.3, high: 0.5, net: true, usualChange: { amount: 2000, unit: 'pas', text: '2 000 pas de plus' }, perUnit: 0.0002, center: 6000, days: 30 }
+    analysis.last = { outcomes: { wellbeing: { status: 'ready', horizons: {} } } }
+    renderDashboard()
+    expect(await screen.findByRole('link', { name: /Aucune piste à tester pour l’instant/ })).toBeInTheDocument()
+    analysis.computed = { outcomes: { wellbeing: { status: 'ready', horizons: { short: { id: 'short', label: 'short', window: '', status: 'ready', daysHave: 45, daysNeeded: 14, factors: [fac] } } } } }
+    window.dispatchEvent(new Event('health-entries-updated'))
+    expect(await screen.findByRole('link', { name: /1 piste à tester/ })).toBeInTheDocument()
+  })
+
+  it('POLISH-SIM-230 : une analyse déjà gardée suffit, l’ouverture de l’Accueil ne calcule rien', async () => {
+    const { getAnalysis } = await import('../services/analysisRunner')
+    getAnalysis.mockClear()
+    analysis.last = { outcomes: { wellbeing: { status: 'ready', horizons: {} } } }
+    renderDashboard()
+    await loaded()
+    expect(await screen.findByRole('link', { name: /Aucune piste à tester pour l’instant/ })).toBeInTheDocument()
+    expect(getAnalysis).not.toHaveBeenCalledWith('analysisResults')
   })
 
   it('Accueil : la date, le bien-être du jour et le lien vers Agir, sans bandeau d’ajout (refonte étape 2)', async () => {

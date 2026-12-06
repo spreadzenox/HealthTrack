@@ -32,7 +32,8 @@ import { getHabits } from '../settings/habits'
 import { CYCLE_TYPE, cycleVisible } from '../services/cycle'
 import { goalsOf } from '../settings/onboarding'
 import { TRIAL_TYPE, homeActIdle, homeTrial } from '../services/trials'
-import { lastAnalysis } from '../services/analysisRunner'
+import { getAnalysis, lastAnalysis } from '../services/analysisRunner'
+import { isExampleMode } from '../storage/exampleMode'
 import { syncPilouWidget } from '../companion/world/widgetSync'
 import CompanionHome from '../companion/bubbles/CompanionHome'
 import { lanternToShow, markLanternShown } from '../companion/bubbles/morningLantern'
@@ -149,6 +150,28 @@ export default function Dashboard({ view = 'home' }) {
       window.removeEventListener('health-entries-updated', load)
     }
   }, [home])
+  // POLISH-SIM-230 (Stressé J45 : « Pas encore de piste à essayer » alors qu'Agir proposait « 8 300 pas ») : sans
+  // analyse jamais gardée sur ce téléphone, la carte la calcule une fois (Worker), puis elle reste gardée ; les
+  // ouvertures suivantes de l'Accueil ne calculent rien (budget de lectures). Après une écriture (import du jour au
+  // lancement, saisie), elle recalcule comme HomeGutObjective (POLISH-SIM-203) : sinon elle gardait le résultat
+  // calculé avant l'import (« Aucune piste ») quand Agir proposait déjà la piste. undefined : pas encore connue.
+  const [actResults, setActResults] = useState(() => lastAnalysis('analysisResults') ?? (isExampleMode() ? null : undefined))
+  const [actRevision, setActRevision] = useState(0)
+  useEffect(() => {
+    if (!home || isExampleMode()) return undefined
+    const onUpdate = () => setActRevision((r) => r + 1)
+    window.addEventListener('health-entries-updated', onUpdate)
+    return () => window.removeEventListener('health-entries-updated', onUpdate)
+  }, [home])
+  const actKnown = actResults !== undefined
+  useEffect(() => {
+    if (!home || (actKnown && actRevision === 0)) return undefined
+    let alive = true
+    getAnalysis('analysisResults')
+      .then((r) => { if (alive) setActResults(r ?? null) })
+      .catch(() => { if (alive && !actKnown) setActResults(null) })
+    return () => { alive = false }
+  }, [home, actKnown, actRevision])
   // LANT-3 : hier, un jour « avec » tenu : la lanterne de l'îlot s'allume ce matin (une fois par jour, aucune lecture de plus)
   useEffect(() => {
     if (!home || loading || error || !trialRows) return
@@ -168,7 +191,7 @@ export default function Dashboard({ view = 'home' }) {
         {/* POLISH-SIM-126 : pendant un essai, la carte garde le mot « Agir » au-dessus du titre */}
         {trial && <span className="home-act-kicker">Agir</span>}
         <span className="more-title">{trial?.title ?? 'Agir'}</span>
-        <span className="more-desc">{trial?.detail ?? (trialRows ? homeActIdle(trialRows, lastAnalysis('analysisResults')) : 'Vérifier une piste par un essai')}</span>
+        <span className="more-desc">{trial?.detail ?? (trialRows && actResults !== undefined ? homeActIdle(trialRows, actResults) : null)}</span>
       </span>
       <LineIcon name="chevron" size={20} className="more-chevron" />
     </Link>

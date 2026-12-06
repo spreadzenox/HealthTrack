@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-06",
+  "kind": "correctif",
+  "title": "La carte Agir de l'Accueil dit les mêmes pistes que la page Agir",
+  "items": [
+    "En bas de l'Accueil, la carte Agir disait parfois « Pas encore de piste à essayer » alors que la page Agir en proposait une. Elle compte maintenant les mêmes pistes, dès l'ouverture de l'app."
+  ]
+}

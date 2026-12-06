@@ -1900,7 +1900,14 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       Pas de script npm : `package.json` relancerait un build iPhone (CI économe).
     - Personas du 06/12 08:30 ([synthèse](simulations/2026-12-06-0830-synthese.md) : Tout mesurer J14, Android seul
       Samsung ; Stressé et pressé J45, Android seul Pixel) :
-    - [ ] **POLISH-SIM-230 — Accueil › Agir « Pas encore de piste à essayer » alors qu'Agir en propose une**
+    - [x] **POLISH-SIM-230 — Accueil › Agir « Pas encore de piste à essayer » alors qu'Agir en propose une**
+      **FAIT 06/12 09:30** : deux causes. (1) La carte ne lisait que l'analyse gardée par une visite d'Agir ou de
+      Tendances (`lastAnalysis`) : rien de gardé sur un téléphone neuf, d'où « Pas encore ». Elle la calcule
+      maintenant une fois (Worker) quand rien n'est gardé ; les ouvertures suivantes ne calculent rien. (2) Calculée
+      avant la fin de l'import du lancement, elle restait sur « Aucune piste » : elle recalcule après chaque écriture
+      (`health-entries-updated`), comme HomeGutObjective (POLISH-SIM-203). (3) Analyses verrouillées (téléphone
+      neuf) : « Pas encore de piste à essayer », pas « Aucune ». Tests rouges d'abord (`Dashboard.test.jsx`, 3 ;
+      `trials.test.js`, 1) ; reproduit puis vérifié dans le téléphone des personas (J45, Pixel, `--notes=few`) : « 1 piste à tester ».
       (`accueil-agir-vide.png`, `agir-piste.png`, confirmé) : au jour 45, la carte Agir de l'accueil dit « Pas encore
       de piste », la page Agir montre « Faire au moins 8 300 pas » avec « Commencer ». La carte doit lire la même
       source que la page (titre de la piste proposée). Reproduire : `--day=45 --equipment=phone --goals=stress
