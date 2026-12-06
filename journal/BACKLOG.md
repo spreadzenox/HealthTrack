@@ -1976,6 +1976,27 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       (voulue, POLISH-SIM-215 ; au propriétaire si elle revient) ; essai d'Agir en jargon (« Avec / Sans / Écart »,
       « jour avec ») et sans confirmation de durée ; consentement IA du repas répété ; ovale violet sans légende dans
       « Par famille ». Une persona chacun. Écartés : sommeil et visage absents de la version web.
+    - Personas du 06/12 20:30 ([synthèse](simulations/2026-12-06-2030-synthese.md) : Tout mesurer J1, Android seul
+      Samsung ; Prendre soin de soi J14, Android seul Samsung) :
+    - [ ] **POLISH-SIM-237 — Accueil 4 sur 4 : le résumé caché par « C'est parti ! »** : la ligne « Repas,
+      bien-être, digestion et 4 habitudes · environ … » passe sous le bouton collant
+      (`simulations/captures/2026-12-06-2030-tout-mesurer-J1/habitudes-resume-cache.png`). Réserver sous le contenu
+      la hauteur du bouton (ou mettre le résumé juste au-dessus de lui). Reproduire `npm run persona -- --day=1
+      --equipment=phone`, test rouge d'abord.
+    - [ ] **POLISH-SIM-238 — Accueil 1 sur 4 : « Inclus : le bien-être + 1 objectif. »** se lit comme une limite
+      d'offre (`objectif-inclus.png`), alors qu'il n'y a que deux objectifs. Dire ce qui sera suivi (« Suivis : le
+      bien-être et le confort digestif. ») ou retirer la ligne (les cases le montrent déjà).
+    - [ ] **POLISH-SIM-239 — Sauvegarde : « 1 note, 59 mesures importées » contre « Pas 30 · Dépense 29 · Repas 1 »**
+      (`export-csv.png`) : le même écran compte avec deux langues ; « note » désigne le repas. Reprendre les noms du
+      récapitulatif du CSV dans l'aperçu de la sauvegarde (« 1 repas, 59 mesures importées »).
+    - Relevés sans nouvelle étape : PROP-SIM-24 (dépense reçue mais pas de courbe, « Tout mesurer ») ; PROP-SIM-19
+      (7ᵉ « Prendre soin de soi » : ni objectif ni saisie du poids) ; PROP-SIM-23 (repère « pour garder votre
+      poids »), avec un point nouveau pour le propriétaire : à 20:32, dîner noté (408 kcal sur 1 950), « Encore 1
+      chose aujourd'hui » parce que la carte Calories ne se coche qu'à 90 % du repère (voulu, R29-REPAS-CALORIES) :
+      pour qui veut maigrir, cela pousse à manger le soir ; PROP-SIM-22 (« 14 jours sur 35… encore 21 ») ; bulle
+      Repas de l'îlot qui ouvre l'appareil photo avant « Décrire » (une persona) ; ovale sans légende de « Par
+      famille » (2ᵉ persona, étape à la 3ᵉ). Écartés : lectures du visage dans les données de démo, météo sans
+      position, analyse de repas simulée.
     - Relevés le 02/12 : « go courbes » (4ᵉ persona qui cherche cœur et oxygène de la montre ; « Tout mesurer » veut
       superposer pas et calories) ; PROP-SIM-22 (6ᵉ persona sur les délais). Une persona chacun, à revoir s'ils
       reviennent : feuille du repère de calories non fermée au premier repas (voulue), dépli « liens pas encore
