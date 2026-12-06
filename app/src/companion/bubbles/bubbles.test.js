@@ -84,6 +84,11 @@ describe('textes', () => {
     expect(bubblesLeftText(1)).toBe('Encore 1 chose aujourd’hui')
     expect(bubblesLeftText(0)).toBe('Plus rien à faire aujourd’hui')
   })
+  it('un jour « avec » d’un essai, rien à noter mais pas « rien à faire » (POLISH-SIM-231)', () => {
+    expect(bubblesLeftText(0, { trialToday: true })).toBe('Plus rien à noter aujourd’hui')
+    expect(bubblesLeftText(2, { trialToday: true })).toBe('Encore 2 choses aujourd’hui')
+    expect(bubblesLeftText(0, { trialToday: false })).toBe('Plus rien à faire aujourd’hui')
+  })
 })
 
 describe('orbitLayout', () => {

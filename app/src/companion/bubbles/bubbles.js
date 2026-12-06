@@ -78,9 +78,11 @@ export function poppedMessage(bubble, done) {
 /**
  * Ligne du bandeau et des lecteurs d'écran : « Encore 3 choses aujourd’hui ». `n` est `remaining` de homeBubbles
  * (chaque repas manquant compte), pour dire le même nombre avec les mêmes mots que Ma journée (POLISH-SIM-174).
+ * `trialToday` : un essai en cours a aujourd'hui pour jour « avec » (homeTrial().withToday).
  */
-export function bubblesLeftText(n) {
-  if (!n) return 'Plus rien à faire aujourd’hui'
+export function bubblesLeftText(n, { trialToday = false } = {}) {
+  // POLISH-SIM-231 : un jour « avec » d'un essai (« Faire au moins 8 300 pas »), tout est noté mais la consigne reste
+  if (!n) return trialToday ? 'Plus rien à noter aujourd’hui' : 'Plus rien à faire aujourd’hui'
   return `Encore ${n} ${n > 1 ? 'choses' : 'chose'} aujourd’hui`
 }
 

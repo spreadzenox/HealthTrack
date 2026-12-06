@@ -182,6 +182,17 @@ describe('CompanionHome — la nuit et le jour 14', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Confort digestif : premier score prêt')
   })
 
+  it('tout noté un jour « avec » d’un essai : « Plus rien à noter » (POLISH-SIM-231)', () => {
+    const at = NOW.toISOString()
+    const entries = [
+      { id: 'm', type: 'food', at, payload: { items: [] } },
+      { id: 'w', type: 'wellbeing', at, payload: { score: 4 } },
+    ]
+    renderHome({ habits: [], entries, trialToday: true })
+    expect(screen.getByText(/· Plus rien à noter aujourd’hui$/)).toBeInTheDocument()
+    expect(screen.queryByText(/Plus rien à faire/)).not.toBeInTheDocument()
+  })
+
   it('le nom choisi est celui qu’on lit partout', () => {
     renderHome({ name: 'Nuage' })
     expect(screen.getByText('Nuage est tranquille · Encore 4 choses aujourd’hui')).toBeInTheDocument()
