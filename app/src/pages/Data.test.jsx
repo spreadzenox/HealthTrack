@@ -13,7 +13,7 @@ vi.mock('../storage/localHealthStorage', () => ({
   parseBackup: vi.fn(),
   countAllEntries: vi.fn(),
   countEntries: vi.fn(),
-  countUserNotes: vi.fn(),
+  countUserNotesByType: vi.fn(),
 }))
 
 // Le rapport PDF a ses propres tests (DoctorReportCard.test.jsx)
@@ -499,23 +499,27 @@ describe('Data page — ce que contient la sauvegarde (POL-PLAY-79)', () => {
     countEntries.mockReset()
   })
 
-  it('sépare vos notes des mesures importées (POLISH-SAUVEGARDE-COMPTE)', async () => {
-    const { countAllEntries, countEntries, countUserNotes } = await import('../storage/localHealthStorage')
+  it('sépare vos notes des mesures importées, nommées comme dans le CSV (POLISH-SAUVEGARDE-COMPTE, POLISH-SIM-239)', async () => {
+    const { countAllEntries, countEntries, countUserNotesByType } = await import('../storage/localHealthStorage')
     countAllEntries.mockResolvedValue(62)
     countEntries.mockImplementation(async ({ type } = {}) => (type === 'context' ? 1 : 0))
-    countUserNotes.mockResolvedValue(2)
+    countUserNotesByType.mockResolvedValue({ food: 1, wellbeing: 1 })
     renderData()
-    expect(await screen.findByText(countText(/^2 notes, 59 mesures importées et votre profil$/))).toBeInTheDocument()
-    countUserNotes.mockResolvedValue(1)
+    expect(await screen.findByText(countText(/^1 repas, 1 note de bien-être, 59 mesures importées et votre profil$/))).toBeInTheDocument()
+    countUserNotesByType.mockResolvedValue({ food: 1 })
     countAllEntries.mockResolvedValue(2)
     await act(async () => { window.dispatchEvent(new CustomEvent('health-entries-updated')) })
-    expect(await screen.findByText(countText(/^1 note et votre profil$/))).toBeInTheDocument()
-    countUserNotes.mockResolvedValue(0)
+    expect(await screen.findByText(countText(/^1 repas et votre profil$/))).toBeInTheDocument()
+    countUserNotesByType.mockResolvedValue({ weight: 2, stool: 3, trial: 1, fodmap_challenge: 1 })
+    countAllEntries.mockResolvedValue(8)
+    await act(async () => { window.dispatchEvent(new CustomEvent('health-entries-updated')) })
+    expect(await screen.findByText(countText(/^3 relevés de selles, 2 pesées, 2 autres notes et votre profil$/))).toBeInTheDocument()
+    countUserNotesByType.mockResolvedValue({})
     countAllEntries.mockResolvedValue(41)
     await act(async () => { window.dispatchEvent(new CustomEvent('health-entries-updated')) })
     expect(await screen.findByText(countText(/^40 mesures importées et votre profil$/))).toBeInTheDocument()
     countEntries.mockReset()
-    countUserNotes.mockReset()
+    countUserNotesByType.mockReset()
   })
 
   it('se met à jour après un import ou une nouvelle entrée', async () => {

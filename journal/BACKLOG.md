@@ -1988,9 +1988,10 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       bien-être et le confort digestif. ») ou retirer la ligne (les cases le montrent déjà).
       FAIT 06/12 21:30 : 237, le résumé entre dans le pied collant, juste au-dessus du bouton ; 238, ligne retirée,
       « Vous pourrez changer vos objectifs dans Réglages › Paramètres ».
-    - [ ] **POLISH-SIM-239 — Sauvegarde : « 1 note, 59 mesures importées » contre « Pas 30 · Dépense 29 · Repas 1 »**
+    - [x] **POLISH-SIM-239 — Sauvegarde : « 1 note, 59 mesures importées » contre « Pas 30 · Dépense 29 · Repas 1 »**
       (`export-csv.png`) : le même écran compte avec deux langues ; « note » désigne le repas. Reprendre les noms du
       récapitulatif du CSV dans l'aperçu de la sauvegarde (« 1 repas, 59 mesures importées »).
+      **Fait le 06/12 à 22:30** : `countUserNotesByType` (remplace `countUserNotes`), noms dans `Data.jsx`.
     - Relevés sans nouvelle étape : PROP-SIM-24 (dépense reçue mais pas de courbe, « Tout mesurer ») ; PROP-SIM-19
       (7ᵉ « Prendre soin de soi » : ni objectif ni saisie du poids) ; PROP-SIM-23 (repère « pour garder votre
       poids »), avec un point nouveau pour le propriétaire : à 20:32, dîner noté (408 kcal sur 1 950), « Encore 1

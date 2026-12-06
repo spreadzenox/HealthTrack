@@ -454,31 +454,31 @@ export function isUserNoteSource(source) {
 }
 
 /**
- * Nombre d'entrées notées par la personne (`isUserNoteSource`), compté par l'index `source` sans rien désérialiser.
- * @returns {Promise<number>}
+ * Vos notes par type (`{ food: 12, wellbeing: 30 }`), lues par l'index `source` : seulement les saisies, jamais les
+ * mesures reçues ni le fuseau horaire (POLISH-SIM-239 : l'aperçu de la sauvegarde nomme ce qu'il compte).
+ * @returns {Promise<Record<string, number>>}
  */
-export async function countUserNotes() {
-  if (isExampleMode()) return exampleEntries().filter((e) => isUserNoteSource(e.source)).length
+export async function countUserNotesByType() {
+  const tally = (entries) => entries.reduce((acc, e) => {
+    if (isUserNoteSource(e.source)) acc[e.type] = (acc[e.type] || 0) + 1
+    return acc
+  }, {})
+  if (isExampleMode()) return tally(exampleEntries())
   const db = await openDB()
-  const ranges = [
-    IDBKeyRange.only('app'),
-    IDBKeyRange.bound('app_', 'app_\uffff'),
-    ...NOTE_SOURCES.map((s) => IDBKeyRange.only(s)),
-    IDBKeyRange.only('app_context'),
-  ]
-  return new Promise((resolve, reject) => {
-    const index = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).index('source')
-    const counts = []
-    let pending = ranges.length
-    ranges.forEach((range, i) => {
-      const req = index.count(range)
-      req.onerror = () => reject(req.error)
-      req.onsuccess = () => {
-        counts[i] = req.result
-        if (--pending === 0) resolve(Math.max(0, counts.slice(0, -1).reduce((a, b) => a + b, 0) - counts.at(-1)))
-      }
-    })
-  })
+  const ranges = [IDBKeyRange.only('app'), IDBKeyRange.bound('app_', 'app_\uffff'), ...NOTE_SOURCES.map((s) => IDBKeyRange.only(s))]
+  const counts = {}
+  await Promise.all(ranges.map((range) => new Promise((resolve, reject) => {
+    const req = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).index('source').openCursor(range)
+    req.onerror = () => reject(req.error)
+    req.onsuccess = () => {
+      const cursor = req.result
+      if (!cursor) return resolve()
+      const { type, source } = cursor.value
+      if (isUserNoteSource(source)) counts[type] = (counts[type] || 0) + 1
+      cursor.continue()
+    }
+  })))
+  return counts
 }
 
 /** Séries lues dans les agrégats : « type » (toutes ses entrées) ou « type:sous-type ». */

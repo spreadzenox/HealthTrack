@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
-import { exportToJson, importFromJson, parseBackup, countAllEntries, countEntries, countUserNotes } from '../storage/localHealthStorage'
+import { exportToJson, importFromJson, parseBackup, countAllEntries, countEntries, countUserNotesByType } from '../storage/localHealthStorage'
 import { compactWatchSpo2Once } from '../services/spo2Slots'
 import { fixWatchKcalOnce } from '../services/watchKcalFix'
 import { deleteAllMyData } from '../services/deleteAllData'
@@ -28,12 +28,33 @@ function formatCount(n) {
   return n.toLocaleString(appLocale())
 }
 
-/** « 2 notes, 59 mesures importées » : ce que vous avez noté d'abord, puis ce qui est arrivé seul (POLISH-SAUVEGARDE-COMPTE). */
-function backupContents(total, notes) {
-  if (notes == null) return plural(total, 'entrée')
-  const measures = total - notes
+// Les noms de l'aperçu suivent le CSV (« Repas », « Bien-être »…) : un même écran ne compte qu'avec une langue (POLISH-SIM-239).
+const NOTE_NAMES = [
+  ['food', 'repas', 'repas'],
+  ['wellbeing', 'note de bien-être', 'notes de bien-être'],
+  ['gut', 'note de digestion', 'notes de digestion'],
+  ['stool', 'relevé de selles', 'relevés de selles'],
+  ['symptom', 'symptôme'],
+  ['weight', 'pesée'],
+  ['habit', 'habitude'],
+  ['cigarette', 'cigarette'],
+  ['cycle', 'note de cycle', 'notes de cycle'],
+  ['period', 'jour de règles', 'jours de règles'],
+]
+
+/** « 1 repas, 2 notes de bien-être, 59 mesures importées » : vos notes d'abord, puis ce qui est arrivé seul. */
+function backupContents(total, notesByType) {
+  if (notesByType == null) return plural(total, 'entrée')
+  const notes = Object.values(notesByType).reduce((a, b) => a + b, 0)
   const parts = []
-  if (notes > 0) parts.push(plural(notes, 'note'))
+  let named = 0
+  for (const [type, singular, pluralForm] of NOTE_NAMES) {
+    const n = notesByType[type] || 0
+    if (n > 0) parts.push(plural(n, singular, pluralForm))
+    named += n
+  }
+  if (notes > named) parts.push(plural(notes - named, 'autre note', 'autres notes'))
+  const measures = total - notes
   if (measures > 0) parts.push(plural(measures, 'mesure importée', 'mesures importées'))
   return parts.join(', ')
 }
@@ -88,8 +109,8 @@ export default function Data() {
   const fileInputRef = useRef(null)
   // Ce que contiendra la sauvegarde (POL-PLAY-79) : null tant qu'inconnu ou si le comptage échoue (export laissé possible).
   const [entryCount, setEntryCount] = useState(null)
-  // Dont vos notes (POLISH-SAUVEGARDE-COMPTE) : null si inconnu, la ligne dit alors seulement « N entrées ».
-  const [noteCount, setNoteCount] = useState(null)
+  // Dont vos notes par type (POLISH-SIM-239) : null si inconnu, la ligne dit alors seulement « N entrées ».
+  const [notesByType, setNotesByType] = useState(null)
   const refreshCount = useCallback(() => {
     Promise.resolve()
       // Le fuseau horaire du jour (entrée `context`, notée seule par l'app) n'est pas une saisie : il part dans
@@ -97,13 +118,13 @@ export default function Data() {
       .then(() => Promise.all([
         countAllEntries(),
         Promise.resolve(countEntries({ type: 'context' })).catch(() => 0),
-        Promise.resolve(countUserNotes()).catch(() => null),
+        Promise.resolve(countUserNotesByType()).catch(() => null),
       ]))
       .then(([n, auto, notes]) => {
         const total = typeof n === 'number' ? Math.max(0, n - (Number(auto) || 0)) : null
         setEntryCount(total)
-        setNoteCount(total != null && typeof notes === 'number' ? Math.min(notes, total) : null)
-      }, () => { setEntryCount(null); setNoteCount(null) })
+        setNotesByType(total != null && notes && typeof notes === 'object' ? notes : null)
+      }, () => { setEntryCount(null); setNotesByType(null) })
   }, [])
   useEffect(() => {
     refreshCount()
@@ -267,7 +288,7 @@ export default function Data() {
               : 'Un fichier JSON, à garder en lieu sûr.'}
           </p>
           {entryCount > 0 && (
-            <p className="data-count">{monoDigits(backupContents(entryCount, noteCount))} et votre profil</p>
+            <p className="data-count">{monoDigits(backupContents(entryCount, notesByType))} et votre profil</p>
           )}
           <button type="button" className="btn" onClick={handleExport} disabled={nothingToExport}>
             Télécharger la sauvegarde
