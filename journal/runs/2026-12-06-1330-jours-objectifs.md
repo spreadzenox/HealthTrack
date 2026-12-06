@@ -26,7 +26,7 @@ jour sur main. Ensuite l'étape suivante du BACKLOG : POLISH-SIM-234.
   `Objectives.jsx`, `Objectives.css` ni `Recommendations.jsx`.
 
 ## Vérifications
-- Tests ciblés verts (62) ; `npm run test`, `npm run lint`, `npm run build` : voir la PR (lancés avant le push).
+- `npm run test` : 469 fichiers verts (3 sautés), 4 954 tests ; `npm run lint` sans erreur ; `npm run build` vert.
 - `npm run visual -- --routes=/recommendations --onboarding=gut` vert, clair et `--dark` : initiales sous les barres,
   lisibles dans les deux thèmes ([capture](captures/2026-12-06-1330/objectifs-jours.png)).
 - PR : brouillon pendant le travail, puis « prête » pour un seul build iPhone.
