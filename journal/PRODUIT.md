@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **06/12 02:30** — **INFRA-HC-BUSY** : 3ᵉ échec de l'émulateur API 36 sur main (`SQLITE_BUSY` à l'insertion des données synthétiques de `HealthConnectTest`) ; le test réessaie deux fois sur conflit ou base verrouillée. Aucun changement de l'app.
 - **05/12 20:30** — run « idées » : deux personas (Stressé et pressé J1, Android seul ; Prendre soin de soi J45, Android + Xiaomi) ; POLISH-SIM-226 à 229 et PERSONAS-OUTIL-10 au BACKLOG ; PROP-SIM-22, 23 et 19 relevées encore. #1462 mergée après son build iPhone, relancé (brouillon → prête).
 - **05/12 19:30** — #1461 déjà sur main. Revue en captures de la réintroduction guidée (abonné, clair et sombre) : **POLISH-REVUE-7**, le bouton du jour dit « J'ai pris ma portion » (il disait « mangé » pour 250 ml de lait) et « Vos portions » s'aligne sur le titre. PR, un build iPhone, merge au run suivant.
 - **05/12 21:30** — **POLISH-SIM-226** : au jour 1, l'accueil donnait 7 561 pas par jour (moyenne de 30 jours) et la carte Pas de l'Accueil « d'habitude 6 386 » (médiane des 14 jours). L'accueil reprend la médiane de l'Accueil dès 7 jours de pas, « ces 14 derniers jours ». PR, un build iPhone, merge au run suivant.

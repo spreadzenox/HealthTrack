@@ -87,7 +87,7 @@ class HealthConnectTest {
             count = 4_200,
             metadata = HealthMetadata.unknownRecordingMethod(),
         )
-        client.insertRecords(listOf(stepsRecord))
+        insertTolerantOfConflict(listOf(stepsRecord))
 
         val response = client.readRecords(
             ReadRecordsRequest(
@@ -122,7 +122,7 @@ class HealthConnectTest {
             samples = listOf(hrSample),
             metadata = HealthMetadata.unknownRecordingMethod(),
         )
-        client.insertRecords(listOf(hrRecord))
+        insertTolerantOfConflict(listOf(hrRecord))
 
         val response = client.readRecords(
             ReadRecordsRequest(
@@ -184,20 +184,43 @@ class HealthConnectTest {
     }
 
     /**
-     * Health Connect d'Android 16 (émulateur API 36) répond parfois « Conflict found, but couldn't read the entry » à
-     * une insertion de sommeil pourtant neuve (vu par intermittence depuis le 11/10, journal/BACKLOG.md). Ce n'est pas
-     * le comportement de l'app (elle ne fait que lire) : on réessaie deux fois, puis on laisse la relecture juger.
+     * Health Connect d'Android 16 (émulateur API 36) échoue parfois à une insertion pourtant neuve, sans lien avec l'app
+     * (elle ne fait que lire) :
+     *   - « Conflict found, but couldn't read the entry » sur le sommeil (par intermittence depuis le 11/10) ;
+     *   - `SQLiteDatabaseLockedException` (« database is locked », SQLITE_BUSY) sur les pas ou la fréquence cardiaque,
+     *     quand le service écrit encore de son côté (05/11, 29/11, 06/12 : INFRA-HC-BUSY, journal/BACKLOG.md).
+     * On réessaie deux fois avec un court délai ; toute autre erreur remonte telle quelle.
      */
     private suspend fun insertTolerantOfConflict(records: List<androidx.health.connect.client.records.Record>) {
         repeat(3) { attempt ->
             try {
                 client.insertRecords(records)
                 return
-            } catch (e: IllegalStateException) {
-                if (e.message?.contains("Conflict found") != true) throw e
-                if (attempt < 2) kotlinx.coroutines.delay(500L * (attempt + 1))
+            } catch (e: Exception) {
+                if (!isTransientHealthConnectError(e)) throw e
+                if (attempt == 2) {
+                    // Conflit : la relecture juge (comportement d'origine). Base verrouillée : rien n'est écrit.
+                    if (isConflict(e)) return
+                    throw e
+                }
+                kotlinx.coroutines.delay(500L * (attempt + 1))
             }
         }
+    }
+
+    private fun isConflict(e: Throwable): Boolean =
+        e is IllegalStateException && e.message?.contains("Conflict found") == true
+
+    private fun isTransientHealthConnectError(e: Throwable): Boolean {
+        var cur: Throwable? = e
+        while (cur != null) {
+            val msg = cur.message.orEmpty()
+            if (isConflict(cur)) return true
+            if (cur is android.database.sqlite.SQLiteDatabaseLockedException) return true
+            if (msg.contains("SQLiteDatabaseLockedException") || msg.contains("database is locked")) return true
+            cur = cur.cause
+        }
+        return false
     }
 
     // ── Full connector smoke test ─────────────────────────────────────────────
@@ -215,7 +238,7 @@ class HealthConnectTest {
             count = 800,
             metadata = HealthMetadata.unknownRecordingMethod(),
         )
-        client.insertRecords(listOf(syncRecord))
+        insertTolerantOfConflict(listOf(syncRecord))
 
         // Simulate what HealthConnectConnector.sync() does: read steps in range
         val response = client.readRecords(
