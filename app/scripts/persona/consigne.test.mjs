@@ -73,6 +73,11 @@ describe('checkConsigne', () => {
     expect(checkConsigne(buildConsigne(base), { port: 7811, briefLength: brief.length })).toEqual([])
   })
 
+  it('PERSONAS-OUTIL-10 : le brief dit que l’îlot est une image fixe (palier « bas », sans GPU) et que l’état de Health Connect dans Sources est simulé', () => {
+    expect(buildConsigne(base)).toMatch(/îlot de Pilou y est une image fixe/)
+    expect(buildConsigne(base)).toMatch(/étiquette d'état de Health Connect/)
+  })
+
   it('signale un marqueur resté, un autre port ou un brief tronqué', () => {
     const text = buildConsigne(base)
     expect(checkConsigne(text.replace('7811/start', '__PORT__/start'), { port: 7811, briefLength: brief.length }).join())

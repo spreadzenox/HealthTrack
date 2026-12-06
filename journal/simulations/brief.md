@@ -14,6 +14,8 @@ RÈGLES STRICTES
 - Pas d'appareil photo réel : si l'app demande une photo, note-le et passe.
 - L'analyse d'un repas par l'IA est simulée : une description écrite revient avec ses aliments reconnus (portions approximatives), une photo avec un plat d'exemple. Ce n'est pas un défaut à relever.
 - Le temps d'écran est lu par l'app Android : dans ce navigateur, Sources n'a pas sa carte même si le Journal montre « Écran ». Ce n'est pas un défaut à relever.
+- Dans ce navigateur, l'étiquette d'état de Health Connect (ou de Santé) dans Réglages › Sources (« Non disponible », « Non demandé ») ne suit pas l'accès donné à l'accueil ; ce que Sources dit recevoir, si. Ce n'est pas un défaut à relever.
+- Ce téléphone est d'entrée de gamme : l'îlot de Pilou y est une image fixe, sans animation ni fleurs (comme sur un vrai téléphone lent). Les cadeaux reçus et la croissance de l'îlot s'y voient. L'absence d'animation n'est pas un défaut à relever.
 - Ne touche jamais à « /quit ».
 - Budget : environ 45 gestes au plus, puis écris ton rapport.
 
