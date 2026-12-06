@@ -1944,8 +1944,12 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       Tests `Objectives.test.jsx`, `Recommendations.test.jsx` (rouges d'abord).
       Constat d'origine (`pistes-ventre.png`) : « Voir
       dans Objectifs » ramène à Objectifs d'où l'on vient ; les 7 barres n'ont ni jour ni valeur au toucher.
-    - [ ] **POLISH-SIM-235 — Carte Pas : « D'après votre téléphone » contre Samsung Health dans Sources**
-      (`sources.png`) : nommer la même source aux deux endroits.
+    - [x] **POLISH-SIM-235 — Carte Pas : « D'après votre téléphone » contre Samsung Health dans Sources** —
+      **FAIT 06/12 14:30** : quand une seule app envoie par Health Connect ce que compte le téléphone, la phrase du bas
+      de « Vos données du jour » la nomme comme Sources : « D'après votre téléphone (Samsung Health). » ; deux apps,
+      Health Connect sans app d'origine ou l'iPhone lui-même : « votre téléphone » comme avant. Seule exception à AUJ-3
+      (« sans nom d'appareil ni d'app »). Test `today.test.js` (rouge d'abord).
+      Constat d'origine (`sources.png`) : nommer la même source aux deux endroits.
     - [ ] **POLISH-SIM-236 — Export CSV : « Calories » sans dire mangé ou dépensé** (`export-csv.png`) : 13 lignes
       « Calories » à côté de « Repas » ; libellé « Dépense » pour la mesure importée.
     - Relevés sans nouvelle étape : Tendances › « + » ne propose que « Pas » (dépense, calories, météo reçues) →

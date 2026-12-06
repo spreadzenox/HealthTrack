@@ -376,10 +376,19 @@ export function todayBySource({ tiles = [], summary = null, entries = [], now = 
 
   return [
     { id: 'watch', title: 'Montre', items: watch, wear: wearKind(watch.flatMap((t) => (t.sources || []).map(device))) },
-    { id: 'phone', title: 'Téléphone', items: phone },
+    { id: 'phone', title: 'Téléphone', items: phone, app: phoneApp(phone) },
     { id: 'scale', title: 'Balance', items: scale },
     { id: 'noted', title: 'Noté par vous', items: noted },
   ].filter((g) => g.items.length)
+}
+// POLISH-SIM-235 : quand une seule app envoie par Health Connect ce que compte le téléphone, la phrase la nomme comme
+// Réglages › Sources (« votre téléphone (Samsung Health) ») ; deux apps ou aucune : « votre téléphone »
+const HC_PREFIX = 'Health Connect · '
+function phoneApp(items) {
+  const labels = items.flatMap((t) => t.sources || [])
+  const apps = new Set(labels.map((l) => (l.startsWith(HC_PREFIX) ? l.slice(HC_PREFIX.length) : null)))
+  if (apps.size !== 1 || apps.has(null)) return null
+  return [...apps][0]
 }
 const SOURCE_FROM = { watch: 'votre montre', phone: 'votre téléphone', scale: 'votre balance', noted: 'vos notes' }
 // POLISH-SIM-127b : « votre montre » seulement quand l'appareil en est une ; une app qui sert montres et bagues
@@ -397,12 +406,17 @@ function wearKind(devices) {
 }
 
 /**
- * « D'après votre montre, votre téléphone et vos notes. » (AUJ-3 : sources en petit, sans nom d'appareil ni d'app)
+ * « D'après votre montre, votre téléphone et vos notes. » (AUJ-3 : sources en petit, sans nom d'appareil ; seule
+ * exception, l'app unique qui envoie les mesures du téléphone, POLISH-SIM-235)
  * @param {(string|{id: string, wear?: string})[]} groups  identifiants, ou groupes de `todayBySource` (montre ou bague)
  */
 export function sourcesSentence(groups) {
   const parts = groups
-    .map((g) => (typeof g === 'string' ? SOURCE_FROM[g] : (g.id === 'watch' && WEAR_FROM[g.wear]) || SOURCE_FROM[g.id]))
+    .map((g) => {
+      if (typeof g === 'string') return SOURCE_FROM[g]
+      if (g.id === 'phone' && g.app) return `${SOURCE_FROM.phone} (${g.app})`
+      return (g.id === 'watch' && WEAR_FROM[g.wear]) || SOURCE_FROM[g.id]
+    })
     .filter(Boolean)
   if (!parts.length) return ''
   const list = parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')} et ${parts[parts.length - 1]}`
