@@ -21,7 +21,10 @@ laissée par le run de 21:30, POLISH-SIM-239.
   fichiers.
 
 ## Vérifications
-- Voir la PR : `npm run test`, `npm run lint`, `npm run build`, puis `npm run visual -- --routes=/data`.
+- `npm run test` (4 962 verts), `npm run lint` (propre), `npm run build` ; `npm run visual -- --play --routes=/data`
+  sur données de démo, capture lue : « 111 repas, 75 notes de bien-être, 14 notes de digestion, 6 relevés de selles,
+  190 cigarettes, 1 457 mesures importées et votre profil » ([capture](captures/2026-12-06-2230/sauvegarde-clair.png)).
+- PR ouverte « prête » (travail fini, un seul build iPhone) ; merge au run suivant.
 
 ## Suite proposée
 1. Merger la PR de ce run dès son build iPhone vert, après la capture iPhone de Sauvegarde.
