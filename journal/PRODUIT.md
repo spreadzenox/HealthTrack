@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **06/12 17:30** — **#1479 sur main** (POLISH-SIM-236, release v1060). **POLISH-REVUE-8** (revue en captures du paywall et des Licences) : dans Licences, la cible de 44 px du lien de licence n'écarte plus la note (« Code source », « doi ») de son nom.
 - **06/12 16:30** — **#1478 mergée** (POLISH-SIM-235, release v1059). **POLISH-SIM-236** : l'export CSV dit « Dépense » pour les calories reçues (montre, Health Connect, Santé), le nom de Réglages › Sources ; la colonne « Type » garde `calories`.
 - **06/12 14:30** — **#1477 mergée** (POLISH-SIM-234, release v1058). **POLISH-SIM-235** : à l'Accueil, « Vos données du jour » nomme l'app unique qui envoie les mesures du téléphone, comme Réglages › Sources (« D'après votre téléphone (Samsung Health). »).
 - **06/12 13:30** — **#1476 mergée** (POLISH-SIM-233, release v1057). **POLISH-SIM-234** : sous les 7 barres des cartes d'Objectifs, l'initiale de chaque jour ; sur la page Confort digestif, le lien qui suit le déblocage du premier score dit « Voir votre score » et où il est, au lieu de « Voir dans Objectifs ».
