@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-06",
+  "kind": "correctif",
+  "title": "Export CSV : « Dépense » à la place de « Calories »",
+  "items": [
+    "Dans le fichier pour tableur, les calories reçues de votre montre ou de votre téléphone s'appellent « Dépense », comme dans Réglages › Sources. Les calories de vos repas restent sur les lignes « Repas »."
+  ]
+}

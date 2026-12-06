@@ -33,7 +33,8 @@ const TYPE_LABELS = {
   respiratory_rate: 'Respiration',
   watch_stress: 'Stress (montre)',
   activity: 'Activité',
-  calories: 'Calories',
+  // POLISH-SIM-236 : ce qu'envoient montre et Health Connect est dépensé ; le nom de Sources
+  calories: 'Dépense',
   phone_usage: 'Temps d’écran',
   phone_apps: 'Applications',
   weather: 'Météo',
