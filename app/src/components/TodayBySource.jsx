@@ -2,7 +2,7 @@
  * « Vos données du jour » (AUJ-3, revue design du 07/11) : un seul bloc, une ligne par mesure avec son icône et la
  * couleur de son thème (leçons 9 et 12), la valeur du jour et, dès 7 jours d'historique, l'écart à VOTRE norme sur la
  * mesure elle-même (« d'habitude 7 h 10 », flèche quand l'écart est net ; jamais un jugement, règle 6). Les sources
- * sont dites une fois, en petit en bas, sans nom d'appareil ni d'app. « Ce qui change aujourd'hui » (DayChanges)
+ * sont dites une fois, en petit en bas, sans nom d’appareil (l’app du téléphone seule nommée, POLISH-SIM-235). « Ce qui change aujourd'hui » (DayChanges)
  * n'existe plus : ses écarts sont ici, sur chaque mesure. Pas de « + » : des données automatiques, rien à y ajouter
  * (POLISH-SIM-129, il menait à un bandeau absent de l'Accueil).
  */

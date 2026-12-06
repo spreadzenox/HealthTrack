@@ -357,6 +357,24 @@ describe('todayBySource (TESTEUR-1d-b)', () => {
     expect(other.map((g) => [g.id, keys(g)])).toEqual([['watch', ['sleep', 'hrv']], ['phone', ['steps']]])
   })
 
+  // POLISH-SIM-235 (persona Tout mesurer J14) : la phrase nomme l'app que Réglages › Sources montre
+  it('les pas venus d’une seule app par Health Connect : « D’après votre téléphone (Samsung Health) »', () => {
+    const none = { value: null, sources: [] }
+    const from = (...labels) => sourcesSentence(todayBySource({
+      tiles: tiles({ sleep: none, hrv: none, steps: { sources: labels } }), summary: {}, entries: [], now: NOW,
+    }))
+    expect(from('Health Connect · Samsung Health')).toBe('D’après votre téléphone (Samsung Health).')
+    // deux apps, Health Connect sans app d'origine, ou l'iPhone lui-même : la phrase reste courte
+    expect(from('Health Connect · Samsung Health', 'Health Connect · Google Fit')).toBe('D’après votre téléphone.')
+    expect(from('Health Connect')).toBe('D’après votre téléphone.')
+    expect(from('App Santé · iPhone')).toBe('D’après votre téléphone.')
+    const withNotes = todayBySource({
+      tiles: tiles({ sleep: none, hrv: none, steps: { sources: ['Health Connect · Samsung Health'] } }),
+      summary: {}, entries: [{ type: 'wellbeing', at: new Date(2026, 9, 21, 9).toISOString(), payload: { score: 4 } }], now: NOW,
+    })
+    expect(sourcesSentence(withNotes)).toBe('D’après votre téléphone (Samsung Health) et vos notes.')
+  })
+
   // POLISH-SOURCE-IPHONE-SEUL (personas du 28/11 soir, iPhone seul) : la nuit « au lit » de Santé vient du téléphone
   it('une nuit venue du seul iPhone, ou seulement « au lit », va avec le téléphone, et ses pas aussi', () => {
     const iphone = todayBySource({
