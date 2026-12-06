@@ -1905,7 +1905,12 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       de piste », la page Agir montre « Faire au moins 8 300 pas » avec « Commencer ». La carte doit lire la même
       source que la page (titre de la piste proposée). Reproduire : `--day=45 --equipment=phone --goals=stress
       --notes=few`, test rouge d'abord.
-    - [ ] **POLISH-SIM-231 — « Plus rien à faire aujourd'hui » pendant un essai pas tenu**
+    - [x] **POLISH-SIM-231 — « Plus rien à faire aujourd'hui » pendant un essai pas tenu** — **FAIT 06/12 10:30** :
+      la checklist ne compte que ce qui se note à la main (la consigne d'un essai se mesure) ; tranché sur la phrase.
+      Un jour « avec » d'un essai en cours (`homeTrial().withToday`), l'îlot et le bandeau disent « Plus rien à noter
+      aujourd'hui » ; sinon « Plus rien à faire aujourd'hui » (SPEC journée § 8 inchangée). Tests `bubbles.test.js`,
+      `CompanionHome.test.jsx` (rouges d'abord).
+      Constat d'origine :
       (`accueil-plus-rien-a-faire.png`, confirmé) : essai « Faire au moins 8 300 pas », jour 1 sur 10, jour avec, 111
       pas ; l'îlot dit « Plus rien à faire aujourd'hui ». Soit l'essai du jour compte dans la liste tant que la
       consigne n'est pas tenue, soit la phrase ne dit plus « rien à faire ». À trancher sur le code de la liste.

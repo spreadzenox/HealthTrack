@@ -220,7 +220,7 @@ export default function Dashboard({ view = 'home' }) {
       </header>
       {/* Refonte « Compagnon », étapes 8 et 10 : l'îlot (la scène 3D, montée par CompanionHome) et ses bulles. */}
       {home && !loading && !error && (
-        <CompanionHome entries={entries} askGut={askGut} habits={habits}
+        <CompanionHome entries={entries} askGut={askGut} habits={habits} trialToday={Boolean(trial?.withToday)}
           wellbeing={firstWeekInputs.wellbeing} gut={firstWeekInputs.gut}
           onWellbeing={() => { setWellbeingEntry(undefined); setWellbeingOpen(true) }} onHabit={answerHabit} />
       )}
