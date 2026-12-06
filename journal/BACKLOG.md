@@ -1950,8 +1950,11 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       Health Connect sans app d'origine ou l'iPhone lui-même : « votre téléphone » comme avant. Seule exception à AUJ-3
       (« sans nom d'appareil ni d'app »). Test `today.test.js` (rouge d'abord).
       Constat d'origine (`sources.png`) : nommer la même source aux deux endroits.
-    - [ ] **POLISH-SIM-236 — Export CSV : « Calories » sans dire mangé ou dépensé** (`export-csv.png`) : 13 lignes
-      « Calories » à côté de « Repas » ; libellé « Dépense » pour la mesure importée.
+    - [x] **POLISH-SIM-236 — Export CSV : « Calories » sans dire mangé ou dépensé** — **FAIT 06/12 16:30** : la
+      colonne « Quoi » dit « Dépense » pour les calories reçues (montre, Health Connect, Santé), le nom de Réglages ›
+      Sources ; les repas gardent « Repas ». Colonne « Type » inchangée (`calories`), le fichier reste lisible par
+      les mêmes outils. Test `csvExport.test.js` (rouge d'abord).
+      Constat d'origine (`export-csv.png`) : 13 lignes « Calories » à côté de « Repas ».
     - Relevés sans nouvelle étape : Tendances › « + » ne propose que « Pas » (dépense, calories, météo reçues) →
       **PROP-SIM-24** ; feuille du repère de calories ouverte d'elle-même au premier repas, 2 personas sur 2 ce matin
       (voulue, POLISH-SIM-215 ; au propriétaire si elle revient) ; essai d'Agir en jargon (« Avec / Sans / Écart »,

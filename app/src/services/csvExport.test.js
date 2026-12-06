@@ -102,6 +102,17 @@ describe('POLISH-SIM-163 : ce que contient le CSV', () => {
     expect(c.kinds).toEqual([{ label: 'Cœur', count: 2 }, { label: 'Oxygène du sang', count: 1 }, { label: 'Pas', count: 1 }])
   })
 
+  // POLISH-SIM-236 (export-csv.png) : « Calories » à côté de « Repas » ne disait pas mangé ou dépensé
+  it('les calories reçues d’une montre ou de Health Connect s’appellent « Dépense », comme dans Sources', () => {
+    const csv = entriesToCsv([
+      { type: 'calories', source: 'health_connect', at: local(2026, 11, 21, 23, 0), payload: { kcal: 2150 } },
+    ])
+    expect(lines(csv)[1].split(';')[2]).toBe('Dépense')
+    expect(csvContents([
+      { type: 'calories', source: 'health_connect', at: local(2026, 11, 21, 23, 0), payload: { kcal: 2150 } },
+    ]).kinds).toEqual([{ label: 'Dépense', count: 1 }])
+  })
+
   it('rien à exporter : zéro ligne, sans période', () => {
     expect(csvContents([])).toEqual({ rows: 0, from: null, to: null, kinds: [] })
   })
