@@ -59,8 +59,11 @@ describe('homeBubbles', () => {
     const gut = r.bubbles.find((b) => b.id === 'gut')
     expect(gut.waiting).toBe(true)
     expect(gut.ariaLabel).toMatch(/à partir de \d+ h/)
+    // POLISH-SIM-232 : une note du matin ne remplace pas le bilan du soir ; la bulle le dit en clair
+    expect(gut.label).toBe('Ce soir')
     const evening = homeBubbles([], { now: new Date(2026, 10, 16, 20), askGut: true })
     expect(evening.bubbles.find((b) => b.id === 'gut').waiting).toBe(false)
+    expect(evening.bubbles.find((b) => b.id === 'gut').label).toBe('Digestion')
   })
 
   it('chaque bulle a un mot et un texte d’accessibilité', () => {

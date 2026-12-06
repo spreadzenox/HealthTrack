@@ -1920,7 +1920,14 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       (`accueil-plus-rien-a-faire.png`, confirmé) : essai « Faire au moins 8 300 pas », jour 1 sur 10, jour avec, 111
       pas ; l'îlot dit « Plus rien à faire aujourd'hui ». Soit l'essai du jour compte dans la liste tant que la
       consigne n'est pas tenue, soit la phrase ne dit plus « rien à faire ». À trancher sur le code de la liste.
-    - [ ] **POLISH-SIM-232 — « Encore N choses » qui bouge sans explication** (`accueil-apres.png`, à reproduire) :
+    - [x] **POLISH-SIM-232 — « Encore N choses » qui bouge sans explication** — **FAIT 06/12 11:30** : les deux
+      mouvements sont voulus (calories faites à 90 % du repère, R29-REPAS-CALORIES ; une note de digestion du matin
+      n'est pas le bilan du soir, POLISH-SIM-123) et la liste les dit déjà (« 330 kcal sur 2 600 kcal », « À partir de
+      18 h », « Dans la journée : gêne à 08:34 »). Ce qui manquait : la bulle de l'îlot disait « Digestion » avec une
+      lune seule. Avant 18 h, elle dit « Ce soir » (lecteur d'écran : « Ce soir : digestion, à partir de 18 h ») ; la
+      bulle des calories, remplie vers le repère, ne change pas. Tests `bubbles.test.js`, `CompanionHome.test.jsx`
+      (rouges d'abord).
+      Constat d'origine (`accueil-apres.png`, à reproduire) :
       J14, repas noté (coché), puis repère de 2 600 kcal validé : le repas se décoche (« Encore 3 »). Une digestion
       notée à 08:34 laisse la bulle « Digestion » du soir (« Encore 2 »). Vérifier les deux ; si voulu, le dire d'une
       ligne dans la liste (« ce soir », « 2 340 kcal »).

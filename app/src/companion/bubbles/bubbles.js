@@ -51,8 +51,9 @@ export function homeBubbles(entries, { now = new Date(), askGut = false, habits 
         ariaLabel: 'Bien-être, à faire, touchez pour noter' })
     } else if (t.id === 'gut') {
       const waiting = !t.available
-      bubbles.push({ id: 'gut', kind: 'gut', label: 'Digestion', tone: 'peach', theme: 'peche', icon: 'digestion', waiting,
-        ariaLabel: waiting ? `Digestion, à partir de ${GUT_EVENING_FROM_HOUR} h` : 'Digestion, à faire, touchez pour noter' })
+      // POLISH-SIM-232 : avant 19 h, une note du matin laissait « Digestion » sans dire que c'est le bilan du soir
+      bubbles.push({ id: 'gut', kind: 'gut', label: waiting ? 'Ce soir' : 'Digestion', tone: 'peach', theme: 'peche', icon: 'digestion', waiting,
+        ariaLabel: waiting ? `Ce soir : digestion, à partir de ${GUT_EVENING_FROM_HOUR} h` : 'Digestion, à faire, touchez pour noter' })
     } else if (t.habit) {
       bubbles.push({ id: t.id, kind: 'habit', label: t.habit.label, tone: 'honey', theme: 'miel',
         icon: HABIT_ICONS[t.habit.id] ?? 'sparkle', habit: t.habit,
