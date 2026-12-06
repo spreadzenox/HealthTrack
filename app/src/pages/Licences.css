@@ -39,12 +39,14 @@
 
 a.licences-tag {
   color: var(--accent);
-  /* cible tactile de 44 px (DESIGN.md) sans grossir le texte */
+  /* cible tactile de 44 px (DESIGN.md) sans grossir le texte ; prise dans la marge intérieure de la ligne
+     (12 px en haut et en bas), pour ne pas écarter la note du nom (POLISH-REVUE-8) */
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
   min-height: var(--tap-min);
   min-width: var(--tap-min);
+  margin-block: -12px;
 }
 
 .licences-note {

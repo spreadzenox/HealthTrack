@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-06",
+  "kind": "correctif",
+  "title": "Licences : des lignes plus serrées",
+  "items": [
+    "Dans la page Licences, la précision sous un nom (code source, référence d'un article) le suit de près, sans grand blanc, et la liste se lit d'un coup d'œil."
+  ]
+}

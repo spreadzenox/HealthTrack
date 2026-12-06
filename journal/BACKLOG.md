@@ -1616,6 +1616,12 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       le bouton du jour dit « J'ai pris ma portion », pour un aliment comme pour une boisson ; « Vos portions » (légende
       du plan) perd les 2 px de marge intérieure du navigateur et s'aligne sur le titre. Test `Reintroduction.test.jsx`
       (rouge d'abord) ; captures `runs/captures/2026-12-05-1930/`.
+    - [x] **POLISH-REVUE-8 — Licences : grand blanc entre un nom et sa note** (FAIT 06/12 17:30, revue en captures
+      `--play --routes=/premium,/licences`, clair et sombre) : la cible de 44 px du lien de licence faisait la hauteur de
+      la première ligne ; un nom sur une ligne était donc séparé de sa note (« Code source : … », « doi:… ») par ~20 px,
+      un nom sur deux lignes non. `a.licences-tag` garde ses 44 px, pris dans la marge intérieure de la ligne
+      (`margin-block: -12px`). Test `Licences.css.spacing.test.js` (rouge d'abord) ; captures
+      `runs/captures/2026-12-06-1730/`. Le paywall (`/premium`, play, sans abonnement) relu sans défaut.
     - [ ] **POLISH-REVUE-4 — Vos repas : 560 + 224 kcal, « ≈ 783 kcal » pour la journée** (relevé 04/12 13:30, décision
       à prendre, pas un correctif) : le total du jour est la somme exacte arrondie une fois (`mealKcalExact`, choix
       gardé par POLISH-SIM-210 pour que Ma journée, Nutrition et « Vos apports jusqu'ici » donnent le même chiffre) ;
