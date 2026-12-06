@@ -24,7 +24,10 @@ UTC), à jour sur main. Ensuite l'étape suivante du BACKLOG : POLISH-SIM-232.
   `2026-12-06-1130-digestion-ce-soir.json`. Aucun correctif de `iphone/patches/` ne touche `bubbles.js`.
 
 ## Vérifications
-- Voir la PR : `npm run test`, `npm run lint`, `npm run build`, `npm run visual -- --routes=/ --now=10:00`.
+- `npm run test` : 469 fichiers verts (3 sautés), 4 951 tests ; `npm run lint` sans erreur ; `npm run build` vert.
+- `npm run visual -- --routes=/ --onboarding=gut --gut-moment --now=10:00` vert : bulle « Ce soir » avec l'icône de
+  digestion et la lune ([capture](captures/2026-12-06-1130/accueil-ce-soir.png)).
+- PR #1475 : brouillon pendant le travail, puis « prête » pour un seul build iPhone.
 
 ## Apprentissages / décisions
 - Une bulle de l'îlot porte un seul mot : quand ce mot ne suffit plus (attente du soir), c'est lui qui change, pas
