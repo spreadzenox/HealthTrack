@@ -9,6 +9,8 @@
 > iPhone, « Calories du jour » à la place des trois cercles ; passages des personas et leurs défauts corrigés ;
 > 62,4 h de Mac).
 
+**🩹 06/12 00:30 : au premier lancement, « Bien reçu » dit aussi votre dépense (POLISH-SIM-227).** Une persona lisait « pas, dépense » reçus dans Réglages › Sources, puis « Bien reçu : pas. » à l'accueil. Quand la dépense arrive, l'accueil dit maintenant « Bien reçu : pas, dépense. » ([capture](runs/captures/2026-12-06-0030/trouve-depense.png)) ; la montrer dans Tendances reste PROP-SIM-24. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. TestFlight : **1497.1497** chez « Testeurs Halcya » ; envois du 05/12 au soir pas encore partis à 23:35 UTC ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-06-0030-depense-recue.md)
+
 **🔀 05/12 23:30 : #1465 mergée (release v1050, APK 35,7 Mo ; captures Android et iPhone lues) ; « Vos chiffres » part ce soir avec la version des testeurs.** Run court : la PR du run précédent avait tous ses checks verts, y compris le build iPhone. TestFlight : **1497.1497** chez « Testeurs Halcya » (build du soir pas encore partie à 23:30) ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-05-2330-merge-vos-chiffres.md)
 
 **🔀🩹 05/12 22:30 : #1464 mergée (release v1049, APK 35,7 Mo ; captures Android et iPhone lues) ; au-dessus de vos pas, le titre ne contredit plus le chiffre (POLISH-SIM-226b).** En relisant la capture de #1464, « Ce que Halcya a trouvé » titrait « Vos 30 derniers jours » au-dessus de « 6 386 pas par jour d'habitude, ces 14 derniers jours ». Le titre devient « Vos chiffres » ; chaque chiffre dit sa période ([capture](runs/captures/2026-12-05-2230/trouve-vos-chiffres.png)). Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. TestFlight : **1497.1497** chez « Testeurs Halcya » (build du soir pas encore partie à ce run) ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-05-2230-vos-chiffres.md)
@@ -293,6 +295,7 @@ puis la fin de FUSION-3 et les restes de la refonte.
 
 | Run | Type | Résultat |
 |---|---|---|
+| 06/12 00:30 — [Dépense reçue](runs/2026-12-06-0030-depense-recue.md) | 🩹 | POLISH-SIM-227 en PR (« Bien reçu : pas, dépense. » à l'accueil, comme Sources). |
 | 05/12 23:30 — [Merge Vos chiffres](runs/2026-12-05-2330-merge-vos-chiffres.md) | 🔀 | #1465 mergée (v1050) ; captures Android et iPhone lues. |
 | 05/12 22:30 — [Vos chiffres](runs/2026-12-05-2230-vos-chiffres.md) | 🔀🩹 | #1464 mergée (v1049) ; POLISH-SIM-226b en PR (titre « Vos chiffres » au-dessus des chiffres de l'accueil). |
 | 05/12 21:30 — [Pas d'habitude](runs/2026-12-05-2130-pas-habitude.md) | 🩹 | POLISH-SIM-226 en PR (au jour 1, l'accueil donne la médiane des pas de l'Accueil, « ces 14 derniers jours »). |
