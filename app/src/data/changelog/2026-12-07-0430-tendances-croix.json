@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-07",
+  "kind": "correctif",
+  "title": "Tendances : la croix d'une mesure se touche plus facilement",
+  "items": [
+    "Dans Données › Tendances, la petite croix qui retire une mesure de la courbe répond maintenant sur une zone plus large, sans changer d'apparence."
+  ]
+}

@@ -9,6 +9,8 @@
 > barres d'Objectifs, Sauvegarde et export CSV qui nomment vos données, cadeaux de la première semaine sur l'îlot en
 > image fixe ; TestFlight 1521.1521 chez les testeurs ; 48,3 h de Mac).
 
+**🩹 07/12 04:30 : Tendances, la croix d'une mesure se touche mieux (POLISH-REVUE-13) ; 1540.1540 chez les testeurs.** Revue en captures (Premium, Objectifs, Confort digestif en version gratuite, Sauvegarde, Plus, Tendances en clair et en sombre) : un seul défaut, la croix « Retirer » de chaque mesure de Tendances ne se touchait que sur 24 × 24 px ; elle répond maintenant sur 44 × 44 px, sans changer d'apparence. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. Apple a **approuvé 1540.1540** : elle est chez « Testeurs Halcya », 1521.1521 expirée. [Compte rendu](runs/2026-12-07-0430-tendances-croix.md)
+
 **🚚 07/12 03:30 : #1488 mergée ; la build iPhone 1540.1540 soumise à l'examen bêta.** La correction de la nuit (« Pilou dort. » seul tant que le cadeau du jour attend) est sur main, release v1067, après captures Android et iPhone regardées. La build du soir **1540.1540** est dans « Testeurs Halcya » et en examen chez Apple ; les anciennes seront expirées une fois qu'elle est acceptée. Alpha du 06/12 au soir pas encore partie à 02:30 UTC. Aucun nouveau build iPhone de PR. [Compte rendu](runs/2026-12-07-0330-merge-1488-beta.md)
 
 **🩹 07/12 02:30 : la nuit, le cadeau du jour n'est plus renvoyé à demain (POLISH-REVUE-12).** Installée entre minuit et 5 h, l'Accueil du jour 1 disait « Pilou dort. Le reste peut attendre demain. » juste au-dessus de « Cadeau du jour : touchez la bulle dorée · Ouvrir ». Tant que le cadeau attend, la phrase s'arrête à « Pilou dort. » ([capture](runs/captures/2026-12-07-0230/accueil-nuit-cadeau.png)) ; l'heure du cadeau ne change pas. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. [Compte rendu](runs/2026-12-07-0230-nuit-cadeau.md)
@@ -50,7 +52,7 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release de #1485 (06/12 23:30, main a8f5e49) ; test interne à chaque merge ; Alpha : version du 05/12 (ddc10c9) partie le 06/12 à 03:30 UTC | **1540.1540** soumise le 07/12 à 02:32 UTC (en examen) ; **1521.1521** approuvée, chez « Testeurs Halcya » ; 1497.1497 expirée le 06/12 ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
+| Dernière version | release de #1485 (06/12 23:30, main a8f5e49) ; test interne à chaque merge ; Alpha : version du 05/12 (ddc10c9) partie le 06/12 à 03:30 UTC | **1540.1540** approuvée le 07/12, chez « Testeurs Halcya » ; 1521.1521 expirée le 07/12 ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -83,6 +85,7 @@ FUSION-3 et les restes de la refonte.
 | 07/12 01:30 — [Revue en captures](runs/2026-12-07-0130-revue-12.md) | 🔎 | Dix écrans relus ; POLISH-REVUE-12 relevé (Accueil la nuit au jour 1), décision avant code ; 0 h de Mac. |
 | 07/12 02:30 — [La nuit, le cadeau reste à ouvrir](runs/2026-12-07-0230-nuit-cadeau.md) | 🩹 | POLISH-REVUE-12 : « Pilou dort. » seul tant que le cadeau du jour attend ; un build iPhone. |
 | 07/12 03:30 — [#1488 mergée, examen bêta](runs/2026-12-07-0330-merge-1488-beta.md) | 🚚 | #1488 sur main (v1067) ; 1540.1540 soumise à l'examen bêta ; 0 build de PR. |
+| 07/12 04:30 — [Tendances, croix de 44 px](runs/2026-12-07-0430-tendances-croix.md) | 🩹 | POLISH-REVUE-13 ; 1540.1540 approuvée, 1521.1521 expirée ; 1 build de PR. |
 
 ## Charte
 

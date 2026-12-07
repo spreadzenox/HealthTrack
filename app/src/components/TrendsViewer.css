@@ -65,9 +65,21 @@ button.trends-chip {
 }
 
 .trends-chip-remove {
+  position: relative;
   width: 24px;
   height: 24px;
   margin-right: -6px;
+}
+
+/* Cible de 44 px sans grossir la croix (POLISH-REVUE-13) : le débord gagne sur le nom de la mesure, pas sur la puce
+   voisine. */
+.trends-chip-remove::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  left: -14px;
+  right: -6px;
 }
 
 .trends-add {
