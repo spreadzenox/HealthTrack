@@ -91,10 +91,21 @@ export function gutLine(level) {
  * Digestion notée dans la journée (POLISH-SIM-123) : une note d'un moment, pas le bilan du soir ; ni « bonne soirée »
  * ni « Digestion du jour » à 08:35.
  */
-export function gutMomentLine(level) {
+const GUT_MOMENT_NOTED = { calm: 'Digestion calme notée', discomfort: 'Gêne notée', pain: 'Douleur notée' }
+
+/**
+ * POLISH-SIM-241 : la bulle dit ce qui a été noté, et à quelle heure (« Gêne notée à 08:33 »). « Digestion · noté »
+ * laissait croire que le bilan du soir était fait alors que la journée annonce encore les mêmes choses à faire.
+ */
+export function gutMomentLine(level, at) {
   const low = level === 'discomfort' || level === 'pain'
   const text = low ? 'Merci de me l’avoir dit.' : 'C’est noté, merci !'
-  return { expr: 'reconfortant', move: 'none', text, sub: 'Digestion · noté', say: `Digestion notée. ${text}` }
+  const time = at ? new Date(at) : null
+  const hhmm = time && !Number.isNaN(time.getTime())
+    ? ` à ${time.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`
+    : ''
+  const sub = `${GUT_MOMENT_NOTED[level] ?? 'Digestion notée'}${hhmm}`
+  return { expr: 'reconfortant', move: 'none', text, sub, say: `${sub}. ${text}` }
 }
 
 /** Une saisie annulée : « il rembobine », il ne recrache rien (SPEC § 10). */
@@ -154,6 +165,6 @@ export function reactionFor(entry, { name } = {}) {
   if (entry.type === 'habit' && entry.payload?.habit) {
     return habitLine(entry.payload.habit, entry.payload.label || 'Habitude', !!entry.payload.done, name)
   }
-  if (entry.type === 'gut') return entry.payload?.scope === 'day' ? gutLine(entry.payload.level) : gutMomentLine(entry.payload?.level)
+  if (entry.type === 'gut') return entry.payload?.scope === 'day' ? gutLine(entry.payload.level) : gutMomentLine(entry.payload?.level, entry.at)
   return null
 }
