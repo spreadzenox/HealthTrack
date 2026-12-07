@@ -1638,6 +1638,17 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       écart (`.calorie-goal-propose`). Test `CalorieGoalSetting.css.spacing.test.js` (rouge d'abord) ; capture
       `runs/captures/2026-12-07-0030/`. Sources et Agir relus sans défaut ; « renouvellement le 1er janvier » gardé tel
       que le donne le format de date français.
+    - [ ] **POLISH-REVUE-16 — À TRANCHER : Tendances › Jour montre « Ce qui a pu jouer ce jour-là » sans abonnement**
+      (relevé 07/12 07:30, `npm run visual -- --play --routes=/tendances --now=12:30 --click="Jour > Jour précédent"`,
+      relais « free » ; [capture](runs/captures/2026-12-07-0730/tendances-jour-gratuit-ce-qui-a-pu-jouer.png)).
+      Sur la version Play gratuite, le détail d'un jour affiche les contributions du modèle d'Analyses (« Nuit plus
+      longue que d'habitude (8 h 21) +0,40 pt », « Cœur au repos plus lent… +0,23 pt »…), alors que les pistes de
+      « Votre bien-être » et d'Agir sont floutées (POLISH-REVUE-15). PRODUIT.md range les « graphiques » dans le gratuit
+      et « ce qui va avec vos bons et mauvais jours » dans le premium : cette vue est entre les deux. Pas codé, c'est
+      le périmètre de l'abonnement. Pistes : (a) garder gratuit (un jour à la fois, rien de cumulé ni de « piste ») ;
+      (b) sans abonnement, garder le titre et flouter les lignes avec « Débloquer », comme les pistes (Android et iPhone,
+      sideload inchangée). Recommandation : (a), qui donne un avant-goût concret et ne cache rien de local ; (b) si
+      vous voulez une seule règle « tout résultat d'Analyses est premium ».
     - [x] **POLISH-REVUE-15 — Agir dévoilait la piste que « Votre bien-être » floute (version Play ou App Store sans
       abonnement)** (FAIT 07/12 06:30, revue en captures `--play --now=12:30 --routes=/data,/reintroduction,
       /recommendations/bien-etre,/agir,/recommendations/bien-etre/famille/sleep`). Sans abonnement, « Votre bien-être »
