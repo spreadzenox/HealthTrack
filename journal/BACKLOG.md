@@ -1638,6 +1638,15 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       écart (`.calorie-goal-propose`). Test `CalorieGoalSetting.css.spacing.test.js` (rouge d'abord) ; capture
       `runs/captures/2026-12-07-0030/`. Sources et Agir relus sans défaut ; « renouvellement le 1er janvier » gardé tel
       que le donne le format de date français.
+    - [ ] **POLISH-REVUE-12 — Accueil la nuit au jour 1 : « Le reste peut attendre demain » au-dessus de « Ouvrir »**
+      (relevé 07/12 01:30, revue en captures `--play --empty` à 01:30 ; décision à prendre, pas un correctif) : une
+      installation faite entre minuit et 5 h voit Pilou endormi avec « Pilou dort. Le reste peut attendre demain. »
+      (`companion/world/index.js`, voulu depuis le 27/11), puis, juste en dessous, « Cadeau du jour : touchez la bulle
+      dorée » et le bouton « Ouvrir » : deux messages contraires sur le premier écran. Pistes : au jour 1 (ou tant
+      qu'un cadeau attend), la phrase du hublot ne dit que « Pilou dort. » ; ou le cadeau du jour passe au matin.
+      À trancher avec la maquette des cadeaux de la première semaine avant de coder ([capture](runs/captures/2026-12-07-0130/accueil-nuit-jour1.png)).
+      Relus sans défaut le même run : Nutrition, Vos repas, Nouveau repas, Ma journée, Réglages, Confort digestif,
+      Bien-être (Objectifs et Tendances › Jour), Données de la montre, Bienvenue, Tendances vide (clair, sombre, vierge).
     - [ ] **POLISH-REVUE-4 — Vos repas : 560 + 224 kcal, « ≈ 783 kcal » pour la journée** (relevé 04/12 13:30, décision
       à prendre, pas un correctif) : le total du jour est la somme exacte arrondie une fois (`mealKcalExact`, choix
       gardé par POLISH-SIM-210 pour que Ma journée, Nutrition et « Vos apports jusqu'ici » donnent le même chiffre) ;
