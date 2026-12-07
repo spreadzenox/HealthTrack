@@ -9,6 +9,8 @@
 > barres d'Objectifs, Sauvegarde et export CSV qui nomment vos données, cadeaux de la première semaine sur l'îlot en
 > image fixe ; TestFlight 1521.1521 chez les testeurs ; 48,3 h de Mac).
 
+**🩹 07/12 05:30 : Données de la montre, « 1 séance sur 7 j » (POLISH-REVUE-14) ; Alpha 101539 partie.** Revue en captures sombres (Vos repas, Données de la montre, Votre confort digestif, Vos sources, Premium) : un seul défaut, la ligne « Séances » comptait « 1 mesure sur 7 j » ; elle dit maintenant « 1 séance sur 7 j ». Android seulement (l'écran de la montre n'existe pas sur iPhone). La version du 06/12 au soir (**101539**) est sur l'Alpha depuis 03:50 UTC, en examen chez Google. [Compte rendu](runs/2026-12-07-0530-montre-seances.md)
+
 **🩹 07/12 04:30 : Tendances, la croix d'une mesure se touche mieux (POLISH-REVUE-13) ; 1540.1540 chez les testeurs.** Revue en captures (Premium, Objectifs, Confort digestif en version gratuite, Sauvegarde, Plus, Tendances en clair et en sombre) : un seul défaut, la croix « Retirer » de chaque mesure de Tendances ne se touchait que sur 24 × 24 px ; elle répond maintenant sur 44 × 44 px, sans changer d'apparence. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. Apple a **approuvé 1540.1540** : elle est chez « Testeurs Halcya », 1521.1521 expirée. [Compte rendu](runs/2026-12-07-0430-tendances-croix.md)
 
 **🚚 07/12 03:30 : #1488 mergée ; la build iPhone 1540.1540 soumise à l'examen bêta.** La correction de la nuit (« Pilou dort. » seul tant que le cadeau du jour attend) est sur main, release v1067, après captures Android et iPhone regardées. La build du soir **1540.1540** est dans « Testeurs Halcya » et en examen chez Apple ; les anciennes seront expirées une fois qu'elle est acceptée. Alpha du 06/12 au soir pas encore partie à 02:30 UTC. Aucun nouveau build iPhone de PR. [Compte rendu](runs/2026-12-07-0330-merge-1488-beta.md)
@@ -86,6 +88,7 @@ FUSION-3 et les restes de la refonte.
 | 07/12 02:30 — [La nuit, le cadeau reste à ouvrir](runs/2026-12-07-0230-nuit-cadeau.md) | 🩹 | POLISH-REVUE-12 : « Pilou dort. » seul tant que le cadeau du jour attend ; un build iPhone. |
 | 07/12 03:30 — [#1488 mergée, examen bêta](runs/2026-12-07-0330-merge-1488-beta.md) | 🚚 | #1488 sur main (v1067) ; 1540.1540 soumise à l'examen bêta ; 0 build de PR. |
 | 07/12 04:30 — [Tendances, croix de 44 px](runs/2026-12-07-0430-tendances-croix.md) | 🩹 | POLISH-REVUE-13 ; 1540.1540 approuvée, 1521.1521 expirée ; 1 build de PR. |
+| 07/12 05:30 — [Montre, « 1 séance »](runs/2026-12-07-0530-montre-seances.md) | 🩹 | POLISH-REVUE-14 ; Alpha 101539 partie ; 1 build de PR. |
 
 ## Charte
 

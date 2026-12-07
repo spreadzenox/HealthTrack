@@ -77,6 +77,7 @@ export const WATCH_DATA_KINDS = [
     reads: ['workouts'],
     match: (e) => e.type === 'activity',
     value: (e) => [workoutTypeLabel(p(e).workoutType), p(e).durationSeconds ? formatDuration(p(e).durationSeconds / 60) : null, ...workoutDetailParts(p(e))].filter(Boolean).join(' · '),
+    unit: ['séance', 'séances'],
   },
 ]
 
