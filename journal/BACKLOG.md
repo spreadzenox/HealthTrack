@@ -1638,6 +1638,13 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       écart (`.calorie-goal-propose`). Test `CalorieGoalSetting.css.spacing.test.js` (rouge d'abord) ; capture
       `runs/captures/2026-12-07-0030/`. Sources et Agir relus sans défaut ; « renouvellement le 1er janvier » gardé tel
       que le donne le format de date français.
+    - [x] **POLISH-REVUE-13 — Tendances : croix « Retirer » d'une mesure touchable sur 24 × 24 px** (FAIT 07/12 04:30,
+      revue en captures `--play --onboarding=gut --gut-links=lactose --now=12:30` : `npm run visual` signalait « CIBLE
+      < 44 px » sur « Retirer Bien-être » et « Retirer Confort digestif »). La croix garde sa taille ; un `::after`
+      invisible (10 px dessus et dessous, 14 px vers le nom, 6 px vers l'extérieur) porte la cible à 44 × 44 sans
+      passer sur la puce voisine (`TrendsViewer.css`). Test `trendsChipTarget.test.js`, rouge avant. Relus sans défaut
+      le même run : Premium (Silver, Annuel), Objectifs (deux cartes), Votre confort digestif (version gratuite), Sauvegarde,
+      Plus, Tendances › Semaine et › Jour (clair et sombre).
     - [x] **POLISH-REVUE-12 — Accueil la nuit au jour 1 : « Le reste peut attendre demain » au-dessus de « Ouvrir »**
       (FAIT 07/12 02:30, première piste, sans changer l'heure du cadeau : la nuit, tant que le cadeau du jour attend,
       le hublot et le bandeau disent « Pilou dort. » ; la phrase entière revient une fois le cadeau ouvert ou sans
