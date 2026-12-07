@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **07/12 00:30** — **#1485 sur main**. S49 archivée (`semaines/2026-S49.md`, 48,3 h de Mac). **POLISH-REVUE-11** : « Proposer un repère » s'écarte de 12 px de la case « Compter mes calories ».
 - **06/12 23:30** — **#1485** : « Budget de lectures (perf) » rouge (/data, 4 099 lectures) ; `countUserNotesByType` compte par clés d'index (3 lectures). Merge dès le build iPhone vert.
 - **06/12 22:30** — **#1484 sur main** (POLISH-SIM-237 et 238). **POLISH-SIM-239** : l'aperçu de Réglages › Sauvegarde nomme vos notes comme le CSV (« 1 repas, 59 mesures importées » au lieu de « 1 note ») ; `countUserNotesByType` remplace `countUserNotes`. PR « prête » : un build iPhone, merge au run suivant.
 - **06/12 21:30** — **POLISH-SIM-237** : au dernier écran de l'accueil, le résumé « Repas, bien-être et N habitudes » passe dans le pied collant, juste au-dessus de « C'est parti ! ». **POLISH-SIM-238** : ligne « Inclus : le bien-être + 1 objectif » retirée. PR « prête » : un build iPhone, merge au run suivant.

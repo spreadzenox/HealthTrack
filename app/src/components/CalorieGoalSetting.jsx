@@ -66,7 +66,7 @@ export default function CalorieGoalSetting() {
               <button type="button" className="calorie-goal-recompute" onClick={propose}>Recalculer d’après mon profil</button>
             </>
           ) : (
-            <button type="button" className="btn btn-secondary" onClick={propose}>Proposer un repère</button>
+            <button type="button" className="btn btn-secondary calorie-goal-propose" onClick={propose}>Proposer un repère</button>
           )}
           <p className="hint">
             Ma journée additionne les calories de vos repas. Le repère part de votre profil : changez-le comme vous
