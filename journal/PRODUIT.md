@@ -438,6 +438,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 ## 5. Historique
 
 - **07/12 06:30** — **#1491 sur main** (POLISH-REVUE-14). **POLISH-REVUE-15** : sans abonnement, Agir ne dévoile plus la piste que la page de l'objectif floute (carte floutée et « Débloquer » au lieu de « Commencer »), Android Play et iPhone.
+- **07/12 08:30** — Run « idées », journal seul : deux personas (Prendre soin de soi J1, Galaxy Ring ; Ventre, sans technique J14). **POLISH-SIM-240 à 243** au BACKLOG ; PROP-SIM-19, 22, 23, 24 relevées encore ; la feuille du repère de calories ouverte d'elle-même revient (3ᵉ persona).
 - **07/12 07:30** — **#1492 sur main** (POLISH-REVUE-15). **POLISH-REVUE-16 à trancher par le propriétaire** : Tendances › Jour montre « Ce qui a pu jouer ce jour-là » sans abonnement (gratuit ou flouté ?).
 - **07/12 05:30** — **#1490 sur main** (POLISH-REVUE-13). **POLISH-REVUE-14** : « Données de la montre » compte les séances en séances (« 1 séance sur 7 j »). Revue en captures sombres de cinq écrans. Alpha du 06/12 au soir partie (101539, 07/12 03:50 UTC).
 - **07/12 02:30** — **#1487 sur main**. **POLISH-REVUE-12** (première piste) : la nuit, tant que le cadeau du jour attend, l'Accueil dit « Pilou dort. » sans renvoyer à demain ; l'heure du cadeau ne change pas. Un build iPhone, merge au run suivant.
