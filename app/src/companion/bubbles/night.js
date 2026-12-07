@@ -25,4 +25,7 @@ export function fireflyAt(i, n, tMs) {
   return { x: 1.55 * Math.sin(a), y: 1.0 + 0.55 * Math.sin(b), z: 0.9 * Math.cos(a) }
 }
 
-export const NIGHT_LABEL = (name) => `${name} dort. Le reste peut attendre demain.`
+// Tant qu'un cadeau du jour attend d'être ouvert (première semaine), « le reste peut attendre demain » contredirait
+// « Cadeau du jour : touchez la bulle dorée » juste en dessous (POLISH-REVUE-12) : la phrase s'arrête au sommeil.
+export const NIGHT_LABEL = (name, { giftWaiting = false } = {}) =>
+  (giftWaiting ? `${name} dort.` : `${name} dort. Le reste peut attendre demain.`)

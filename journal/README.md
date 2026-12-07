@@ -9,6 +9,8 @@
 > barres d'Objectifs, Sauvegarde et export CSV qui nomment vos données, cadeaux de la première semaine sur l'îlot en
 > image fixe ; TestFlight 1521.1521 chez les testeurs ; 48,3 h de Mac).
 
+**🩹 07/12 02:30 : la nuit, le cadeau du jour n'est plus renvoyé à demain (POLISH-REVUE-12).** Installée entre minuit et 5 h, l'Accueil du jour 1 disait « Pilou dort. Le reste peut attendre demain. » juste au-dessus de « Cadeau du jour : touchez la bulle dorée · Ouvrir ». Tant que le cadeau attend, la phrase s'arrête à « Pilou dort. » ([capture](runs/captures/2026-12-07-0230/accueil-nuit-cadeau.png)) ; l'heure du cadeau ne change pas. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. [Compte rendu](runs/2026-12-07-0230-nuit-cadeau.md)
+
 **🔎 07/12 01:30 : revue en captures, rien à corriger tout de suite ; un point à trancher (POLISH-REVUE-12).** Dix écrans relus en clair, en sombre et sur une installation neuve (Nutrition, Vos repas, Nouveau repas, Ma journée, Réglages, Confort digestif, Bien-être, Données de la montre, Bienvenue, Tendances vide). Un seul relevé : installée entre minuit et 5 h, l'Accueil du jour 1 dit « Pilou dort. Le reste peut attendre demain. » juste au-dessus de « Cadeau du jour : touchez la bulle dorée · Ouvrir » ([capture](runs/captures/2026-12-07-0130/accueil-nuit-jour1.png)) ; deux pistes au [`BACKLOG.md`](BACKLOG.md), à choisir avant de coder. Journal seul : aucun build iPhone. #1486 sur main ; envois Alpha et TestFlight du 06/12 au soir pas encore partis à 00:30 UTC. [Compte rendu](runs/2026-12-07-0130-revue-12.md)
 
 **🩹 07/12 00:30 : S49 archivée ; « Proposer un repère » ne touche plus sa case (POLISH-REVUE-11).** Dans Paramètres › Calories du jour, le bouton suivait la case « Compter mes calories » à 4 px ; il s'en écarte maintenant comme le réglage du repère ([capture](runs/captures/2026-12-07-0030/calories-repere-sombre.png)). Sources et Agir relus sans défaut. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. #1485 (Sauvegarde) sur main. TestFlight : **1521.1521** chez « Testeurs Halcya » ; envois du 06/12 au soir pas encore partis à 23:30 UTC ; parité 70 %. **👉 PROP-SIM-22 et PROP-SIM-19 attendent toujours votre réponse.** [Compte rendu](runs/2026-12-07-0030-semaine-s50.md)
@@ -77,6 +79,7 @@ FUSION-3 et les restes de la refonte.
 |---|---|---|
 | 07/12 00:30 — [S49 archivée, repère espacé](runs/2026-12-07-0030-semaine-s50.md) | 🩹 | Archive S49 (48,3 h de Mac) ; POLISH-REVUE-11 : « Proposer un repère » à 12 px de sa case. |
 | 07/12 01:30 — [Revue en captures](runs/2026-12-07-0130-revue-12.md) | 🔎 | Dix écrans relus ; POLISH-REVUE-12 relevé (Accueil la nuit au jour 1), décision avant code ; 0 h de Mac. |
+| 07/12 02:30 — [La nuit, le cadeau reste à ouvrir](runs/2026-12-07-0230-nuit-cadeau.md) | 🩹 | POLISH-REVUE-12 : « Pilou dort. » seul tant que le cadeau du jour attend ; un build iPhone. |
 
 ## Charte
 
