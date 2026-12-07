@@ -2075,6 +2075,10 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
     - [ ] **POLISH-SIM-243 — « 423 kcal » encore dans Ma journée après « Ne pas compter les calories »** (dit par
       l'agent, aucune capture) : reproduire (`--day=14 --equipment=phone --goals=gut`, premier repas, « Ne pas compter
       les calories ») avant tout code ; si confirmé, plus aucun total de kcal quand le comptage est coupé.
+      **07/12 09:30, non reproduit sur Ma journée** : `npm run visual -- --empty --routes=/ma-journee --first-meal
+      --click="Ne pas compter les calories > Déjà noté"` : ni la carte Repas ni « Déjà noté » ne montrent de kcal
+      ([capture](runs/captures/2026-12-07-0930/ma-journee-sans-calories.png)). Reste à regarder le détail du repas et
+      Nutrition avant de clore.
     - Relevés sans nouvelle étape : PROP-SIM-19 (8ᵉ « Prendre soin de soi » : pas d'objectif poids, pesée seulement
       dans Nutrition › Profil) ; PROP-SIM-23 (repère « pour garder votre poids », −50 en −50, coché à 90 % : 2ᵉ
       persona de suite) ; PROP-SIM-24 (ni dépense ni calories mangées dans Tendances › « + ») ; PROP-SIM-22 (35 contre

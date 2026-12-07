@@ -27,12 +27,15 @@ mergée en squash. Puis (e) : POLISH-SIM-240 et 241, petits et sans décision du
 - `npm run visual -- --routes=/ma-journee --onboarding=gut --now=10:30 --click="Digestion > Gêne"` : bulle
   « Merci de me l'avoir dit. · Gêne notée à 10:30 · Encore 3 choses aujourd'hui »
   ([capture](captures/2026-12-07-0930/ma-journee-gene-notee.png)). Changement de texte seul : pas de capture sombre.
+- POLISH-SIM-243, essai de reproduction : après « Ne pas compter les calories » au premier repas, Ma journée ne
+  montre aucun kcal, ni dans la carte Repas ni dans « Déjà noté » ([capture](captures/2026-12-07-0930/ma-journee-sans-calories.png)).
+  Reste ouvert : détail du repas et Nutrition à regarder.
 
 ## Mac
 Code embarqué changé : un build iOS de PR (PR ouverte en brouillon, passée « prête » une fois les checks Linux verts).
 
 ## Suite proposée
 1. Merger cette PR quand ses checks sont verts (build iOS compris).
-2. POLISH-SIM-242 (comprendre l'« estimation du jour » à côté d'une note) et 243 (reproduire les kcal après « Ne pas
-   compter ») : reproduire avant tout code.
+2. POLISH-SIM-242 (comprendre l'« estimation du jour » à côté d'une note) et 243 (pas reproduit sur Ma journée ; détail du
+   repas et Nutrition à regarder).
 3. Réponses du propriétaire attendues : POLISH-REVUE-16, PROP-SIM-22, PROP-SIM-19, PROP-SIM-23.
