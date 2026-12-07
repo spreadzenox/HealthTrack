@@ -58,6 +58,8 @@ describe('watchCoverage (écran « Montre », M5)', () => {
     expect(row(rows, 'steps')).toMatchObject({ count: 1, unit: 'jour', last: { value: '4 321 pas' } })
     expect(row(rows, 'calories').last.value).toBe('210 kcal')
     expect(row(rows, 'workouts').last.value).toBe('Course à pied · 45 min · cœur 142 bpm en moyenne · 5:24 /km')
+    // POLISH-REVUE-14 : une séance se compte en séances, pas en « mesures »
+    expect(row(rows, 'workouts')).toMatchObject({ count: 1, unit: 'séance' })
   })
 
   it('ne compte que la montre en direct, et dit « plus ancien » au-delà de 7 jours', () => {

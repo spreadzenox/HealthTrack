@@ -1638,6 +1638,12 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       écart (`.calorie-goal-propose`). Test `CalorieGoalSetting.css.spacing.test.js` (rouge d'abord) ; capture
       `runs/captures/2026-12-07-0030/`. Sources et Agir relus sans défaut ; « renouvellement le 1er janvier » gardé tel
       que le donne le format de date français.
+    - [x] **POLISH-REVUE-14 — Données de la montre : « 1 mesure sur 7 j » sous « Séances »** (FAIT 07/12 05:30, revue
+      en captures `--play --dark --now=12:30 --routes=/food,/montre,/recommendations/ventre,/connectors,/premium`). Une
+      séance se compte en séances : `unit: ['séance', 'séances']` sur le type `workouts` (`devices/huawei/coverage.js`),
+      comme les nuits et les jours. Test dans `coverage.test.js`, rouge avant. Relus sans défaut le même run : Vos
+      repas (sombre), Votre confort digestif (suivi masqué, compte à rebours : PROP-SIM-22 attend toujours la réponse),
+      Vos sources, Premium.
     - [x] **POLISH-REVUE-13 — Tendances : croix « Retirer » d'une mesure touchable sur 24 × 24 px** (FAIT 07/12 04:30,
       revue en captures `--play --onboarding=gut --gut-links=lactose --now=12:30` : `npm run visual` signalait « CIBLE
       < 44 px » sur « Retirer Bien-être » et « Retirer Confort digestif »). La croix garde sa taille ; un `::after`
