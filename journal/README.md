@@ -9,6 +9,8 @@
 > barres d'Objectifs, Sauvegarde et export CSV qui nomment vos données, cadeaux de la première semaine sur l'îlot en
 > image fixe ; TestFlight 1521.1521 chez les testeurs ; 48,3 h de Mac).
 
+**🚚 07/12 03:30 : #1488 mergée ; la build iPhone 1540.1540 soumise à l'examen bêta.** La correction de la nuit (« Pilou dort. » seul tant que le cadeau du jour attend) est sur main, release v1067, après captures Android et iPhone regardées. La build du soir **1540.1540** est dans « Testeurs Halcya » et en examen chez Apple ; les anciennes seront expirées une fois qu'elle est acceptée. Alpha du 06/12 au soir pas encore partie à 02:30 UTC. Aucun nouveau build iPhone de PR. [Compte rendu](runs/2026-12-07-0330-merge-1488-beta.md)
+
 **🩹 07/12 02:30 : la nuit, le cadeau du jour n'est plus renvoyé à demain (POLISH-REVUE-12).** Installée entre minuit et 5 h, l'Accueil du jour 1 disait « Pilou dort. Le reste peut attendre demain. » juste au-dessus de « Cadeau du jour : touchez la bulle dorée · Ouvrir ». Tant que le cadeau attend, la phrase s'arrête à « Pilou dort. » ([capture](runs/captures/2026-12-07-0230/accueil-nuit-cadeau.png)) ; l'heure du cadeau ne change pas. Android et iPhone (code partagé) ; un build iPhone, merge au run suivant. [Compte rendu](runs/2026-12-07-0230-nuit-cadeau.md)
 
 **🔎 07/12 01:30 : revue en captures, rien à corriger tout de suite ; un point à trancher (POLISH-REVUE-12).** Dix écrans relus en clair, en sombre et sur une installation neuve (Nutrition, Vos repas, Nouveau repas, Ma journée, Réglages, Confort digestif, Bien-être, Données de la montre, Bienvenue, Tendances vide). Un seul relevé : installée entre minuit et 5 h, l'Accueil du jour 1 dit « Pilou dort. Le reste peut attendre demain. » juste au-dessus de « Cadeau du jour : touchez la bulle dorée · Ouvrir » ([capture](runs/captures/2026-12-07-0130/accueil-nuit-jour1.png)) ; deux pistes au [`BACKLOG.md`](BACKLOG.md), à choisir avant de coder. Journal seul : aucun build iPhone. #1486 sur main ; envois Alpha et TestFlight du 06/12 au soir pas encore partis à 00:30 UTC. [Compte rendu](runs/2026-12-07-0130-revue-12.md)
@@ -48,7 +50,7 @@ plus 6 builds de PR par jour). Relevé en 20 s : [`outils/heures-mac.sh`](outils
 
 | | Android (Google Play) | iPhone (App Store) |
 |---|---|---|
-| Dernière version | release de #1485 (06/12 23:30, main a8f5e49) ; test interne à chaque merge ; Alpha : version du 05/12 (ddc10c9) partie le 06/12 à 03:30 UTC | **1521.1521** soumise le 06/12 à 02:30 UTC, approuvée, chez « Testeurs Halcya » ; 1497.1497 expirée le 06/12 ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
+| Dernière version | release de #1485 (06/12 23:30, main a8f5e49) ; test interne à chaque merge ; Alpha : version du 05/12 (ddc10c9) partie le 06/12 à 03:30 UTC | **1540.1540** soumise le 07/12 à 02:32 UTC (en examen) ; **1521.1521** approuvée, chez « Testeurs Halcya » ; 1497.1497 expirée le 06/12 ; **1244.1244** (refonte) reste attachée à la version **893** pour votre soumission |
 | Où l'installer | Play Store, test fermé | TestFlight : groupe interne et groupe « Testeurs Halcya » |
 | Parité des fonctions | référence | **70 %** (33 sur 47, [`PARITE.md`](../iphone/journal/PARITE.md)) ; plus aucun correctif propre à l'iPhone ; `overlay/` ne garde que les notes de Nouveautés de l'iPhone (FUSION-3 : reste `ios/` → `app/ios/`) |
 
@@ -80,6 +82,7 @@ FUSION-3 et les restes de la refonte.
 | 07/12 00:30 — [S49 archivée, repère espacé](runs/2026-12-07-0030-semaine-s50.md) | 🩹 | Archive S49 (48,3 h de Mac) ; POLISH-REVUE-11 : « Proposer un repère » à 12 px de sa case. |
 | 07/12 01:30 — [Revue en captures](runs/2026-12-07-0130-revue-12.md) | 🔎 | Dix écrans relus ; POLISH-REVUE-12 relevé (Accueil la nuit au jour 1), décision avant code ; 0 h de Mac. |
 | 07/12 02:30 — [La nuit, le cadeau reste à ouvrir](runs/2026-12-07-0230-nuit-cadeau.md) | 🩹 | POLISH-REVUE-12 : « Pilou dort. » seul tant que le cadeau du jour attend ; un build iPhone. |
+| 07/12 03:30 — [#1488 mergée, examen bêta](runs/2026-12-07-0330-merge-1488-beta.md) | 🚚 | #1488 sur main (v1067) ; 1540.1540 soumise à l'examen bêta ; 0 build de PR. |
 
 ## Charte
 
