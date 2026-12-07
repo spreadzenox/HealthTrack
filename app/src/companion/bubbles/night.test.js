@@ -29,5 +29,6 @@ describe('la nuit', () => {
 
   it('le texte de la nuit, sans reproche', () => {
     expect(NIGHT_LABEL('Pilou')).toBe('Pilou dort. Le reste peut attendre demain.')
+    expect(NIGHT_LABEL('Pilou', { giftWaiting: true })).toBe('Pilou dort.')
   })
 })

@@ -1638,7 +1638,11 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       écart (`.calorie-goal-propose`). Test `CalorieGoalSetting.css.spacing.test.js` (rouge d'abord) ; capture
       `runs/captures/2026-12-07-0030/`. Sources et Agir relus sans défaut ; « renouvellement le 1er janvier » gardé tel
       que le donne le format de date français.
-    - [ ] **POLISH-REVUE-12 — Accueil la nuit au jour 1 : « Le reste peut attendre demain » au-dessus de « Ouvrir »**
+    - [x] **POLISH-REVUE-12 — Accueil la nuit au jour 1 : « Le reste peut attendre demain » au-dessus de « Ouvrir »**
+      (FAIT 07/12 02:30, première piste, sans changer l'heure du cadeau : la nuit, tant que le cadeau du jour attend,
+      le hublot et le bandeau disent « Pilou dort. » ; la phrase entière revient une fois le cadeau ouvert ou sans
+      cadeau. `NIGHT_LABEL(name, { giftWaiting })` dans `bubbles/night.js`. Tests `night.test.js` et
+      `CompanionHome.test.jsx`, rouges avant ; [capture](runs/captures/2026-12-07-0230/accueil-nuit-cadeau.png).)
       (relevé 07/12 01:30, revue en captures `--play --empty` à 01:30 ; décision à prendre, pas un correctif) : une
       installation faite entre minuit et 5 h voit Pilou endormi avec « Pilou dort. Le reste peut attendre demain. »
       (`companion/world/index.js`, voulu depuis le 27/11), puis, juste en dessous, « Cadeau du jour : touchez la bulle

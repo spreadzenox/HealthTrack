@@ -172,6 +172,13 @@ describe('CompanionHome — la nuit et le jour 14', () => {
     expect(screen.getByText('Pilou dort. Le reste peut attendre demain.')).toBeInTheDocument()
   })
 
+  it('la nuit, tant qu’un cadeau attend, la phrase ne dit pas d’attendre demain (POLISH-REVUE-12)', () => {
+    renderHome({ now: new Date(2026, 10, 16, 1, 30), wellbeing: { noted: 0, todayNoted: false } })
+    expect(screen.getByText('Cadeau du jour : touchez la bulle dorée')).toBeInTheDocument()
+    expect(screen.queryByText(/attendre demain/)).toBeNull()
+    expect(screen.getAllByText('Pilou dort.').length).toBeGreaterThan(0)
+  })
+
   it('le jour 14 : une grande fleur pêche et son étiquette, une seule fois', () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
     const { rerenderWith } = renderHome({ askGut: true, gut: { daysLeft: 1 } })

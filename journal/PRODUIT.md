@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **07/12 02:30** — **#1487 sur main**. **POLISH-REVUE-12** (première piste) : la nuit, tant que le cadeau du jour attend, l'Accueil dit « Pilou dort. » sans renvoyer à demain ; l'heure du cadeau ne change pas. Un build iPhone, merge au run suivant.
 - **07/12 01:30** — **#1486 sur main**. Revue en captures de dix écrans (clair, sombre, vierge), journal seul, aucune heure de Mac : **POLISH-REVUE-12** relevé (Accueil la nuit au jour 1, « Le reste peut attendre demain » au-dessus de « Ouvrir » ; décision avant code).
 - **07/12 00:30** — **#1485 sur main**. S49 archivée (`semaines/2026-S49.md`, 48,3 h de Mac). **POLISH-REVUE-11** : « Proposer un repère » s'écarte de 12 px de la case « Compter mes calories ».
 - **06/12 23:30** — **#1485** : « Budget de lectures (perf) » rouge (/data, 4 099 lectures) ; `countUserNotesByType` compte par clés d'index (3 lectures). Merge dès le build iPhone vert.

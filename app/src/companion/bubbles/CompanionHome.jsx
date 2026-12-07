@@ -460,7 +460,9 @@ export default function CompanionHome({ entries, askGut = false, habits = [], we
     bus.emit(EVENTS.MILESTONE, { kind: 'day7' })
   }, [week?.state]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const label = message || (night ? NIGHT_LABEL(name)
+  const giftWaiting = Boolean(week?.state === 'week' && week.todayGift && !week.giftToday)
+  const nightLabel = NIGHT_LABEL(name, { giftWaiting })
+  const label = message || (night ? nightLabel
     : `${name} ${moodPhrase(mood)} · ${bubblesLeftText(list.remaining, { trialToday })}`)
   const overlay = (stage) => (
     <BubblesLayer stage={stage} bubbles={list.bubbles} heldRef={heldRef} reduced={reduced || Boolean(stage?.reducedMotion)}
@@ -509,7 +511,7 @@ export default function CompanionHome({ entries, askGut = false, habits = [], we
       </div>
       {!use3d && <p className="cmp-island-label">{label}</p>}
       <ScrollBanner targetRef={stageRef} reduced={reduced}
-        title={night ? NIGHT_LABEL(name) : `${name} ${moodPhrase(mood)}`}
+        title={night ? nightLabel :`${name} ${moodPhrase(mood)}`}
         sub={bubblesLeftText(list.remaining, { trialToday })} dots={list.bubbles} />
       <p className="visually-hidden" role="status">{message}</p>
 
