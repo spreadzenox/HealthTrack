@@ -78,7 +78,13 @@ describe('digestion notée dans la journée (POLISH-SIM-123)', () => {
   it('une note du moment ne parle ni du soir ni de la journée', () => {
     const matin = reactionFor({ type: 'gut', at: '2026-11-15T07:35:00Z', payload: { level: 'discomfort' } })
     expect(matin.text).toBe('Merci de me l’avoir dit.')
-    expect(matin.sub).toBe('Digestion · noté')
+    // POLISH-SIM-241 : la bulle dit ce qui a été noté et quand, pas « Digestion · noté » (le bilan du soir reste à faire)
+    const hhmm = new Date('2026-11-15T07:35:00Z').toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+    expect(matin.sub).toBe(`Gêne notée à ${hhmm}`)
+    expect(matin.sub).not.toBe('Digestion · noté')
+    expect(reactionFor({ type: 'gut', at: '2026-11-15T07:35:00Z', payload: { level: 'pain' } }).sub).toBe(`Douleur notée à ${hhmm}`)
+    expect(reactionFor({ type: 'gut', at: '2026-11-15T07:35:00Z', payload: { level: 'calm' } }).sub).toBe(`Digestion calme notée à ${hhmm}`)
+    expect(reactionFor({ type: 'gut', payload: { level: 'discomfort' } }).sub).toBe('Gêne notée')
     expect(matin.say).not.toMatch(/soirée|Reposez-vous|du jour/)
     expect(reactionFor({ type: 'gut', payload: { level: 'calm' } }).text).toBe('C’est noté, merci !')
     // Le bilan du soir garde ses mots

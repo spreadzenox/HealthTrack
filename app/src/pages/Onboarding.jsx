@@ -545,7 +545,7 @@ const splitMeasures = (m) => {
 
 const pct = (p) => (p && p.total ? Math.round((p.done / p.total) * 100) : 0)
 
-function FoundStep({ health, imported, onImported, installed, huawei, watch }) {
+function FoundStep({ health, imported, onImported, installed, huawei, watch, gut }) {
   const [progress, setProgress] = useState(importProgressNow)
   const [entries, setEntries] = useState(null)
   const [error, setError] = useState(false)
@@ -650,7 +650,10 @@ function FoundStep({ health, imported, onImported, installed, huawei, watch }) {
             ))}
           </ul>
           {sharedSource && <p className="onb-facts-source">D’après {sharedSource}</p>}
-          <p className="onb-fine">Vos {IMPORT_SPAN} sont importés. {APP_NAME} les comparera à votre digestion et à votre bien-être.</p>
+          {/* POLISH-SIM-240 : la digestion n'est nommée que si elle est un objectif choisi */}
+          <p className="onb-fine">
+            Vos {IMPORT_SPAN} sont importés. {APP_NAME} les comparera à votre {gut ? 'digestion et à votre bien-être' : 'bien-être'}.
+          </p>
         </>
       )}
       {entries && !facts?.length && (
@@ -1071,6 +1074,7 @@ export default function Onboarding() {
               installed={installed}
               huawei={state.huawei}
               watch={state.watch}
+              gut={gut}
             />
           </AutoStep>
         )}

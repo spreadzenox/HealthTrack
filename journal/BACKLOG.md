@@ -2057,15 +2057,17 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       position, analyse de repas simulée.
     - Personas du 07/12 08:30 ([synthèse](simulations/2026-12-07-0830-synthese.md) : Prendre soin de soi J1,
       Samsung + Galaxy Ring ; Ventre, sans technique J14, Android seul Samsung) :
-    - [ ] **POLISH-SIM-240 — Accueil, « Ce que Halcya a trouvé » : « les comparera à votre digestion et à votre
+    - [x] **POLISH-SIM-240 — Accueil, « Ce que Halcya a trouvé » : « les comparera à votre digestion et à votre
       bien-être »** même sans l'objectif Confort digestif (`Onboarding.jsx:653`, écrit en dur ;
       `simulations/captures/2026-12-07-0830-prendre-soin-de-soi-J1/trouve.png`). Ne nommer la digestion que si elle
       est choisie (« Halcya les comparera à votre bien-être. »). Test rouge d'abord ; reproduire `npm run persona --
-      --day=1 --equipment=watch-hrv`, objectif Bien-être seul.
-    - [ ] **POLISH-SIM-241 — Ma journée : gêne notée le matin, « Digestion · noté » mais « Encore 3 choses » inchangé**
+      --day=1 --equipment=watch-hrv`, objectif Bien-être seul. **Fait le 07/12 09:30** : `FoundStep` reçoit `gut`
+      (test `Onboarding.sources.test.jsx`).
+    - [x] **POLISH-SIM-241 — Ma journée : gêne notée le matin, « Digestion · noté » mais « Encore 3 choses » inchangé**
       (`digestion-notee-encore-3.png`) : le bilan du soir seul compte (voulu), mais la bulle dit « Digestion · noté ».
       Proposition : la bulle dit ce qui a été noté (« Gêne notée à 08:33 ») et non « Digestion · noté », pour ne pas
-      faire croire que le bilan est fait. Aucun seuil ni compteur changé.
+      faire croire que le bilan est fait. Aucun seuil ni compteur changé. **Fait le 07/12 09:30** : `gutMomentLine`
+      dit « Gêne notée à 10:30 », « Douleur notée à … », « Digestion calme notée à … » (« ventre » interdit, AUJ-7).
     - [ ] **POLISH-SIM-242 — Tendances › détail d'un jour : « noté « douleur » · estimation du jour 2,4 »**
       (`tendances-note-vs-estimation.png`) : une persona « sans technique » lit que l'app ne croit pas sa note.
       D'abord comprendre d'où vient l'estimation de la digestion (bilan + gênes du jour ?) ; si elle combine plusieurs

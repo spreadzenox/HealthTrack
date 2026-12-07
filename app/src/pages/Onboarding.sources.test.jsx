@@ -276,6 +276,19 @@ describe('Nouvel accueil (ACC-5) : mesures par thème', () => {
     expect(screen.queryByRole('heading', { name: /Vos 30 derniers jours/ })).toBeNull()
   })
 
+  it('POLISH-SIM-240 : sans l’objectif digestion, l’import n’annonce pas de comparaison à la digestion', async () => {
+    const day = (n) => ({ type: 'steps', source: 'health_connect', at: new Date(Date.now() - n * 86400000).toISOString(), payload: { value: 6000 + n, sourceName: 'com.sec.android.app.shealth' } })
+    stored.entries = Array.from({ length: 10 }, (_, i) => day(i + 1))
+    saveOnboarding({ flow: FLOW_VERSION, lastScreen: 'auto', watch: 'yes', health: 'granted', imported: true, goals: ['wellbeing'] })
+    const { unmount } = renderAt()
+    expect(await screen.findByText(/les comparera à votre bien-être\./)).toBeInTheDocument()
+    expect(screen.queryByText(/digestion/)).toBeNull()
+    unmount()
+    saveOnboarding({ flow: FLOW_VERSION, lastScreen: 'auto', watch: 'yes', health: 'granted', imported: true, goals: ['wellbeing', 'gut'] })
+    renderAt()
+    expect(await screen.findByText(/les comparera à votre digestion et à votre bien-être\./)).toBeInTheDocument()
+  })
+
   it('POLISH-SIM-227 : la dépense que Sources dit reçue est aussi dans « Bien reçu »', async () => {
     const sam = (type, payload = {}) => ({ type, source: 'health_connect', at: new Date(Date.now() - 86400000).toISOString(), payload: { sourceName: 'com.sec.android.app.shealth', ...payload } })
     stored.entries = [sam('steps', { count: 8000 }), sam('calories', { value: 2100 })]
