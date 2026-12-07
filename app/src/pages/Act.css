@@ -200,6 +200,21 @@
   text-decoration: underline;
 }
 
+.act-card-body.is-locked {
+  flex: 1;
+}
+
+.act-card-body.is-locked .pistes-first-blur {
+  flex: none;
+}
+
+a.act-card-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  text-decoration: none;
+}
+
 button.act-card-action {
   border: 0;
   font: inherit;

@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **07/12 06:30** — **#1491 sur main** (POLISH-REVUE-14). **POLISH-REVUE-15** : sans abonnement, Agir ne dévoile plus la piste que la page de l'objectif floute (carte floutée et « Débloquer » au lieu de « Commencer »), Android Play et iPhone.
 - **07/12 05:30** — **#1490 sur main** (POLISH-REVUE-13). **POLISH-REVUE-14** : « Données de la montre » compte les séances en séances (« 1 séance sur 7 j »). Revue en captures sombres de cinq écrans. Alpha du 06/12 au soir partie (101539, 07/12 03:50 UTC).
 - **07/12 02:30** — **#1487 sur main**. **POLISH-REVUE-12** (première piste) : la nuit, tant que le cadeau du jour attend, l'Accueil dit « Pilou dort. » sans renvoyer à demain ; l'heure du cadeau ne change pas. Un build iPhone, merge au run suivant.
 - **07/12 01:30** — **#1486 sur main**. Revue en captures de dix écrans (clair, sombre, vierge), journal seul, aucune heure de Mac : **POLISH-REVUE-12** relevé (Accueil la nuit au jour 1, « Le reste peut attendre demain » au-dessus de « Ouvrir » ; décision avant code).
