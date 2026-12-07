@@ -16,6 +16,8 @@ import { knownPistes, proposedPistes, resultsView, THEME_TONE } from '../service
 import { bilanWords, createTrial, habitStatus, instruction, proposal, trialStatus, usualOf } from '../services/trials'
 import { readTrialsData, saveNewTrial, saveTrial } from '../services/trialsData'
 import LineIcon from '../components/LineIcon'
+import { FEATURES } from '../config/distribution'
+import { useEntitlement } from '../hooks/useEntitlement'
 import TrialDots from '../components/TrialDots'
 
 const GUT_WINDOW_DAYS = 120
@@ -69,6 +71,18 @@ function Card({ item, action }) {
   )
 }
 
+/** POLISH-REVUE-15 : version Play sans abonnement, une piste proposée reste floutée, comme dans « Votre bien-être ». */
+function LockedCard({ tone }) {
+  return (
+    <li>
+      <div className="today-card act-card" data-tone={tone ?? 'stone'}>
+        <span className="act-card-body is-locked"><span className="pistes-first-blur" aria-hidden="true" /></span>
+        <Link to="/premium" className="act-card-action">Débloquer</Link>
+      </div>
+    </li>
+  )
+}
+
 function Section({ title, items, action }) {
   if (!items.length) return null
   return (
@@ -104,6 +118,7 @@ function Habit({ entry, status, onRelaunch, onRemove }) {
 export default function Act({ read = readAct, now }) {
   const [data, setData] = useState(null)
   const navigate = useNavigate()
+  const [ent] = useEntitlement()
   const load = useCallback(() => {
     read().then((d) => setData(d)).catch(() => setData({ challenges: [], gut: [], pistes: null, trialsData: null, results: null }))
   }, [read])
@@ -170,6 +185,8 @@ export default function Act({ read = readAct, now }) {
   const empty = !current.length && !kept.length && !proposedTrials.length && !fodmap.proposed.length && !done.length
   // POLISH-AGIR-ETAT (personas du 28/11 08:30) : l'état vide dit où en sont les analyses et mène à leur détail
   const outcomeId = gutFirst ? 'digestion' : 'wellbeing'
+  // POLISH-REVUE-15 : mêmes droits que « Votre bien-être » (version Play sans abonnement, hors période de lancement)
+  const locked = FEATURES.billing && !ent.premium
   const status = emptyStatus(resultsView(data.results?.outcomes?.[outcomeId]), outcomeId)
   return (
     <section className="act-page" aria-labelledby="act-title">
@@ -205,7 +222,8 @@ export default function Act({ read = readAct, now }) {
             <section className="act-section" aria-label="Proposés par vos analyses">
               <h2 className="act-section-title">Proposés par vos analyses</h2>
               <ul className="act-list">
-                {proposedTrials.map((p) => (
+                {locked && [...proposedTrials, ...fodmap.proposed].map((p) => <LockedCard key={p.id} tone={p.tone} />)}
+                {!locked && proposedTrials.map((p) => (
                   <li key={p.id}>
                     <div className="today-card act-card" data-tone={p.tone}>
                       <span className="act-card-body">
@@ -216,7 +234,7 @@ export default function Act({ read = readAct, now }) {
                     </div>
                   </li>
                 ))}
-                {fodmap.proposed.map((i) => <Card key={i.id} item={i} action="Commencer" />)}
+                {!locked && fodmap.proposed.map((i) => <Card key={i.id} item={i} action="Commencer" />)}
               </ul>
             </section>
           )}

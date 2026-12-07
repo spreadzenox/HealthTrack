@@ -1638,6 +1638,16 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       écart (`.calorie-goal-propose`). Test `CalorieGoalSetting.css.spacing.test.js` (rouge d'abord) ; capture
       `runs/captures/2026-12-07-0030/`. Sources et Agir relus sans défaut ; « renouvellement le 1er janvier » gardé tel
       que le donne le format de date français.
+    - [x] **POLISH-REVUE-15 — Agir dévoilait la piste que « Votre bien-être » floute (version Play ou App Store sans
+      abonnement)** (FAIT 07/12 06:30, revue en captures `--play --now=12:30 --routes=/data,/reintroduction,
+      /recommendations/bien-etre,/agir,/recommendations/bien-etre/famille/sleep`). Sans abonnement, « Votre bien-être »
+      montrait « 1 piste repérée » floutée avec « Débloquer », mais Agir affichait la même piste en clair (« Dormir au
+      moins 8 h 15 · Lien repéré : +0,5 point… ») avec « Commencer » : le résultat payant se lisait, et l'essai se
+      lançait, sans abonnement. Agir prend maintenant les mêmes droits que la page de l'objectif
+      (`FEATURES.billing && !premium`) : chaque piste proposée, essai ou groupe FODMAP, devient une carte floutée avec
+      « Débloquer » vers `/premium` ; les essais en cours, habitudes et terminés ne changent pas ; sideload inchangée.
+      Test `Act.play.test.jsx` (rouge d'abord) ; captures `runs/captures/2026-12-07-0630/`. Relus sans défaut le même
+      run : Sauvegarde, Réintroduction guidée (gratuite), Votre bien-être.
     - [x] **POLISH-REVUE-14 — Données de la montre : « 1 mesure sur 7 j » sous « Séances »** (FAIT 07/12 05:30, revue
       en captures `--play --dark --now=12:30 --routes=/food,/montre,/recommendations/ventre,/connectors,/premium`). Une
       séance se compte en séances : `unit: ['séance', 'séances']` sur le type `workouts` (`devices/huawei/coverage.js`),

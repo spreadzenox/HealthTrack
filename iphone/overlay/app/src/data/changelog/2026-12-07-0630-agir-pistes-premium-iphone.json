@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-07",
+  "kind": "correctif",
+  "variants": ["appstore"],
+  "title": "Agir : les pistes suivent votre abonnement",
+  "items": [
+    "Sans abonnement, Agir montre les pistes proposées floutées avec « Débloquer », comme la page de votre objectif."
+  ]
+}
