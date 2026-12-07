@@ -22,8 +22,10 @@ Vos sources, Premium), en sombre.
   sur iPhone, la connexion directe à la montre n'existe pas et l'écran n'est pas proposé.
 
 ## Vérifications
-- `npm run test`, `npm run lint`, `npm run build` : voir la PR (résultats repris ci-dessous une fois finis).
-- `npm run visual -- --play --dark --routes=/montre` après correctif : « 1 séance sur 7 j ».
+- `npm run test` : 472 fichiers, 4 969 tests verts (44 ignorés, comme avant ; tests SLOP verts avec la nouvelle note) ;
+  `npm run lint` sans erreur ; `npm run build` vert.
+- `npm run visual -- --play --dark --routes=/montre` après correctif : « 1 séance sur 7 j »
+  ([capture](captures/2026-12-07-0530/montre-seances-sombre.png)).
 - Relus sans défaut : Vos repas (en-têtes de jours, « 2 repas · ≈ kcal » seulement à partir de deux repas, comme
   avant), Votre confort digestif (suivi masqué : le lien vers Vos objectifs ; le compte à rebours à plusieurs délais
   est le sujet de PROP-SIM-22, sans y toucher), Vos sources (Gadgetbridge, Météo), Premium (Silver, Annuel).
