@@ -2055,6 +2055,33 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       Repas de l'îlot qui ouvre l'appareil photo avant « Décrire » (une persona) ; ovale sans légende de « Par
       famille » (2ᵉ persona, étape à la 3ᵉ). Écartés : lectures du visage dans les données de démo, météo sans
       position, analyse de repas simulée.
+    - Personas du 07/12 08:30 ([synthèse](simulations/2026-12-07-0830-synthese.md) : Prendre soin de soi J1,
+      Samsung + Galaxy Ring ; Ventre, sans technique J14, Android seul Samsung) :
+    - [ ] **POLISH-SIM-240 — Accueil, « Ce que Halcya a trouvé » : « les comparera à votre digestion et à votre
+      bien-être »** même sans l'objectif Confort digestif (`Onboarding.jsx:653`, écrit en dur ;
+      `simulations/captures/2026-12-07-0830-prendre-soin-de-soi-J1/trouve.png`). Ne nommer la digestion que si elle
+      est choisie (« Halcya les comparera à votre bien-être. »). Test rouge d'abord ; reproduire `npm run persona --
+      --day=1 --equipment=watch-hrv`, objectif Bien-être seul.
+    - [ ] **POLISH-SIM-241 — Ma journée : gêne notée le matin, « Digestion · noté » mais « Encore 3 choses » inchangé**
+      (`digestion-notee-encore-3.png`) : le bilan du soir seul compte (voulu), mais la bulle dit « Digestion · noté ».
+      Proposition : la bulle dit ce qui a été noté (« Gêne notée à 08:33 ») et non « Digestion · noté », pour ne pas
+      faire croire que le bilan est fait. Aucun seuil ni compteur changé.
+    - [ ] **POLISH-SIM-242 — Tendances › détail d'un jour : « noté « douleur » · estimation du jour 2,4 »**
+      (`tendances-note-vs-estimation.png`) : une persona « sans technique » lit que l'app ne croit pas sa note.
+      D'abord comprendre d'où vient l'estimation de la digestion (bilan + gênes du jour ?) ; si elle combine plusieurs
+      notes du jour, le dire (« moyenne de vos 2 notes ») ; sinon ne pas l'afficher à côté d'une note.
+    - [ ] **POLISH-SIM-243 — « 423 kcal » encore dans Ma journée après « Ne pas compter les calories »** (dit par
+      l'agent, aucune capture) : reproduire (`--day=14 --equipment=phone --goals=gut`, premier repas, « Ne pas compter
+      les calories ») avant tout code ; si confirmé, plus aucun total de kcal quand le comptage est coupé.
+    - Relevés sans nouvelle étape : PROP-SIM-19 (8ᵉ « Prendre soin de soi » : pas d'objectif poids, pesée seulement
+      dans Nutrition › Profil) ; PROP-SIM-23 (repère « pour garder votre poids », −50 en −50, coché à 90 % : 2ᵉ
+      persona de suite) ; PROP-SIM-24 (ni dépense ni calories mangées dans Tendances › « + ») ; PROP-SIM-22 (35 contre
+      28 jours) ; feuille du repère ouverte d'elle-même au premier repas, **3ᵉ persona en deux jours** (voulue,
+      POLISH-SIM-215 ; portée au propriétaire avec PROP-SIM-23). Une persona chacun : « 0 sur 7 jours notés » avec un
+      repas noté ; carte de Bienvenue qui cite la photo des selles sans objectif digestion ; Bien-être › Sommeil qui
+      mène à Sources sans parler des nuits sans montre ; Nutrition « À limiter » sans signal digestif ; « ← Objectifs »
+      au retour d'une page ouverte depuis Agir. Écartés : PDF « téléchargé » sans partage (artefact web : sur le
+      téléphone, feuille de partage), sommeil estimé et visage absents de la version web.
     - Relevés le 02/12 : « go courbes » (4ᵉ persona qui cherche cœur et oxygène de la montre ; « Tout mesurer » veut
       superposer pas et calories) ; PROP-SIM-22 (6ᵉ persona sur les délais). Une persona chacun, à revoir s'ils
       reviennent : feuille du repère de calories non fermée au premier repas (voulue), dépli « liens pas encore
