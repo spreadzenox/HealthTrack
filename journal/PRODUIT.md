@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **08/12 04:30** — **POLISH-SIM-243** : Ma journée, « Vos apports jusqu'ici » sans kcal après « Ne pas compter les calories », et visible dès l'ouverture (la table nutritionnelle se charge seule). Android et iPhone (code partagé). #1496 mergée (v1072).
 - **08/12 03:30** — **POLISH-SIM-242** : Tendances › détail d'un jour, l'estimation à côté d'une note dit « avec les jours voisins » (la courbe est lissée, la note reste le chiffre du jour). Android et iPhone (code partagé). Aucun run entre le 07/12 10:30 et le 08/12 03:30 (#1495 mergée à 10:30 sans compte rendu).
 - **07/12 06:30** — **#1491 sur main** (POLISH-REVUE-14). **POLISH-REVUE-15** : sans abonnement, Agir ne dévoile plus la piste que la page de l'objectif floute (carte floutée et « Débloquer » au lieu de « Commencer »), Android Play et iPhone.
 - **07/12 08:30** — Run « idées », journal seul : deux personas (Prendre soin de soi J1, Galaxy Ring ; Ventre, sans technique J14). **POLISH-SIM-240 à 243** au BACKLOG ; PROP-SIM-19, 22, 23, 24 relevées encore ; la feuille du repère de calories ouverte d'elle-même revient (3ᵉ persona).
