@@ -28,7 +28,8 @@ pas encore partis à 02:30 UTC : les jours précédents, le cron de GitHub les a
 
 ## Vérifications
 - `trendsData.test.js` : 7 attentes rouges avant (dont le nouveau cas POLISH-SIM-242), vertes après ; tests de
-  `components/` et `Trends.test.jsx` verts. Suite complète, lint et build : voir la PR.
+  `components/` et `Trends.test.jsx` verts. `npm run test` : 4 972 verts (473 fichiers) ; `npm run lint` sans erreur ;
+  `npm run build` vert.
 - `npm run visual -- --routes=/tendances --onboarding=gut --now=12:30 --click="Jour > Jour précédent"` en clair et
   `--dark` : « noté « douleur » · estimation du / jour 2,6 avec les jours voisins », deux moitiés alignées à droite
   ([clair](captures/2026-12-08-0330/tendances-jour-jours-voisins.png),
