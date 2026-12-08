@@ -114,4 +114,18 @@ describe('DigestBlock (AUJ-4)', () => {
     await screen.findByRole('heading')
     expect(screen.queryByText('Vos apports jusqu’ici')).toBeNull()
   })
+
+  it('POLISH-SIM-243 : « Ne pas compter les calories » retire les kcal des apports du jour, le reste demeure', async () => {
+    const { setCalorieGoal } = await import('../settings/calorieGoal')
+    setCalorieGoal({ enabled: false })
+    try {
+      const meals = [{ type: 'food', at: dayAt(0, 12), payload: { items: [{ ingredient: 'Abat, cuit (aliment moyen)', quantity_g: 100 }] } }]
+      wrap({ read: async () => [], meals })
+      const link = await screen.findByRole('link', { name: /Vos apports jusqu’ici/ })
+      expect(link).not.toHaveTextContent(/kcal/)
+      expect(link).toHaveTextContent(/protéines/)
+    } finally {
+      localStorage.clear()
+    }
+  })
 })

@@ -12,6 +12,7 @@ import { Link } from 'react-router-dom'
 import { APP_NAME } from '../config/brand'
 import { FIRST_SCORE_DAY } from '../config/firstResults'
 import { readGutNotes } from '../services/gutNotes'
+import { getCalorieGoal } from '../settings/calorieGoal'
 import { GUT_TYPE, gutEveningCheck, gutLevelLabel, gutNotesProgress, isGutDayNote } from '../services/today'
 import { localDateKey } from '../services/analysisEngine'
 import { knownPistes } from '../services/resultsView'
@@ -70,11 +71,13 @@ function TodayIntake({ meals }) {
   }
   if (!(totals.energy_kcal > 0)) return null
   const fmt = (v) => Math.round(v).toLocaleString(appLocale())
+  // POLISH-SIM-243 : après « Ne pas compter les calories », plus de total de kcal ici ; les autres apports restent
+  const shown = getCalorieGoal().enabled ? INTAKE : INTAKE.filter(([k]) => k !== 'energy_kcal')
   return (
     <Link to="/nutrition" className="digest-intake">
       <span className="digest-intake-title">Vos apports jusqu’ici</span>
       <span className="digest-intake-values">
-        {INTAKE.map(([k, label, unit]) => (
+        {shown.map(([k, label, unit]) => (
           <span key={k} className="digest-intake-value">
             <span>{monoDigits(fmt(totals[k]))}{unit ? `\u00a0${unit}` : ''}</span> {label}
           </span>
