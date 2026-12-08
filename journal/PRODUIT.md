@@ -85,7 +85,7 @@
 >   les autres au BACKLOG). **08/11 20:35** : premier passage d'une persona sur le nouvel accueil (l'outil le sautait au
 >   jour 1, corrigé) et Sportif J45 ; POLISH-SIM-14 à 19 (synthèse `simulations/2026-11-08-2035-synthese.md`). **09/11 08:35** : Prendre soin de soi J45 et Stressé J14 avec leur objectif d'accueil (outil `--goals`, `--notes=few`) ; Aujourd'hui ne suit pas l'objectif → PROP-OBJECTIF (maquette au propriétaire) ; POLISH-SIM-20 à 28 (synthèse `simulations/2026-11-09-0835-synthese.md`).
 > - **(D) Méta-leçons** : A ci-dessus, B dans `DESIGN.md` § 9, C dans la charte.
-> - **(E) Envoi quotidien aux testeurs** : Android à 23:45 (CD-ALPHA-6) ; iPhone, examen bêta quotidien (routine iOS).
+> - **(E) Envoi quotidien aux testeurs** : Android à 23:45 (CD-ALPHA-6) ; iPhone, examen bêta quotidien (routine iOS) ; depuis le 08/12 (CD-RATTRAPAGE), deux rattrapages dans la nuit pour Alpha et TestFlight quand le cron de GitHub saute, une seule décision par soir.
 >   Envoi refusé : erreur exacte en tête du résumé, rien contourné.
 > - **Corrections Tendances (07/11 vers 23:50, v896)** : T1 à l'ouverture une courbe dès qu'une mesure le peut, grandes
 >   puces sinon ; T2 ✅ 08/11 01:35 vue Jour comme la maquette « Agir et Tendances » (captures dans `maquettes/agir-tendances/`) ; T3 ✅

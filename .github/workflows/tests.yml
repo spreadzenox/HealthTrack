@@ -49,6 +49,9 @@ jobs:
           cd relay
           npm test
 
+      - name: Scripts de la CI (node:test, sans réseau)
+        run: node --test .github/scripts/nightly-slot/slot.test.mjs
+
   watch-java:
     name: Protocole montre (Java)
     runs-on: ubuntu-latest
