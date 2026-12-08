@@ -2068,10 +2068,17 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       Proposition : la bulle dit ce qui a été noté (« Gêne notée à 08:33 ») et non « Digestion · noté », pour ne pas
       faire croire que le bilan est fait. Aucun seuil ni compteur changé. **Fait le 07/12 09:30** : `gutMomentLine`
       dit « Gêne notée à 10:30 », « Douleur notée à … », « Digestion calme notée à … » (« ventre » interdit, AUJ-7).
-    - [ ] **POLISH-SIM-242 — Tendances › détail d'un jour : « noté « douleur » · estimation du jour 2,4 »**
+    - [x] **POLISH-SIM-242 — Tendances › détail d'un jour : « noté « douleur » · estimation du jour 2,4 »**
       (`tendances-note-vs-estimation.png`) : une persona « sans technique » lit que l'app ne croit pas sa note.
       D'abord comprendre d'où vient l'estimation de la digestion (bilan + gênes du jour ?) ; si elle combine plusieurs
       notes du jour, le dire (« moyenne de vos 2 notes ») ; sinon ne pas l'afficher à côté d'une note.
+      **Fait le 08/12 03:30** : le 2,4 est le point plein de la courbe, lissée par le modèle d'état (`stateSpace.js`)
+      avec les jours voisins, pas une moyenne des notes du jour. Le retirer ramènerait POLISH-SIM-207 (point plein
+      sans explication) : la ligne dit maintenant « estimation du jour 2,4 avec les jours voisins », pour la digestion
+      et pour un bien-être noté sans assez de lectures du visage (« avec le visage » inchangé) ; la ligne longue se
+      coupe en deux moitiés alignées à droite (`text-wrap: balance`). `curvePointNear`, `trendsData.js` ; test
+      `trendsData.test.js`, rouge avant ([capture](runs/captures/2026-12-08-0330/tendances-jour-jours-voisins.png),
+      [sombre](runs/captures/2026-12-08-0330/tendances-jour-jours-voisins-sombre.png)).
     - [ ] **POLISH-SIM-243 — « 423 kcal » encore dans Ma journée après « Ne pas compter les calories »** (dit par
       l'agent, aucune capture) : reproduire (`--day=14 --equipment=phone --goals=gut`, premier repas, « Ne pas compter
       les calories ») avant tout code ; si confirmé, plus aucun total de kcal quand le comptage est coupé.
