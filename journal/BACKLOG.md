@@ -2079,13 +2079,22 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       coupe en deux moitiés alignées à droite (`text-wrap: balance`). `curvePointNear`, `trendsData.js` ; test
       `trendsData.test.js`, rouge avant ([capture](runs/captures/2026-12-08-0330/tendances-jour-jours-voisins.png),
       [sombre](runs/captures/2026-12-08-0330/tendances-jour-jours-voisins-sombre.png)).
-    - [ ] **POLISH-SIM-243 — « 423 kcal » encore dans Ma journée après « Ne pas compter les calories »** (dit par
+    - [x] **POLISH-SIM-243 — « 423 kcal » encore dans Ma journée après « Ne pas compter les calories »** (dit par
       l'agent, aucune capture) : reproduire (`--day=14 --equipment=phone --goals=gut`, premier repas, « Ne pas compter
       les calories ») avant tout code ; si confirmé, plus aucun total de kcal quand le comptage est coupé.
       **07/12 09:30, non reproduit sur Ma journée** : `npm run visual -- --empty --routes=/ma-journee --first-meal
       --click="Ne pas compter les calories > Déjà noté"` : ni la carte Repas ni « Déjà noté » ne montrent de kcal
       ([capture](runs/captures/2026-12-07-0930/ma-journee-sans-calories.png)). Reste à regarder le détail du repas et
       Nutrition avant de clore.
+      **Fait le 08/12 04:30** : confirmé dans le bloc digestif de Ma journée (« Vos apports jusqu'ici », `DigestBlock`),
+      qui ne paraissait pas le 07/12 parce que la table nutritionnelle n'était pas encore chargée. Deux corrections :
+      sans comptage, plus de kcal dans cette ligne (protéines, glucides, lipides, fibres restent) ; et la ligne se
+      montre dès l'ouverture (`useNutritionTable`), au lieu d'attendre une visite de Nutrition ou d'un repas
+      (**243b**). Nutrition et le détail d'un repas gardent les kcal : ce sont les pages détaillées qu'on ouvre
+      exprès. Tests `DigestBlock.test.jsx` rouges avant ; option `--no-calories` de `npm run visual`
+      ([sans kcal](runs/captures/2026-12-08-0430/ma-journee-apports-sans-kcal.png),
+      [sombre](runs/captures/2026-12-08-0430/ma-journee-apports-sans-kcal-sombre.png),
+      [avec](runs/captures/2026-12-08-0430/ma-journee-apports-avec-kcal.png)).
     - Relevés sans nouvelle étape : PROP-SIM-19 (8ᵉ « Prendre soin de soi » : pas d'objectif poids, pesée seulement
       dans Nutrition › Profil) ; PROP-SIM-23 (repère « pour garder votre poids », −50 en −50, coché à 90 % : 2ᵉ
       persona de suite) ; PROP-SIM-24 (ni dépense ni calories mangées dans Tendances › « + ») ; PROP-SIM-22 (35 contre

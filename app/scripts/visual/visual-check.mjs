@@ -60,6 +60,8 @@
  *                                          libre, refonte étape 4) ; avec --day-done, leurs réponses du jour aussi ;
  *                                          --habits=history : « Méditation » répondue chaque jour noté (Objectifs, 4b)
  *   npm run visual -- --empty --routes=/nutrition --first-meal  # un seul repas, noté aujourd'hui (POLISH-SIM-97)
+ *   npm run visual -- --routes=/ma-journee --onboarding=gut --no-calories  # « Ne pas compter les calories » choisi
+ *                                          (plus de kcal dans « Vos apports jusqu'ici », POLISH-SIM-243)
  *   npm run visual -- --routes=/ma-journee --first-meal  # … et la feuille « Votre repère du jour » (R29-REPAS-CALORIES)
  *   npm run visual -- --routes=/ma-journee --first-meal=earlier  # repas noté plus tôt : l'onglet n'ouvre pas la feuille (POLISH-SIM-215)
  *   npm run visual -- --routes=/tendances --cycle --click="Jour > Jour précédent"  # règles d'hier : ligne « Règles » (CYCLE-1b, 7a)
@@ -630,6 +632,13 @@ async function main() {
     if (args['day-done']) {
       // La feuille du repère (R29-REPAS-CALORIES) s'ouvre au premier repas : déjà vue, pour voir la journée finie.
       await context.addInitScript(() => localStorage.setItem('healthtrack_calorie_offer_seen', '1'))
+    }
+    if (args['no-calories']) {
+      // POLISH-SIM-243 : « Ne pas compter les calories » choisi (Paramètres › Calories du jour ou feuille du repère).
+      await context.addInitScript(() => {
+        localStorage.setItem('healthtrack_calorie_goal', JSON.stringify({ enabled: false, targetKcal: null }))
+        localStorage.setItem('healthtrack_calorie_offer_seen', '1')
+      })
     }
     if (args['usage-days'] != null) {
       const { key, value } = usageDaysStorage(args['usage-days'])

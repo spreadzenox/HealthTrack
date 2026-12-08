@@ -18,6 +18,7 @@ import { localDateKey } from '../services/analysisEngine'
 import { knownPistes } from '../services/resultsView'
 import { lastAnalysis } from '../services/analysisRunner'
 import { computeTotalsFromItems } from '../services/nutritionKPIs'
+import { useNutritionTable } from '../data/nutritionTable'
 import { appLocale } from '../i18n/locale.js'
 import GutEveningReminder from './GutEveningReminder'
 import LineIcon from './LineIcon'
@@ -62,7 +63,10 @@ const INTAKE = [
  * un toucher ouvre Journal › Nutrition. Rien si la table nutritionnelle n'est pas encore chargée.
  */
 function TodayIntake({ meals }) {
-  if (!meals.length) return null
+  // POLISH-SIM-243b : la table se charge à la demande ; sans elle, la ligne n'apparaissait qu'après une visite de
+  // Nutrition ou d'un repas. Le hook la charge et re-rend le bloc quand elle arrive.
+  const table = useNutritionTable()
+  if (!table) return null
   let totals
   try {
     totals = computeTotalsFromItems(meals.flatMap((m) => m.payload?.items || []))
@@ -158,7 +162,7 @@ export default function DigestBlock({ onNote, read = readGutNotes, summary: summ
       )}
       <DayNotes notes={todayNotes} />
       {dayNote && <p className="digest-day-note">Bilan du jour : {gutLevelLabel(dayNote.payload.level)}</p>}
-      <TodayIntake meals={meals} />
+      {meals.length > 0 && <TodayIntake meals={meals} />}
       <button type="button" className="digest-note-button" onClick={onNote}>Noter ma digestion</button>
       <GutEveningReminder />
       <StripPlus label="Ajouter une note digestive ou une photo des selles" />
