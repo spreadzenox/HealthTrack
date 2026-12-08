@@ -59,9 +59,11 @@ export function keepForEquipment(entry, equipment) {
 }
 
 /** App qui écrit dans Health Connect selon le matériel (les données de démo disent « Gadgetbridge »). */
-const SOURCE_NAME = { phone: 'Samsung Health', watch: 'Samsung Health', 'watch-hrv': 'Fitbit', huawei: 'Samsung Health', full: 'Withings', 'apple-watch': 'Apple Watch', 'phone-scale': 'Samsung Health' }
+// `full` : la montre écrit au nom de son app, la balance au nom de « Withings » (`withSourceName`) ; avant
+// PERSONAS-OUTIL-9, tout était au nom de Withings et l'Apple Watch de la config. 11 n'apparaissait nulle part.
+const SOURCE_NAME = { phone: 'Samsung Health', watch: 'Samsung Health', 'watch-hrv': 'Fitbit', huawei: 'Samsung Health', full: 'Fitbit', 'apple-watch': 'Apple Watch', 'phone-scale': 'Samsung Health' }
 /** iPhone (`--store=appstore`, PERSONAS-OUTIL-3) : ce que l'app Santé donne comme source (PERSONAS.md config. 2, 3, 9 à 11). */
-const IOS_SOURCE_NAME = { ...SOURCE_NAME, phone: 'iPhone', watch: 'Apple Watch', huawei: 'iPhone', 'phone-scale': 'iPhone' }
+const IOS_SOURCE_NAME = { ...SOURCE_NAME, phone: 'iPhone', watch: 'Apple Watch', huawei: 'iPhone', full: 'Apple Watch', 'phone-scale': 'iPhone' }
 /** Magasin joué : `play` (Android, défaut) ou `appstore` (iPhone). */
 export const STORES = ['play', 'appstore']
 const defaultSource = (equipment, store) => (store === 'appstore' ? IOS_SOURCE_NAME : SOURCE_NAME)[equipment]
@@ -147,8 +149,20 @@ function keepForNotes(entry, notes) {
 /** Lecture du visage : `on` (défaut) ou `off` pour une persona qui n'a jamais activé la caméra (POLISH-SIM-65). */
 export const FACE = ['on', 'off']
 
-export function personaEntries(entries, { day, equipment, notes = 'full', goals = [], sourceName: chosen, face = 'on', store = 'play', now = new Date() }) {
+/**
+ * Arrive par Health Connect (ou Santé) : tout ce qui n'est ni saisi dans l'app, ni lu par l'app elle-même (météo,
+ * écran), ni reçu de la montre Huawei en direct (Bluetooth). Les pesées de la démo (`withings`) y passent aussi en
+ * variante play (`withSourceName`).
+ */
+const viaHealthStore = (e) => !APP_TYPES.has(e.type) && !CONTEXT_TYPES.has(e.type) && e.source !== 'huawei_watch'
+
+/**
+ * `health: 'none'` (`--health=none`, PERSONAS-OUTIL-9) : téléphone sans Health Connect (ni Santé). Avant, l'accueil
+ * disait « pas sur ce téléphone » mais les mesures « Samsung Health » étaient injectées quand même.
+ */
+export function personaEntries(entries, { day, equipment, notes = 'full', goals = [], sourceName: chosen, face = 'on', store = 'play', health = 'on', now = new Date() }) {
   if (!STORES.includes(store)) throw new Error(`Magasin inconnu : ${store} (attendu : ${STORES.join(', ')})`)
+  if (!HEALTH.includes(health)) throw new Error(`Health Connect inconnu : ${health} (attendu : ${HEALTH.join(', ')})`)
   const sourceName = chosen || defaultSource(equipment, store)
   if (!NOTES.includes(notes)) throw new Error(`Profil de saisie inconnu : ${notes} (attendu : ${NOTES.join(', ')})`)
   if (!FACE.includes(face)) throw new Error(`Lecture du visage inconnue : ${face} (attendu : ${FACE.join(', ')})`)
@@ -160,9 +174,10 @@ export function personaEntries(entries, { day, equipment, notes = 'full', goals 
     if (at < from || at > now) return false
     if (day <= 1 && (APP_TYPES.has(e.type) || CONTEXT_TYPES.has(e.type))) return false
     if (face === 'off' && e.type === 'face_burst') return false
+    if (health === 'none' && viaHealthStore(e)) return false
     return (keepForEquipment(e, equipment) || (bedtime && isDemoNight(e))) && keepForNotes(e, notes)
   }).map((e) => (bedtime && isDemoNight(e) ? bedtimeEntry(e) : withSourceName(e, sourceName)))
-    .concat(spo2Entries({ from, now, equipment, sourceName }))
+    .concat(health === 'none' ? [] : spo2Entries({ from, now, equipment, sourceName }))
     .concat(day > 1 && goals.includes('cycle') ? cycleEntries({ from, now }) : [])
     .concat(day > 1 && notes === 'full' && goals.includes('gut') ? gutEntries(entries, { from, now }) : [])
 }

@@ -21,9 +21,10 @@
  *                             « Apple Watch », jamais Samsung Health ; PERSONAS-OUTIL-3). L'écran garde l'apparence web ;
  *                             l'app se croit sur iOS (« Santé », PERSONAS-OUTIL-6), sans plugins natifs
  *     [--platform=web]        avec --store=appstore : plateforme web comme avant le 29/11
- *     [--health=none]         jour 1 : téléphone sans Health Connect (ni Santé). Par défaut, l'accueil trouve Health
- *                             Connect (ou Santé) et demande l'accès ; « Ce que Halcya a trouvé » montre alors les
- *                             30 jours de mesures injectés (PERSONAS-OUTIL-9, POLISH-SIM-217)
+ *     [--health=none]         téléphone sans Health Connect (ni Santé) : aucune mesure importée, à tout jour (seule la
+ *                             montre Huawei en direct reste). Par défaut, l'accueil du jour 1 trouve Health Connect
+ *                             (ou Santé) et demande l'accès ; « Ce que Halcya a trouvé » montre alors les 30 jours de
+ *                             mesures injectés (PERSONAS-OUTIL-9, POLISH-SIM-217)
  *
  * Gestes (GET, réponse JSON { shot, url } ; la capture est un PNG à lire) :
  *   /start                     capture de l'écran actuel
@@ -142,7 +143,8 @@ if (day === 1) {
   })
 }
 // Jour 1 : Health Connect (ou Santé) simulé, accès à donner au temps 2 comme sur le téléphone (PERSONAS-OUTIL-9)
-if (fakeHealthStore({ day, health: String(args.health || 'on') })) {
+const health = String(args.health || 'on')
+if (fakeHealthStore({ day, health })) {
   await context.addInitScript(() => { window.__healthtrackFakeHealthConnect = true })
 }
 if (day > 1) {
@@ -165,7 +167,7 @@ const page = await context.newPage()
 await page.goto(base, { waitUntil: 'load' })
 const sourceName = args.source ? String(args.source) : undefined
 const face = String(args.face || 'on')
-const entries = personaEntries(generateDemoEntries(), { day, equipment, notes, goals: legacy ? goals : [...goals, ...freshOnboarding({ goals }).goals], sourceName, face, store: args.store === 'appstore' ? 'appstore' : 'play' })
+const entries = personaEntries(generateDemoEntries(), { day, equipment, notes, goals: legacy ? goals : [...goals, ...freshOnboarding({ goals }).goals], sourceName, face, health, store: args.store === 'appstore' ? 'appstore' : 'play' })
   .concat(legacy && day > 1 ? [legacyTrial()] : [])
 await page.evaluate(async (list) => {
   await new Promise((res) => { const q = indexedDB.deleteDatabase('HealthTrack'); q.onsuccess = q.onerror = q.onblocked = () => res() })

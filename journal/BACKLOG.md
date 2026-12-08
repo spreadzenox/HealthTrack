@@ -1801,7 +1801,7 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       VU (04/12 21:30), rien à changer seul : Paramètres et Sauvegarde ont la même tenue (la barre du haut défile avec
       la page, retour par la roue ou le bouton retour). Une barre collante partout est un changement de structure :
       proposition à faire avec maquette si une autre persona le relève.
-    - [ ] **PERSONAS-OUTIL-9 — Sources fidèles dans l'outil** (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md)) : l'outil injecte des mesures « Samsung Health »
+    - [x] **PERSONAS-OUTIL-9 — Sources fidèles dans l'outil** (**soldée le 08/12 06:30**, voir la fin) (04/12 20:30, [synthèse](simulations/2026-12-04-2030-synthese.md)) : l'outil injecte des mesures « Samsung Health »
       avec Health Connect coupé, et une seule app source pour `--equipment=full` (Apple Watch absente). Brancher la
       source simulée et nommer chaque appareil.
       04/12 22:30 : POLISH-SIM-217 en vient (3ᵉ relevé) : au jour 1, le web n'a pas de `healthConnector()`, le temps 2
@@ -1822,6 +1822,13 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       Samsung Health et 7 729 pas par jour sur 29 jours ([temps 2](runs/captures/2026-12-05-0730/accueil-temps2-health-connect.png),
       [temps 3](runs/captures/2026-12-05-0730/accueil-temps3-trouve.png)). Plus de « vous notez vous-même ». Test
       `personaData.test.mjs`, rouge avant. Reste : source Samsung avec Health Connect coupé (jour > 1), Apple Watch nommée.
+      08/12 06:30 : **restes faits** : `personaEntries(…, { health: 'none' })` (et `--health=none` de `persona-browse`, à
+      tout jour) retire tout ce qui arrive par Health Connect ou Santé (pas, sommeil, cœur, pesées, oxygène) ; la montre
+      Huawei en direct, les saisies, la météo et l'écran restent. `--equipment=full` : la montre écrit au nom de son app
+      (« Fitbit » sur Android, « Apple Watch » sur iPhone, config. 11) et la balance au nom de « Withings » ; avant,
+      tout était « Withings ». 2 tests `personaData.test.mjs`, rouges avant. Captures de l'outil : [iPhone « tout
+      mesurer », Sources](runs/captures/2026-12-08-0630/outil-full-iphone-sources.png) (Apple Watch et Withings),
+      [`--health=none`, Sources](runs/captures/2026-12-08-0630/outil-sans-health-connect-sources.png) (aucun appareil).
     - [x] **POLISH-REVUE-6 — Accueil sans montre : « votre montre la mesure »** (relevé 05/12 07:30 en rejouant le jour 1,
       téléphone seul, après « Non, pas pour l'instant ») : sous « Ce que Halcya a trouvé », la ligne « Variabilité
       cardiaque » dit « votre montre la mesure, Samsung ne la partage pas avec Health Connect », et « Cœur au repos »,
