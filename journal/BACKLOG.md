@@ -2111,6 +2111,37 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       mène à Sources sans parler des nuits sans montre ; Nutrition « À limiter » sans signal digestif ; « ← Objectifs »
       au retour d'une page ouverte depuis Agir. Écartés : PDF « téléchargé » sans partage (artefact web : sur le
       téléphone, feuille de partage), sommeil estimé et visage absents de la version web.
+    - Personas du 08/12 08:30 ([synthèse](simulations/2026-12-08-0830-synthese.md) : Tout mesurer J1, iPhone seul ;
+      Stressé et pressé J45, Samsung + Galaxy Watch) :
+    - [ ] **POLISH-SIM-244 — Accueil, étape 2 sur 4 : la carte Météo dépasse à droite** (interrupteur et bouton
+      « Chercher » coupés à 412 px ; `simulations/captures/2026-12-08-0830-tout-mesurer-J1/meteo-debord.png`).
+      Reproduire (`npm run visual -- --empty`, accueil étape 2, carte Météo ouverte) ; la carte tient dans la
+      largeur, le champ et « Chercher » se partagent la ligne ou passent l'un sous l'autre. Android et iPhone.
+    - [ ] **POLISH-SIM-245 — Accueil : « Les 6 derniers mois sont importés » puis « Vos 30 derniers jours arrivent »**
+      (`permissionDisclosures.js:145` contre `tour.js:49` ; `suivi-sommeil.png`, `accueil-visite.png`). Vérifier ce
+      que l'import lit vraiment (Health Connect avec la permission d'historique, Santé) et dire le même chiffre aux
+      deux endroits.
+    - [ ] **POLISH-SIM-246 — Accueil sur iPhone, « Ce que Halcya suit pour vous » : seul « Pas (votre téléphone) »,
+      et « Avec une montre ou un bracelet : sommeil… »**, alors que juste en dessous « iPhone · Bien reçu : pas,
+      dépense, durée du sommeil » (`suivi-sommeil.png`). La liste suit ce qui est reçu (sommeil de Santé compris) ;
+      la ligne « Avec une montre » ne cite plus ce qui arrive déjà. Reproduire avec `--store=appstore`.
+    - [ ] **POLISH-SIM-247 — Votre bien-être › « Ce qui va avec » : « −0,0 pt »** (Activité, court terme ;
+      `simulations/captures/2026-12-08-0830-stresse-et-presse-J45/liens-techniques.png`). Un effet qui s'arrondit à
+      zéro s'écrit « 0,0 pt », comme `utils/format.js` le fait déjà ailleurs. Test rouge d'abord.
+    - [ ] **POLISH-SIM-248 — Votre bien-être : « 35 jours sur 42 avec votre bien-être noté ou lu, encore 7. »**
+      (`votre-bien-etre.png`) : « encore 7 » ne dit pas quoi ; écrire « encore 7 jours ».
+    - [ ] **POLISH-SIM-249 — Agir : « Tous vos essais figurent dans votre rapport médecin », Sauvegarde : « le rapport
+      se remplit dès votre première note digestive ou votre premier repas »** (`sauvegarde.png`) : un profil bien-être
+      seul croit le rapport vide. D'abord regarder le PDF d'un profil bien-être seul avec un essai (`--goals=stress`) ;
+      puis accorder les deux phrases à ce qu'il contient vraiment.
+    - Relevés sans nouvelle étape : « go courbes » (cœur et dépense absents de Données › « + », 2ᵉ persona de la
+      semaine) ; PROP-SIM-22 (« Jour 1 sur 7 », « 14 jours », « 28e jour ») ; détail d'un jour à 2/5 avec « Stress »
+      coché et 1 h de sommeil en moins : « Rien de ce que Halcya compare… » (voulu, à porter avec POLISH-REVUE-16) ;
+      « ← Objectifs » au retour d'une page ouverte depuis Agir, **2ᵉ persona** (étape à la 3ᵉ). Une persona chacun :
+      « Calories du jour » en tête de Ma journée pour un profil bien-être seul ; Humeur de Pilou qui change de mot sans
+      que la barre bouge ; Sommeil et Pas en deux bleus proches, plus de « + » après deux mesures ; repas nommé
+      « Café au lait » pour un petit-déjeuner complet ; Agir vide pour un profil bien-être seul. Écartés : recherche
+      de ville sans réseau (outil), Santé et visage sur la configuration iPhone (outil).
     - Relevés le 02/12 : « go courbes » (4ᵉ persona qui cherche cœur et oxygène de la montre ; « Tout mesurer » veut
       superposer pas et calories) ; PROP-SIM-22 (6ᵉ persona sur les délais). Une persona chacun, à revoir s'ils
       reviennent : feuille du repère de calories non fermée au premier repas (voulue), dépli « liens pas encore
