@@ -65,6 +65,10 @@ steps:
 - **La mise en production est le seul geste du propriétaire** (« Promouvoir la version »). La routine prépare tout
   (notes de version, fiche, déclarations) et ne publie jamais en production.
 
+- **Envois du soir et retards du cron de GitHub** (08/12) : « Play — Alpha » (22:45 UTC) et « iOS — TestFlight »
+  (20:20 UTC) ont chacun deux heures de rattrapage ; la garde `.github/scripts/nightly-slot/` ne laisse décider que la
+  première exécution du créneau (voir CD-RATTRAPAGE au BACKLOG). Au changement d'heure, recaler crons **et** créneaux.
+
 ## Ce que la routine peut faire seule, via la CI
 
 Déployer / redéployer le relais ; gérer ses abonnements Pub/Sub ; lire les logs (workflow_dispatch qui publie un

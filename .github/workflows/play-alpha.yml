@@ -12,11 +12,17 @@
 # - Jamais la production (publish.mjs n'accepte que internal et alpha). La production reste le clic du propriétaire.
 # - Frein : ALPHA_AUTO "false" coupe les envois. workflow_dispatch : même décision, à la demande.
 # - schedule et workflow_dispatch s'exécutent sur main (refs/heads/main) : la connexion sans clé est acceptée.
+# - RATTRAPAGE (08/12) : le cron de GitHub part de 1 à 19 h en retard et en saute parfois (tous ceux du 07/12 au
+#   soir). Deux heures de plus, 01:17 et 05:17 UTC ; la garde « créneau » (.github/scripts/nightly-slot/) ne laisse
+#   décider que la première exécution du créneau ouvert à 22:45 UTC : un cron arrivé en retard après un rattrapage ne
+#   renvoie rien et n'annule pas l'examen en cours. Recaler aussi le créneau (22:45) au changement d'heure.
 name: Play — Alpha (livraison continue)
 
 on:
   schedule:
     - cron: "45 22 * * *"  # 23:45 à Paris (heure d'hiver) — à recaler au changement d'heure (voir en tête)
+    - cron: "17 1 * * *"   # rattrapage, sauté si le créneau du soir est déjà servi
+    - cron: "17 5 * * *"   # second rattrapage
   workflow_dispatch:
 
 permissions:
@@ -32,9 +38,26 @@ env:
   ALPHA_AUTO: "true"
 
 jobs:
+  creneau:
+    name: Créneau du soir déjà servi ?
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      served: ${{ steps.slot.outputs.served }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts/nightly-slot
+      - id: slot
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node .github/scripts/nightly-slot/cli.mjs play-alpha.yml 22:45
+
   alpha:
     name: Version de main sur l'alpha
-    if: github.ref == 'refs/heads/main'
+    needs: creneau
+    if: github.ref == 'refs/heads/main' && needs.creneau.outputs.served == 'non'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

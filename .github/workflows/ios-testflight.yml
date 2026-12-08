@@ -14,9 +14,15 @@ name: iOS — TestFlight
 # CI économe (décision du propriétaire du 18/11) : un envoi par soir au lieu d'un par merge, à 21:20 à Paris (traité par
 # Apple avant l'Alpha de 23:45 et la soumission bêta du lendemain), sauté si le code embarqué n'a pas changé depuis le
 # dernier envoi réussi ; le lancement manuel reste possible.
+# Rattrapage (08/12) : le cron de GitHub part de 1 à 19 h en retard et en saute parfois (03/12 et 07/12 au soir). Deux
+# heures de plus, 23:50 et 03:50 UTC ; la garde « créneau » (.github/scripts/nightly-slot/, dans le job garde, sur
+# Linux) ne laisse décider que la première exécution du créneau ouvert à 20:20 UTC : aucune minute Mac de plus quand le
+# cron du soir est passé. Recaler aussi le créneau (20:20) au changement d'heure.
 on:
   schedule:
     - cron: "20 20 * * *" # 21:20 à Paris (heure d'hiver)
+    - cron: "50 23 * * *" # rattrapage, sauté si le créneau du soir est déjà servi
+    - cron: "50 3 * * *"  # second rattrapage
   workflow_dispatch:
 
 permissions:
@@ -43,6 +49,7 @@ jobs:
     outputs:
       publication: ${{ steps.garde.outputs.publication }}
       changed: ${{ steps.diff.outputs.changed }}
+      served: ${{ steps.slot.outputs.served }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,6 +57,11 @@ jobs:
           filter: blob:none
       - id: garde
         run: fusion/garde.sh
+      - id: slot
+        working-directory: .
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node .github/scripts/nightly-slot/cli.mjs ios-testflight.yml 20:20
       - id: diff
         env:
           GH_TOKEN: ${{ github.token }}
@@ -61,7 +73,7 @@ jobs:
   testflight:
     name: Archive signée et envoi sur TestFlight
     needs: garde
-    if: needs.garde.outputs.publication == 'oui' && needs.garde.outputs.changed == 'oui'
+    if: needs.garde.outputs.publication == 'oui' && needs.garde.outputs.changed == 'oui' && needs.garde.outputs.served == 'non'
     runs-on: macos-latest
     timeout-minutes: 60
     environment: appstore

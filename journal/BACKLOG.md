@@ -3285,6 +3285,15 @@ textes exacts dans [`maquettes/accueil/`](maquettes/accueil/) (`TEXTES.md`, `maq
   (`decideNightly`, 7 tests dans `alphaGate.test.mjs`). Plus d'envoi à chaque merge ni à 07:13 ; plus d'espacement de
   24 h (CD-ALPHA-2 remplacé : le rythme quotidien en tient lieu) ; gel (`review-freeze.json`) et `ALPHA_AUTO` gardés ;
   `workflow_dispatch` gardé. Le test interne reçoit toujours chaque version.
+- [x] **CD-RATTRAPAGE** (08/12 07:30, en PR) : le cron de GitHub part de 1 à 19 h en retard (Alpha du 02/12 à 17:52
+  UTC, du 04/12 à 11:17) et en saute parfois (TestFlight du 03/12 au soir ; tous les crons du 07/12 au soir, y compris
+  « Votre avis » du 08/12 au matin, encore rien à 06:30 UTC). « Play — Alpha » gagne deux heures de rattrapage (01:17 et
+  05:17 UTC), « iOS — TestFlight » aussi (23:50 et 03:50 UTC) ; une garde commune (`.github/scripts/nightly-slot/`,
+  8 tests node:test lancés par « Tests ») ne laisse décider que la première exécution du créneau ouvert à 22:45 UTC
+  (Alpha) ou 20:20 UTC (TestFlight), réussie ou en échec ; un cron arrivé en retard après un rattrapage ne renvoie
+  rien (pas d'examen Google annulé, pas d'heure de Mac de plus, la garde tourne sur Linux). Lancement manuel : passe
+  toujours. **Au changement d'heure** (28/03/2027), recaler aussi les créneaux passés à la garde (22:45 et 20:20).
+  À vérifier : le premier soir où un rattrapage sert (résumé du job « Créneau du soir déjà servi ? »).
 - [x] **CD-ALPHA-7b** ✅ 10/11 12:35 : soldé. Constat : la fiche n'était plus partie depuis le 03/11 (gel puis porte de
   24 h comptant l'alpha du jour) ; titre « Halcya — digestion & bien-être » (#785) et avantages des abonnements
   (#816) en attente. Fiche et abonnements passent au **passage du soir** (crons 22:23 et 22:33 UTC, juste avant
