@@ -2,7 +2,8 @@
 
 **Type** : 🩹 · **Contrôle d'intégrité** : empreinte conforme (dd430fbd…) · **Android** : main **ec9aabe** (#1501,
 Tests, émulateurs, Play — abonnements verts) · **Alpha** : 101539 (06/12 au soir) reste la dernière ; « Play — Alpha »
-du 08/12 07:52 UTC vert · **TestFlight** : **1552.1552** en examen bêta depuis 07:31 UTC (relevé lancé ce run) ·
+du 08/12 07:52 UTC vert · **TestFlight** : **1552.1552** approuvée par Apple, en test chez « Testeurs Halcya » ; **1540.1540** expirée
+(gardées 1552.1552 et 1244.1244, build de la version App Store) ·
 **Parité** : 70 % (33/47, inchangée)
 
 ## Pourquoi
@@ -25,6 +26,8 @@ Aucune décision du propriétaire à livrer (POLISH-REVUE-16, PROP-SIM-19, 22, 2
   Les données de démo n'ont ni effet arrondi à zéro ni horizon verrouillé : les deux cas sont couverts par les tests.
 
 ## iPhone
+Relevé « TestFlight — examen bêta (relevé) » : 1552.1552 « examen APPROVED, IN_BETA_TESTING ». Puis « expiration des
+builds » (nettoyage, autorisation permanente) : « expirées : 1540.1540. La version de l'App Store n'a pas été touchée. »
 Code partagé, aucun correctif de `iphone/patches/` sur ces fichiers. Un build iOS sur simulateur à la sortie du
 brouillon ; merge au run suivant, après captures regardées des deux côtés.
 
@@ -33,6 +36,6 @@ Un build iOS de PR (≈ 30 min).
 
 ## Suite
 1. Run suivant : checks de la PR (Tests, émulateurs, build iOS), captures, merge.
-2. Relevé de l'examen bêta de 1552.1552 (lancé ce run) ; si acceptée, expirer les anciennes.
+2. TestFlight : rien à faire avant la build du soir (relevé et nettoyage faits ce run).
 3. Polish : POLISH-SIM-244 (Météo qui déborde, reproduire), 245, 246, 249.
 4. En attente du propriétaire : POLISH-REVUE-16, PROP-SIM-19, 22, 23, « go courbes ».
