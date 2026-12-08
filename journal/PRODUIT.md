@@ -437,6 +437,7 @@ digestive (`digestionOwn`) ; aucune entrée de l'estimateur du bien-être n'est 
 
 ## 5. Historique
 
+- **08/12 09:30** — **POLISH-SIM-247, 248** : Votre bien-être, un lien arrondi à zéro s'écrit « 0,0 pt » (plus « −0,0 pt » ; même règle dans Tendances › Jour) et « encore 7 jours » dit l'unité. Android et iPhone (code partagé).
 - **08/12 08:30** — Run « idées », journal seul : deux personas (Tout mesurer J1, iPhone seul ; Stressé et pressé J45, Samsung + Galaxy Watch). **POLISH-SIM-244 à 249** au BACKLOG (météo qui déborde à l'accueil, « 6 mois » contre « 30 jours », suivi iPhone sans le sommeil, « −0,0 pt », « encore 7 », rapport médecin d'un profil bien-être seul). « go courbes » et PROP-SIM-22 relevées encore. TestFlight 1552.1552 (07/12 au soir, envoyée à 06:50 UTC) soumise à l'examen bêta.
 - **08/12 06:30** — Outillage seul (aucun build iPhone) : **PERSONAS-OUTIL-9 soldée** (outil des personas : `--health=none` n'injecte plus de mesures Health Connect ; « tout mesurer » nomme la montre, Apple Watch sur iPhone, et la balance Withings à part). Revue en captures sombres (Réintroduction, Confort digestif, Votre bien-être › Sommeil, Sauvegarde, Nouveautés) sans défaut à corriger. « Votre avis » : 6 avis sur 7 jours, dont 5 compliments.
 - **08/12 04:30** — **POLISH-SIM-243** : Ma journée, « Vos apports jusqu'ici » sans kcal après « Ne pas compter les calories », et visible dès l'ouverture (la table nutritionnelle se charge seule). Android et iPhone (code partagé). #1496 mergée (v1072).

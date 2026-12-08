@@ -2125,10 +2125,12 @@ Idées détaillées, sources et notation impact × faisabilité : **`IDEES.md`**
       et « Avec une montre ou un bracelet : sommeil… »**, alors que juste en dessous « iPhone · Bien reçu : pas,
       dépense, durée du sommeil » (`suivi-sommeil.png`). La liste suit ce qui est reçu (sommeil de Santé compris) ;
       la ligne « Avec une montre » ne cite plus ce qui arrive déjà. Reproduire avec `--store=appstore`.
-    - [ ] **POLISH-SIM-247 — Votre bien-être › « Ce qui va avec » : « −0,0 pt »** (Activité, court terme ;
+    - [x] **POLISH-SIM-247 — Votre bien-être › « Ce qui va avec » : « −0,0 pt »** — FAIT 08/12 09:30 (`pts` passe par
+      `formatSigned` ; même règle pour `formatPoints` de Tendances › Jour ; tests rouges d'abord) (Activité, court terme ;
       `simulations/captures/2026-12-08-0830-stresse-et-presse-J45/liens-techniques.png`). Un effet qui s'arrondit à
       zéro s'écrit « 0,0 pt », comme `utils/format.js` le fait déjà ailleurs. Test rouge d'abord.
-    - [ ] **POLISH-SIM-248 — Votre bien-être : « 35 jours sur 42 avec votre bien-être noté ou lu, encore 7. »**
+    - [x] **POLISH-SIM-248 — Votre bien-être : « 35 jours sur 42 avec votre bien-être noté ou lu, encore 7. »** —
+      FAIT 08/12 09:30 (« encore 7 jours », « encore 1 jour »)
       (`votre-bien-etre.png`) : « encore 7 » ne dit pas quoi ; écrire « encore 7 jours ».
     - [ ] **POLISH-SIM-249 — Agir : « Tous vos essais figurent dans votre rapport médecin », Sauvegarde : « le rapport
       se remplit dès votre première note digestive ou votre premier repas »** (`sauvegarde.png`) : un profil bien-être

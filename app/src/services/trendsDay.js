@@ -14,7 +14,7 @@ import { toDisplay, scoreToChoice } from './mood/wellbeingScale'
 import { faceMoodEstimate } from './mood/faceMood'
 import { FACE_MOOD_MIN_READINGS } from './mood/faceMoodDays'
 import { gutLevelLabel, isGutDayNote } from './today'
-import { formatDuration } from '../utils/format'
+import { formatDuration, formatSigned } from '../utils/format'
 import { appLocale } from '../i18n/locale.js'
 
 const DAY_MS = 86_400_000
@@ -235,8 +235,8 @@ export function contributionText(c) {
 
 /** Points sur 5 avec leur signe et l'unité : « −0,29 pt ». */
 export function formatPoints(v) {
-  const n = Math.abs(v).toLocaleString(appLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-  return `${v > 0 ? '+' : '−'}${n} pt`
+  // POLISH-SIM-247 : un effet qui s'arrondit à zéro s'écrit « 0,00 pt », jamais « −0,00 pt ».
+  return `${formatSigned(v, 2)} pt`
 }
 
 /** POLISH-SIM-71 : en dessous, un effet ne se montre pas (« −0,02 pt » sur une note sur 5 ne dit rien). */

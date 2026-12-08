@@ -154,6 +154,9 @@ describe('« Ce qui a pu peser » dit ce qui s’est passé (T4)', () => {
   it('valeur en points sur 5, avec l’unité « pt »', () => {
     expect(formatPoints(-0.29)).toBe('−0,29 pt')
     expect(formatPoints(0.4)).toBe('+0,40 pt')
+    // POLISH-SIM-247 : jamais « −0,00 pt »
+    expect(formatPoints(-0.001)).toBe('0,00 pt')
+    expect(formatPoints(0)).toBe('0,00 pt')
   })
 })
 

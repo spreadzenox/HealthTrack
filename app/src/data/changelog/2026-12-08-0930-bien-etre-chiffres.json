@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-08",
+  "kind": "correctif",
+  "title": "Votre bien-être : des chiffres qui se lisent d'un coup",
+  "items": [
+    "Un lien qui s'arrondit à zéro s'écrit « 0,0 pt », sans signe moins devant.",
+    "Le compte des jours qui manquent dit l'unité : « encore 7 jours »."
+  ]
+}
