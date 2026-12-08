@@ -319,6 +319,9 @@ button.trends-chip {
   justify-self: end;
   font-size: 0.75rem;
   color: var(--text-muted);
+  /* POLISH-SIM-242 : une ligne longue se coupe en deux moitiés alignées à droite, jamais un mot seul en dessous */
+  text-align: right;
+  text-wrap: balance;
 }
 
 .trends-detail-value {
