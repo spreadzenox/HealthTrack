@@ -238,6 +238,32 @@ describe('personaEntries', () => {
     }
   })
 
+  it('PERSONAS-OUTIL-9 : montre + balance (full) : la montre et la balance ont chacune leur app (Apple Watch sur iPhone)', () => {
+    const names = (store) => new Set(personaEntries(demo, { day: 14, equipment: 'full', store, now })
+      .filter((e) => e.source === 'health_connect').map((e) => e.payload?.sourceName))
+    expect([...names('play')].sort()).toEqual(['Fitbit', 'Withings'])
+    expect([...names('appstore')].sort()).toEqual(['Apple Watch', 'Withings'])
+    const steps = personaEntries(demo, { day: 14, equipment: 'full', store: 'appstore', now }).filter((e) => e.type === 'steps')
+    expect(steps.length).toBeGreaterThan(0)
+    expect(steps.every((e) => e.payload.sourceName === 'Apple Watch')).toBe(true)
+  })
+
+  it('PERSONAS-OUTIL-9 : --health=none, rien n\'arrive par Health Connect (ni pas, ni sommeil, ni pesée), au jour 1 comme après', () => {
+    for (const day of [1, 14]) {
+      for (const equipment of ['phone', 'watch', 'full', 'phone-scale']) {
+        const list = personaEntries(demo, { day, equipment, health: 'none', now })
+        expect(list.some((e) => e.source === 'health_connect' || e.source === 'withings')).toBe(false)
+      }
+    }
+    const t = types(personaEntries(demo, { day: 14, equipment: 'watch', health: 'none', now }))
+    expect(t.has('wellbeing')).toBe(true) // ce qui est noté dans l'app reste
+    expect(t.has('weather')).toBe(true)
+    // la montre Huawei en direct ne passe pas par Health Connect : elle reste
+    const huawei = personaEntries(demo, { day: 14, equipment: 'huawei', health: 'none', now })
+    expect(huawei.some((e) => e.source === 'huawei_watch')).toBe(true)
+    expect(huawei.some((e) => e.source === 'health_connect')).toBe(false)
+  })
+
   it('refuse un profil de saisie inconnu', () => {
     expect(() => personaEntries(demo, { day: 14, equipment: 'phone', now, notes: 'jamais' })).toThrow(/inconnu/)
   })
