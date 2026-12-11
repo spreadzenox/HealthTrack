@@ -27,30 +27,28 @@ describe('readGutNotes (POLISH-SIM-32)', () => {
 })
 
 describe('DigestBlock (AUJ-4)', () => {
-  it('avant les analyses : le compte à rebours, ce qu’elles cherchent, N sur 28 et « Noter ma digestion »', async () => {
+  it('avant les analyses : la prochaine étape, ce qu’elles cherchent, N sur 14 et « Noter ma digestion »', async () => {
     const onNote = vi.fn()
     wrap({ onNote, read: async () => [note(1), note(2), note(3, 'pain')] })
-    expect(await screen.findByRole('heading', { name: 'Encore 25 jours notés avant vos pistes digestives' })).toBeInTheDocument()
+    // PROP-SIM-22 : une seule échéance, la même phrase qu'Objectifs
+    expect(await screen.findByRole('heading', { name: 'Premier score dans 11 jours notés' })).toBeInTheDocument()
     expect(screen.getByText(/cherchera quels facteurs sont statistiquement liés à votre confort digestif\./)).toBeInTheDocument()
     expect(screen.getByText('3')).toBeInTheDocument()
     // POLISH-SIM-32 : quelle fenêtre ? Aucune : tous les jours notés comptent, d'affilée ou non
-    // POLISH-COMPTE-SUR : « 3 sur 28 », comme la carte d'Objectifs
-    expect(screen.getByText('3').parentElement).toHaveTextContent('3 sur 28 jours notés, pas forcément d’affilée')
+    // POLISH-COMPTE-SUR : « 3 sur 14 », comme la carte d'Objectifs ; la barre compte vers le premier score
+    expect(screen.getByText('3').parentElement).toHaveTextContent('3 sur 14 jours notés, pas forcément d’affilée')
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '3')
-    // POLISH-SIM-102, UPG-7 : les deux paliers nommés, comme dans Objectifs
-    // R29-ORDINAL : les ordinaux passent par <Ordinal> (exposant), le texte se lit sur le paragraphe entier
-    const steps = document.querySelector('.digest-steps')
-    expect(steps.textContent).toBe('Premier score au 14e jour noté, pistes au 28e.')
-    expect(steps.querySelectorAll('.ordinal sup')).toHaveLength(2)
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuemax', '14')
+    expect(document.body.textContent).not.toMatch(/28|pistes au/i)
     fireEvent.click(screen.getByRole('button', { name: 'Noter ma digestion' }))
     expect(onNote).toHaveBeenCalled()
   })
 
-  it('POLISH-SIM-102 : après 14 jours notés, le score est dans Objectifs, les pistes au 28e', async () => {
+  it('PROP-SIM-22 : après 14 jours notés, seules les pistes restent, la barre compte vers le 28e', async () => {
     wrap({ read: async () => Array.from({ length: 15 }, (_, i) => note(i + 1)) })
-    await screen.findByRole('heading', { name: 'Encore 13 jours notés avant vos pistes digestives' })
-    expect(document.querySelector('.digest-steps').textContent).toBe('Votre score de confort est dans Objectifs. Pistes au 28e jour noté.')
-    expect(document.body.textContent).not.toMatch(/Premier score au 14e/)
+    await screen.findByRole('heading', { name: 'Vos pistes dans 13 jours notés' })
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuemax', '28')
+    expect(document.body.textContent).not.toMatch(/Premier score/)
   })
 
   it('ni délais, ni correction statistique, ni minimum', async () => {

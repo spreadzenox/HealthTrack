@@ -617,6 +617,18 @@ a.cmp-sheet-btn {
   font-size: 0.9rem;
 }
 
+/* PROP-SIM-22 : l'étiquette du confort digestif, seule, après la première semaine (tokens : clair et sombre) */
+.cmp-island-tag {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  background: var(--peach-bg);
+  color: var(--peach-text);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
 .cmp-week-ready {
   background: var(--tone-bg);
   color: var(--tone-text);

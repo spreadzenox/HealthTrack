@@ -1,16 +1,16 @@
 /**
- * Bloc digestif de l'Accueil (AUJ-4, revue design du 07/11). Avant les analyses : « Vos analyses digestives arrivent
- * dans N jours », ce qu'elles chercheront, « N sur 28 jours notés, pas forcément d'affilée » (POLISH-COMPTE-SUR : comme la carte d'Objectifs), un bouton « Noter ma digestion »
+ * Bloc digestif de l'Accueil (AUJ-4, revue design du 07/11). Avant les analyses : la prochaine étape seulement
+ * (PROP-SIM-22, `nextMilestone` : « Premier score dans N jours notés », puis « Vos pistes dans N jours notés »), ce
+ * qu'elles chercheront, « N sur 14 jours notés, pas forcément d'affilée » vers cette étape (POLISH-COMPTE-SUR : comme la carte d'Objectifs), un bouton « Noter ma digestion »
  * (le même geste que « Digestion » du bandeau d'ajout) et le rappel du soir. Les notes du jour se lisent sur un petit
  * graphique (une pastille par note, à son heure). Une fois les analyses prêtes : une ligne qui ouvre Analyses ›
  * Digestion (leçon 16 : les résultats n'ont qu'une maison), titrée selon l'état réel (POLISH-SIM-52). Ni délais, ni correction statistique, ni minimum ici.
  * Couleur du thème digestion (pêche, leçon 12).
  */
-import Ordinal from './Ordinal'
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { APP_NAME } from '../config/brand'
-import { FIRST_SCORE_DAY } from '../config/firstResults'
+import { nextMilestone } from '../config/firstResults'
 import { readGutNotes } from '../services/gutNotes'
 import { getCalorieGoal } from '../settings/calorieGoal'
 import { GUT_TYPE, gutEveningCheck, gutLevelLabel, gutNotesProgress, isGutDayNote } from '../services/today'
@@ -124,6 +124,8 @@ export default function DigestBlock({ onNote, read = readGutNotes, summary: summ
   const dayNote = gutEveningCheck(entries, now || new Date()).done
   const hasLinks = (summary?.gut?.length ?? 0) > 0
   const ready = bar.ready || hasLinks
+  // PROP-SIM-22 : avant le 28e jour noté, seule la prochaine étape (score, puis pistes) ; la barre compte vers elle
+  const next = nextMilestone('digestion', bar.days)
   // POLISH-SIM-52 : « prêtes » seulement avec un lien net ; sinon une phrase vraie (Analyses jamais ouvert : rien de connu)
   const readyTitle = hasLinks
     ? 'Vos analyses digestives sont prêtes'
@@ -138,25 +140,16 @@ export default function DigestBlock({ onNote, read = readGutNotes, summary: summ
         </Link>
       ) : (
         <>
-          <h2 id="digest-title" className="digest-title">
-            {keepWhole(`Encore ${bar.remaining} jour${bar.remaining > 1 ? 's' : ''} noté${bar.remaining > 1 ? 's' : ''} avant vos pistes digestives`)}
-          </h2>
+          <h2 id="digest-title" className="digest-title">{keepWhole(next.text)}</h2>
           <p className="digest-text">
             {APP_NAME} cherchera quels facteurs sont statistiquement liés à votre confort digestif.
           </p>
-          <div className="digest-progress" role="progressbar" aria-valuemin={0} aria-valuemax={bar.target}
-            aria-valuenow={bar.days} aria-label="Jours avec une note digestive">
-            <div className="digest-progress-bar" style={{ width: `${(bar.days / bar.target) * 100}%` }} />
+          <div className="digest-progress" role="progressbar" aria-valuemin={0} aria-valuemax={next.need}
+            aria-valuenow={next.have} aria-label="Jours avec une note digestive">
+            <div className="digest-progress-bar" style={{ width: `${(next.have / next.need) * 100}%` }} />
           </div>
           <p className="digest-count">
-            <span className="mono">{bar.days}</span> sur <span className="mono">{bar.target}</span> jours notés, pas forcément d’affilée
-          </p>
-          {/* POLISH-SIM-102, UPG-7 : les deux paliers nommés, comme dans Objectifs ; POLISH-SIM-149 : le titre dit
-              « pistes » comme ce palier et la visite */}
-          <p className="digest-steps">
-            {bar.days < FIRST_SCORE_DAY.digestion
-              ? <>Premier score au <Ordinal n={FIRST_SCORE_DAY.digestion} /> jour noté, pistes au <Ordinal n={bar.target} />.</>
-              : <>Votre score de confort est dans Objectifs. Pistes au <Ordinal n={bar.target} /> jour noté.</>}
+            <span className="mono">{next.have}</span> sur <span className="mono">{next.need}</span> jours notés, pas forcément d’affilée
           </p>
         </>
       )}

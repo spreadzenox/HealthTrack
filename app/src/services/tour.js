@@ -1,7 +1,7 @@
 /**
  * Visite guidée (ACC-8) : étapes et relance (« Voir un exemple »), hors du composant.
  */
-import { FIRST_RESULTS_DAY, FIRST_SCORE_DAY } from '../config/firstResults'
+import { FIRST_RESULTS_DAY, nextMilestone } from '../config/firstResults'
 import { APP_NAME } from '../config/brand'
 import { healthStoreName } from './onboardingFlow'
 import { loadOnboarding } from '../settings/onboarding'
@@ -37,8 +37,9 @@ const W = FIRST_RESULTS_DAY.wellbeing
 // Refonte, étape 7b : les journées se voient dans Données › Tendances, vue Jour (le Journal jour par jour est retiré)
 export const DAY_ROUTE = '/tendances?vue=jour'
 const D = FIRST_RESULTS_DAY.digestion
-const SW = FIRST_SCORE_DAY.wellbeing
-const SD = FIRST_SCORE_DAY.digestion
+// PROP-SIM-22 : une étape par objectif, une seule échéance chacune (la prochaine, la phrase de nextMilestone)
+const firstStep = (key) => nextMilestone(key, 0).text
+const lower = (t) => t.charAt(0).toLowerCase() + t.slice(1)
 
 /**
  * Étapes (textes exacts de la maquette v3, journal/maquettes/accueil/TEXTES.md § 08). `days` : écran rempli de
@@ -54,14 +55,14 @@ export function tourSteps({ hc, face, gut }) {
     { route: DAY_ROUTE, title: 'Vos journées', text: 'Chacune de vos journées sera gardée ici.', button: `Exemple au jour ${W}` },
     { route: DAY_ROUTE, days: W, reveal: true, anchor: '.trends-detail', title: 'Une journée d’un coup d’œil', text: 'Touchez un jour pour revoir vos notes et vos repas.', button: 'Suivant' },
     // REFONTE-6a-2 : l'onglet Objectifs s'ouvre sur sa vue d'ensemble, la visite aussi ; le détail du bien-être ensuite
-    { route: '/recommendations', title: 'Objectifs', text: gut ? `Bien-être : un score après ${SW} jours notés, des pistes après ${W}. Digestion : ${SD} et ${D}.` : `Un premier score après ${SW} jours notés, vos pistes après ${W}.`, button: `Exemple au jour ${W}` },
+    { route: '/recommendations', title: 'Objectifs', text: gut ? `Un score par objectif. Bien-être : ${lower(firstStep('wellbeing'))}.` : `${firstStep('wellbeing')}.`, button: `Exemple au jour ${W}` },
     { route: '/recommendations', days: W, reveal: true, anchor: '.objectives-list', title: `Au jour ${W} : vos scores`, text: 'Un score sur 5 par objectif. Touchez-en un pour voir ses pistes.', button: 'Suivant' },
     { route: '/recommendations/bien-etre', days: W, anchor: '[aria-labelledby="reco-pistes-wellbeing"]', title: 'Vos premières pistes', text: 'Ce qui va avec vos bons et vos mauvais jours. Des pistes, pas des causes.', button: 'Suivant' },
     { route: '/recommendations/bien-etre', days: W, anchor: '[aria-labelledby="reco-weigh-wellbeing"]', title: 'Le détail de chaque piste', text: 'De combien chaque facteur joue sur votre bien-être, en points sur 5.', button: 'Suivant' },
   ]
   if (gut) {
     steps.push(
-      { route: '/recommendations/ventre', title: 'Votre digestion', text: `Son score après ${SD} jours notés, ses pistes après ${D}, dont 5 avec une gêne.`, button: `Exemple au jour ${D}` },
+      { route: '/recommendations/ventre', title: 'Votre digestion', text: `${firstStep('digestion')}. Toutes les étapes sont dans « Comment c’est calculé ».`, button: `Exemple au jour ${D}` },
       { route: '/recommendations/ventre', days: D, reveal: true, anchor: '[aria-labelledby="reco-weigh-digestion"]', title: `Au jour ${D} : ce qui va avec votre ventre`, text: 'Repas, sommeil, écran : ce qui va avec vos jours calmes et vos jours de gêne.', button: 'Suivant' },
     )
   }

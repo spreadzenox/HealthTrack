@@ -150,8 +150,8 @@ describe('Objectifs, vue d’ensemble (refonte « Compagnon », étape 6a)', () 
     expect(card).toHaveTextContent('Confort digestif')
     expect(card).toHaveTextContent('Premier score dans 1 jour noté')
     expect(card).toHaveTextContent('13 sur 14 jours notés')
-    // POLISH-SIM-102, UPG-7 : les deux paliers nommés, comme dans Ma journée
-    expect(card).toHaveTextContent('Pistes au 28e jour noté. 13 sur 14 jours notés')
+    // PROP-SIM-22 : la prochaine étape seulement, le jour des pistes est dans « Comment c'est calculé »
+    expect(card).not.toHaveTextContent(/Pistes au|pistes dans|gêne/)
     expect(card).not.toHaveTextContent('plus de recul')
     expect(card).toHaveAttribute('href', '/recommendations/ventre')
     expect(document.body.textContent).not.toMatch(/ventre/i)

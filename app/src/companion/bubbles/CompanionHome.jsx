@@ -265,8 +265,15 @@ function Flower({ f, small, big }) {
   )
 }
 
+/**
+ * PROP-SIM-22 : un seul compte à rebours à la fois. Pendant la première semaine, la barre « Jour N sur 7 » reste seule ;
+ * l'étiquette du confort digestif attend la fin de la semaine pour paraître, puis reste jusqu'au premier score.
+ */
 function FirstWeekCard({ week, gut, name, onOpenGift }) {
-  if (week.state === 'done') return null
+  if (week.state === 'done') {
+    if (!gut || !(gut.daysLeft > 0)) return null
+    return <p className="cmp-island-tag" data-tone="peach" data-testid="cmp-gut-next">{digestionCountdown(gut.daysLeft)}</p>
+  }
   if (week.state === 'ready') {
     return (
       <section className="cmp-week cmp-week-ready" data-tone="mint" aria-labelledby="cmp-week-ready">
@@ -304,7 +311,6 @@ function FirstWeekCard({ week, gut, name, onOpenGift }) {
           <button type="button" className="cmp-week-open" onClick={onOpenGift}>Ouvrir</button>
         </p>
       )}
-      {gut && gut.daysLeft > 0 && <p className="cmp-week-text">{digestionCountdown(gut.daysLeft)}</p>}
     </section>
   )
 }

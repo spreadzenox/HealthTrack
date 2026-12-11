@@ -177,12 +177,13 @@ describe('visite guidée sur les vrais écrans (ACC-8)', () => {
     }
   })
 
-  it('étape Objectifs : le score et les pistes, chacun à son jour, pour chaque objectif (POLISH-SIM-15, REFONTE-6d)', () => {
+  it('PROP-SIM-22 : une étape par objectif, une seule échéance chacune', () => {
     const analyses = (gut) => tourSteps({ hc: true, face: false, gut }).find((s) => s.title === 'Objectifs').text
-    expect(analyses(false)).toBe('Un premier score après 7 jours notés, vos pistes après 14.')
-    expect(analyses(true)).toBe('Bien-être : un score après 7 jours notés, des pistes après 14. Digestion : 14 et 28.')
+    expect(analyses(false)).toBe('Premier score dans 7 jours notés.')
+    expect(analyses(true)).toBe('Un score par objectif. Bien-être : premier score dans 7 jours notés.')
     const gut = tourSteps({ hc: true, face: false, gut: true }).find((s) => s.title === 'Votre digestion').text
-    expect(gut).toBe('Son score après 14 jours notés, ses pistes après 28, dont 5 avec une gêne.')
+    expect(gut).toBe('Premier score dans 14 jours notés. Toutes les étapes sont dans « Comment c’est calculé ».')
+    expect(gut).not.toMatch(/28|gêne/)
   })
 })
 
