@@ -772,7 +772,13 @@
 
 - Sur l'iPhone 12 : toucher « Prendre une photo » (repas) et « Utiliser ma position approximative » (Météo) ; les phrases d'usage sont en place depuis le 28/10 (PR #45), le simulateur n'a ni caméra ni position réelle.
 
-- Raccourci ou widget « Lire mon bien-être » pour compenser l'absence de lecture au déverrouillage.
+- **Plus de lectures du visage sans rien demander (décision du propriétaire du 11/12, après le modèle maison)** : pas
+  de raccourci ni d'automatisation à régler (« on ne vise pas des techos »). ① VISAGE-PREMIER-PLAN : lire le visage
+  chaque fois que Halcya revient au premier plan, quelques images pendant l'usage, pas seulement au lancement (vérifier
+  d'abord ce que fait l'app aujourd'hui). ② VISAGE-RAPPELS : 2 ou 3 rappels facultatifs par jour à heures variées
+  (« Un coup d'œil ? ») ; un toucher ouvre Halcya, lecture en 2 secondes ; proposé une fois à l'accueil comme le rappel
+  du soir, coupable dans Paramètres › Rappels. Lecture au déverrouillage impossible sur iPhone (pas d'évènement de
+  déverrouillage ni de caméra en arrière-plan pour une app).
 - Apple Watch : HealthKit couvre déjà sommeil, FC, VFC, pas — atout de la version iOS.
 - Huawei Santé sur iOS écrit une partie de ses données dans Santé : vérifier lesquelles (sommeil ? VFC ?).
   **8/11 15:10 : premier passage iPhone** (v911, deux simulations J45 en iPhone seul : persona 6 « maigrir » et 4
