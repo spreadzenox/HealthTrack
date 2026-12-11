@@ -87,13 +87,26 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           HEAD_REF: ${{ github.head_ref }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then echo "changed=oui" >> "$GITHUB_OUTPUT"; exit 0; fi
           SPEC=(":(top)iphone" ":(top)app" ":(top)relay" ":(top).github/workflows/ios-build.yml"
             ":(top,exclude)app/android" ":(top,exclude)app/store" ":(top,exclude)app/scripts/visual/visual-check.mjs" ":(top,exclude,glob)app/**/*.md" ":(top,exclude)iphone/journal"
             ":(top,exclude,glob)iphone/**/*.md" ":(top,exclude)iphone/store" ":(top,exclude)iphone/site" ":(top,exclude)iphone/fusion" ":(top,exclude)relay/src/launch-period.json" ":(top,exclude)relay/test")
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            iphone/scripts/pr-changed.sh ios-build.yml "Build iOS (simulateur) et captures" "${SPEC[@]}"
+            # Option 1 du propriétaire (11/12) : sur une PR, le build macOS seulement si elle touche iphone/ ou le code natif
+            # partagé (dépendances, correctifs de paquets, config Capacitor). Le code web partagé seul est vérifié ici par
+            # le job Ubuntu (correctifs iOS appliqués, tests, lint) puis par le build du soir sur main.
+            NATIF=(":(top)iphone" ":(top)app/package.json" ":(top)app/package-lock.json" ":(top)app/patches"
+              ":(top)app/capacitor.config.json" ":(top).github/workflows/ios-build.yml"
+              ":(top,exclude)iphone/journal" ":(top,exclude,glob)iphone/**/*.md" ":(top,exclude)iphone/store"
+              ":(top,exclude)iphone/site" ":(top,exclude)iphone/fusion")
+            if [ -z "$(git diff --no-renames --name-only "$BASE_SHA...$HEAD_SHA" -- "${NATIF[@]}" | head -1)" ]; then
+              echo "changed=non" >> "$GITHUB_OUTPUT"
+              echo "La PR ne touche ni iphone/ ni le code natif : build macOS sauté, vérifié par le build du soir sur main"
+              exit 0
+            fi
+            iphone/scripts/pr-changed.sh ios-build.yml "Build iOS (simulateur) et captures" "${NATIF[@]}"
           else
             iphone/scripts/main-changed.sh ios-build.yml "${SPEC[@]}"
           fi
