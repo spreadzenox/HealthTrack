@@ -74,8 +74,8 @@ export function loadConfig(env = process.env) {
     models: list(env.VERTEX_MODELS, ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']),
     // Flash-Lite : 30 s au plus, pour que Gold (25 s) puis son secours tiennent dans les 60 s de Cloud Run
     timeoutMs: int(env.VERTEX_TIMEOUT_MS, 30_000),
-    // Gold (31/10) : dernier Flash de la zone eu, réflexion MEDIUM, ~25 s avant de passer à Flash-Lite
-    goldModels: list(env.GOLD_MODELS, ['gemini-3.8-flash']),
+    // Gold : gemini-4-hydrogen en zone eu (réflexion MEDIUM, ~25 s) puis gemini-3.8-flash en secours Gold, avant Flash-Lite
+    goldModels: list(env.GOLD_MODELS, ['gemini-4-hydrogen', 'gemini-3.8-flash']),
     goldLocations: list(env.GOLD_LOCATIONS, ['eu']),
     goldThinkingLevel: env.GOLD_THINKING_LEVEL || 'MEDIUM',
     goldTimeoutMs: int(env.GOLD_TIMEOUT_MS, 25_000),

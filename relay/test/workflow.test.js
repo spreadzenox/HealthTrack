@@ -44,9 +44,11 @@ test('workflow relais : Play Integrity déployé en mode observe (jalon 6b-2)', 
   assert.equal(vars.INTEGRITY_MODE, 'observe')
 })
 
-test('workflow relais : Gold sur le dernier Flash de la zone eu, réflexion MEDIUM, plafonds de coût (31/10)', () => {
+test('workflow relais : Gold sur gemini-4-hydrogen puis gemini-3.8-flash en zone eu, réflexion MEDIUM, plafonds de coût', () => {
   const vars = Object.fromEntries(envVars().map((item) => item.split(/=(.*)/s).slice(0, 2)))
-  assert.equal(vars.GOLD_MODELS, 'gemini-3.8-flash')
+  assert.equal(vars.GOLD_MODELS, 'gemini-4-hydrogen,gemini-3.8-flash')
+  assert.deepEqual(loadConfig({ GOLD_MODELS: vars.GOLD_MODELS }).goldModels, ['gemini-4-hydrogen', 'gemini-3.8-flash'])
+  assert.deepEqual(loadConfig({}).goldModels, ['gemini-4-hydrogen', 'gemini-3.8-flash'])
   assert.equal(vars.GOLD_LOCATIONS, 'eu')
   assert.equal(vars.GOLD_THINKING_LEVEL, 'MEDIUM')
   assert.equal(vars.GOLD_MONTHLY_EUR, '15')
