@@ -9,6 +9,20 @@ const LOG = [
 ]
 
 describe('changelog par variante (VC-5)', () => {
+  it.each(['play', 'appstore', 'sideload'])('%s masque les entrées marquées hidden', (distribution) => {
+    const visible = { id: '2026-12-11-1200-visible' }
+    const hidden = { id: '2026-12-11-1230-masquee', hidden: true }
+    expect(changelogFor([hidden, visible], distribution)).toEqual([visible])
+  })
+
+  it.each(['play', 'appstore', 'sideload'])('%s masque les deux notes sur la lecture du visage', (distribution) => {
+    const visibleIds = changelogFor(ALL_CHANGELOG, distribution).map((e) => e.id)
+    for (const id of ['2026-12-11-1230-humeur-maison', '2026-12-11-1430-retrait-ancien-modele-visage']) {
+      expect(ALL_CHANGELOG.find((e) => e.id === id)?.hidden, id).toBe(true)
+      expect(visibleIds).not.toContain(id)
+    }
+  })
+
   it('sideload : tout l’historique, sauf les entrées réservées à play', () => {
     expect(changelogFor(LOG, 'sideload').map((e) => e.id)).toEqual(['2026-10-25-0100-c', '2026-10-24-0100-a', '2026-10-20-0100-old'])
   })

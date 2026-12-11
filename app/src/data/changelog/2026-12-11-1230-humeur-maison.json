@@ -1,6 +1,7 @@
 {
   "date": "2026-12-11",
   "kind": "amélioration",
+  "hidden": true,
   "title": "Lecture du visage : un modèle d'humeur fait maison",
   "items": [
     "L'humeur et l'éveil lus sur le visage viennent désormais d'un petit modèle conçu pour Halcya, appris sans aucune photo à partir des expressions décrites par la recherche.",
