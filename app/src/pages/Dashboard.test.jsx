@@ -87,9 +87,10 @@ const loaded = () => waitFor(() => expect(screen.queryByText('Chargement des don
 
 describe('Dashboard', () => {
   beforeEach(async () => {
-    const { listEntries, countEntries } = await import('../storage/localHealthStorage')
-    listEntries.mockResolvedValue([])
-    countEntries.mockResolvedValue(0)
+    const { listEntries, countEntries, createEntry } = await import('../storage/localHealthStorage')
+    listEntries.mockReset().mockResolvedValue([])
+    countEntries.mockReset().mockResolvedValue(0)
+    createEntry.mockReset()
     analysis.last = null
     analysis.computed = null
   })
@@ -232,6 +233,33 @@ describe('Dashboard', () => {
     fireEvent.click(within(list).getByRole('button', { name: 'Déjà noté (1)' }))
     fireEvent.click(within(list).getByRole('button', { name: /Bien-être · 4 sur 5/ }))
     expect(screen.getByText('Édition de l’entrée 7')).toBeInTheDocument()
+  })
+
+  it('Ma journée : enregistre la pesée et rafraîchit les données du jour sans recharger', async () => {
+    const { listEntries, createEntry } = await import('../storage/localHealthStorage')
+    const entries = []
+    listEntries.mockImplementation(async ({ type } = {}) => type ? entries.filter((row) => row.type === type) : entries)
+    createEntry.mockImplementationOnce(async (entry) => entries.push({ ...entry, id: 1 }))
+    render(
+      <BrowserRouter>
+        <Dashboard view="day" />
+        <Dashboard view="home" />
+      </BrowserRouter>,
+    )
+    await loaded()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Autre chose' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Noter mon poids' }))
+    fireEvent.change(await screen.findByRole('textbox', { name: 'Poids (kg)' }), { target: { value: '72,8' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
+
+    expect(await screen.findByRole('link', { name: /Poids.*72,8 kg/ })).toBeInTheDocument()
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(screen.getByRole('heading', { name: 'Ma journée' })).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Autre chose' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Noter mon poids' }))
+    expect(await screen.findByRole('textbox', { name: 'Poids (kg)' })).toHaveValue('72,8')
   })
 
   it('Ma journée : une habitude suivie se note par oui ou non, et la réponse se retire (refonte étape 4)', async () => {

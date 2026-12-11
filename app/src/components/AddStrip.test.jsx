@@ -82,6 +82,27 @@ describe('AddStrip (nouvel écran Aujourd’hui du 07/11) : le seul endroit pour
     expect(screen.getByText('food décrire /ma-journee')).toBeInTheDocument()
   })
 
+  it('propose « Noter mon poids » en tête d’« Autre chose » et revient au bandeau à la fermeture', () => {
+    view({ digestion: null })
+    const other = screen.getByRole('button', { name: 'Autre chose' })
+    fireEvent.click(other)
+    const menu = screen.getByRole('dialog', { name: 'Autre chose' })
+    expect(within(menu).getByRole('button', { name: 'Fermer' })).toHaveFocus()
+    const weight = within(menu).getByRole('button', { name: 'Noter mon poids' })
+    const meal = within(menu).getByRole('link', { name: 'Décrire un repas' })
+    expect(weight.parentElement.firstElementChild).toBe(weight)
+    expect(weight.nextElementSibling).toBe(meal)
+    fireEvent.click(weight)
+
+    const sheet = screen.getByRole('dialog', { name: 'Mon poids' })
+    expect(screen.queryByRole('dialog', { name: 'Autre chose' })).toBeNull()
+    const close = within(sheet).getByRole('button', { name: 'Fermer' })
+    expect(close).toHaveFocus()
+    fireEvent.keyDown(close, { key: 'Escape' })
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(other).toHaveFocus()
+  })
+
   it('sans fenêtre de digestion fournie, pas de bouton « Digestion »', () => {
     view({ digestion: null })
     expect(screen.queryByRole('button', { name: 'Digestion' })).toBeNull()

@@ -172,5 +172,7 @@ button.add-sheet-item {
   cursor: pointer;
 }
 
+button.add-sheet-weight { color: var(--rose-label); }
+
 /* Le titre est celui de la fenêtre : pas de second « Ma digestion » ni de bouton « détails » dans la fenêtre. */
 .add-sheet .today-card-head { display: none; }
