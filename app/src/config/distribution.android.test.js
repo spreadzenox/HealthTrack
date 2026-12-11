@@ -146,7 +146,10 @@ describe('variantes Android play / sideload', () => {
     expect(release).toMatch(/HT_UPLOAD_KEYSTORE[\s\S]*signingConfigs\.upload[\s\S]*else if \(releaseDebugSign\)/)
     const rules = read('proguard-rules.pro')
     expect(rules).toMatch(/^-keepattributes SourceFile,LineNumberTable/m)
-    expect(rules).toMatch(/^-keep class ai\.onnxruntime\.\*\* \{ \*; \}/m)
+    expect(rules).toMatch(/^-keep class com\.google\.ai\.edge\.litert\.\*\* \{ \*; \}/m)
+    // HUMEUR-MAISON : ONNX Runtime (HSEmotion) retiré, ni dépendance ni règle
+    expect(rules).not.toMatch(/onnxruntime/)
+    expect(gradle).not.toMatch(/onnxruntime/)
     expect(rules).toMatch(/^-keep class org\.tensorflow\.lite\.\*\* \{ \*; \}/m)
     // jamais tout garder : l'obscurcissement exigé par Google Play tomberait à zéro
     expect(rules).not.toMatch(/^-keep[a-z]* class \*\* /m)

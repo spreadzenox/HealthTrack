@@ -42,7 +42,9 @@ describe('licences des composants de tiers (LICENCES-TIERCES)', () => {
 
   it('version sideload : modèles nommés, pas de Play Billing', () => {
     const text = JSON.stringify(licenseSections(featuresFor('sideload')))
-    expect(text).toMatch(/HSEmotion/)
+    expect(text).toMatch(/MediaPipe/)
+    // HUMEUR-MAISON : HSEmotion et ONNX Runtime retirés
+    expect(text).not.toMatch(/HSEmotion|Savchenko|ONNX/)
     expect(text).not.toMatch(/Play Billing/)
   })
 
@@ -63,9 +65,9 @@ describe('licences des composants de tiers (LICENCES-TIERCES)', () => {
     expect(text).toMatch(/Nunito/)
   })
 
-  it('Android : les deux modèles du visage restent cités (seul l’iPhone tait valence et éveil)', () => {
+  it('Android : la détection du visage seule (valence et éveil : modèle maison, sans licence tierce)', () => {
     const face = licenseSections(featuresFor('play'), storeFor('play')).find((s) => s.title === 'Lecture du visage')
-    expect(face.items).toHaveLength(2)
+    expect(face.items.map((m) => m.name)).toEqual(['Détection du visage (Google)'])
   })
 
   it('Android : la variante play garde ses bibliothèques Android avec le magasin par défaut', () => {

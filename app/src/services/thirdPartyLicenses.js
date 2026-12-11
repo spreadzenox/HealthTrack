@@ -39,7 +39,6 @@ export const NPM_LICENSES = [
 export const ANDROID_LICENSES = [
   { name: 'AndroidX', artifacts: ['androidx.'], license: 'Apache-2.0' },
   { name: 'LiteRT', artifacts: ['com.google.ai.edge.litert:'], license: 'Apache-2.0' },
-  { name: 'ONNX Runtime', artifacts: ['com.microsoft.onnxruntime:'], license: 'MIT' },
   { name: 'Google Play Billing, Play Integrity', artifacts: ['com.android.billingclient:', 'com.google.android.play:'],
     license: 'Android SDK', play: true },
 ]
@@ -50,15 +49,15 @@ export const IOS_LICENSES = [
   { name: 'Capacitor pour iOS', license: 'MIT', note: 'Paquet Swift capacitor-swift-pm.' },
 ]
 
+/**
+ * Modèles tiers du visage : la détection seulement. Valence et éveil viennent du modèle maison de l'app
+ * (mood/affectModel.js, HUMEUR-MAISON du 11/12/2026), sans licence tierce ; HSEmotion est retiré.
+ */
 function faceModels(features) {
   const named = features?.aiModelName
   return [
     { name: named ? 'MediaPipe Face Detector et Face Landmarker (Google)' : 'Détection du visage (Google)',
       license: 'Apache-2.0' },
-    { name: named
-      ? 'HSEmotion, modèles valence / éveil (A. Savchenko, dépôt EmotiEffLib)'
-      : 'Estimation du bien-être (modèles d’A. Savchenko)',
-    license: 'Apache-2.0', note: 'Téléchargés à l’activation de la lecture du visage.' },
   ]
 }
 
@@ -88,11 +87,7 @@ export function licenseSections(features = {}, store = STORE) {
     : ANDROID_LICENSES.filter((a) => !a.play || isPlay)
   return [
     { title: 'Bibliothèques', items: [...NPM_LICENSES, ...native] },
-    // Sur iPhone, valence et éveil sont éteints : seule la détection du visage est embarquée
-    {
-      title: 'Lecture du visage',
-      items: store?.id === 'appstore' ? faceModels(features).slice(0, 1) : faceModels(features),
-    },
+    { title: 'Lecture du visage', items: faceModels(features) },
     { title: 'Données sur les aliments', items: dataSources() },
   ].map((s) => ({ ...s, items: s.items.map(({ name, license, note }) => ({ name, license, note })) }))
 }

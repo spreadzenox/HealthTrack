@@ -1,7 +1,7 @@
 import XCTest
 @testable import HalcyaFace
 
-/// Mêmes scénarios que `FacePipelineTest.java` d'Android (hors valence et éveil, éteints sur iPhone), avec les modèles
+/// Mêmes scénarios que `FacePipelineTest.java` d'Android (valence et éveil sont lus côté app, sur les deux), avec les modèles
 /// remplacés par leurs sorties figées.
 final class FacePipelineTests: XCTestCase {
     /// Modèle simulé : rend toujours les mêmes sorties et garde la dernière entrée reçue.
@@ -121,7 +121,8 @@ final class FacePipelineTests: XCTestCase {
         XCTAssertEqual(b.keys, FaceIndices.names + ["mobility", "light"])
     }
 
-    func testSansModeleValenceEveilRienNEstEcrit() throws {
+    /// HUMEUR-MAISON : la rafale native ne porte jamais de valence ; le modèle maison la lit côté app.
+    func testLaRafaleNePorteJamaisDeValence() throws {
         let f = try FaceGeometryTests.load("face-frontal")
         let p = FacePipeline(detector: try Self.detector(f), landmarks: try Self.landmarks(f), blendshapes: Fixed(try Self.coefficients(f)))
         var rejected: [String] = []
