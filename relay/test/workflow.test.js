@@ -9,6 +9,7 @@ import { loadConfig } from '../src/config.js'
 // Le déploiement du 22/10 (#278) a échoué : le séparateur « ^@^ » de --set-env-vars coupait l'adresse e-mail de
 // relay-runtime. On relit la ligne du workflow comme gcloud (gcloud topic escaping) et on vérifie chaque variable.
 const workflow = readFileSync(new URL('../../.github/workflows/relay-deploy.yml', import.meta.url), 'utf8')
+const costsWorkflow = readFileSync(new URL('../../.github/workflows/relay-costs-export.yml', import.meta.url), 'utf8')
 const RUNTIME_SA = 'relay-runtime@healthtrack-824b26.iam.gserviceaccount.com'
 
 function envVars() {
@@ -105,4 +106,22 @@ test('workflow relais : relevé des testeurs actifs (P44-2), robots, CI et iPhon
   assert.match(step, /continue-on-error: true/)
   assert.match(step, /timestamp>=\\"2026-11-08T00:00:00Z\\" AND timestamp<\\"2026-12-02T23:00:00Z\\"/)
   assert.match(step, /p44-active\.jq/)
+})
+
+test('workflow export des coûts du relais : main seulement, jamais sur PR, artefact déposé', () => {
+  assert.match(costsWorkflow, /name: Relais — export coûts/)
+  assert.match(costsWorkflow, /if: github\.ref == 'refs\/heads\/main'/)
+  assert.doesNotMatch(costsWorkflow, /^\s*push:/m)
+  assert.doesNotMatch(costsWorkflow, /pull_request:/)
+  assert.match(costsWorkflow, /name: relay-costs-report/)
+  assert.match(costsWorkflow, /path: \$\{\{ runner\.temp \}\}\/costs-report\.json/)
+})
+
+test('workflow export des coûts du relais : WIF gh-deployer, lecture bornée et génération du rapport', () => {
+  assert.match(costsWorkflow, /service_account: gh-deployer@healthtrack-824b26\.iam\.gserviceaccount\.com/)
+  assert.match(costsWorkflow, /workload_identity_provider: projects\/81378799481\/locations\/global\/workloadIdentityPools\/github\/providers\/healthtrack-main/)
+  assert.match(costsWorkflow, /cron: "15 \*\/6 \* \* \*"/)
+  assert.match(costsWorkflow, /--freshness="\$\{days\}d"/)
+  assert.match(costsWorkflow, /--limit=15000/)
+  assert.match(costsWorkflow, /node relay\/src\/costs-report\.js --in "\$RUNNER_TEMP\/logs\.json" --out "\$RUNNER_TEMP\/costs-report\.json" --days "\$days" --retention "\$retention"/)
 })

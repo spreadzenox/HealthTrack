@@ -1,0 +1,96 @@
+# Relais — export coûts : lit les journaux Cloud Logging du relais et publie une synthèse par période, origine et
+# modèle. Connexion sans clé (Workload Identity Federation, main seulement) sous gh-deployer. Le résumé du workflow
+# ne contient que des totaux, des parts et des comptes d’installations — jamais une empreinte ni un identifiant.
+name: Relais — export coûts
+
+on:
+  schedule:
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Fenêtre en jours (1 à 30, 30 par défaut)"
+        required: false
+        default: "30"
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: relay-costs-export
+  cancel-in-progress: false
+
+jobs:
+  export:
+    name: Exporter les coûts du relais
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            relay/**
+          sparse-checkout-cone-mode: false
+
+      - name: Installer Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Connexion à Google Cloud (sans clé)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/81378799481/locations/global/workloadIdentityPools/github/providers/healthtrack-main
+          service_account: gh-deployer@healthtrack-824b26.iam.gserviceaccount.com
+
+      - name: Installer gcloud
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Lire les journaux et générer le rapport
+        env:
+          DAYS: ${{ inputs.days }}
+        run: |
+          set -euo pipefail
+          days="${DAYS:-30}"
+          if ! [[ "$days" =~ ^[0-9]+$ ]] || [ "$days" -lt 1 ] || [ "$days" -gt 30 ]; then days=30; fi
+          gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="halcya-relay" AND (jsonPayload.event="analyze" OR jsonPayload.event="usage" OR jsonPayload.event="gold_fallback" OR jsonPayload.event="bench" OR jsonPayload.event="pilou_style" OR jsonPayload.event="integrity")' --project=healthtrack-824b26 --freshness="${days}d" --limit=15000 --format=json > "$RUNNER_TEMP/logs.json"
+          retention=$(gcloud logging buckets describe _Default --location=global --project=healthtrack-824b26 --format='value(retentionDays)' 2>/dev/null || echo 30)
+          if [ -z "$retention" ]; then retention=30; fi
+          node relay/src/costs-report.js --in "$RUNNER_TEMP/logs.json" --out "$RUNNER_TEMP/costs-report.json" --days "$days" --retention "$retention"
+
+      - name: Publier les totaux synthétiques
+        run: |
+          set -euo pipefail
+          {
+            echo "## Relais — export coûts"
+            echo
+            jq -r '
+              "Généré le \(.generatedAt) — fenêtre \(.windowDays) j, conservation \(.retentionDays) j, mois \(.monthKey).",
+              "",
+              "| Période | Coût (€) | Appels | Téléphone (€) | Testlab (€) | CI (€) | Banc (€) |",
+              "|---|---:|---:|---:|---:|---:|---:|",
+              (.periods | to_entries[] | "| \(.key) | \(.value.eur) | \(.value.calls) | \(.value.phoneEur) | \(.value.testlabEur) | \(.value.ciEur) | \(.value.benchEur) |"),
+              "",
+              "### Origines (fenêtre)",
+              "",
+              "| Origine | Coût (€) | Appels | Part (%) | Installations |",
+              "|---|---:|---:|---:|---:|",
+              (.periods.last30d.byOrigin[] | "| \(.origin) | \(.eur) | \(.calls) | \(.sharePct) | \(.uniqueInstalls) |"),
+              "",
+              "### Modèles (fenêtre)",
+              "",
+              "| Modèle | Coût (€) | Appels | Moyenne (€) | Cache (%) |",
+              "|---|---:|---:|---:|---:|",
+              (.periods.last30d.byModel[] | "| \(.model) | \(.eur) | \(.calls) | \(.avgEur) | \(.cacheHitPct) |")
+            ' "$RUNNER_TEMP/costs-report.json"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Déposer le rapport en artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: relay-costs-report
+          path: ${{ runner.temp }}/costs-report.json
+          retention-days: 7
+          if-no-files-found: error
