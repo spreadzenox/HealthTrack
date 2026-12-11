@@ -1,0 +1,320 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/_temp/dd-tests/Build/Products/HalcyaUITests_iphonesimulator26.5-arm64-x86_64.xctestrun -destination id=4C9BE871-7F26-4E9B-A796-E113372DC092 "-only-testing:HalcyaUITests/NotificationsUITests/testNoterLaSoireeDepuisLaBanniere"
+
+2026-12-11 12:35:07.483 xcodebuild[40374:115997] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-11 12:35:07.540 xcodebuild[40374:115997] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:4C9BE871-7F26-4E9B-A796-E113372DC092, OS:26.2, name:iPhone 16e }
+{ platform:iOS Simulator, arch:x86_64, id:4C9BE871-7F26-4E9B-A796-E113372DC092, OS:26.2, name:iPhone 16e }
+2026-12-11 12:35:12.617 xcodebuild[40374:115997] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-11 12:35:18.251542+0000 HalcyaUITests-Runner[41082:117846] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-11 12:35:20.321.
+Test Suite 'HalcyaUITests.xctest' started at 2026-12-11 12:35:20.322.
+Test Suite 'NotificationsUITests' started at 2026-12-11 12:35:20.322.
+Test Case '-[HalcyaUITests.NotificationsUITests testNoterLaSoireeDepuisLaBanniere]' started.
+    t =     0.00s Start Test at 2026-12-11 12:35:20.325
+    t =     0.26s Set Up
+    t =     0.27s Waiting 90.0s for Any (First Match) to exist
+    t =     1.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     1.30s         Checking existence of `Any (First Match)`
+    t =     1.65s         Capturing element debug description
+    t =     2.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     2.30s         Checking existence of `Any (First Match)`
+    t =     2.42s         Capturing element debug description
+    t =     3.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     3.28s         Checking existence of `Any (First Match)`
+    t =     3.32s         Capturing element debug description
+    t =     4.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     4.28s         Checking existence of `Any (First Match)`
+    t =     4.31s         Capturing element debug description
+    t =     5.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     5.33s         Checking existence of `Any (First Match)`
+    t =     5.39s         Capturing element debug description
+    t =     6.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     6.33s         Checking existence of `Any (First Match)`
+    t =     6.37s         Capturing element debug description
+    t =     7.34s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     7.34s         Checking existence of `Any (First Match)`
+    t =     7.37s         Capturing element debug description
+    t =     8.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     8.32s         Checking existence of `Any (First Match)`
+    t =     8.37s         Capturing element debug description
+    t =     9.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     9.32s         Checking existence of `Any (First Match)`
+    t =     9.35s         Capturing element debug description
+    t =    10.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    10.31s         Checking existence of `Any (First Match)`
+    t =    10.35s         Capturing element debug description
+    t =    11.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    11.31s         Checking existence of `Any (First Match)`
+    t =    11.34s         Capturing element debug description
+    t =    12.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    12.30s         Checking existence of `Any (First Match)`
+    t =    12.34s         Capturing element debug description
+    t =    13.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    13.29s         Checking existence of `Any (First Match)`
+    t =    13.32s         Capturing element debug description
+    t =    14.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    14.29s         Checking existence of `Any (First Match)`
+    t =    14.36s         Capturing element debug description
+    t =    15.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    15.31s         Checking existence of `Any (First Match)`
+    t =    15.38s         Capturing element debug description
+    t =    16.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    16.33s         Checking existence of `Any (First Match)`
+    t =    16.38s         Capturing element debug description
+    t =    17.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    17.32s         Checking existence of `Any (First Match)`
+    t =    17.36s         Capturing element debug description
+    t =    18.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.31s         Checking existence of `Any (First Match)`
+    t =    18.34s         Capturing element debug description
+    t =    19.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    19.28s         Checking existence of `Any (First Match)`
+    t =    19.33s         Capturing element debug description
+    t =    20.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    20.29s         Checking existence of `Any (First Match)`
+    t =    20.34s         Capturing element debug description
+    t =    21.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    21.30s         Checking existence of `Any (First Match)`
+    t =    21.39s         Capturing element debug description
+    t =    22.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.32s         Checking existence of `Any (First Match)`
+    t =    22.39s         Capturing element debug description
+    t =    23.37s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    23.38s         Checking existence of `Any (First Match)`
+    t =    23.50s         Capturing element debug description
+    t =    24.35s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    24.36s         Checking existence of `Any (First Match)`
+    t =    24.44s Press Any (First Match) for 1.5 seconds
+    t =    24.44s     Wait for com.apple.springboard to idle
+    t =    25.34s     Find the Any (First Match)
+    t =    25.44s     Check for interrupting elements affecting "NotificationShortLookView" BannerNotification
+    t =    25.53s         Wait for fr.jpesquet.sante to idle
+    t =    25.92s     Synthesize event
+    t =    28.79s     Wait for com.apple.springboard to idle
+    t =    30.33s Requesting snapshot of accessibility hierarchy for app with pid 9736
+    t =    31.38s Requesting snapshot of accessibility hierarchy for app with pid 9736
+Attributes: Application, 0x105b41bb0, pid: 9736, label: ' '
+Element subtree:
+ →Application, 0x105b41bb0, pid: 9736, label: ' '
+    Window, 0x1054456f0, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x1054459d0, {{0.0, 0.0}, {390.0, 844.0}}
+    Window, 0x1054a1290, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x1054a0a60, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x105446440, {{0.0, 0.0}, {390.0, 844.0}}
+          Other, 0x105444520, {{0.0, 0.0}, {390.0, 844.0}}
+            Other, 0x1054460f0, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x1054467a0, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x105446e80, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x1054471d0, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x105446b20, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x105445d70, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x105447530, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x1054478b0, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x105447c30, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x105447fa0, {{0.0, 0.0}, {390.0, 844.0}}
+    Window, 0x105448310, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x105448670, {{0.0, 0.0}, {390.0, 844.0}}
+    Window, 0x1054489d0, {{0.0, 0.0}, {390.0, 844.0}}, identifier: 'SBSwitcherWindow:Main'
+      Other, 0x105448d30, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x1054490b0, {{0.0, 0.0}, {390.0, 844.0}}
+          Other, 0x105449430, {{0.0, 0.0}, {390.0, 844.0}}
+            Other, 0x1054497c0, {{0.0, 0.0}, {390.0, 844.0}}
+              ScrollView, 0x105449b10, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x105449ea0, {{0.0, 0.0}, {390.0, 844.0}}, identifier: 'AppSwitcherContentView'
+                Other, 0x10544a210, {{0.0, 0.0}, {390.0, 844.0}}
+                  Other, 0x10544a580, {{0.0, 0.0}, {390.0, 844.0}}
+                    Other, 0x10544a8c0, {{0.0, 0.0}, {390.0, 844.0}}
+                Other, 0x10544ac30, {{0.0, 0.0}, {390.0, 844.0}}, identifier: 'card:fr.jpesquet.sante:sceneID:fr.jpesquet.sante-default', label: 'Halcya'
+                  Other, 0x10544afa0, {{0.0, 0.0}, {390.0, 844.0}}
+                    Other, 0x10544b310, {{0.0, 0.0}, {390.0, 844.0}}
+                      Other, 0x10544b670, {{0.0, 0.0}, {390.0, 844.0}}
+                        Other, 0x10544b9c0, {{0.0, 0.0}, {390.0, 844.0}}
+                          Other, 0x10544bd20, {{0.0, 0.0}, {390.0, 844.0}}
+                            ScrollView, 0x10544c080, {{0.0, -422.0}, {390.0, 1266.0}}
+                              Other, 0x10544c410, {{0.0, 0.0}, {390.0, 844.0}}
+                                Other, 0x10544c760, {{0.0, 0.0}, {390.0, 844.0}}
+                                  Other, 0x10544cae0, {{0.0, 0.0}, {390.0, 844.0}}
+                                    Other, 0x10544ce60, {{0.0, 0.0}, {390.0, 844.0}}
+                                      Other, 0x10544d1c0, {{0.0, 0.0}, {390.0, 844.0}}
+                                        Other, 0x10544d510, {{0.0, 0.0}, {390.0, 844.0}}
+                                          Other, 0x10544d890, {{0.0, 0.0}, {390.0, 844.0}}
+                                            Other, 0x10544dbe0, {{0.0, 0.0}, {390.0, 844.0}}
+                                              Other, 0x10544df30, {{0.0, 0.0}, {390.0, 844.0}}
+                                                StatusBar, 0x10544e2a0, {{0.0, 0.0}, {390.0, 47.0}}
+                                                  Other, 0x10544e5f0, {{0.0, 0.0}, {390.0, 47.0}}
+                                                    Other, 0x10544e970, {{0.0, 0.0}, {390.0, 47.0}}
+                                                      StaticText, 0x10544ed00, {{31.3, 15.7}, {41.3, 18.7}}, label: '12:35'
+                                                      Other, 0x10544f070, {{41.3, 12.0}, {21.3, 21.3}}
+                                                      Other, 0x10544f410, {{302.3, 19.0}, {17.0, 11.3}}, label: 'Données cellulaires', value: Aucun signal
+                                                      Other, 0x10544f760, {{324.7, 18.3}, {16.7, 12.0}}, identifier: '3 sur 3 barres Wi-Fi', value: SSID, 3 sur 3 barr...
+                                                      Other, 0x10544fab0, {{326.3, 12.0}, {21.3, 21.3}}
+                                                      Other, 0x105c46220, {{346.7, 18.7}, {25.0, 12.0}}, label: 'Charge de la batterie : 100 %', value: Aucune recharge en...
+                                          Other, 0x105c45a00, {{0.0, 0.0}, {390.0, 844.0}}
+                                            Other, 0x105c46640, {{0.0, 0.0}, {390.0, 844.0}}
+                                              Other, 0x105c46760, {{0.0, 0.0}, {390.0, 844.0}}
+                                  Other, 0x105c46880, {{0.0, 0.0}, {390.0, 844.0}}
+                                  Other, 0x105c469a0, {{0.0, 0.0}, {390.0, 844.0}}
+                Other, 0x105c46ac0, {{0.0, 0.0}, {390.0, 844.0}}
+                  Other, 0x105c46be0, {{0.0, 0.0}, {390.0, 844.0}}
+                    Other, 0x105c46d00, {{0.0, 0.0}, {390.0, 844.0}}
+                      Other, 0x105c46e20, {{0.0, 0.0}, {390.0, 844.0}}
+    Window, 0x105c46f40, {{0.0, 0.0}, {130.0, 281.3}}
+      Other, 0x105c47060, {{0.0, 0.0}, {130.0, 281.3}}
+        Other, 0x10544fe20, {{0.0, 0.0}, {130.0, 281.3}}
+    Window, 0x1054501b0, {{0.0, 0.0}, {390.0, 844.0}}
+      StatusBar, 0x105450550, {{0.0, 0.0}, {390.0, 47.0}}
+    Window (Main), 0x1054508b0, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x105450c30, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x105450fb0, {{0.0, 0.0}, {390.0, 844.0}}
+        BannerNotification, 0x105451310, {{0.0, 0.0}, {390.0, 844.0}}
+          Other, 0x105451680, {{0.0, 0.0}, {390.0, 844.0}}
+            Other, 0x1054519e0, {{0.0, 0.0}, {390.0, 844.0}}
+            Other, 0x105451d50, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x1054520f0, {{16.0, 67.0}, {358.0, 418.7}}, label: 'Aperçu'
+                Other, 0x105452450, {{16.0, 67.0}, {358.0, 418.7}}
+                  Other, 0x105452f30, {{16.0, 67.0}, {358.0, 418.7}}
+                    Other, 0x1054532b0, {{16.0, 67.0}, {358.0, 418.6}}
+                      Other, 0x105453600, {{16.0, 67.0}, {358.0, 418.6}}, identifier: 'notification-expanded-view'
+                        ScrollView, 0x105453980, {{16.0, 67.0}, {358.0, 418.6}}
+                          Other, 0x105453cd0, {{16.0, 67.0}, {358.0, 418.6}}
+                            Other, 0x105454030, {{16.0, 67.0}, {358.0, 418.6}}
+                              Button, 0x1054543b0, {{16.0, 67.0}, {358.0, 60.6}}, identifier: 'ShortLook.Platter.Content.Seamless', label: 'maintenant, Votre soirée ?, 1 = très bas, 5 = très bien'
+                                Other, 0x105454710, {{16.0, 67.0}, {358.0, 60.6}}, identifier: 'ShortLook.Platter.Content.Seamless.CrossFade'
+                                  Button, 0x105454a60, {{74.7, 79.9}, {212.4, 16.5}}, identifier: 'NotificationTitle', label: 'Votre soirée ?'
+                                  Other, 0x105454dc0, {{74.7, 96.4}, {283.6, 16.5}}, identifier: 'NotificationBody.TopAligned.originalMessage'
+                                    TextView, 0x105455130, {{74.7, 96.4}, {283.6, 16.5}}, identifier: 'TextContent.Primary', value: 1 = très bas, 5 = ...
+                                      TextView, 0x1054554b0, {{74.7, 96.4}, {158.9, 16.5}}, label: '1 = très bas, 5 = très bien'
+                              Other, 0x105455810, {{16.0, 127.6}, {358.0, 358.0}}
+                                Other, 0x105b2af90, {{16.0, 127.6}, {358.0, 358.0}}
+                                  Other, 0x105455b80, {{16.0, 127.6}, {358.0, 358.0}}
+                                    Other, 0x105455ed0, {{16.0, 127.6}, {358.0, 358.0}}
+                                      Other, 0x105456240, {{16.0, 127.6}, {358.0, 358.0}}
+                                        Other, 0x1054565a0, {{16.0, 127.6}, {358.0, 358.0}}
+                                          Other, 0x105456910, {{16.0, 127.6}, {358.0, 358.0}}
+                                            Other, 0x105456e80, {{16.0, 127.6}, {358.0, 358.0}}
+                                              Other, 0x1054571f0, {{16.0, 127.6}, {358.0, 358.0}}
+                                                Other, 0x105457570, {{16.0, 127.6}, {358.0, 358.0}}
+                                                  Other, 0x1054578e0, {{16.0, 127.6}, {358.0, 358.0}}
+                                                    Other, 0x105457c50, {{16.0, 127.6}, {358.0, 358.0}}
+                                                      Other, 0x105457fd0, {{16.0, 127.6}, {358.0, 358.0}}
+                                                        Other, 0x105458340, {{16.0, 127.6}, {358.0, 358.0}}
+                                                          Image, 0x1054586b0, {{16.0, 127.6}, {358.0, 358.0}}
+              Other, 0x105458a10, {{70.0, 501.7}, {250.0, 230.0}}
+                Other, 0x105458d80, {{70.0, 501.7}, {250.0, 230.0}}
+                  Other, 0x1054590f0, {{70.0, 501.7}, {250.0, 230.0}}
+                    Other, 0x105459450, {{70.0, 501.7}, {250.0, 230.0}}
+                    CollectionView, 0x1054597a0, {{70.0, 501.7}, {250.0, 844.0}}
+                      Cell, 0x105459b20, {{70.0, 511.7}, {250.0, 42.0}}
+                        Button, 0x105459e80, {{70.0, 511.7}, {250.0, 42.0}}, label: '1'
+                      Cell, 0x105b2c730, {{70.0, 553.7}, {250.0, 42.0}}
+                        Button, 0x105b3e600, {{70.0, 553.7}, {250.0, 42.0}}, label: '2'
+                      Cell, 0x105b3ecb0, {{70.0, 595.7}, {250.0, 42.0}}
+                        Button, 0x105b3f000, {{70.0, 595.7}, {250.0, 42.0}}, label: '3'
+                      Cell, 0x105b3f390, {{70.0, 637.7}, {250.0, 42.0}}
+                        Button, 0x105b3e960, {{70.0, 637.7}, {250.0, 42.0}}, label: '4'
+                      Cell, 0x105b406b0, {{70.0, 679.7}, {250.0, 42.0}}
+                        Button, 0x10545a220, {{70.0, 679.7}, {250.0, 42.0}}, label: '5'
+                      Other, 0x10545a5b0, {{287.0, 531.7}, {30.0, 170.0}}, label: 'Barre de défilement verticale, 1 page', value: 0 %
+                        Other, 0x10545a920, {{314.0, 534.7}, {3.0, 164.0}}
+                      Other, 0x10545ac90, {{117.3, 668.7}, {202.7, 30.0}}, label: 'Barre de défilement horizontale, 1 page', value: 0 %
+                        Other, 0x105c47180, {{120.3, 695.7}, {196.7, 3.0}}
+                      Other, 0x105b3f6f0, {{287.0, 531.7}, {30.0, 170.0}}, label: 'Barre de défilement verticale, 1 page', value: 0 %
+                        Other, 0x105b40a10, {{314.0, 534.7}, {3.0, 164.0}}
+                      Other, 0x105b40340, {{117.3, 668.7}, {202.7, 30.0}}, label: 'Barre de défilement horizontale, 1 page', value: 0 %
+                        Other, 0x105b410e0, {{120.3, 695.7}, {196.7, 3.0}}
+          Other, 0x105b40d80, {{8.0, 40.0}, {374.0, 66.0}}, label: 'Notification'
+            Other, 0x105b41800, {{8.0, 40.0}, {374.0, 66.0}}
+              BannerNotification, 0x105b41470, {{8.0, 40.0}, {374.0, 66.0}}, identifier: 'NotificationShortLookView', label: 'HALCYA, maintenant, Votre soirée ?, 1 = très bas, 5 = très bien'
+                Other, 0x105b42940, {{8.0, 40.0}, {374.0, 66.0}}, identifier: 'ShortLook.Platter'
+                  Other, 0x105b41ec0, {{8.0, 40.0}, {374.0, 66.0}}
+                  Other, 0x105b42cb0, {{8.0, 40.0}, {374.0, 66.0}}
+                  Other, 0x105b43010, {{8.0, 40.0}, {374.0, 66.0}}, identifier: 'ShortLook.Platter.Content'
+                    Button, 0x105b43390, {{8.0, 40.0}, {374.0, 66.0}}, identifier: 'ShortLook.Platter.Content.Seamless', label: 'maintenant, Votre soirée ?, 1 = très bas, 5 = très bien'
+                      Other, 0x105b42260, {{8.0, 40.0}, {374.0, 66.0}}, identifier: 'ShortLook.Platter.Content.Seamless.CrossFade'
+                        StaticText, 0x105b436e0, {{72.0, 54.0}, {215.3, 18.0}}, identifier: 'NotificationTitle', label: 'Votre soirée ?'
+                        Other, 0x105b43a40, {{72.0, 72.0}, {293.0, 18.0}}, identifier: 'NotificationBody.TopAligned.originalMessage'
+                          StaticText, 0x105b43da0, {{72.0, 72.0}, {293.0, 18.0}}, identifier: 'TextContent.Primary', label: '1 = très bas, 5 = très bien'
+                    Other, 0x105b3ffd0, {{8.0, 40.0}, {374.0, 66.0}}
+                      Other, 0x105b4ffe0, {{8.0, 40.0}, {374.0, 66.0}}
+                        Other, 0x105b4e1b0, {{8.0, 40.0}, {374.0, 66.0}}
+                          Other, 0x105b4e2d0, {{8.0, 40.0}, {374.0, 66.0}}
+                            Other, 0x105b514e0, {{8.0, 40.0}, {374.0, 66.0}}
+                              Other, 0x105b51600, {{8.0, 40.0}, {374.0, 66.0}}
+                          Other, 0x105c472a0, {{8.0, 40.0}, {374.0, 66.0}}
+                            Other, 0x105c473c0, {{8.0, 40.0}, {374.0, 66.0}}
+          Other, 0x105c474e0, {{0.0, 824.0}, {390.0, 20.0}}
+        Other, 0x105c47600, {{0.0, 0.0}, {390.0, 844.0}}
+          Other, 0x105c47720, {{0.0, 0.0}, {390.0, 844.0}}
+            Other, 0x105c47840, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x105c47960, {{0.0, 0.0}, {390.0, 844.0}}
+                Other, 0x105c47a80, {{0.0, 0.0}, {390.0, 844.0}}
+                  Other, 0x105c47ba0, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x105c47cc0, {{0.0, 0.0}, {390.0, 844.0}}
+                Other, 0x105c47de0, {{0.0, 0.0}, {390.0, 844.0}}
+    Window, 0x105c47f00, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x105c48020, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x105c48140, {{0.0, 0.0}, {390.0, 844.0}}
+    Window, 0x105c48260, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x105c48380, {{0.0, 0.0}, {390.0, 844.0}}
+    Window, 0x105c484a0, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x105b51720, {{0.0, 0.0}, {390.0, 844.0}}
+Path to element:
+ →Application, 0x105b41bb0, pid: 9736, label: ' '
+Query chain:
+ →Find: Application 'com.apple.springboard'
+  Output: {
+    Application, 0x105b55180, pid: 9736, label: ' '
+  }
+
+    t =    31.57s Waiting 10.0s for "1" Button to exist
+    t =    32.63s     Checking `Expect predicate `existsNoRetry == 1` for object "1" Button`
+    t =    32.63s         Checking existence of `"1" Button`
+    t =    32.71s Waiting 1.0s for "2" Button to exist
+    t =    33.72s     Checking `Expect predicate `existsNoRetry == 1` for object "2" Button`
+    t =    33.72s         Checking existence of `"2" Button`
+    t =    33.79s     Checking existence of `"2" Button`
+    t =    33.87s Waiting 1.0s for "3" Button to exist
+    t =    34.88s     Checking `Expect predicate `existsNoRetry == 1` for object "3" Button`
+    t =    34.88s         Checking existence of `"3" Button`
+    t =    34.95s     Checking existence of `"3" Button`
+    t =    35.07s Waiting 1.0s for "4" Button to exist
+    t =    36.08s     Checking `Expect predicate `existsNoRetry == 1` for object "4" Button`
+    t =    36.08s         Checking existence of `"4" Button`
+    t =    36.17s     Checking existence of `"4" Button`
+    t =    36.22s Waiting 1.0s for "5" Button to exist
+    t =    37.23s     Checking `Expect predicate `existsNoRetry == 1` for object "5" Button`
+    t =    37.23s         Checking existence of `"5" Button`
+    t =    37.29s     Checking existence of `"5" Button`
+actions visibles : 1 2 3 4 5 (5 sur 5)
+    t =    37.38s Checking existence of `"0" Button`
+    t =    37.43s Tap "4" Button
+    t =    37.43s     Wait for com.apple.springboard to idle
+    t =    37.43s     Find the "4" Button
+    t =    37.50s     Check for interrupting elements affecting "4" Button
+    t =    37.51s         Wait for fr.jpesquet.sante to idle
+    t =    37.65s     Synthesize event
+    t =    38.20s     Wait for com.apple.springboard to idle
+    t =    39.29s Open fr.jpesquet.sante
+    t =    39.29s     Activate fr.jpesquet.sante
+    t =    39.32s         Wait for fr.jpesquet.sante to idle
+    t =    39.33s Tear Down
+Test Case '-[HalcyaUITests.NotificationsUITests testNoterLaSoireeDepuisLaBanniere]' passed (39.448 seconds).
+Test Suite 'NotificationsUITests' passed at 2026-12-11 12:35:59.773.
+	 Executed 1 test, with 0 failures (0 unexpected) in 39.448 (39.451) seconds
+Test Suite 'HalcyaUITests.xctest' passed at 2026-12-11 12:35:59.774.
+	 Executed 1 test, with 0 failures (0 unexpected) in 39.448 (39.452) seconds
+Test Suite 'Selected tests' passed at 2026-12-11 12:35:59.775.
+	 Executed 1 test, with 0 failures (0 unexpected) in 39.448 (39.454) seconds
+2026-12-11 12:36:00.893 xcodebuild[40374:115997] [MT] IDETestOperationsObserverDebug: 48.265 elapsed -- Testing started completed.
+2026-12-11 12:36:00.893 xcodebuild[40374:115997] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-11 12:36:00.894 xcodebuild[40374:115997] [MT] IDETestOperationsObserverDebug: 48.265 sec, +48.265 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/HalcyaUITests-egwcqojfkntpyhfzaugqnvwrfwjv/Logs/Test/Test-HalcyaUITests-2026.12.11_12-35-07-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
