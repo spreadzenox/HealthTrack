@@ -51,7 +51,7 @@ import { isIosRequest } from './integrity.js'
 import { stripJpegMetadata } from './jpeg.js'
 import { parseClientState } from './credits.js'
 import { dayKey } from './quota.js'
-import { readUsage } from './costs.js'
+import { TIMEOUT_USAGE_METADATA, readUsage } from './costs.js'
 import { DIGEST_MAX_DAYS, FEEDBACK_MAX_LENGTH, digestFeedback, parseFeedback } from './feedback.js'
 import { MEAL_TEXT_MAX_LENGTH, RESPONSE_SCHEMA, STOOL_INSTRUCTION, STOOL_SCHEMA, photoInstruction, textInstruction, textUserPart } from './prompts.js'
 import { fromTestLabNetwork } from './testLabNet.js'
@@ -247,7 +247,7 @@ export function createHandler({ quota, vertex, ingredientNames, credits = null, 
   /** Note les jetons de chaque appel facturé (jamais le contenu) et ajoute leur coût au cumul du mois. */
   async function account(spent, tier) {
     let eur = 0
-    for (const { model, usageMetadata } of spent ?? []) {
+    for (const { model, usageMetadata, estimated } of spent ?? []) {
       const usage = readUsage(usageMetadata)
       let cost = null
       if (costs) {
@@ -258,7 +258,7 @@ export function createHandler({ quota, vertex, ingredientNames, credits = null, 
         }
       }
       if (cost !== null) eur += cost
-      log({ event: 'usage', model, tier, ...usage, ...(cost !== null ? { eur: Number(cost.toFixed(5)) } : {}) })
+      log({ event: 'usage', model, tier, ...usage, ...(estimated === true ? { estimated: true } : {}), ...(cost !== null ? { eur: Number(cost.toFixed(5)) } : {}) })
     }
     return eur
   }
@@ -275,6 +275,9 @@ export function createHandler({ quota, vertex, ingredientNames, credits = null, 
         } catch (err) {
           // Délai dépassé, modèle indisponible ou plafond chez Google : Flash-Lite prend le relais
           await account(err?.spent, tier)
+          if (err?.name === 'TimeoutError') {
+            await account([{ model: err?.model || 'gold-timeout', usageMetadata: TIMEOUT_USAGE_METADATA, estimated: true }], tier)
+          }
           log({ event: 'gold_fallback', status: err?.status ?? null, reason: err?.name === 'TimeoutError' ? 'timeout' : 'error', message: String(err?.message ?? err).slice(0, 200) })
         }
       } else {
@@ -713,7 +716,7 @@ export function createHandler({ quota, vertex, ingredientNames, credits = null, 
 
       let generated
       try {
-        generated = await generate(request, tier)
+        generated = await generate(testnet || testDevice ? { ...request, liteOnly: true } : request, tier)
       } catch (err) {
         // Selles : réponse vide ou illisible (filtre de sécurité de Vertex, photo ambiguë) → « photo difficile à lire »,
         // sans consommer de crédit ; le quota du jour reste pris si l'appel a coûté (il protège le budget)

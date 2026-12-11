@@ -143,6 +143,20 @@ test('réflexion réglable (Gold : MEDIUM) et jetons de chaque appel facturé re
   assert.equal(g.calls[0].body.generationConfig.thinkingConfig, undefined)
 })
 
+test('délai dépassé (TimeoutError) : erreur relancée avec modèle, région et appels déjà facturés', async () => {
+  const fetchImpl = async () => {
+    throw Object.assign(new Error('timeout'), { name: 'TimeoutError' })
+  }
+  const client = createVertexClient({ project: 'p', locations: ['europe-west1'], models: ['m-gold'], getToken: async () => 'tok', fetchImpl })
+  await assert.rejects(client.generateJson({ systemInstruction: 'S', parts: [{ text: 'x' }] }), (err) => {
+    assert.equal(err.name, 'TimeoutError')
+    assert.equal(err.model, 'm-gold')
+    assert.equal(err.location, 'europe-west1')
+    assert.deepEqual(err.spent, [])
+    return true
+  })
+})
+
 test('generateJson : température 0,2 par défaut, réglable par appel (double numérique : 0)', async () => {
   const bodies = []
   const fetchImpl = async (_url, init) => {

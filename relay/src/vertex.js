@@ -96,6 +96,18 @@ export function createVertexClient({ project, locations, models, getToken, fetch
       let lastError = null
       let billed = false
       const spent = []
+      async function sendCandidate(candidate, body) {
+        try {
+          return await post(candidate, body)
+        } catch (err) {
+          if (err !== null && typeof err === 'object') {
+            err.model ??= candidate.model
+            err.location ??= candidate.location
+            err.spent ??= spent
+          }
+          throw err
+        }
+      }
       for (const candidate of order) {
         let withSchema = Boolean(schema)
         const build = () => ({
@@ -108,13 +120,13 @@ export function createVertexClient({ project, locations, models, getToken, fetch
             ...(withSchema ? { responseSchema: schema } : {}),
           },
         })
-        let res = await post(candidate, build())
+        let res = await sendCandidate(candidate, build())
         if (res.status === 400 && withSchema) {
           const message = await readError(res)
           // Modèle qui refuse le schéma de réponse : même requête sans schéma
           if (/schema/i.test(message)) {
             withSchema = false
-            res = await post(candidate, build())
+            res = await sendCandidate(candidate, build())
           } else {
             lastError = new VertexError(`${candidate.model}@${candidate.location} : ${message}`, 400)
             continue

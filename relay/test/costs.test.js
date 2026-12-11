@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { DEFAULT_PRICES, PRICE_SCHEDULE, costOf, createCostLedger, createFirestoreCostStore, parsePrices, priceFactorAt, priceOf, pricesAt, readUsage } from '../src/costs.js'
+import { DEFAULT_PRICES, PRICE_SCHEDULE, TIMEOUT_USAGE_METADATA, costOf, createCostLedger, createFirestoreCostStore, parsePrices, priceFactorAt, priceOf, pricesAt, readUsage } from '../src/costs.js'
 
 const MS_OCT = Date.UTC(2026, 9, 31, 12)
 const MS_NOV = Date.UTC(2026, 10, 1, 0, 5)
@@ -11,6 +11,12 @@ test('jetons d’une réponse : entrée, cache, réflexion, sortie (0 si absents
     { input: 41000, cached: 32000, thinking: 1500, output: 250 },
   )
   assert.deepEqual(readUsage(undefined), { input: 0, cached: 0, thinking: 0, output: 0 })
+})
+
+test('appel Gold coupé par délai : usage estimé prudent (INSTALLS-21c-3)', () => {
+  assert.deepEqual(readUsage(TIMEOUT_USAGE_METADATA), { input: 42000, cached: 0, thinking: 2500, output: 0 })
+  const eur = costOf('gemini-4-hydrogen', readUsage(TIMEOUT_USAGE_METADATA))
+  assert.ok(eur > 0.085 && eur < 0.095, `appel coupé ${eur}`)
 })
 
 test('coût d’une analyse Gold dans la fourchette annoncée (1,4 à 4,3 centimes)', () => {
