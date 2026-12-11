@@ -539,3 +539,22 @@ button.trends-chip {
   font-weight: 400;
   color: var(--text-muted);
 }
+
+.trends-watch-detail {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.trends-phase-legend,
+.trends-phase-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.trends-phase-legend {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}

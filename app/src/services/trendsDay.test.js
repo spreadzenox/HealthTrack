@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { contributionText, dayFaceDetail, dayReadingsView, formatPoints, latestReadingDay, vaSentence } from './trendsDay'
+import { buildDailyJournal } from './dailyJournal'
+import { contributionText, dayFaceDetail, dayReadingsView, formatPoints, latestReadingDay, vaSentence, watchDayKeys } from './trendsDay'
 import { faceMoodEstimate } from './mood/faceMood'
 import { dayWellbeing } from './today'
 
@@ -205,5 +206,34 @@ describe('contributionText, habitudes (étape 4b)', () => {
     const c = { key: 'habit_meditation', label: 'Méditation', horizon: 'short', value: 1, usual: 0.4 }
     expect(contributionText(c)).toBe('« Méditation » plus souvent que d’habitude')
     expect(contributionText({ ...c, value: 0, horizon: 'medium' })).toBe('« Méditation » moins souvent que d’habitude ces derniers jours')
+  })
+})
+
+describe('Relevés du jour de la montre', () => {
+  const entry = (type, at, payload) => ({ type, at: new Date(at).toISOString(), payload })
+  const sleep = (at, sleepState, durationMinutes, extra = {}) => entry('sleep', at, { sleepState, durationMinutes, ...extra })
+  const heart = (at, subtype, value, extra = {}) => entry('heart_rate', at, { subtype, value, ...extra })
+  const entries = [
+    sleep('2026-11-06T23:00', 'deep', 30), sleep('2026-11-06T23:30', 'light', 210),
+    sleep('2026-11-07T03:00', 'rem', 120), sleep('2026-11-07T05:00', 'awake', 5),
+    sleep('2026-11-07T15:00', 'deep', 20, { nap: true }),
+    heart('2026-11-06T23:15', 'oxygenSaturation', 92), heart('2026-11-07T03:10', 'oxygenSaturation', 0.98, { unit: 'percent', samples: 2 }),
+    heart('2026-11-07T15:10', 'oxygenSaturation', 90),
+    heart('2026-11-07T09:10', 'heartRate', 60, { samples: 3 }), heart('2026-11-07T09:20', 'heartRate', 80),
+    heart('2026-11-07T10:00', 'heartRate', 90), heart('2026-11-07T10:15', 'restingHeartRate', 50),
+  ]
+  const summaryOf = (list) => buildDailyJournal(list).find((d) => d.dateKey === '2026-11-07').summary
+  it('rattache les phases et l’oxygène au réveil, pondère les relevés horaires', () => {
+    const s = summaryOf([...entries].reverse())
+    expect(s.sleepPhases.map((p) => p.state)).toEqual(['deep', 'light', 'rem', 'awake'])
+    expect(s).toMatchObject({ sleepMinutes: 360, deepMinutes: 30, nightOxygen: 96, meanHeartRate: 70,
+      heartHours: [{ hour: 9, value: 65 }, { hour: 10, value: 90 }] })
+    expect(watchDayKeys(s)).toEqual(['sleep', 'deepSleep', 'heartRate'])
+  })
+  it('privilégie la moyenne nocturne donnée au réveil et ignore une mesure isolée de journée', () => {
+    expect(summaryOf([...entries, heart('2026-11-07T05:06', 'oxygenSaturation', 97, { during: 'sleep' })]).nightOxygen).toBe(97)
+    const s = summaryOf([heart('2026-11-07T14:00', 'oxygenSaturation', 99)])
+    expect(s.nightOxygen).toBeNull()
+    expect(watchDayKeys(s)).toEqual([])
   })
 })

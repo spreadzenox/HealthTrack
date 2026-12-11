@@ -73,7 +73,7 @@ describe('Journal › Tendances (ORG-3)', () => {
     renderAt('/tendances')
     fireEvent.click(await screen.findByRole('button', { name: 'Ajouter une mesure' }))
     const menu = screen.getByRole('list', { name: 'Mesures à ajouter' })
-    fireEvent.click(within(menu).getByRole('button', { name: /Sommeil/ }))
+    fireEvent.click(within(menu).getByRole('button', { name: 'Sommeil' }))
     expect(screen.getByRole('img', { name: 'Courbe de Bien-être, Sommeil' })).toBeInTheDocument()
   })
 
@@ -84,7 +84,7 @@ describe('Journal › Tendances (ORG-3)', () => {
     expect(units().map((u) => u.textContent)).toEqual(['/5'])
     expect(units()[0]).not.toHaveAttribute('data-tone')
     fireEvent.click(screen.getByRole('button', { name: 'Ajouter une mesure' }))
-    fireEvent.click(within(screen.getByRole('list', { name: 'Mesures à ajouter' })).getByRole('button', { name: /Sommeil/ }))
+    fireEvent.click(within(screen.getByRole('list', { name: 'Mesures à ajouter' })).getByRole('button', { name: 'Sommeil' }))
     expect(units().map((u) => [u.textContent, u.getAttribute('data-tone')])).toEqual([['/5', 'mint'], ['h', 'night']])
     const sleepTicks = [...container.querySelectorAll('.trends-axis[data-tone="night"]')]
     expect(sleepTicks.length).toBeGreaterThan(1)
@@ -367,7 +367,7 @@ describe('Journal › Tendances (ORG-3)', () => {
     renderAt('/tendances?vue=jour')
     fireEvent.click(await screen.findByRole('button', { name: 'Ajouter une mesure' }))
     const menu = screen.getByRole('list', { name: 'Mesures à ajouter' })
-    const sleep = within(menu).getByRole('button', { name: /Sommeil/ })
+    const sleep = within(menu).getByRole('button', { name: 'Sommeil' })
     expect(sleep).toHaveClass('is-daily')
     expect(screen.getByText('Une valeur par jour : ces courbes s’ouvrent en Semaine')).toBeInTheDocument()
     fireEvent.click(sleep)
@@ -648,10 +648,12 @@ describe('POLISH-SIM-94 : une mesure qui n’a pas encore sa courbe reste visibl
     expect(screen.getByText('Sommeil : 1 jour sur 3 ce mois-ci.')).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Noter mon poids' })).toBeNull()
   })
-  it('rien en attente : pas de « + » quand aucune autre courbe n’existe', async () => {
+  it('avec les pas seuls, le menu explique quelles mesures attendent un appareil', async () => {
     open(steps)
     await screen.findByRole('img', { name: 'Courbe de Pas' })
-    expect(screen.queryByRole('button', { name: 'Ajouter une mesure' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Ajouter une mesure' }))
+    const menu = screen.getByRole('list', { name: 'Mesures à ajouter' })
+    expect(within(menu).getByRole('button', { name: 'Sommeil profond · aucune donnée reçue' })).toBeDisabled()
   })
   it('une seule pesée et rien d’autre, sans venir de l’Accueil : la phrase du poids au lieu du message général', async () => {
     open([{ dateKey: '2026-11-06', summary: { weightKg: 78.2 } }])
@@ -710,4 +712,32 @@ describe('POLISH-SIM-218 : jour 1, la première note de bien-être ne vide plus 
     expect(screen.getByText('Bien-être : la courbe arrive après 3 jours de mesures.')).toBeInTheDocument()
     expect(screen.queryByText('Choisissez une courbe')).toBeNull()
   })
+})
+
+it('ouvre le cœur depuis Aujourd’hui dès le premier jour et propose les phases de la même nuit', async () => {
+  const watch = [{ dateKey: '2026-11-07', summary: { sleepMinutes: 80, deepMinutes: 80, meanHeartRate: 65,
+    sleepPhases: [{ state: 'deep', start: Date.parse('2026-11-07T02:00'), minutes: 80 }],
+    heartHours: [{ hour: 7, value: 65 }] } }]
+  render(<MemoryRouter initialEntries={['/tendances?mesure=heartRate']}>
+    <Trends now={NOW} readDays={async () => watch} readDayStates={async () => null} readFaceEntries={async () => []} />
+  </MemoryRouter>)
+  expect(await screen.findByRole('img', { name: 'Cœur heure par heure' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Ajouter une mesure' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Sommeil' }))
+  expect(screen.getByRole('img', { name: 'Phases de la nuit' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Jour' })).toHaveAttribute('aria-pressed', 'true')
+})
+
+it('relit les relevés locaux des courbes et distingue les deux types de variabilité', async () => {
+  const at = NOW.toISOString()
+  const entries = [
+    { type: 'heart_rate', at, payload: { subtype: 'heartRate', bpm: 73 } },
+    { type: 'heart_rate', at, payload: { subtype: 'heartRateVariabilitySdnn', value: 42 } },
+    { type: 'heart_rate', at, payload: { subtype: 'heartRateVariability', value: 38 } },
+    { type: 'heart_rate', at, payload: { subtype: 'oxygenSaturation', value: 97, during: 'sleep' } },
+    { type: 'calories', at, payload: { value: 310 } },
+  ]
+  const list = async ({ type, subtypes }) => entries.filter((e) => e.type === type && (!subtypes || subtypes.includes(e.payload.subtype)))
+  const [day] = await readMeasureDays(NOW, list)
+  expect(day.summary).toMatchObject({ meanHeartRate: 73, hrvSdnn: 42, hrv: 38, nightOxygen: 97, burnedKcal: 310 })
 })

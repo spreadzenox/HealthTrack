@@ -15,7 +15,7 @@ import { getAnalysis } from '../services/analysisRunner'
 import { readMeasureDays } from '../services/trendsMeasureDays'
 import { buildTrendSeries, defaultTrendsView } from '../services/trendsData'
 import { keepKeys, readKeptKeys } from '../services/trendsKeptKeys'
-import { dayFaceDetail, dayReadingsView, latestReadingDay } from '../services/trendsDay'
+import { dayFaceDetail, dayReadingsView, latestReadingDay, watchDayKeys } from '../services/trendsDay'
 import { loadFaceMoodEntries } from '../services/mood/faceMoodData'
 import { moodFaceBursts } from '../services/faceBursts'
 import { exampleEntries, isExampleMode } from '../storage/exampleMode'
@@ -77,6 +77,13 @@ export default function Trends({
     // POLISH-SIM-130 : sans lien qui demande une mesure, les courbes choisies plus tôt dans la session (hors exemple)
     const kept = !asked && !askedDay && !isExampleMode() ? readKeptKeys() : null
     if (kept?.some((k) => available.includes(k))) return { period: 'week', keys: kept }
+    if (!available.includes(asked) && data.days.some((d) => watchDayKeys(d.summary).includes(asked))) {
+      return { period: 'day', keys: [asked] }
+    }
+    if (!asked && !askedDay && !available.length && !data.face.length) {
+      const latest = data.days.find((d) => watchDayKeys(d.summary).length)
+      if (latest) return { period: 'day', keys: watchDayKeys(latest.summary).slice(0, 1) }
+    }
     return defaultTrendsView({
       asked,
       askedDay,

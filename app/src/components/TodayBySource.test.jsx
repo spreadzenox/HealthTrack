@@ -162,3 +162,11 @@ describe('TodayBySource — « Vos données du jour » (AUJ-3)', () => {
     expect(container).toBeEmptyDOMElement()
   })
 })
+
+it('ouvre chaque mesure de la montre sur sa propre courbe', () => {
+  wrap({ summary: { deepMinutes: 90, meanHeartRate: 68, nightOxygen: 96, restingHr: 57 } })
+  for (const [label, key] of [[/Sommeil profond/, 'deepSleep'], [/Cœur.*moyenne du jour/, 'heartRate'],
+    [/Oxygène la nuit.*estimation de la montre/, 'nightOxygen'], [/Cœur au repos/, 'restingHr']]) {
+    expect(screen.getByRole('link', { name: label })).toHaveAttribute('href', `/tendances?mesure=${key}`)
+  }
+})
