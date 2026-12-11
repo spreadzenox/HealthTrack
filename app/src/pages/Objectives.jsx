@@ -5,7 +5,6 @@
  * avec cet objectif (l'ancien sous-onglet). Sans Pilou (étapes 8 à 12). La phrase « pas un diagnostic » de la SPEC
  * n'est pas reprise ici : elle se dit une fois ailleurs, jamais en refrain (SLOP-1).
  */
-import Ordinal from '../components/Ordinal'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import LineIcon from '../components/LineIcon'
@@ -16,16 +15,15 @@ import { gutCardMode } from '../settings/onboarding'
 import { isExampleMode } from '../storage/exampleMode'
 import { appLocale } from '../i18n/locale.js'
 import PilouGuide from '../companion/life/PilouGuide'
-import { GUT_PISTES_MIN_NOTE_DAYS } from '../services/today'
+import { nextMilestone } from '../config/firstResults'
 import { TRIAL_TYPE, homeTrial } from '../services/trials'
 import { listEntries } from '../storage/localHealthStorage'
 import TrialLink from '../components/TrialLink'
 
 const CARDS = {
   wellbeing: { title: 'Bien-être', tone: 'mint', to: '/recommendations/bien-etre', more: 'Ce qui va avec votre bien-être' },
-  digestion: { title: 'Confort digestif', tone: 'peach', to: '/recommendations/ventre', more: 'Ce qui va avec votre confort digestif', 
-    // POLISH-SIM-102, UPG-7 : les deux paliers nommés, comme dans Ma journée (DigestBlock)
-    wait: <>Pistes au <Ordinal n={GUT_PISTES_MIN_NOTE_DAYS} /> jour noté.</> },
+  // PROP-SIM-22 : la carte ne dit que la prochaine étape ; toutes les étapes sont dans « Comment c'est calculé »
+  digestion: { title: 'Confort digestif', tone: 'peach', to: '/recommendations/ventre', more: 'Ce qui va avec votre confort digestif' },
 }
 const ARROW = { up: '↑', down: '↓', flat: '→' }
 // L'échelle affichée va de 1 à 5 (wellbeingScale) : une barre pleine vaut 5, la plus petite 1
@@ -83,6 +81,7 @@ function Gauge({ noted, need }) {
 
 export function ObjectiveCard({ card }) {
   const c = CARDS[card.key]
+  const next = nextMilestone(card.key, card.noted)
   return (
     <li>
       <Link to={c.to} className="today-card objective-card" data-tone={c.tone} data-testid={`objective-${card.key}`}>
@@ -96,14 +95,15 @@ export function ObjectiveCard({ card }) {
             <span className="objective-note">Moyenne de vos 7 derniers jours</span>
             {card.trend && <span className="objective-trend"><span aria-hidden="true">{ARROW[card.trend]} </span>{TREND_WORDS[card.trend]}</span>}
             <Bars bars={card.bars} />
+            {next.step === 'pistes' && <span className="objective-note objective-next" data-testid={`objective-next-${card.key}`}>{next.text}</span>}
           </>
         )}
         {card.state === 'waiting' && (
           <>
-            <span className="objective-wait">Premier score dans {days(card.daysLeft, 'noté')}</span>
-            <Gauge noted={card.noted} need={card.need} />
+            <span className="objective-wait">{next.text}</span>
+            <Gauge noted={next.have} need={next.need} />
             <span className="objective-note">
-              {c.wait ? <>{c.wait} </> : ''}<span className="mono">{card.noted}</span> sur <span className="mono">{card.need}</span> jours notés, pas forcément d’affilée.
+              <span className="mono">{next.have}</span> sur <span className="mono">{next.need}</span> jours notés, pas forcément d’affilée.
             </span>
           </>
         )}
@@ -111,6 +111,7 @@ export function ObjectiveCard({ card }) {
           <>
             <span className="objective-wait">Pas assez de notes cette semaine pour un score</span>
             <span className="objective-note"><span className="mono">{card.weekNoted}</span> sur <span className="mono">7</span> jours notés cette semaine.</span>
+            {next.step === 'pistes' && <span className="objective-note objective-next" data-testid={`objective-next-${card.key}`}>{next.text}</span>}
           </>
         )}
         <span className="objective-more">{c.more} <LineIcon name="chevron" size={16} className="objective-chevron" /></span>

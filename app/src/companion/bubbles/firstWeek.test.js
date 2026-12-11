@@ -52,8 +52,9 @@ describe('première semaine', () => {
   it('textes', () => {
     expect(giftText(GIFTS[2], 'Pilou')).toBe('Une écharpe pour Pilou ! Prochain cadeau demain.')
     expect(giftText(GIFTS[6])).toBe('Un arc-en-ciel pour l’îlot ! La semaine est complète.')
-    expect(digestionCountdown(7)).toBe('Confort digestif : premier score dans 7 jours.')
-    expect(digestionCountdown(1)).toBe('Confort digestif : premier score demain.')
+    expect(digestionCountdown(7)).toBe('Confort digestif : premier score dans 7 jours notés.')
+    expect(digestionCountdown(1)).toBe('Confort digestif : premier score dans 1 jour noté.')
+    expect(digestionCountdown(0)).toBe('Confort digestif : premier score prêt')
   })
 })
 

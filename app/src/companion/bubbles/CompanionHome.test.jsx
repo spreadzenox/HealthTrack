@@ -145,10 +145,24 @@ describe('CompanionHome — la première semaine', () => {
     localStorage.setItem('halcya.companion.firstWeek', JSON.stringify({ opened: [1, 2, 3, 4, 5, 6] }))
     renderHome({ wellbeing: { noted: 7, todayNoted: true }, askGut: true, gut: { daysLeft: 7 } })
     expect(screen.getByRole('heading', { name: 'Vos premiers résultats de bien-être sont prêts' })).toBeInTheDocument()
-    expect(screen.getByText('Confort digestif : premier score dans 7 jours.')).toBeInTheDocument()
+    expect(screen.getByText('Confort digestif : premier score dans 7 jours notés.')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Découvrir' })).toHaveAttribute('href', '/recommendations')
     expect(bus.last('milestone')).toEqual({ kind: 'day7' })
     expect(bus.last('gift:opened')).toEqual({ day: 7, item: 'arc-en-ciel' })
+  })
+
+  it('PROP-SIM-22 : pendant la première semaine, la barre « Jour N sur 7 » reste le seul compte à rebours', () => {
+    renderHome({ wellbeing: { noted: 2, todayNoted: false }, askGut: true, gut: { daysLeft: 12 } })
+    expect(screen.getByRole('heading', { name: 'Jour 3 sur 7 avant vos premiers résultats' })).toBeInTheDocument()
+    expect(screen.queryByText(/Confort digestif : premier score/)).toBeNull()
+    expect(screen.queryByTestId('cmp-gut-next')).toBeNull()
+  })
+
+  it('PROP-SIM-22 : après la première semaine, l’étiquette du confort digestif paraît, seule', () => {
+    localStorage.setItem('halcya.companion.firstWeek', JSON.stringify({ opened: [1, 2, 3, 4, 5, 6, 7], readyOn: '2020-01-01', seen: true }))
+    renderHome({ wellbeing: { noted: 9, todayNoted: true }, askGut: true, gut: { daysLeft: 5 } })
+    expect(screen.queryByRole('heading', { name: /sur 7 avant vos premiers résultats/ })).toBeNull()
+    expect(screen.getByTestId('cmp-gut-next')).toHaveTextContent('Confort digestif : premier score dans 5 jours notés.')
   })
 
   it('à l’ouverture : l’humeur, les fleurs et les cadeaux déjà reçus sont dits à la scène', () => {

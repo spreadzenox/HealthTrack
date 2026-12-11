@@ -6,7 +6,7 @@
  * ouverture du jour. Au 7e jour, la barre laisse la place à la carte des premiers résultats.
  * Seuls les cadeaux déjà ouverts et le jour de la fin sont gardés (téléphone seulement, aucune donnée de santé).
  */
-import { FIRST_SCORE_DAY } from '../../config/firstResults'
+import { FIRST_SCORE_DAY, nextMilestone } from '../../config/firstResults'
 import { localDateKey } from '../../services/analysisEngine'
 
 export const WEEK_DAYS = FIRST_SCORE_DAY.wellbeing
@@ -46,11 +46,14 @@ export function giftText(gift, name = 'Pilou') {
   return gift.day === WEEK_DAYS ? `${first} La semaine est complète.` : `${first} Prochain cadeau demain.`
 }
 
-/** « Premier score dans 7 jours » / « … demain » (ile.SPEC § 7). */
+/**
+ * « Confort digestif : premier score dans 7 jours notés. » (ile.SPEC § 7), la phrase de `nextMilestone` (PROP-SIM-22) :
+ * des jours notés, pas des jours de calendrier (« demain » promettait un score qu'un jour sans note ne donne pas).
+ */
 export function digestionCountdown(daysLeft) {
   if (daysLeft <= 0) return 'Confort digestif : premier score prêt'
-  if (daysLeft === 1) return 'Confort digestif : premier score demain.'
-  return `Confort digestif : premier score dans ${daysLeft} jours.`
+  const { text } = nextMilestone('digestion', FIRST_SCORE_DAY.digestion - daysLeft)
+  return `Confort digestif : ${text.charAt(0).toLowerCase()}${text.slice(1)}.`
 }
 
 /**

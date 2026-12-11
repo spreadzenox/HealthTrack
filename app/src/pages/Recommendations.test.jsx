@@ -59,7 +59,8 @@ describe('Analyses sur le contrat de la méthode (ORG-4, ORG-6)', () => {
     // POLISH-SIM-116 : le même palier qu'Objectifs et l'Accueil (premier score au 7e jour noté), puis les pistes
     expect(within(card).getByRole('heading')).toHaveTextContent('Premier score dans 2 jours notés')
     expect(card.querySelector('.pistes-count')).toHaveTextContent('5 sur 7 jours notés, pas forcément d’affilée')
-    expect(card).toHaveTextContent('Pistes au 14e jour noté.')
+    // PROP-SIM-22 : une seule échéance, la prochaine ; le jour des pistes est dans « Comment c'est calculé »
+    expect(card).not.toHaveTextContent(/Pistes au|pistes dans/)
     expect(card).toHaveTextContent('Notez votre bien-être chaque jour : Halcya cherchera ensuite quels facteurs sont statistiquement liés à votre bien-être.')
     expect(within(card).getByRole('button', { name: 'Noter maintenant' })).toBeInTheDocument()
     expect(document.body.textContent).not.toMatch(/Sur quelques semaines|Autres liens repérés|Bientôt|Dans les heures|Benjamini/)
@@ -185,11 +186,15 @@ describe('Analyses sur le contrat de la méthode (ORG-4, ORG-6)', () => {
       </MemoryRouter>,
     )
     await screen.findByRole('heading', { level: 2, name: 'Alimentation' })
-    expect(screen.getByTestId('reco-family-none')).toHaveTextContent('Rien à éviter pour l’instant : aucun aliment ne va nettement avec une digestion moins bonne. Continuez à noter vos repas.')
+    // PROP-SIM-20 B : « rien de sûr », et les écarts du détail peuvent venir du hasard ; aucun aliment nommé
+    const none = screen.getByTestId('reco-family-none')
+    expect(none).toHaveTextContent('Rien de sûr pour l’instant : aucun aliment ne va nettement avec une digestion moins bonne. Les écarts du détail peuvent venir du hasard. Continuez à noter vos repas.')
+    expect(none).not.toHaveTextContent(/Rien à éviter|Lactose|Le plus marqué/)
+    expect(none.querySelector('a')).toBeNull()
     const bars = screen.getByRole('region', { name: 'Ce qui a été comparé' })
     expect(bars).not.toHaveTextContent('Sorbitol')
     expect(bars).not.toHaveTextContent('pt')
-    // POLISH-SIM-204 : « Rien à éviter » puis « Lactose −2,4 pt » hachuré ; la légende se lit avant la première ligne
+    // POLISH-SIM-204 : « Rien de sûr » puis « Lactose −2,4 pt » hachuré ; la légende se lit avant la première ligne
     fireEvent.click(within(bars).getByRole('button', { name: 'Afficher les détails' }))
     const legend = bars.querySelector('.reco-legend')
     expect(legend).toHaveTextContent('hachuré, chiffre en gris : pas assez net')
@@ -456,17 +461,45 @@ describe('Analyses sur le contrat de la méthode (ORG-4, ORG-6)', () => {
   it('Digestion : même structure ; les jours de gêne manquants sont dits ; « Noter maintenant » ouvre la fenêtre de Ma journée', async () => {
     renderPage({ view: 'gut' }, readyResults)
     const card = await screen.findByTestId('reco-countdown-digestion')
-    expect(card).toHaveTextContent('Premier score dans 11 jours notés')
-    expect(card).toHaveTextContent('Pistes au 28e jour noté.')
+    expect(within(card).getByRole('heading')).toHaveTextContent('Premier score dans 11 jours notés')
+    expect(card).not.toHaveTextContent(/Pistes au|pistes dans/)
     // POLISH-SIM-32 : la fenêtre du compteur est dite ; POLISH-COMPTE-SUR : « 9 sur 14 », comme la carte d'Objectifs
     expect(card.querySelector('.pistes-count')).toHaveTextContent(/^\d+ sur \d+ jours notés, pas forcément d’affilée$/)
     expect(card).toHaveTextContent('statistiquement liés à votre confort digestif')
-    // POLISH-SIM-5 : on voit que la gêne notée compte (1 sur 5), sans « 4 jours de plus » ambigu
-    expect(card).toHaveTextContent('Il faut aussi 5 jours avec une gêne ou une douleur notée : vous en avez 1.')
-    expect(card).not.toHaveTextContent('de plus avec une gêne')
+    // PROP-SIM-22 : avant le 28e jour noté, la condition des jours de gêne n'est que dans « Comment c'est calculé »
+    expect(card).not.toHaveTextContent(/gêne/)
+    expect(screen.queryByTestId('reco-symptoms')).toBeNull()
     fireEvent.click(within(card).getByRole('button', { name: 'Noter maintenant' }))
     expect(screen.getByTestId('where')).toHaveTextContent('/ma-journee digestion')
   })
+  it('PROP-SIM-22 : au 28e jour noté sans 5 jours de gêne, la condition se dit, et seulement elle', async () => {
+    const digestion = lockedOutcome(30, { horizons: { short: h('short', 'Court terme', 'locked', [], 30, 28) }, daysToFirst: 0, symptomDays: 3, symptomDaysNeeded: 5 })
+    renderPage({ view: 'gut' }, { outcomes: { wellbeing: lockedOutcome(9), digestion } })
+    const card = await screen.findByTestId('reco-countdown-digestion')
+    expect(within(card).getByRole('heading')).toHaveTextContent('Encore 2 jours avec une gêne pour vos pistes')
+    expect(within(card).getByTestId('reco-symptoms')).toHaveTextContent('Vous en avez noté 3 sur 5.')
+    expect(card.querySelector('.pistes-progress')).toBeNull()
+    expect(card).not.toHaveTextContent(/Premier score|pistes dans/)
+  })
+
+  it('PROP-SIM-22 : « Comment c’est calculé » liste toutes les étapes, l’étape en cours marquée', async () => {
+    renderPage({ view: 'gut' }, readyResults)
+    await screen.findByTestId('reco-countdown-digestion')
+    expect(screen.queryByTestId('reco-steps-digestion')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Comment c’est calculé' }))
+    const steps = screen.getByTestId('reco-steps-digestion')
+    const items = within(steps).getAllByRole('listitem')
+    expect(items).toHaveLength(3)
+    expect(items[0]).toHaveTextContent('3 / 14')
+    expect(items[0]).toHaveTextContent('Premier score')
+    expect(items[0]).toHaveAttribute('aria-current', 'step')
+    expect(items[1]).toHaveTextContent('28')
+    expect(items[1]).toHaveTextContent('il faut au moins 5 jours avec une gêne ou une douleur notée')
+    expect(items[1]).not.toHaveAttribute('aria-current')
+    expect(items[2]).toHaveTextContent('ensuite')
+    expect(items[2]).toHaveTextContent('un essai de 10 jours, dans Agir')
+  })
+
   it('POLISH-SIM-220 : la note du jour qui débloque le premier score le dit, avec le chemin vers Objectifs', async () => {
     const at = new Date().toISOString()
     const gutToday = async () => [{ type: 'gut', at, payload: { level: 'discomfort' } }]
