@@ -4,7 +4,7 @@ import { createServer } from 'node:http'
 import { createHandler, hashInstallId } from '../src/server.js'
 import { createQuota } from '../src/quota.js'
 import { createCredits } from '../src/credits.js'
-import { createCostLedger } from '../src/costs.js'
+import { TIMEOUT_USAGE_METADATA, createCostLedger, readUsage } from '../src/costs.js'
 import { VertexError } from '../src/vertex.js'
 
 const INSTALL = 'a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d'
@@ -25,7 +25,7 @@ function fakeVertex(model, { fail = null } = {}) {
 
 const billingFor = (payload) => ({ verify: async () => ({ status: 200, payload }) })
 
-async function analyze(deps, { install = INSTALL, times = 1 } = {}) {
+async function analyze(deps, { install = INSTALL, times = 1, headers = {} } = {}) {
   const logs = []
   const handler = createHandler({
     quota: createQuota({ globalPerDay: 100, installPerDay: 50, globalPerMinute: 100 }),
@@ -42,7 +42,7 @@ async function analyze(deps, { install = INSTALL, times = 1 } = {}) {
     for (let i = 0; i < times; i += 1) {
       const res = await fetch(`${url}/v1/meal/analyze`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Install-Id': install },
+        headers: { 'Content-Type': 'application/json', 'X-Install-Id': install, ...(Array.isArray(headers) ? headers[i] ?? {} : headers) },
         body: JSON.stringify({ kind: 'text', description: 'une pomme' }),
       })
       statuses.push(res.status)
@@ -102,8 +102,46 @@ test('Gold en échec (délai de 25 s dépassé, modèle absent) : Flash-Lite en 
     assert.deepEqual(statuses, [200])
     assert.equal(lite.calls.length, 1)
     assert.equal(logs.find((e) => e.event === 'analyze').served, 'lite')
-    assert.equal(logs.filter((e) => e.event === 'usage').length, fail === timeout ? 1 : 2)
+    const usages = logs.filter((e) => e.event === 'usage')
+    assert.equal(usages.length, 2)
+    if (fail === timeout) {
+      const estimated = usages.filter((e) => e.estimated === true)
+      assert.equal(estimated.length, 1)
+      assert.equal(estimated[0].model, 'gold-timeout')
+      assert.deepEqual(
+        { input: estimated[0].input, cached: estimated[0].cached, thinking: estimated[0].thinking, output: estimated[0].output },
+        readUsage(TIMEOUT_USAGE_METADATA),
+      )
+      assert.ok(costs.total() > 0.08, `total ${costs.total()}`)
+    } else {
+      assert.equal(usages.some((e) => e.estimated === true), false)
+      assert.equal(usages.every((e) => !('estimated' in e)), true)
+    }
   }
+})
+
+test('INSTALLS-21c-3 : les requêtes de Firebase Test Lab (testnet ou testDevice) passent sur Flash-Lite sans consommer Gold', async () => {
+  const gold = fakeVertex('gemini-3.8-flash')
+  const lite = fakeVertex('gemini-3.5-flash-lite')
+  // Un seul gestionnaire pour les trois requêtes : le plafond Gold du jour (1) est partagé.
+  // Les deux premières (réseau Test Lab, puis appareil de test) font chacune 1 appel Flash-Lite et aucun appel Gold ;
+  // la troisième, sur un téléphone normal, prend alors le seul appel Gold de la journée.
+  const { logs, statuses } = await analyze(
+    { vertex: lite, goldVertex: gold, costs: createCostLedger(), goldDailyCap: 1, billing: billingFor({ premium: true, source: 'launch' }) },
+    {
+      times: 3,
+      headers: [
+        { 'x-forwarded-for': '90.12.34.56, 108.177.6.10' },
+        { 'x-test-device': '1' },
+        { 'x-forwarded-for': '90.12.34.56' },
+      ],
+    },
+  )
+  assert.deepEqual(statuses, [200, 200, 200])
+  assert.equal(gold.calls.length, 1)
+  assert.equal(lite.calls.length, 2)
+  assert.deepEqual(logs.filter((e) => e.event === 'analyze').map((e) => e.served), ['lite', 'lite', 'gold'])
+  assert.equal(logs.some((e) => e.event === 'gold_fallback'), false)
 })
 
 test('au-delà de 15 € de Vertex dans le mois : Gold repasse sur Flash-Lite', async () => {

@@ -64,6 +64,14 @@ export function priceOf(model, prices = DEFAULT_PRICES) {
   }
 }
 
+/** Estimation prudente d’un appel Gold coupé par délai (entrée complète sans cache et réflexion produite avant coupure). */
+export const TIMEOUT_USAGE_METADATA = Object.freeze({
+  promptTokenCount: 42_000,
+  cachedContentTokenCount: 0,
+  thoughtsTokenCount: 2_500,
+  candidatesTokenCount: 0,
+})
+
 /** Jetons d'une réponse Vertex (`usageMetadata`), en nombres entiers ; 0 pour un champ absent. */
 export function readUsage(usageMetadata) {
   const n = (v) => Math.max(0, Math.round(Number(v) || 0))
