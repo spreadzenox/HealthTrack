@@ -5,9 +5,10 @@
  */
 import { FEATURES } from '../../config/distribution'
 
-export const FACE_MODEL_NAME = 'HSEmotion'
+/** Modèle valence / éveil maison (HUMEUR-MAISON, mood/affectModel.js), version des poids. */
+export const FACE_MODEL_NAME = 'Halcya VA 1'
 
-/** « (HSEmotion) » à ajouter après un libellé en sideload, chaîne vide en play. */
+/** « (Halcya VA 1) » à ajouter après un libellé en sideload, chaîne vide en play. */
 export function faceModelTag(features = FEATURES) {
   return features?.aiModelName ? ` (${FACE_MODEL_NAME})` : ''
 }

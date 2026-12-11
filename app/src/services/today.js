@@ -494,11 +494,11 @@ export function gutNotesProgress(entries) {
 /** Ce que dit le modèle du bien-être, en clair (mode détails). */
 export const MODEL_LABELS = {
   prior: 'expressions du visage (réglage de départ)',
-  va: 'deux modèles valence / éveil',
+  va: 'modèle valence / éveil maison',
   personal: 'calibré sur vos notes',
 }
 
-/** Libellé du modèle ; nom technique (« HSEmotion ») en sideload seulement (POL-PLAY-100). */
+/** Libellé du modèle ; nom technique (« Halcya VA 1 ») en sideload seulement (POL-PLAY-100). */
 export function modelLabel(model, features = FEATURES) {
   const label = MODEL_LABELS[model]
   if (!label) return model

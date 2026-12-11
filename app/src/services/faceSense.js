@@ -553,7 +553,7 @@ const RESUME_CHECKS = {
 const RESUME_TRIGGERS = { periodic: 'vérification horaire', boot: 'après un redémarrage', update: 'après une mise à jour' }
 
 const s0 = (status) => status || {}
-const MOOD_MODELS = { personal: 'personnel (vos notes)', va: 'valence / éveil (HSEmotion)', prior: 'général des expressions' }
+const MOOD_MODELS = { personal: 'personnel (vos notes)', va: 'valence / éveil (modèle maison)', prior: 'général des expressions' }
 const LIGHTING_WORDS = { correcte: 'correcte', 'pénombre': 'souvent dans la pénombre', vive: 'souvent trop vive' }
 
 /** Lignes lisibles du diagnostic (carte). */

@@ -13,6 +13,7 @@
  */
 import { faceSensePlugin } from './faceSense'
 import { upsertEntries } from '../storage/localHealthStorage'
+import { withHomeAffect } from './mood/affectModel'
 
 export const FACE_BURST_TYPE = 'face_burst'
 export const FACE_SOURCE = 'face_sense'
@@ -136,13 +137,19 @@ async function run({ plugin, write, storage, now }) {
   return out
 }
 
-/** Les rafales qui comptent pour le bien-être (Y) : déverrouillage ou ouverture de l'app, au moins une image valide, des indices. */
+const isMoodBurst = (e) =>
+  e?.type === FACE_BURST_TYPE &&
+  MOOD_TRIGGERS.includes(e.payload?.trigger) &&
+  e.payload.valid > 0 &&
+  e.payload.values && Object.keys(e.payload.values).length > 0
+
+/**
+ * Les rafales qui comptent pour le bien-être (Y) : déverrouillage ou ouverture de l'app, au moins une image valide, des
+ * indices. Chacune porte la valence / l'éveil du **modèle maison** (mood/affectModel.js, HUMEUR-MAISON), calculés à la
+ * lecture ; les sorties HSEmotion éventuellement stockées sont ignorées. Copies : les entrées stockées ne changent pas.
+ */
 export function moodFaceBursts(entries) {
-  return (entries || []).filter((e) =>
-    e?.type === FACE_BURST_TYPE &&
-    MOOD_TRIGGERS.includes(e.payload?.trigger) &&
-    e.payload.valid > 0 &&
-    e.payload.values && Object.keys(e.payload.values).length > 0)
+  return (entries || []).filter(isMoodBurst).map(withHomeAffect)
 }
 
 /** Ce que la carte peut dire de l'historique, sans aucune valeur : { stored, forMood, firstAt }. */
@@ -178,14 +185,13 @@ export function faceDailyCounts(entries, { today = dayKey(new Date()) } = {}) {
   const from = dayKey(new Date(y, m - 1, d - COUNT_DAYS))
   const inWindow = (k) => k >= from && k < today
   const days = new Map()
-  const valid = new Set(moodFaceBursts(entries))
   for (const e of entries || []) {
     if (e?.type !== FACE_BURST_TYPE || !MOOD_TRIGGERS.includes(e.payload?.trigger)) continue
     const k = dayKey(new Date(e.at))
     if (!inWindow(k)) continue
     const c = days.get(k) || { bursts: 0, valid: 0 }
     c.bursts += 1
-    if (valid.has(e)) c.valid += 1
+    if (isMoodBurst(e)) c.valid += 1
     days.set(k, c)
   }
   if (!days.size) return null
