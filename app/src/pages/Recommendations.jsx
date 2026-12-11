@@ -22,7 +22,6 @@
  * Retirés : l'historique, « Sur quelques semaines », « Autres liens repérés », « Bientôt » et l'analyse « dans les
  * heures ». Des liens statistiques, jamais une cause ni un diagnostic.
  */
-import Ordinal from '../components/Ordinal'
 import PilouFigure from '../companion/life/PilouFigure'
 import PilouWaiting from '../companion/life/PilouWaiting'
 import Cairn from '../companion/life/Cairn'
@@ -52,7 +51,7 @@ import { OBS_SD } from '../services/method/stateSpace'
 import { eveningNotePlugin } from '../services/eveningNote'
 import { APP_NAME } from '../config/brand'
 import { FEATURES, IN_APP_SETTINGS } from '../config/distribution'
-import { FIRST_RESULTS_DAY, FIRST_SCORE_DAY } from '../config/firstResults'
+import { FIRST_SCORE_DAY, milestoneSteps, nextMilestone } from '../config/firstResults'
 import { useEntitlement } from '../hooks/useEntitlement'
 import { gutCardMode } from '../settings/onboarding'
 import { formatSigned } from '../utils/format'
@@ -127,21 +126,20 @@ function ReintroLink({ line }) {
 const readTrialRows = () => listEntries({ type: TRIAL_TYPE, limit: Infinity })
 
 /**
- * POLISH-SIM-116 : deux paliers, les mêmes que l'Accueil et Objectifs. Avant le premier score (7e jour noté pour le
- * bien-être, 14e pour la digestion) : jours restants jusqu'au score, puis le jour des pistes. Score passé : jours
- * restants jusqu'aux pistes (le score se lit dans Objectifs, d'où l'on vient : POLISH-SIM-208, rien ne le redit).
+ * PROP-SIM-22 : une seule échéance, la prochaine (`nextMilestone`, la même phrase qu'Objectifs et l'Accueil) :
+ * « Premier score dans N jours notés », puis « Vos pistes dans N jours notés » ; la barre compte vers cette étape.
+ * La condition des 5 jours de gêne ne se dit ici qu'une fois le 28e jour noté atteint sans elle ; toutes les étapes
+ * sont dans « Comment c'est calculé ».
  */
 function Countdown({ outcome, view, onNote, onReminder, notedToday = [], canNote = true }) {
   const w = WORDS[outcome]
   const n = view.daysLeft
   const have = view.progress?.have
   const scoreDay = FIRST_SCORE_DAY[outcome]
-  const beforeScore = have != null && have < scoreDay
+  const next = have != null ? nextMilestone(outcome, have, view.symptoms?.have) : null
   const notedDays = (k) => `${k} jour${k > 1 ? 's' : ''} noté${k > 1 ? 's' : ''}`
-  const title = beforeScore
-    ? `Premier score dans ${notedDays(scoreDay - have)}`
-    : n != null && n > 0 ? `Vos pistes dans ${notedDays(n)}` : 'Vos pistes arrivent bientôt'
-  const bar = beforeScore ? { have, need: scoreDay } : view.progress
+  const title = next?.text ?? (n != null && n > 0 ? `Vos pistes dans ${notedDays(n)}` : 'Vos pistes arrivent bientôt')
+  const bar = next && (next.step === 'score' || next.step === 'pistes') ? { have: next.have, need: next.need } : null
   // POLISH-SIM-220 : la note du jour est celle qui atteint le palier du premier score ; sans cette ligne, « Premier
   // score dans 1 jour noté » vu avant la note puis un score dans Objectifs se lisaient comme une contradiction.
   const unlockedToday = canNote && notedToday.length > 0 && have === scoreDay
@@ -160,13 +158,9 @@ function Countdown({ outcome, view, onNote, onReminder, notedToday = [], canNote
           <p className="pistes-count"><span className="mono">{bar.have}</span> sur <span className="mono">{bar.need}</span> jours notés, pas forcément d’affilée</p>
         </>
       )}
-      {/* POLISH-SIM-208 : score passé, rien à redire : la page est déjà sous Objectifs (lien retour). */}
-      {bar && beforeScore && (
-        <p className="today-card-text reco-stages">Pistes au <Ordinal n={FIRST_RESULTS_DAY[outcome]} /> jour noté.</p>
-      )}
-      {outcome === 'digestion' && view.symptomsLeft > 0 && view.symptoms && (
-        <p className="today-card-text">
-          Il faut aussi <span className="mono">{view.symptoms.need}</span> jours avec une gêne ou une douleur notée : vous en avez <span className="mono">{view.symptoms.have}</span>.
+      {next?.step === 'symptoms' && (
+        <p className="today-card-text" data-testid="reco-symptoms">
+          Vous en avez noté <span className="mono">{next.have}</span> sur <span className="mono">{next.need}</span>.
         </p>
       )}
       {/* POLISH-GUT-OFF-NOTE : suivi masqué, on n'invite pas à noter (le bandeau dit où le rallumer) */}
@@ -345,10 +339,13 @@ function PisteCard({ f, locked = false, onTry = null, trialId = null }) {
   )
 }
 
-/** POLISH-SIM-128 : sans piste, une phrase simple ; pour l'alimentation, dire qu'il n'y a rien à éviter. */
+/**
+ * POLISH-SIM-128 : sans piste, une phrase simple. PROP-SIM-20 B (11/12) : « rien de sûr » plutôt que « rien à éviter »,
+ * qu'aucune donnée ne prouve ; les écarts du détail, dessous, peuvent venir du hasard. Rien n'est nommé.
+ */
 const FAMILY_NONE = {
-  wellbeing: 'Rien à éviter pour l’instant : aucun aliment ne va nettement avec un bien-être moins bon. Continuez à noter vos repas.',
-  digestion: 'Rien à éviter pour l’instant : aucun aliment ne va nettement avec une digestion moins bonne. Continuez à noter vos repas.',
+  wellbeing: 'Rien de sûr pour l’instant : aucun aliment ne va nettement avec un bien-être moins bon. Les écarts du détail peuvent venir du hasard. Continuez à noter vos repas.',
+  digestion: 'Rien de sûr pour l’instant : aucun aliment ne va nettement avec une digestion moins bonne. Les écarts du détail peuvent venir du hasard. Continuez à noter vos repas.',
 }
 
 /** POLISH-FODMAP-ABSENT : les groupes FODMAP que la méthode n'a pas pu comparer (aucun repas au-dessus du repère). */
@@ -479,7 +476,7 @@ function FamilyDetail({ outcome, detail, onTry = null, liveTrials = new Map() })
           {open && (
             <>
               <Unit w={w} />
-              {/* POLISH-SIM-204 : sous « Rien à éviter », la légende se lit avant la première barre hachurée */}
+              {/* POLISH-SIM-204 : sous « Rien de sûr », la légende se lit avant la première barre hachurée */}
               {detail.horizons.some((h) => h.factors.some((f) => !f.net)) && (
                 <p className="reco-legend"><span className="reco-legend-unsure" aria-hidden="true" /> hachuré, chiffre en gris : pas assez net</p>
               )}
@@ -617,7 +614,38 @@ function Results({ outcome, view, locked, families = [], base, usuals }) {
 // Poids de la note face au visage au départ, tiré des précisions du modèle (stateSpace) : 0,8² / 0,35² ≈ 5
 const NOTE_VS_FACE = Math.round(OBS_SD.faceDefault ** 2 / OBS_SD.note ** 2)
 
-function HowItWorks({ wellbeing = false }) {
+/** PROP-SIM-22 : toutes les étapes de l'objectif, l'étape en cours marquée (la seule place où elles sont toutes dites). */
+function MilestoneSteps({ outcome, noted, gutDays }) {
+  const steps = milestoneSteps(outcome, noted, gutDays)
+  const need = FIRST_SCORE_DAY[outcome]
+  return (
+    <div className="reco-steps" data-testid={`reco-steps-${outcome}`}>
+      <p className="reco-how-text">Chaque jour où vous notez {WORDS[outcome].note} compte, même s’il y a des trous.</p>
+      <ol className="reco-steps-list">
+        {steps.map((s) => (
+          <li key={s.id} className={`reco-step${s.current ? ' is-current' : ''}`} aria-current={s.current ? 'step' : undefined}>
+            <span className="reco-step-day mono">
+              {s.day == null ? 'ensuite' : s.current && s.id === 'score' ? `${Math.min(noted, need)} / ${s.day}` : s.day}
+            </span>
+            <span className="reco-step-body">
+              <span className="reco-step-title">{s.title}{s.day != null && <span className="visually-hidden"> : au jour noté {s.day}</span>}</span>
+              <span className="reco-step-detail">{s.detail}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+/** Jours notés et jours de gêne d'après le dernier résultat d'analyse (rien tant qu'il n'est pas connu). */
+function milestoneProgress(outcome, results) {
+  const o = results?.outcomes?.[outcome]
+  if (!o || !Number.isFinite(o.daysHave)) return null
+  return { outcome, noted: o.daysHave, gutDays: o.symptomDays ?? 0 }
+}
+
+function HowItWorks({ wellbeing = false, steps = null }) {
   const [open, setOpen] = useState(false)
   const [more, setMore] = useState(false)
   return (
@@ -626,6 +654,7 @@ function HowItWorks({ wellbeing = false }) {
         Comment c’est calculé
       </button>
       {open && wellbeing && <PilouFigure size={64} expr="content" move="hop" className="reco-how-pilou" />}
+      {open && steps && <MilestoneSteps {...steps} />}
       {open && wellbeing && (
         <p className="reco-how-text" data-testid="reco-how-wellbeing">
           Deux sources, réunies chaque jour : votre note et la lecture du visage, si vous l’utilisez. Votre note
@@ -841,7 +870,7 @@ export default function Recommendations({ view = 'wellbeing', read = () => getAn
       {v.state === 'results' && <Results outcome={outcome} view={v} locked={locked} families={influenceFamilies(results.outcomes?.[outcome])} base={base} usuals={usuals} />}
       {v.state !== 'loading' && <ReintroLink line={reintroText} />}
       {outcome === 'digestion' && v.state === 'results' && <DoctorReportCard />}
-      <HowItWorks wellbeing={outcome === 'wellbeing'} />
+      <HowItWorks wellbeing={outcome === 'wellbeing'} steps={milestoneProgress(outcome, results)} />
       <SeeExample />
       <WellbeingPrompt open={!!noteOpen} initialMode={noteOpen === 'reminder' ? 'reminder' : 'now'} onClose={() => setNoteOpen(false)} onSaved={setNoted} />
     </section>

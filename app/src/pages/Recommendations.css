@@ -878,6 +878,46 @@
   color: var(--text-muted);
 }
 
+/* PROP-SIM-22 : toutes les étapes de l'objectif, l'étape en cours marquée (tokens : clair et sombre) */
+.reco-steps-list {
+  list-style: none;
+  margin: 8px 0 4px;
+  padding: 0;
+}
+
+.reco-step {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.reco-step-day {
+  flex: none;
+  width: 64px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.reco-step.is-current .reco-step-day {
+  color: var(--accent);
+}
+
+.reco-step-title {
+  display: block;
+  font-weight: 700;
+}
+
+.reco-step-detail {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
 /* POLISH-SIM-82 : « Noté aujourd'hui » dans le compte à rebours, à la place du bouton principal */
 .reco-countdown .reco-noted {
   margin: 12px 0 0;
