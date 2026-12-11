@@ -4,29 +4,14 @@
  * digestion (note digestive dans une fenêtre), cigarette si le compteur est actif, et « Autre chose » pour le reste.
  * Chaque bouton garde la couleur de son thème (leçon 12) : vert = bien-être, orange = digestion, neutre = le reste.
  */
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import AddSheet from './AddSheet'
 import MealPhotoButton, { MEAL_ADD_PATH } from './MealPhotoButton'
 import LineIcon from './LineIcon'
+import WeightEntrySheet from './WeightEntrySheet'
 import { useCurrentTab } from './tabs'
 import './AddStrip.css'
-
-function Sheet({ title, onClose, children }) {
-  const id = `add-sheet-${title.replace(/\W+/g, '-')}`
-  return (
-    <div className="wellbeing-modal-backdrop" role="presentation" onClick={(e) => { if (e.target === e.currentTarget) onClose() }}>
-      <div className="wellbeing-modal add-sheet" role="dialog" aria-modal="true" aria-labelledby={id}>
-        <div className="add-sheet-head">
-          <h2 id={id} className="wellbeing-modal-title">{title}</h2>
-          <button type="button" className="add-sheet-close" aria-label="Fermer" onClick={onClose}>
-            <LineIcon name="close" size={20} />
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>
-  )
-}
 
 /**
  * @param {{
@@ -37,8 +22,8 @@ function Sheet({ title, onClose, children }) {
  *   cigaretteInStrip?: boolean,
  *   onCountCigarettes?: () => void,
  *   period?: import('react').ReactNode,
- *   open?: null | 'digestion' | 'stool' | 'period' | 'other',
- *   onOpenChange?: (open: null | 'digestion' | 'stool' | 'period' | 'other') => void,
+ *   open?: null | 'digestion' | 'stool' | 'period' | 'other' | 'weight',
+ *   onOpenChange?: (open: null | 'digestion' | 'stool' | 'period' | 'other' | 'weight') => void,
  * }} props
  *   `open` / `onOpenChange` : fenêtre ouverte, pilotable de l'extérieur (« Noter ma digestion » du bloc digestif,
  *   AUJ-4 : le même geste que le bouton du bandeau).
@@ -47,10 +32,15 @@ export default function AddStrip({
   onWellbeing, digestion = null, stool = null, period = null, cigarette = null, cigaretteInStrip = false, onCountCigarettes, open: openProp, onOpenChange,
 }) {
   const [innerOpen, setInnerOpen] = useState(null)
+  const otherButton = useRef(null)
   const tab = useCurrentTab()
   const open = openProp !== undefined ? openProp : innerOpen
   const setOpen = onOpenChange ?? setInnerOpen
   const close = () => setOpen(null)
+  const closeOther = () => {
+    close()
+    otherButton.current?.focus()
+  }
   return (
     <section id="today-add" className="add-strip" aria-label="Ajouter">
       <div className="add-strip-row">
@@ -83,18 +73,23 @@ export default function AddStrip({
           </button>
         )}
         {cigarette && cigaretteInStrip && <div className="add-chip-slot">{cigarette}</div>}
-        <button type="button" className="add-chip" onClick={() => setOpen('other')}>
+        <button ref={otherButton} type="button" className="add-chip" onClick={() => setOpen('other')}>
           <LineIcon name="dots" size={22} />
           <span>Autre chose</span>
         </button>
       </div>
 
-      {open === 'digestion' && <Sheet title="Ma digestion" onClose={close}>{digestion}</Sheet>}
-      {open === 'stool' && <Sheet title="Photo des selles" onClose={close}>{stool}</Sheet>}
-      {open === 'period' && <Sheet title="Mes règles" onClose={close}>{period}</Sheet>}
+      {open === 'digestion' && <AddSheet title="Ma digestion" onClose={close}>{digestion}</AddSheet>}
+      {open === 'stool' && <AddSheet title="Photo des selles" onClose={close}>{stool}</AddSheet>}
+      {open === 'period' && <AddSheet title="Mes règles" onClose={close}>{period}</AddSheet>}
+      {open === 'weight' && <WeightEntrySheet onClose={closeOther} />}
       {open === 'other' && (
-        <Sheet title="Autre chose" onClose={close}>
+        <AddSheet title="Autre chose" onClose={closeOther} focusOnOpen>
           <div className="add-sheet-list">
+            <button type="button" className="add-sheet-item add-sheet-weight" onClick={() => setOpen('weight')}>
+              <LineIcon name="scale" size={20} />
+              Noter mon poids
+            </button>
             <Link to={MEAL_ADD_PATH} state={{ describeMeal: true, tab }} className="add-sheet-item">
               <LineIcon name="pen" size={20} />
               Décrire un repas
@@ -107,7 +102,7 @@ export default function AddStrip({
               </button>
             )}
           </div>
-        </Sheet>
+        </AddSheet>
       )}
     </section>
   )
