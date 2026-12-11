@@ -27,10 +27,13 @@ describe('App', () => {
   it('reaches secondary pages through the « Réglages » button at the top right', async () => {
     render(<App />)
     fireEvent.click(screen.getByRole('link', { name: /^Réglages/ }))
-    expect(await screen.findByRole('link', { name: /Sauvegarde/ })).toHaveAttribute('href', '/data')
+    // La page Réglages arrive paresseusement (App.jsx : lazy(() => import('./pages/More')), qui tire
+    // le journal eager) : sous charge, sa transformation dépasse les 3 s par défaut de findBy*
+    // (setup.js) alors que le lien finit par apparaître. On attend l'arrivée réelle du chunk.
+    expect(await screen.findByRole('link', { name: /Sauvegarde/ }, { timeout: 15_000 })).toHaveAttribute('href', '/data')
     expect(screen.getByRole('link', { name: /Sources/ })).toHaveAttribute('href', '/connectors')
     expect(screen.getByRole('link', { name: /Paramètres/ })).toHaveAttribute('href', '/settings')
-  })
+  }, 20_000)
 
   it('changer de page remonte en haut (on ne reste pas au milieu de la page précédente)', async () => {
     render(<App />)
