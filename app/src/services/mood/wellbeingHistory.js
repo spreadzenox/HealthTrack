@@ -1,8 +1,8 @@
 /**
  * Historique du bien-être (POL-2, retours du propriétaire du 24/10 vers 15:00) : pour une période (jour, semaine,
- * mois), la courbe du bien-être estimé et le détail de ce que sortent les modèles du visage — valence, éveil et, pour
- * les lectures qui les portent, les probabilités des 8 expressions d'AffectNet (FaceAffect.EXPRESSIONS). Fonction
- * pure, rien de stocké.
+ * mois), la courbe du bien-être estimé et le détail de ce que lit le modèle du visage — valence et éveil (modèle maison,
+ * mood/affectModel.js ; les 8 expressions d'AffectNet de HSEmotion sont retirées depuis le 11/12/2026). Fonction pure,
+ * rien de stocké.
  *
  * - Jour : chaque lecture du déverrouillage (ou de l'ouverture, en play) est un point, avec sa fourchette ; au-delà
  *   de DAY_MAX_POINTS lectures (une toutes les 2 min au plus), un point par heure (médianes pondérées de la note et de
@@ -23,18 +23,6 @@ import { FACE_MOOD_MIN_READINGS } from './faceMoodDays'
 export const PERIODS = { day: 1, week: 7, fortnight: 14, month: 30 }
 /** Au-delà, la vue « jour » regroupe les lectures par heure (≈ 12 px par point sur la largeur de la courbe). */
 export const DAY_MAX_POINTS = 24
-
-/** Les 8 expressions, dans l'ordre d'affichage, avec leur libellé (clés écrites par FacePipeline.java). */
-export const EXPRESSIONS = [
-  { key: 'exHappiness', label: 'Joie' },
-  { key: 'exNeutral', label: 'Neutre' },
-  { key: 'exSurprise', label: 'Surprise' },
-  { key: 'exSadness', label: 'Tristesse' },
-  { key: 'exAnger', label: 'Colère' },
-  { key: 'exFear', label: 'Peur' },
-  { key: 'exDisgust', label: 'Dégoût' },
-  { key: 'exContempt', label: 'Mépris' },
-]
 
 const DAY_MS = 86400000
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v)
@@ -62,68 +50,9 @@ export function viewEnd(period, now, offset = 0) {
   return end
 }
 
-/** Moyenne de chaque expression sur les lectures qui en portent : [{ key, label, p }] trié, ou null sans aucune. */
-export function expressionMix(bursts) {
-  const withEx = bursts.filter((b) => EXPRESSIONS.every(({ key }) => isNum(b.payload.values?.[key])))
-  if (!withEx.length) return null
-  return {
-    readings: withEx.length,
-    items: EXPRESSIONS
-      .map(({ key, label }) => ({ key, label, p: round2(mean(withEx.map((b) => b.payload.values[key]))) }))
-      .sort((a, b) => b.p - a.p),
-  }
-}
-
-/** Jours de lectures avec expressions qu'il faut au moins pour parler d'une habitude. */
-export const HABIT_MIN_DAYS = 3
-/** Écart à l'habitude (en part, 0–1) à partir duquel la phrase le mentionne. */
-export const HABIT_SHIFT = 0.05
-
-/**
- * Expressions habituelles de la personne (BE-BIAIS-3, retour (5) du 04/11 : « 42 % tristesse alors que j'allais
- * plutôt bien ») : moyenne de chaque expression sur les 28 jours qui finissent à `end`. Chez beaucoup de gens, un
- * visage au repos est lu en partie « triste » ou « méprisant » : comparer à cette habitude dit ce qui change vraiment.
- * Rend { days, p: { [key]: number } }, ou null sous HABIT_MIN_DAYS jours.
- */
-export function habitualMix(bursts, end) {
-  const t = end.getTime()
-  const recent = bursts.filter((b) => {
-    const bt = Date.parse(b.at)
-    return bt <= t && bt > t - BASELINE_DAYS * DAY_MS
-  })
-  const mix = expressionMix(recent)
-  if (!mix) return null
-  const days = new Set(recent.filter((b) => isNum(b.payload.values?.exNeutral)).map((b) => localDateKey(b.at))).size
-  if (days < HABIT_MIN_DAYS) return null
-  return { days, p: Object.fromEntries(mix.items.map((it) => [it.key, it.p])) }
-}
-
-/** Ajoute à chaque expression sa part habituelle (`habit`) et l'écart (`delta`), et le nombre de jours de l'habitude. */
-function withHabit(mix, habit) {
-  if (!mix || !habit) return mix
-  return {
-    ...mix,
-    habitDays: habit.days,
-    items: mix.items.map((it) => ({ ...it, habit: habit.p[it.key], delta: round2(it.p - habit.p[it.key]) })),
-  }
-}
-
-/**
- * Ce qui change par rapport à l'habitude : jusqu'à 2 expressions dont la part s'écarte d'au moins HABIT_SHIFT, la plus
- * grande d'abord. [] quand tout est proche de l'habitude ; null sans habitude.
- */
-export function habitShifts(mix) {
-  if (!mix?.habitDays) return null
-  return mix.items
-    .filter((it) => isNum(it.delta) && Math.abs(it.delta) >= HABIT_SHIFT)
-    .sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta))
-    .slice(0, 2)
-    .map((it) => ({ key: it.key, label: it.label, delta: it.delta }))
-}
-
 /**
  * Détail d'un point de la courbe (BE-HISTO-DETAIL, retour (6) du 04/11) : ce que les modèles ont lu dans ses lectures
- * (une lecture, une heure ou un jour) — valence et éveil moyens, expressions, et combien de lectures étaient peu nettes.
+ * (une lecture, une heure ou un jour) — valence et éveil moyens, et combien de lectures étaient peu nettes.
  */
 export function pointDetail(bursts) {
   const v = mean(bursts.map((b) => b.payload.values.valence))
@@ -133,7 +62,6 @@ export function pointDetail(bursts) {
     poor: bursts.filter(isPoorReading).length,
     valence: v == null ? null : round2(v),
     arousal: a == null ? null : round2(a),
-    expressions: expressionMix(bursts),
   }
 }
 
@@ -199,7 +127,6 @@ export function dayTrend(readings, at = null) {
  * @returns {{ period, from: string, points: { at: string, date: string, note: number, low?: number, high?: number,
  *   readings: number, few?: boolean, hourly?: boolean, detail: ReturnType<typeof pointDetail> }[], notes: { at: string, score: number }[], readings: number, days: number,
  *   mean: number|null, valence: number|null, arousal: number|null,
- *   expressions: null | { readings: number, habitDays?: number, items: { key, label, p, habit?, delta? }[] },
  *   agreement: null | { days: number, gap: number }, earliest: string|null, trend: { at: string, note: number }[] }}
  */
 export function wellbeingHistory(entries, { period = 'week', now = new Date() } = {}) {
@@ -249,10 +176,6 @@ export function wellbeingHistory(entries, { period = 'week', now = new Date() } 
     points = byHour(dayReadings, localDateKey(from), new Map(inPeriod.map((b) => [b.at, b])))
   }
   const trend = period === 'day' ? dayTrend(dayReadings, points.map((p) => p.at)) : []
-  const habit = inPeriod.length ? habitualMix(all, now) : null
-  if (habit) {
-    points = points.map((p) => (p.detail?.expressions ? { ...p, detail: { ...p.detail, expressions: withHabit(p.detail.expressions, habit) } } : p))
-  }
   return {
     period,
     from: fromIso,
@@ -265,7 +188,6 @@ export function wellbeingHistory(entries, { period = 'week', now = new Date() } 
     mean: m == null ? null : round2(m),
     valence: valence == null ? null : round2(valence),
     arousal: arousal == null ? null : round2(arousal),
-    expressions: withHabit(expressionMix(inPeriod), habit),
     // Écart mesuré entre vos notes et le visage (null sous 3 jours notés).
     agreement: inPeriod.length ? notesAgreement(entries || []) : null,
     // Première lecture ou note connue : jusqu'où l'on peut remonter le temps.

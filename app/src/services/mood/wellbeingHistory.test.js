@@ -1,8 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { wellbeingHistory, expressionMix, EXPRESSIONS, DAY_MAX_POINTS, viewEnd, habitShifts, habitualMix, dayTrend, TREND_SIGMA_MIN } from './wellbeingHistory'
+import { wellbeingHistory, DAY_MAX_POINTS, viewEnd, dayTrend, TREND_SIGMA_MIN } from './wellbeingHistory'
 
 const NEUTRAL = { smile: 0.1, duchenne: 0.05, mouthFrown: 0.05, browDown: 0.15, browInnerUp: 0.1, yaw: 4 }
-const EX_ZERO = Object.fromEntries(EXPRESSIONS.map(({ key }) => [key, 0]))
 
 function burst(at, values = {}, { trigger = 'unlock', valid = 3 } = {}) {
   return { type: 'face_burst', source: 'face_sense', at: at.toISOString(), payload: { v: 1, trigger, frames: 3, valid, values: { ...NEUTRAL, ...values }, rejected: {} } }
@@ -67,7 +66,7 @@ describe('wellbeingHistory — historique du bien-être (POL-2)', () => {
     expect(h.readings).toBe(0)
     expect(h.mean).toBeNull()
     expect(h.valence).toBeNull()
-    expect(h.expressions).toBeNull()
+    expect(h).not.toHaveProperty('expressions')
   })
 
   it('les notes données à la main restent à part, jamais mêlées à l’estimation', () => {
@@ -78,54 +77,42 @@ describe('wellbeingHistory — historique du bien-être (POL-2)', () => {
     expect(h.points[0].note).toBeCloseTo(2.5, 1)
   })
 
-  it('moyenne les probabilités d’expression des seules lectures qui en portent, triées', () => {
-    const entries = [
-      burst(at(0, 8), { valence: 0.5, ...EX_ZERO, exHappiness: 0.7, exNeutral: 0.3 }),
-      burst(at(0, 9), { valence: 0.1, ...EX_ZERO, exHappiness: 0.3, exNeutral: 0.7 - 0.2, exSadness: 0.2 }),
-      burst(at(0, 10), { valence: 0.1 }), // ancienne lecture, sans expressions
-    ]
-    const mix = wellbeingHistory(entries, { period: 'day', now: NOW }).expressions
-    expect(mix.readings).toBe(2)
-    expect(mix.items[0]).toEqual({ key: 'exHappiness', label: 'Joie', p: 0.5 })
-    expect(mix.items[1]).toEqual({ key: 'exNeutral', label: 'Neutre', p: 0.4 })
-    expect(mix.items[2].key).toBe('exSadness')
-    expect(mix.items).toHaveLength(8)
-    expect(expressionMix([])).toBeNull()
+  it('HUMEUR-MAISON : les expressions de HSEmotion d’anciennes lectures ne sont jamais montrées', () => {
+    const old = { exHappiness: 0.7, exNeutral: 0.3, exSadness: 0, affectFrames: 3, valence: 0.9 }
+    const h = wellbeingHistory([burst(at(0, 8), old)], { period: 'day', now: NOW })
+    expect(h).not.toHaveProperty('expressions')
+    expect(h.points[0].detail).not.toHaveProperty('expressions')
+    expect(JSON.stringify(h)).not.toMatch(/exHappiness|exSadness/)
   })
 
   describe('détail d’un point (BE-HISTO-DETAIL, retour (6) du 04/11)', () => {
-    const ex = (over) => ({ ...EX_ZERO, exNeutral: 0.6, exSadness: 0.3, exHappiness: 0.1, ...over })
-
-    it('jour : chaque lecture porte sa valence, son éveil, ses expressions et sa netteté', () => {
+    it('jour : chaque lecture porte sa valence, son éveil et sa netteté', () => {
       const entries = [
-        burst(at(0, 8), { valence: 0.2, arousal: 0.1, ...ex() }),
+        burst(at(0, 8), { valence: 0.2, arousal: 0.1 }),
         burst(at(0, 12), { valence: -0.4, arousal: 0.3, yaw: 30 }, { valid: 2 }),
       ]
       const h = wellbeingHistory(entries, { period: 'day', now: NOW })
       const [a, b] = h.points
       expect(a.detail).toMatchObject({ readings: 1, poor: 0, valence: 0.2, arousal: 0.1 })
-      expect(a.detail.expressions.items[0]).toMatchObject({ key: 'exNeutral', p: 0.6 })
-      expect(b.detail).toMatchObject({ readings: 1, poor: 1, valence: -0.4, arousal: 0.3, expressions: null })
+      expect(b.detail).toMatchObject({ readings: 1, poor: 1, valence: -0.4, arousal: 0.3 })
     })
 
     it('jour très lu : le détail d’une heure couvre toutes ses lectures', () => {
       const entries = []
-      for (let m = 0; m <= 120; m += 5) entries.push(burst(new Date(2026, 9, 24, 8, m), { valence: m < 60 ? -0.2 : 0.4, ...ex() }))
+      for (let m = 0; m <= 120; m += 5) entries.push(burst(new Date(2026, 9, 24, 8, m), { valence: m < 60 ? -0.2 : 0.4 }))
       const h = wellbeingHistory(entries, { period: 'day', now: NOW })
       expect(h.points[0].detail).toMatchObject({ readings: 12, poor: 0, valence: -0.2 })
       expect(h.points[1].detail).toMatchObject({ readings: 12, valence: 0.4 })
-      expect(h.points[1].detail.expressions.readings).toBe(12)
     })
 
     it('semaine : le détail d’un jour reprend les lectures de ce jour seulement', () => {
       const entries = [
         burst(at(1, 9), { valence: 0.5, arousal: -0.2 }), burst(at(1, 18), { valence: 0.1, arousal: 0 }),
-        burst(at(0, 9), { valence: -0.6, arousal: 0.4, ...ex() }),
+        burst(at(0, 9), { valence: -0.6, arousal: 0.4 }),
       ]
       const h = wellbeingHistory(entries, { period: 'week', now: NOW })
-      expect(h.points[0].detail).toMatchObject({ readings: 2, valence: 0.3, arousal: -0.1, expressions: null })
+      expect(h.points[0].detail).toMatchObject({ readings: 2, valence: 0.3, arousal: -0.1 })
       expect(h.points[1].detail).toMatchObject({ readings: 1, valence: -0.6, arousal: 0.4 })
-      expect(h.points[1].detail.expressions.readings).toBe(1)
     })
   })
 
@@ -146,38 +133,6 @@ describe('wellbeingHistory — historique du bien-être (POL-2)', () => {
       expect(past.earliest).toBe(at(12, 21).toISOString())
       expect(wellbeingHistory([], { period: 'week', now: NOW }).earliest).toBeNull()
     })
-  })
-})
-
-describe('wellbeingHistory — expressions comparées à l’habitude (BE-BIAIS-3, retour (5) du 04/11)', () => {
-  // Visage au repos lu « triste » à 40 % chez cette personne ; aujourd'hui plus de joie.
-  const ex = (over) => ({ ...EX_ZERO, exNeutral: 0.3, exSadness: 0.4, exHappiness: 0.1, exContempt: 0.2, ...over })
-  const restDays = (n) => Array.from({ length: n }, (_, d) => burst(at(d + 1, 9), ex()))
-
-  it('ajoute à chaque expression sa part habituelle et l’écart', () => {
-    const entries = [...restDays(5), burst(at(0, 9), ex({ exHappiness: 0.35, exSadness: 0.2 }))]
-    const h = wellbeingHistory(entries, { period: 'day', now: NOW })
-    expect(h.expressions.habitDays).toBe(6)
-    const sad = h.expressions.items.find((it) => it.key === 'exSadness')
-    expect(sad.p).toBeCloseTo(0.2, 5)
-    expect(sad.habit).toBeGreaterThan(0.35)
-    expect(sad.delta).toBeLessThan(-0.1)
-    expect(habitShifts(h.expressions).map((s) => s.key)).toEqual(['exHappiness', 'exSadness'])
-    // Le détail d'un point porte la même habitude.
-    expect(h.points[0].detail.expressions.items.find((it) => it.key === 'exSadness').habit).toBeCloseTo(sad.habit, 5)
-  })
-
-  it('un jour comme d’habitude : aucun écart à signaler', () => {
-    const h = wellbeingHistory([...restDays(5), burst(at(0, 9), ex())], { period: 'day', now: NOW })
-    expect(habitShifts(h.expressions)).toEqual([])
-  })
-
-  it('pas d’habitude sous 3 jours lus', () => {
-    const h = wellbeingHistory([...restDays(1), burst(at(0, 9), ex())], { period: 'day', now: NOW })
-    expect(h.expressions.habitDays).toBeUndefined()
-    expect(habitShifts(h.expressions)).toBeNull()
-    expect(habitualMix(restDays(2), NOW)).toBeNull()
-    expect(habitualMix(restDays(3), NOW).days).toBe(3)
   })
 })
 

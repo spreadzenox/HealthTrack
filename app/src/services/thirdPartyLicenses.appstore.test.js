@@ -3,7 +3,7 @@ import { featuresFor, storeFor } from '../config/distribution'
 import { licenseSections, IOS_LICENSES, LICENSE_URLS } from './thirdPartyLicenses'
 
 // Page « Licences » de l'app iPhone : ses bibliothèques natives, et la détection du visage seule (valence et éveil
-// sont éteints sur iPhone tant que la licence de leurs poids n'est pas tranchée, DEM-IOS-9 du BACKLOG).
+// viennent du modèle maison de l'app depuis le 11/12/2026, sans licence tierce).
 const sections = () => licenseSections(featuresFor('appstore'), storeFor('appstore'))
 const section = (title) => sections().find((s) => s.title === title).items
 
@@ -22,14 +22,14 @@ describe('page « Licences » sur iPhone', () => {
     expect(JSON.stringify(sections())).not.toMatch(/Android|AndroidX|LiteRT|ONNX|Google Play|Play Billing|Play Integrity/)
   })
 
-  it('lecture du visage : la détection seulement, pas les modèles valence / éveil (éteints sur iPhone)', () => {
+  it('lecture du visage : la détection seulement, comme sur Android', () => {
     const face = section('Lecture du visage')
     expect(face.map((m) => m.name)).toEqual(['Détection du visage (Google)'])
     expect(JSON.stringify(face)).not.toMatch(/Savchenko|HSEmotion|valence/)
   })
 
-  it('Google Play inchangé : les deux modèles du visage restent cités', () => {
+  it('Google Play : la même liste que l’iPhone pour le visage', () => {
     const face = licenseSections(featuresFor('play'), storeFor('play')).find((s) => s.title === 'Lecture du visage').items
-    expect(face).toHaveLength(2)
+    expect(face).toHaveLength(1)
   })
 })

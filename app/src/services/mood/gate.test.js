@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { describeGate, detrendFace, FACE_QUALITY_KEYS, evaluateGate, faceDrift, faceIndexLoo, gateDays, jackknifeCorrelation, GATE_MIN_DAYS } from './gate'
+import { predictAffect } from './affectModel'
 
 function rng(seed) {
   let a = seed >>> 0
@@ -62,7 +63,8 @@ describe('gateDays', () => {
       note(7, 21, 3), // jour sans lecture
       { type: 'steps', at: at(5, 10), payload: { count: 9000 } },
     ])
-    expect(days).toEqual([{ date: '2026-01-05', note: 3, face: { smile: 0.3, brow: 1 } }])
+    // Valence / éveil du modèle maison (HUMEUR-MAISON), lus sur les indices du visage.
+    expect(days).toEqual([{ date: '2026-01-05', note: 3, face: { smile: 0.3, brow: 1, valence: expect.any(Number), arousal: expect.any(Number) } }])
   })
 
   it('laisse de côté les mesures de qualité de la lecture (lumière, cadrage, accord du duo) : pas des expressions', () => {
@@ -71,7 +73,9 @@ describe('gateDays', () => {
       note(5, 21, 4),
       burst(5, 9, { smile: 0.3, valence: 0.2, light: 0.5, yaw: 8, affectGap: 0.1, affectFrames: 3, affectModels: 2 }),
     ])
-    expect(days[0].face).toEqual({ smile: 0.3, valence: 0.2 })
+    // La valence de HSEmotion (0,2) est remplacée par celle du modèle maison (HUMEUR-MAISON).
+    const home = predictAffect({ smile: 0.3 })
+    expect(days[0].face).toEqual({ smile: 0.3, valence: home.valence, arousal: home.arousal })
     for (const k of FACE_QUALITY_KEYS) expect(days[0].face).not.toHaveProperty(k)
   })
 })

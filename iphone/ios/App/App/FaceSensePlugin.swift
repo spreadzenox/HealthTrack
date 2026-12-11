@@ -10,8 +10,8 @@ import UIKit
 /// mode de la variante play (« app_open » : à l'ouverture de Halcya ou pour « Tester », jamais en arrière-plan, que
 /// l'iPhone n'autorise pas). Chaîne et modèles dans `ios/HalcyaFace` et `ios/HalcyaFaceModels`, mêmes scores qu'Android
 /// sur ses vecteurs. Les images restent en mémoire et sont oubliées après l'inférence ; seul le JSON des scores est
-/// déposé dans la boîte, que le JS importe puis vide. `status` ne rend jamais un score. Valence et éveil (HSEmotion)
-/// ne sont pas branchés : licence de leurs poids à trancher (`journal/DEMANDES.md`).
+/// déposé dans la boîte, que le JS importe puis vide. `status` ne rend jamais un score. Valence et éveil sont lus côté
+/// app sur les indices (modèle maison, `app/src/services/mood/affectModel.js`), comme sur Android.
 @objc(FaceSensePlugin)
 public class FaceSensePlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "FaceSensePlugin"
@@ -23,7 +23,6 @@ public class FaceSensePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "stopUnlock", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "test", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "readNow", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "prepareAffect", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "list", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "remove", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "requestBatteryExemption", returnType: CAPPluginReturnPromise),
@@ -77,8 +76,7 @@ public class FaceSensePlugin: CAPPlugin, CAPBridgedPlugin {
             }
             let enabled = self.prefs.int("enabled") == 1
             out.merge([
-                "models": FaceModels.bundledDirectory != nil, "affectModel": false, "affectModel2": false,
-                "affectDownloading": false, "running": false, "mode": "app_open", "enabled": enabled,
+                "models": FaceModels.bundledDirectory != nil, "running": false, "mode": "app_open", "enabled": enabled,
                 "unlockAvailable": false, "unlock": false, "permission": self.permission, "batteryExempt": true,
                 "sdk": ProcessInfo.processInfo.operatingSystemVersion.majorVersion,
                 "release": UIDevice.current.systemVersion, "manufacturer": "Apple", "model": Self.machine(),
@@ -119,10 +117,6 @@ public class FaceSensePlugin: CAPPlugin, CAPBridgedPlugin {
             return
         }
         read(FaceSchedule.triggerAppOpen, call)
-    }
-
-    @objc func prepareAffect(_ call: CAPPluginCall) {
-        call.resolve(["ready": false, "duo": false, "downloading": false]) // valence et éveil éteints sur iPhone
     }
 
     @objc func list(_ call: CAPPluginCall) {

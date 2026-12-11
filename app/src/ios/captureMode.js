@@ -1085,7 +1085,7 @@ export async function probeFace({ log, plugin, importBursts }) {
     const t = await p.test()
     const importer = importBursts ?? (await import('../services/faceBursts')).importPendingFaceBursts
     const r = await importer({ plugin: p })
-    log(`[visage] sonde ${JSON.stringify({ plugin: true, models: s.models, mode: s.mode, affect: s.affectModel, outcome: t?.outcome, imported: r?.imported ?? 0 })}`)
+    log(`[visage] sonde ${JSON.stringify({ plugin: true, models: s.models, mode: s.mode, outcome: t?.outcome, imported: r?.imported ?? 0 })}`)
   } catch (e) {
     log(`[visage] sonde ${JSON.stringify({ plugin: true, error: String(e?.message || e) })}`)
   }

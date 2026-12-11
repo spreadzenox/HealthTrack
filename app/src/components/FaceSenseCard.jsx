@@ -24,9 +24,6 @@ import {
   faceDiagnosticLines,
   faceSensePlugin,
   faceCameraAccess,
-  faceAffectState,
-  faceAffectDuoState,
-  prepareFaceAffect,
   isSamsungDevice,
   openFaceNeverSleep,
   describeFaceUnlock,
@@ -179,20 +176,12 @@ export default function FaceSenseCard({
   }, [])
   const [message, setMessage] = useState(null)
   const [disclosure, askConsent] = useDisclosure()
-  const affectAsked = useRef(false)
   const voiceAsked = useRef(false)
 
   const refresh = useCallback(async () => {
     // Rafales en attente rangées d'abord : le diagnostic dit alors ce qui reste vraiment en attente.
     if (plugin) await importBursts({ plugin })
     const [s, h, e] = await Promise.all([getFaceSenseStatus(plugin), plugin ? loadHistory() : null, plugin ? loadEveningNote() : null])
-    // Modèle valence / éveil (étape 2) : téléchargé une fois, app ouverte, dès que la lecture est active.
-    // Duo (I126) : le second modèle (8 Mo) est demandé de la même façon, y compris quand le premier est déjà là.
-    const missing = (state) => state === 'missing' || state === 'error'
-    if (s?.enabled && (missing(faceAffectState(s)) || missing(faceAffectDuoState(s))) && !affectAsked.current) {
-      affectAsked.current = true
-      prepareFaceAffect(plugin)
-    }
     setStatus(s)
     setHistory(h)
     setEvening(e)

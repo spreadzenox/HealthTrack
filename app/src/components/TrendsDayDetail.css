@@ -16,7 +16,6 @@
   font-size: 0.88rem;
 }
 
-.tdd-star,
 .tdd-map {
   display: block;
   width: 100%;
@@ -30,20 +29,12 @@
   max-width: 300px;
 }
 
-.tdd-star-axis,
 .tdd-map-axis {
   stroke: var(--border);
   stroke-width: 1;
 }
 
-.tdd-star-day {
-  fill: var(--mint-label);
-  fill-opacity: 0.35;
-  stroke: var(--mint-label);
-  stroke-width: 1.5;
-}
 
-.tdd-star-habit,
 .tdd-map-habit {
   fill: none;
   stroke: var(--text-muted);
@@ -51,15 +42,7 @@
   stroke-opacity: 0.7;
 }
 
-.tdd-star-label {
-  font-size: 9px;
-  fill: var(--text);
-}
 
-.tdd-star-pct {
-  font-family: var(--font-mono);
-  fill: var(--text-muted);
-}
 
 .tdd-map-frame {
   fill: var(--color-surface);

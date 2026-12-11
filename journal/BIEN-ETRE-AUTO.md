@@ -96,6 +96,10 @@ et dans « Lecture du visage », fourchette 0–5 et confiance. Prochaine étape
 
 ## Modèle valence / éveil (20/10/2026 02:30, consigne du 19/10 au soir, étape 2)
 
+> **HUMEUR-MAISON (11/12/2026) — HSEmotion n'est plus la source de valence / éveil.** Ses poids sont appris sur
+> AffectNet (licence de recherche non commerciale) : impossibles dans une app payante. Remplacé par un **modèle maison**
+> appris sans aucune image ; voir « Modèle maison » en fin de section. Le tableau ci-dessous reste comme historique.
+
 > **POL-2 (24/10/2026 19:30) — ce que sortent réellement les deux modèles.** `enet_b0_8_va_mtl` et `mbf_va_mtl` rendent
 > chacun **10 nombres** : 8 scores d'expression (logits, ordre AffectNet : colère, mépris, dégoût, peur, joie, neutre,
 > tristesse, surprise) puis valence et éveil. Jusqu'ici seuls valence et éveil étaient gardés. Depuis POL-2, la rafale
@@ -160,3 +164,109 @@ et dans « Lecture du visage », fourchette 0–5 et confiance. Prochaine étape
   2,5 × écart en quadrature à la demi-largeur (non divisé par le nombre de lectures : il tient aux modèles) ; il ne
   déplace jamais la note. Accord ≤ 0,15, désaccord > 0,3 (à recaler sur l'A56).
 - Coût : +8 Mo téléchargés une fois ; +~20 ms / image mesurés sur x86 (A56 à mesurer via le diagnostic).
+
+### Modèle maison (11/12/2026, HUMEUR-MAISON, consigne du propriétaire du 11/12)
+
+« On va partir directement sur un modèle fait maison, je veux pas perdre la feature. » La lecture du visage reste
+**éteinte partout** (P49, PI3) : rien n'est allumé par ce travail.
+
+**Ce qui est livré (PR 1).**
+- `app/src/services/mood/affectModel.js` + `affectModel.json` (2 Ko) : MLP **8 → 10 tanh → 2 tanh** (112 poids) qui
+  lit les **8 indices déjà stockés** dans chaque rafale (`smile`, `duchenne`, `browDown`, `browInnerUp`,
+  `mouthFrown`, `eyeOpen`, `jawOpen`, `asymmetry` ; FaceIndices.java / .swift) et rend valence et éveil dans [−1, 1].
+  Pas besoin de toucher au natif : les 52 blendshapes ne sont pas stockés, seuls ces indices le sont.
+- Branché dans `moodFaceBursts` (faceBursts.js) : à la lecture, toute rafale qui compte pour le bien-être porte la
+  valence / l'éveil maison ; une rafale qui porte une trace de HSEmotion (`affectFrames`, que le natif écrit toujours
+  avec sa valence, `affectGap`, `affectModels`) est relue par le modèle maison et ces traces sont retirées. Les
+  entrées stockées ne changent pas (export inchangé). L'estimateur (faceMood.js), la porte (gate.js), l'historique
+  et les tendances suivent sans autre changement ; la **calibration sur les notes du soir** (recalage de départ,
+  modèle personnel Ridge) s'applique ensuite comme avant.
+- Le duo B0 + MobileFaceNet n'existe plus côté estimateur (plus d'`affectGap`) : son code est retiré de faceMood.js.
+  Marge d'erreur du modèle maison = **celle de l'a priori** (1,3 → 1,0) tant qu'il n'est pas mesuré sur de vrais
+  visages. Textes : « Modèle valence / éveil fait maison, appris sans aucune photo… » ; nom technique (sideload
+  seulement) « Halcya VA 1 ».
+- Données et apprentissage : `app/scripts/mood/affectSynth.mjs` (générateur, sources dans l'en-tête),
+  `affectTrain.mjs` (MLP + Adam en JS pur), `train-affect.mjs` (≈ 6 s sur CPU, graines fixes, reproductible).
+- **PR 2 (après merge de celle-ci)** : retrait du téléchargement HSEmotion côté Java / Swift (≈ 18 Mo d'ONNX
+  Runtime + 16 + 8 Mo de poids), des probabilités d'expression `ex…` (autre sortie de HSEmotion, encore lues par
+  l'« Historique du bien-être » et le détail d'un jour ; plus aucune n'est produite tant que le chemin photo est
+  éteint), des lignes de diagnostic « téléchargement du modèle » et de la mention dans `thirdPartyLicenses.js`.
+
+**Données synthétiques (sans image).** Pour chaque rafale : un visage au repos tiré au hasard (52 blendshapes, calé
+sur les deux portraits NASA du dépôt, écart entre personnes compris), un prototype d'expression EMFACS (joie 6+12,
+tristesse 1+4+15, surprise 1+2+5+26, peur 1+2+4+5+7+20+26, colère 4+5+7+23, dégoût 9+15+16, mépris R12+R14 et
+variantes ; plus « fatigue » AU43, « calme », « contentement », « enthousiasme », hypothèses hors EMFACS), intensité
+0,25–1, mélange de deux prototypes dans 30 % des cas, gains AU → blendshapes [T26, ARKit] avec quelques fuites
+(hypothèses), 3 images bruitées (σ 0,03), rejet bouche ouverte > 0,5 comme le natif, médiane. Étiquettes : angle du
+mot de Russell 1980 × intensité, + bruit σ 0,08. Aucun jeu de données d'images d'émotions, aucune sortie HSEmotion.
+Les angles de Russell sont **à revérifier sur l'article** (repris de mémoire de la littérature secondaire) ; dégoût
+et mépris n'y figurent pas (placés par hypothèse près d'« annoyed » / « distressed »).
+
+**Mesures (jeu synthétique tenu à part, 5 000 rafales, graine 202 ; « décalé » = bruit ×2, visages au repos ×1,5,
+50 % de mélanges, graine 303).**
+
+| Modèle | Valence MAE | Valence CCC | Éveil MAE | Éveil CCC | Décalé : valence CCC | Décalé : éveil CCC |
+|---|---|---|---|---|---|---|
+| **MLP maison** | **0,090** | **0,935** | **0,104** | **0,896** | **0,898** | **0,825** |
+| Régression linéaire (mêmes indices) | 0,101 | 0,915 | 0,165 | 0,686 | 0,866 | 0,611 |
+| A priori FACE_PRIOR (valence seule) | 0,249 | 0,770 | — | — | 0,735 | — |
+
+Ces chiffres disent seulement que le petit réseau **apprend bien la chaîne du générateur** (l'éveil a besoin du non
+linéaire : sourcils levés + yeux grands ouverts, paupières tombantes) ; ils ne disent **rien** de la précision sur de
+vrais visages. Les comparer aux CCC de HSEmotion (0,59 / 0,55 sur AffectNet) n'aurait aucun sens.
+
+**Cohérence sur les visages du dépôt.** `face-frontal.png` / `face-tilted.png` (portrait officiel NASA de Neil
+Armstrong, 1969, **domaine public**, vérifié dans `app/android/app/src/test/resources/face/README.md`) : valence
+−0,05 / −0,05, éveil +0,14 / +0,03 — un visage posé, lu « neutre », ce qu'il est (HSEmotion y lisait 0,33 / 0,28 de
+valence, un « sourire en coin » ; simple point de comparaison, rien n'en est appris). Prototypes purs sur le visage
+au repos moyen : joie 0,76 / 0,15 (cible 0,89 / 0,12), tristesse −0,66 / −0,37 (−0,75 / −0,39), peur −0,39 / 0,69,
+colère −0,19 / 0,75, fatigue −0,02 / −0,64, neutre −0,03 / 0,03.
+
+**Limites connues.**
+1. Rien n'est mesuré sur de vrais visages. Les gains AU → blendshapes, les fuites et le visage au repos sont des
+   hypothèses ; MediaPipe répond de façon non linéaire et inégale selon les visages.
+2. **Huit indices seulement** : ce qui ne touche ni sourire, ni sourcils, ni coins de la bouche, ni paupières est
+   invisible. « Dégoût (lèvre levée) » (AU10 + 17) est lu neutre (−0,03 / 0,03) ; la colère est sous-lue en valence
+   (−0,19) ; l'éveil de la colère ne repose que sur le froncement. Garder plus de blendshapes (noseSneer,
+   mouthUpperUp, eyeWide, browOuterUp, mouthPress) demanderait un changement natif Java / Swift : piste, avec un
+   nouvel apprentissage (le générateur produit déjà les 52).
+3. Expressions posées et prototypiques ; au déverrouillage, les visages sont surtout neutres, et l'humeur du jour
+   tient peu à l'expression d'un instant. La ligne de base personnelle (moitié de la valence habituelle retirée) et
+   la calibration sur les notes restent indispensables.
+4. Le circomplexe place des **mots**, pas des visages : la chaîne « expression → mot → coordonnées » est une
+   convention de la littérature, pas une mesure de ce que ressent la personne.
+5. Le lacet, la lumière et la parole ne sont pas simulés au-delà du rejet bouche ouverte.
+
+**Comment le vrai test se fera (notes des testeurs).** Dès que le chemin photo sera rallumé (P49 / PI3) :
+- Par testeur, jours qui ont une note du soir et ≥ 1 lecture : `notesAgreement` (faceMood.js) donne déjà l'écart
+  moyen note ↔ visage en validation « un jour de côté », en points sur 5 ; la porte `gate.js` donne z (lien visage ↔
+  notes, robuste aux dérives). À relever chaque semaine dans le diagnostic exporté, **sans aucune valeur brute**.
+- Critère : l'écart du modèle maison doit battre celui de la **note moyenne du testeur** (prédire chaque soir par
+  la moyenne des autres soirs) et celui de l'a priori FACE_PRIOR recalculé sur les mêmes jours ; viser ≥ 10 % de
+  mieux sur ≥ 3 testeurs × 30 jours notés avant de resserrer la marge (1,3 → 1,1 ?).
+- Corrélation intra-personne (Spearman) entre valence maison moyenne du jour et note du soir, par testeur, avec
+  blocs de ±7 jours (blockCv.js) ; la littérature intra-personne (MoodCam / FacePsy, AUC 0,58–0,64) dit d'attendre
+  un lien faible.
+- Si les notes le permettent un jour (consentement explicite des testeurs, scores seulement), réapprendre les poids
+  sur les indices + notes : ce serait la 2e version, encore sans image.
+
+**Pistes non faites.** Visages générés par un modèle d'images sous Apache-2.0 puis passés dans MediaPipe : pas
+tenté ici (pas de GPU gratuit dans la session ; à chiffrer : quelques milliers d'images sur CPU, et vérifier que
+le modèle d'images n'a pas lui-même été appris sur un jeu de visages à licence restreinte).
+
+**PR 2 — retrait de HSEmotion (11/12/2026, après le merge de #1506).**
+- Android : `FaceAffectModel.java` (téléchargement des poids, SHA-256), `OnnxModel.java`, `face/FaceAffect.java`, leurs
+  tests et vecteurs, la dépendance `onnxruntime-android` (≈ 18 Mo d'APK) et ses règles R8 retirés ; `FacePipeline`
+  ne fait plus que détection → blendshapes → indices → lumière ; `prepareAffect` et l'état du téléchargement
+  disparaissent du plugin. Au démarrage, le plugin efface une fois les poids déjà téléchargés (jusqu'à 24 Mo, hors
+  sauvegarde) et les compteurs du diagnostic de l'ancien modèle.
+- iPhone : HSEmotion n'y a jamais tourné ; les réponses factices (`prepareAffect`, `affectModel: false`) sont retirées
+  du Swift. Valence et éveil sont désormais les mêmes sur les deux, lus par le code partagé.
+- App : plus de téléchargement demandé par la carte « Lecture du visage », ni de lignes « Modèle valence / éveil :
+  prêt (HSEmotion…) » / « Second modèle (MobileFaceNet) » au diagnostic (export en **version 6**, sans `affect` ni
+  `estimate.agreement`) ; l'étoile « Expressions du visage » de Tendances › Jour (8 expressions d'AffectNet) et leur
+  habitude sont retirées ; les `ex…` d'anciennes lectures ne sont jamais lus. Page « Licences » : la détection du
+  visage seule (plus de HSEmotion ni d'ONNX Runtime), la même sur Android et iPhone.
+- `journal/protocoles/visage-va-vecteurs.py` (script des vecteurs HSEmotion) retiré ; l'historique reste dans ce
+  journal et dans `protocoles/visage.md` §9.
+

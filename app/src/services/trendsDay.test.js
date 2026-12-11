@@ -1,21 +1,14 @@
 import { describe, it, expect } from 'vitest'
-import { contributionText, dayFaceDetail, dayReadingsView, formatPoints, latestReadingDay, shiftsSentence, vaSentence } from './trendsDay'
-import { EXPRESSIONS } from './mood/wellbeingHistory'
+import { contributionText, dayFaceDetail, dayReadingsView, formatPoints, latestReadingDay, vaSentence } from './trendsDay'
 import { faceMoodEstimate } from './mood/faceMood'
 import { dayWellbeing } from './today'
 
-const ex = (over = {}) => Object.fromEntries(EXPRESSIONS.map(({ key }) => [key, over[key] ?? (key === 'exNeutral' ? 0.5 : 0.5 / 7)]))
 const burst = (d, h, values) => ({
   type: 'face_burst', at: new Date(2026, 10, d, h).toISOString(),
-  payload: { trigger: 'unlock', valid: 3, values: { valence: 0.1, arousal: 0, ...ex(), ...values } },
+  payload: { trigger: 'unlock', valid: 3, values: { valence: 0.1, arousal: 0, ...values } },
 })
 
 describe('Détail d’un jour de Tendances (ORG-3c)', () => {
-  it('« Plus de tristesse, moins de joie que d’habitude » dès 5 points d’écart', () => {
-    expect(shiftsSentence([{ label: 'Tristesse', delta: 0.08 }, { label: 'Joie', delta: -0.06 }])).toBe('Plus de tristesse, moins de joie que d’habitude')
-    expect(shiftsSentence([])).toBeNull()
-  })
-
   it('« Éveil plutôt calme, moins que d’habitude »', () => {
     expect(vaSentence({ v: 0.1, a: -0.3 }, { v: 0.1, a: 0 })).toBe('Éveil plutôt calme, moins que d’habitude')
     expect(vaSentence({ v: -0.4, a: 0 }, { v: 0.1, a: 0 })).toBe('Expression plutôt désagréable, moins que d’habitude')
@@ -25,8 +18,8 @@ describe('Détail d’un jour de Tendances (ORG-3c)', () => {
   it('lit les lectures du jour, la note, et l’habitude des jours d’avant', () => {
     const entries = [
       ...[1, 2, 3, 4].flatMap((d) => [burst(d, 9, {}), burst(d, 18, { arousal: 0.2 })]),
-      burst(7, 9, { exSadness: 0.3, exHappiness: 0.02, arousal: -0.4 }),
-      burst(7, 12, { exSadness: 0.3, exHappiness: 0.02, arousal: -0.3 }),
+      burst(7, 9, { arousal: -0.4 }),
+      burst(7, 12, { arousal: -0.3 }),
       { type: 'wellbeing', at: new Date(2026, 10, 7, 21).toISOString(), payload: { score: 2.5 } },
     ]
     const d = dayFaceDetail(entries, '2026-11-07')
@@ -34,7 +27,9 @@ describe('Détail d’un jour de Tendances (ORG-3c)', () => {
     expect(d.note).toBeCloseTo(3)
     expect(d.points).toHaveLength(2)
     expect(d.habit).not.toBeNull()
-    expect(d.shifts).toMatch(/^Plus de tristesse/)
+    // HUMEUR-MAISON : plus d'« Expressions du visage » (HSEmotion) dans le détail du jour.
+    expect(d).not.toHaveProperty('mix')
+    expect(d).not.toHaveProperty('shifts')
     expect(d.vaText).toBe('Éveil plutôt calme, moins que d’habitude')
   })
 
@@ -50,7 +45,7 @@ describe('Détail d’un jour de Tendances (ORG-3c)', () => {
 describe('POLISH-REVUE-2 : 1 ou 2 lectures du visage, le même chiffre que l’Accueil', () => {
   const entries = [
     ...[1, 2, 3, 4].flatMap((d) => [burst(d, 9, {}), burst(d, 13, {}), burst(d, 18, { arousal: 0.2 })]),
-    burst(7, 8, { valence: 0.3, exHappiness: 0.3 }),
+    burst(7, 8, { valence: 0.3 }),
     burst(7, 10, { valence: -0.1 }),
   ]
 

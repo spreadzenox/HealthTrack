@@ -10,6 +10,7 @@ import {
   faceDailyCounts,
   VALID_BURSTS_TARGET,
 } from './faceBursts'
+import { predictAffect } from './mood/affectModel'
 
 const AT = Date.UTC(2026, 9, 19, 7, 12, 3, 250)
 
@@ -148,6 +149,18 @@ describe('moodFaceBursts (entrées Y de l’humeur, I114)', () => {
   it('variante play : les lectures à l’ouverture de HealthTrack comptent, jamais celles d’une autre app', () => {
     const kept = moodFaceBursts([entry('app_open'), entry('other_app'), entry('app_open', 0, undefined)])
     expect(kept.map((e) => e.payload.trigger)).toEqual(['app_open'])
+  })
+
+  it('HUMEUR-MAISON : valence / éveil du modèle maison, jamais ceux de HSEmotion stockés', () => {
+    const stored = entry('unlock', 2, { smile: 0.6, duchenne: 0.4, valence: -0.9, arousal: 0.9, affectFrames: 2, affectGap: 0.2 })
+    const [b] = moodFaceBursts([stored])
+    const home = predictAffect({ smile: 0.6, duchenne: 0.4 })
+    expect(b.payload.values.valence).toBeCloseTo(home.valence, 9)
+    expect(b.payload.values.arousal).toBeCloseTo(home.arousal, 9)
+    expect(b.payload.values.valence).toBeGreaterThan(0)
+    expect(b.payload.values).not.toHaveProperty('affectGap')
+    expect(b.payload.values).not.toHaveProperty('affectFrames')
+    expect(stored.payload.values.valence).toBe(-0.9)
   })
 })
 

@@ -40,24 +40,12 @@ final class FaceOneShot {
         if (skip != null) return outcome(app, trigger, "skip:" + skip, null, now);
 
         FaceModels models = null;
-        OnnxModel affect = null;
-        OnnxModel affect2 = null;
         try {
             long t0 = SystemClock.elapsedRealtime();
             try {
                 models = FaceModels.open(app.getAssets());
             } catch (Exception | LinkageError e) {
                 return outcome(app, trigger, "skip:no_models", "models:" + e.getClass().getSimpleName(), now);
-            }
-            try {
-                if (FaceAffectModel.available(app, FaceAffectModel.B0)) affect = FaceAffectModel.open(app, FaceAffectModel.B0);
-            } catch (Exception | LinkageError e) {
-                p.edit().putString("lastAffectError", "open:" + e.getClass().getSimpleName()).putLong("lastAffectErrorAt", now).apply();
-            }
-            try {
-                if (FaceAffectModel.available(app, FaceAffectModel.MBF)) affect2 = FaceAffectModel.open(app, FaceAffectModel.MBF);
-            } catch (Exception | LinkageError e) {
-                p.edit().putString("lastAffectError", "open:mbf:" + e.getClass().getSimpleName()).putLong("lastAffectErrorAt", now).apply();
             }
             p.edit().putLong("modelLoadMs", SystemClock.elapsedRealtime() - t0).apply();
 
@@ -67,7 +55,7 @@ final class FaceOneShot {
             List<String> rejections = new ArrayList<>();
             FaceIndices.Burst result;
             try {
-                result = models.pipeline(affect, affect2).burst(cap.images, cap.width, cap.height, rejections);
+                result = models.pipeline().burst(cap.images, cap.width, cap.height, rejections);
             } catch (RuntimeException | LinkageError | OutOfMemoryError e) {
                 return outcome(app, trigger, "inference_error", e.getClass().getSimpleName(), now);
             } finally {
@@ -85,8 +73,6 @@ final class FaceOneShot {
                 e.putLong("lastAppOpenAt", now).putInt("dayAppOpens", p.getInt("dayAppOpens", 0) + 1);
                 if (result != null) e.putInt("dayAppOpenFaces", p.getInt("dayAppOpenFaces", 0) + 1);
             }
-            if (result != null && result.values.containsKey("valence")) e.putInt("affectBursts", p.getInt("affectBursts", 0) + 1);
-            if (result != null && result.values.containsKey("affectGap")) e.putInt("affectDuoBursts", p.getInt("affectDuoBursts", 0) + 1);
             e.putLong("sumCameraMs", p.getLong("sumCameraMs", 0) + cap.openMs)
                     .putLong("sumInferenceMs", p.getLong("sumInferenceMs", 0) + inferenceMs)
                     .putInt("timed", p.getInt("timed", 0) + 1);
@@ -95,8 +81,6 @@ final class FaceOneShot {
             return outcome(app, trigger, result != null ? "face" : "no_valid_frame", null, now);
         } finally {
             if (models != null) models.close();
-            if (affect != null) affect.close();
-            if (affect2 != null) affect2.close();
         }
     }
 

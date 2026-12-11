@@ -8,8 +8,9 @@ public protocol FaceModel: AnyObject {
 
 /// Enchaînement d'une image et d'une rafale, comme `FacePipeline.java` d'Android (visage.md §8) : détecteur (1re image
 /// ou visage perdu) → ROI → maillage → qualité → 146 points → blendshapes → indices, et la lumière du visage pour peser
-/// la lecture. Valence et éveil (HSEmotion) ne sont pas branchés sur iPhone tant que la licence de leurs poids n'est
-/// pas tranchée (`journal/DEMANDES.md`). Ne garde que la ROI de l'image précédente : aucune image, aucun point.
+/// la lecture. Valence et éveil sont lus côté app sur ces indices par le modèle maison (`app/src/services/mood/
+/// affectModel.js`, HUMEUR-MAISON du 11/12/2026), comme sur Android. Ne garde que la ROI de l'image précédente : aucune
+/// image, aucun point.
 public final class FacePipeline {
     /// Ce qu'on retient d'une image : indices et coefficients si elle est valide, sinon la raison du rejet.
     public struct Frame {

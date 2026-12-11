@@ -16,8 +16,7 @@ const states = {
 }
 const days = [4, 5, 6, 7].map((d) => ({ dateKey: `2026-11-0${d}`, summary: { sleepMinutes: 400 + d, steps: 6000 + d } }))
 
-const ex = (sad) => ({ exHappiness: 0.2, exNeutral: 0.4, exSurprise: 0.05, exSadness: sad, exAnger: 0.05, exFear: 0.05, exDisgust: 0.05, exContempt: 0.2 - sad + 0.05 })
-const burst = (d, h, sad, arousal) => ({ type: 'face_burst', at: new Date(2026, 10, d, h).toISOString(), payload: { trigger: 'unlock', valid: 3, values: { valence: 0, arousal, ...ex(sad) } } })
+const burst = (d, h, sad, arousal) => ({ type: 'face_burst', at: new Date(2026, 10, d, h).toISOString(), payload: { trigger: 'unlock', valid: 3, values: { valence: 0, arousal } } })
 const face = [
   ...[1, 2, 3, 4].flatMap((d) => [burst(d, 9, 0.05, 0.1), burst(d, 17, 0.05, 0.2)]),
   burst(5, 9, 0.15, -0.3), burst(5, 13, 0.15, -0.2),
@@ -213,7 +212,7 @@ describe('Journal › Tendances (ORG-3)', () => {
     expect(future).toHaveTextContent(/à/)
   })
 
-  it('ORG-3c : un jour passé dit ses lectures et sa note, l’étoile des expressions, humeur et éveil, et ce qui a pu peser', async () => {
+  it('ORG-3c : un jour passé dit ses lectures et sa note, humeur et éveil, et ce qui a pu peser', async () => {
     renderAt('/tendances')
     await screen.findByRole('img', { name: /Courbe/ })
     fireEvent.click(screen.getByRole('button', { name: 'jeudi 5 novembre' }))
@@ -223,12 +222,11 @@ describe('Journal › Tendances (ORG-3)', () => {
     expect(detail).toHaveTextContent(/votre note|vous avez noté \d · estimé avec (le visage|les jours voisins)/)
     expect(detail.textContent).not.toMatch(/\d,\d et /)
     expect(detail.textContent.match(/not[eé]/g)).toHaveLength(1)
-    expect(within(detail).getByRole('img', { name: /Expressions du visage : .*Tristesse 15 %/ })).toBeInTheDocument()
-    expect(detail).toHaveTextContent('Plus de tristesse')
+    // HUMEUR-MAISON : l'étoile des expressions (HSEmotion) n'existe plus
+    expect(within(detail).queryByRole('region', { name: 'Expressions du visage' })).toBeNull()
     expect(within(detail).getByRole('img', { name: 'Humeur et éveil : 2 lectures' })).toBeInTheDocument()
     expect(detail).toHaveTextContent('Éveil plutôt calme, moins que d’habitude')
     // T4 : les légendes de la maquette, l'habitude étant connue
-    expect(detail).toHaveTextContent('Plus de tristesse, moins de mépris que d’habitude. Le trait gris montre votre habitude.')
     expect(detail).toHaveTextContent('Chaque point est une lecture ; le cercle gris, votre habitude.')
     // contributions lues au premier jour touché (budget de lectures)
     const weigh = await within(detail).findByRole('region', { name: 'Ce qui a pu jouer ce jour-là' })
@@ -322,7 +320,6 @@ describe('Journal › Tendances (ORG-3)', () => {
     expect(within(legend).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['une lecture du visage', 'votre note'])
     // dessous, le même détail du jour qu'en Semaine
     const detail = screen.getByRole('group', { name: /Détail du jeudi 5 novembre/ })
-    expect(within(detail).getByRole('img', { name: /Expressions du visage/ })).toBeInTheDocument()
     expect(within(detail).getByRole('img', { name: 'Humeur et éveil : 2 lectures' })).toBeInTheDocument()
     // l'ancien détail est retiré (une information n'a qu'une maison)
     const page = document.body.textContent

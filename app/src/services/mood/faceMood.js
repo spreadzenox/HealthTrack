@@ -3,9 +3,10 @@
  * « une lecture du bien-être 100 % auto », sans attendre 30 jours de calibration). Fonction pure, rien de stocké.
  *
  * Trois couches, de la plus générale à la plus personnelle :
- * 1. **Modèle général.** Depuis l'étape 2, quand la lecture porte une valence et un éveil du **modèle embarqué**
- *    (HSEmotion `enet_b0_8_va_mtl`, FaceAffect.java ; CCC publiée sur AffectNet : valence 0,59, éveil 0,55), c'est
- *    cette valence qui sert. Sinon (modèle pas encore téléchargé, anciennes lectures), l'**a priori** : une valence dans
+ * 1. **Modèle général.** Depuis HUMEUR-MAISON (11/12/2026), chaque lecture porte la valence et l'éveil du **modèle
+ *    maison** (mood/affectModel.js : un petit réseau sur les indices du visage, appris sans aucune photo sur des
+ *    expressions FACS publiées ; il remplace HSEmotion, appris sur AffectNet, licence non commerciale) : c'est cette
+ *    valence qui sert. Sans aucun indice d'expression (cas limite), l'**a priori** : une valence dans
  *    [−1, 1] tirée des indices d'expression par des poids fixés d'après la correspondance blendshapes → unités
  *    d'action (journal/protocoles/visage.md §5) et la littérature FACS : AU12 (sourire) et AU6 + AU12 (sourire des
  *    yeux) vont avec une valence positive, AU15 (coins de la bouche abaissés), AU4 (froncement) et AU1 (sourcils
@@ -14,7 +15,7 @@
  *    notes de bien-être).
  * 2. **Ligne de base individuelle** : le « visage neutre » de la personne (médianes des 28 derniers jours) remplace
  *    peu à peu le neutre de population (poids j / (j + 7), j = jours avec des lectures). Sans aucune note. Pour la
- *    valence du modèle, déjà apprise sur des milliers de visages, on ne retire que la **moitié** de la valence
+ *    valence du modèle maison, déjà centrée sur un visage au repos de population, on ne retire que la **moitié** de la valence
  *    habituelle (hypothèse : la moitié d'un « air » constant tient au visage, l'autre à l'humeur qui dure).
  * 3. **Calibration facultative** sur les notes (mood/calibration.js, ≥ 14 jours notés avec des lectures, gardée
  *    seulement une fois la vérification visage ↔ notes réussie (gate.js) et si elle prédit les notes mises de côté —
@@ -35,6 +36,7 @@ import { evaluateGate, gateDays } from './gate'
 import { calibrateRidge, predictCalibrated } from './calibration'
 import { appLocale, localeDate } from '../../i18n/locale.js'
 import { faceModelTag } from './modelName'
+import { withHomeAffect } from './affectModel'
 
 /** Indices d'expression lus par l'estimateur (yaw / asymmetry / jawOpen servent à la qualité, pas à l'humeur). */
 export const EXPRESSION_KEYS = ['smile', 'duchenne', 'mouthFrown', 'browDown', 'browInnerUp']
@@ -52,18 +54,6 @@ const PRIOR_SD = 1.3
 const BASELINE_SD = 1
 /** Dispersion d'une lecture isolée autour de l'humeur du moment (échelle 0–5), faute de mieux. */
 const READING_SD = 0.9
-/** Erreur type du modèle valence / éveil seul, puis avec une ligne de base complète (hypothèse prudente : la CCC
- * publiée, 0,59, est mesurée entre des photos de personnes différentes, pas au fil des jours d'une même personne). */
-const VA_SD = 1.1
-const VA_BASELINE_SD = 0.9
-/** Duo B0 + MobileFaceNet (I126) : la moyenne de deux modèles un peu différents se trompe un peu moins que l'un
- * d'eux (run idées du 20/10 08:30 : CCC Aff-Wild2 voisines, erreurs en partie indépendantes) — gain prudent. */
-const VA_DUO_SD = 1.0
-const VA_DUO_BASELINE_SD = 0.85
-/** Écart de valence entre les deux modèles ([−1, 1]) : sous 0,15 ils sont d'accord, au-delà de 0,3 en désaccord.
- * Il s'ajoute à l'incertitude (×2,5 sur l'échelle 0–5) sans jamais déplacer l'estimation elle-même. */
-const GAP_AGREE = 0.15
-const GAP_DISAGREE = 0.3
 /** Part de la valence habituelle retirée d'une lecture du modèle (voir couche 2). */
 const VA_BASELINE_SHARE = 0.5
 const AROUSAL_BAND = 0.2
@@ -182,33 +172,26 @@ export function personalNeutral(bursts, at) {
 }
 
 const hasModelValence = (values) => isNum(values?.valence)
-const hasDuo = (values) => hasModelValence(values) && isNum(values?.affectGap)
-/** Part de l'incertitude (échelle 0–5) due au désaccord des deux modèles. */
-const gapSd = (gap) => (isNum(gap) ? 2.5 * gap : 0)
 
-function agreementOf(gap) {
-  if (!isNum(gap)) return null
-  if (gap <= GAP_AGREE) return 'accord'
-  return gap > GAP_DISAGREE ? 'désaccord' : 'partiel'
-}
-
-/** Valence générale d'une lecture : celle du modèle embarqué (à moitié ajustée au visage habituel), sinon l'a priori. */
+/** Valence générale d'une lecture : celle du modèle maison (à moitié ajustée au visage habituel), sinon l'a priori. */
 function generalValence(values, neutral) {
   if (hasModelValence(values)) return Math.max(-1, Math.min(1, values.valence - VA_BASELINE_SHARE * neutral.valence))
   return priorValence(values, neutral)
 }
 
-/** Erreur type du modèle utilisé pour une lecture. */
+/**
+ * Erreur type du modèle utilisé pour une lecture. Le modèle maison n'est mesuré que sur des données synthétiques :
+ * tant que les notes des testeurs ne disent pas mieux (journal BIEN-ETRE-AUTO.md), il garde la marge de l'a priori.
+ */
 function modelSdFor(values, base, calibration) {
   if (calibration?.model) return calibration.model.rmse
-  if (hasDuo(values)) return VA_DUO_SD - (VA_DUO_SD - VA_DUO_BASELINE_SD) * base.vaWeight
-  if (hasModelValence(values)) return VA_SD - (VA_SD - VA_BASELINE_SD) * base.vaWeight
+  if (hasModelValence(values)) return PRIOR_SD - (PRIOR_SD - BASELINE_SD) * base.vaWeight
   return PRIOR_SD - (PRIOR_SD - BASELINE_SD) * base.weight
 }
 
 /** Ligne de la calibration personnelle pour un jeu d'indices (mêmes colonnes à l'apprentissage et à l'usage). */
 function calibrationRow(values) {
-  // 1re colonne : valence du modèle embarqué si la lecture en a une, sinon l'a priori (même échelle [−1, 1]).
+  // 1re colonne : valence du modèle maison si la lecture en a une, sinon l'a priori (même échelle [−1, 1]).
   return [hasModelValence(values) ? values.valence : priorValence(values), ...EXPRESSION_KEYS.map((k) => (isNum(values?.[k]) ? values[k] : FACE_PRIOR.neutral[k]))]
 }
 
@@ -299,8 +282,7 @@ export function estimateBurst(burst, { bursts = [], calibration = null, base: gi
   note = clampNote(note)
   const yaw = Math.abs(values.yaw ?? 0)
   const penalty = (1 + 0.5 * (1 - burstQuality(burst))) * (yaw > MAX_YAW_GOOD ? 1.15 : 1) * lightPenalty(values.light)
-  const gap = hasDuo(values) ? values.affectGap : null
-  const halfWidth = Math.sqrt(modelSd ** 2 + READING_SD ** 2 + gapSd(gap) ** 2) * penalty
+  const halfWidth = Math.sqrt(modelSd ** 2 + READING_SD ** 2) * penalty
   return {
     at: burst.at,
     trigger: burst.payload.trigger,
@@ -309,7 +291,6 @@ export function estimateBurst(burst, { bursts = [], calibration = null, base: gi
     high: round1(clampNote(note + halfWidth)),
     label: moodLabel(note),
     arousal: isNum(values.arousal) ? values.arousal : null,
-    gap,
     halfWidth,
   }
 }
@@ -325,9 +306,7 @@ export function estimateBurst(burst, { bursts = [], calibration = null, base: gi
  *     lighting: 'correcte'|'pénombre'|'vive'|null, spread: number|null,
  *     arousal: number|null, arousalLabel: string|null },
  *   confidence: 'faible'|'moyenne'|'bonne', model: 'prior'|'va'|'personal', baselineDays: number,
- *   calibrationDays: number, signals: string[],
- *   duo: null | { models: 2, gap: number, agreement: 'accord'|'partiel'|'désaccord' } }}
- *   `duo` : accord des deux modèles du visage (I126), sur les lectures du jour, sinon sur la dernière.
+ *   calibrationDays: number, signals: string[] }}
  *   null sans aucune lecture du déverrouillage avec un visage.
  */
 /**
@@ -353,7 +332,6 @@ export function faceMoodEstimate(entries, { now = new Date() } = {}) {
   const todays = bursts.filter((b) => localDateKey(b.at) === today)
   let day = null
   let halfWidth = moment.halfWidth
-  let gap = moment.gap
   if (todays.length) {
     const readings = todays.map((b) => estimateBurst(b, ctx))
     const notes = readings.map((r) => r.note)
@@ -371,9 +349,7 @@ export function faceMoodEstimate(entries, { now = new Date() } = {}) {
     const light = median(todays.map((b) => b.payload.values.light))
     const noise = spread ?? READING_SD
     const penalty = (1 + 0.5 * (1 - quality)) * (framing != null && framing > MAX_YAW_GOOD ? 1.15 : 1) * lightPenalty(light)
-    // Le désaccord du duo n'est pas divisé par n : il tient aux modèles, il ne s'efface pas en relisant.
-    gap = median(readings.map((r) => r.gap))
-    halfWidth = Math.sqrt(modelSd ** 2 + noise ** 2 / nEff + gapSd(gap) ** 2) * penalty
+    halfWidth = Math.sqrt(modelSd ** 2 + noise ** 2 / nEff) * penalty
     day = {
       date: today,
       note: round1(note),
@@ -403,7 +379,6 @@ export function faceMoodEstimate(entries, { now = new Date() } = {}) {
     offsetDays: calibration.model ? 0 : calibration.offset?.days ?? 0,
     startCalibration: startCalibration(entries, calibration, today),
     signals: ['visage'],
-    duo: gap == null ? null : { models: 2, gap: Math.round(gap * 100) / 100, agreement: agreementOf(gap) },
   }
 }
 
@@ -415,13 +390,11 @@ export function testReadingEstimate(entries, { now = new Date() } = {}) {
   if (!tests.length) return null
   const last = tests.sort((a, b) => (a.at < b.at ? -1 : 1))[tests.length - 1]
   const bursts = moodFaceBursts(entries)
-  return estimateBurst(last, { bursts, calibration: personalCalibration(entries) })
+  return estimateBurst(withHomeAffect(last), { bursts, calibration: personalCalibration(entries) })
 }
 
 const fmt = (v) => v.toLocaleString(appLocale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 const hour = (iso) => new Date(iso).toLocaleTimeString(appLocale(), { hour: '2-digit', minute: '2-digit' })
-
-const DUO_WORDS = { accord: 'deux modèles d’accord', partiel: 'deux modèles à peu près d’accord', 'désaccord': 'deux modèles en désaccord' }
 
 /** Phrases pour la carte (et le tableau de bord). Toujours une estimation, jamais un diagnostic. */
 export function describeFaceMood(est, { features } = {}) {
@@ -449,17 +422,14 @@ export function describeFaceMood(est, { features } = {}) {
   } else {
     parts.push('aucune lecture aujourd’hui')
   }
-  if (est.duo) parts.push(DUO_WORDS[est.duo.agreement])
   parts.push('un seul signal (visage)')
   lines.push(`Confiance ${est.confidence} : ${parts.join(', ')}.`)
   const habit = est.baselineDays ? `, ajusté à votre visage habituel (${est.baselineDays} ${est.baselineDays > 1 ? 'jours' : 'jour'})` : ''
   const notes = est.offsetDays ? `recalé sur vos notes de ${est.offsetDays} jours, que d’autres notes affineront` : 'vos notes, facultatives, l’affineront'
   lines.push(est.model === 'personal'
     ? `Modèle personnel, appris sur vos ${est.calibrationDays} jours notés.`
-    : est.model === 'va' && est.duo
-      ? `Deux modèles valence / éveil embarqués${faceModelTag(features)}, appris sur des centaines de milliers de visages, mis en commun${habit} ; ${notes}.`
-      : est.model === 'va'
-      ? `Modèle valence / éveil embarqué${faceModelTag(features)}, appris sur des centaines de milliers de visages${habit} ; ${notes}.`
+    : est.model === 'va'
+      ? `Modèle valence / éveil fait maison${faceModelTag(features)}, appris sans aucune photo sur les expressions décrites par la recherche${habit} ; ${notes}.`
       : `Modèle général des expressions${est.baselineDays ? `, ajusté à votre visage habituel (${est.baselineDays} ${est.baselineDays > 1 ? 'jours' : 'jour'})` : ''} ; ${notes}.`)
   return lines
 }

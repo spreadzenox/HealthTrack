@@ -36,7 +36,7 @@ describe('faceMoodEstimate — dès la première lecture (consigne du 19/10 au s
   it('gives an estimate from a single unlock reading, without any note', () => {
     const est = faceMoodEstimate([burst(at(0, 8), { smile: 0.7, duchenne: 0.5 })], { now: NOW })
     expect(est).not.toBeNull()
-    expect(est.model).toBe('prior')
+    expect(est.model).toBe('va')
     expect(est.day.readings).toBe(1)
     expect(est.moment.label).toBe('plutôt bonne')
     expect(est.day.note).toBeGreaterThan(3)
@@ -141,49 +141,31 @@ describe('faceMoodEstimate — dès la première lecture (consigne du 19/10 au s
     }
     entries.push(burst(at(0, 9)))
     const est = faceMoodEstimate(entries, { now: NOW })
-    expect(est.model).toBe('prior')
+    expect(est.model).toBe('va')
     expect(est.day).not.toBeNull()
   })
 })
 
-describe('faceMood — duo de modèles du visage (I126)', () => {
-  const duo = (gap, extra = {}) => ({ valence: 0.3, arousal: 0.1, affectGap: gap, affectModels: 2, ...extra })
-
-  it('narrows the range when both models agree, widens it when they disagree', () => {
-    const single = faceMoodEstimate([burst(at(0, 8), { valence: 0.3, arousal: 0.1 })], { now: NOW })
-    const agree = faceMoodEstimate([burst(at(0, 8), duo(0.05))], { now: NOW })
-    const disagree = faceMoodEstimate([burst(at(0, 8), duo(0.5))], { now: NOW })
-    const width = (e) => e.day.high - e.day.low
-    expect(agree.day.note).toBe(single.day.note)
-    expect(width(agree)).toBeLessThan(width(single))
-    expect(width(disagree)).toBeGreaterThan(width(single))
-    expect(agree.duo).toEqual({ models: 2, gap: 0.05, agreement: 'accord' })
-    expect(disagree.duo.agreement).toBe('désaccord')
-    expect(single.duo).toBeNull()
+describe('faceMood — modèle maison (HUMEUR-MAISON)', () => {
+  it('ignore la valence de HSEmotion stockée : le visage seul décide', () => {
+    const hse = { valence: 0.9, arousal: 0.8, affectFrames: 3, affectGap: 0.05, affectModels: 2 }
+    const withHse = faceMoodEstimate([burst(at(0, 8), { mouthFrown: 0.5, browDown: 0.5, smile: 0, ...hse })], { now: NOW })
+    const plain = faceMoodEstimate([burst(at(0, 8), { mouthFrown: 0.5, browDown: 0.5, smile: 0 })], { now: NOW })
+    expect(withHse).toEqual(plain)
+    expect(withHse.day.label).toBe('plutôt basse')
+    expect(withHse).not.toHaveProperty('duo')
   })
 
-  it('uses the median disagreement of the day', () => {
-    const est = faceMoodEstimate([
-      burst(at(0, 8), duo(0.1)), burst(at(0, 12), duo(0.2)), burst(at(0, 18), duo(0.6)),
-    ], { now: NOW })
-    expect(est.duo.gap).toBeCloseTo(0.2, 5)
-    expect(est.duo.agreement).toBe('partiel')
+  it('même marge que l’a priori tant qu’il n’est mesuré que sur des données synthétiques', () => {
+    const home = faceMoodEstimate([burst(at(0, 8), { smile: 0.5 })], { now: NOW })
+    expect(home.model).toBe('va')
+    expect(home.confidence).toBe('faible')
   })
 
-  it('says whether the two models agree, in the confidence line', () => {
-    const lines = describeFaceMood(faceMoodEstimate([burst(at(0, 8), duo(0.05))], { now: NOW }))
-    expect(lines.some((l) => l.startsWith('Confiance') && l.includes('deux modèles d’accord'))).toBe(true)
-    expect(lines.some((l) => l.startsWith('Deux modèles valence / éveil embarqués (HSEmotion)'))).toBe(true)
-    const off = describeFaceMood(faceMoodEstimate([burst(at(0, 8), duo(0.5))], { now: NOW }))
-    expect(off.some((l) => l.includes('deux modèles en désaccord'))).toBe(true)
-    expect(off.join(' ')).not.toMatch(/diagnostic/)
-  })
-
-  it('disagreement never moves the estimate itself, only its uncertainty', () => {
-    const a = faceMoodEstimate([burst(at(0, 8), duo(0.0))], { now: NOW })
-    const b = faceMoodEstimate([burst(at(0, 8), duo(0.8))], { now: NOW })
-    expect(a.day.note).toBe(b.day.note)
-    expect(a.moment.note).toBe(b.moment.note)
+  it('se présente comme fait maison, sans photo, jamais comme un diagnostic', () => {
+    const lines = describeFaceMood(faceMoodEstimate([burst(at(0, 8), { smile: 0.5 })], { now: NOW }), { features: { aiModelName: false } })
+    expect(lines.some((l) => l.startsWith('Modèle valence / éveil fait maison, appris sans aucune photo'))).toBe(true)
+    expect(lines.join(' ')).not.toMatch(/HSEmotion|diagnostic|centaines de milliers/)
   })
 })
 
@@ -224,16 +206,16 @@ describe('faceMood — garde-fous', () => {
 })
 
 describe('faceMood — modèle valence / éveil embarqué (étape 2)', () => {
-  it('prefers the model valence over the expression prior, with a narrower range', () => {
+  it('prefers the model valence over the expression prior, with the same range until measured', () => {
     // Même visage neutre aux blendshapes : seule la valence du modèle dit « plutôt bonne ».
     const va = faceMoodEstimate([burst(at(0, 8), { valence: 0.6, arousal: 0.1 })], { now: NOW })
-    const prior = faceMoodEstimate([burst(at(0, 8))], { now: NOW })
+    const prior = faceMoodEstimate([{ ...burst(at(0, 8)), payload: { ...burst(at(0, 8)).payload, values: { yaw: 4 } } }], { now: NOW })
     expect(va.model).toBe('va')
     expect(prior.model).toBe('prior')
     expect(va.day.note).toBeGreaterThan(3.7)
     expect(va.day.label).toBe('plutôt bonne')
     expect(prior.day.label).toBe('moyenne')
-    expect(va.day.high - va.day.low).toBeLessThan(prior.day.high - prior.day.low)
+    expect(va.confidence).toBe(prior.confidence)
   })
 
   it('reads arousal for the moment and the day; absent without the model', () => {
@@ -246,7 +228,8 @@ describe('faceMood — modèle valence / éveil embarqué (étape 2)', () => {
     expect(est.moment.arousalLabel).toBe('plutôt calme')
     expect(arousalLabel(0.5)).toBe('plutôt animé')
     expect(arousalLabel(0)).toBe('modéré')
-    const none = faceMoodEstimate([burst(at(0, 8))], { now: NOW })
+    // Sans aucun indice d'expression, ni valence ni éveil.
+    const none = faceMoodEstimate([{ ...burst(at(0, 8)), payload: { ...burst(at(0, 8)).payload, values: { yaw: 4 } } }], { now: NOW })
     expect(none.day.arousal).toBeNull()
     expect(none.moment.arousalLabel).toBeNull()
   })
@@ -269,7 +252,7 @@ describe('faceMood — modèle valence / éveil embarqué (étape 2)', () => {
   it('describes the model and arousal as an estimate', () => {
     const lines = describeFaceMood(faceMoodEstimate([burst(at(0, 8), { valence: 0.3, arousal: 0.4 })], { now: NOW }))
     expect(lines.some((l) => l.includes('Éveil à la dernière lecture : plutôt animé'))).toBe(true)
-    expect(lines.some((l) => l.startsWith('Modèle valence / éveil embarqué (HSEmotion)'))).toBe(true)
+    expect(lines.some((l) => l.startsWith('Modèle valence / éveil fait maison (Halcya VA 1)'))).toBe(true)
     expect(lines.join(' ')).not.toMatch(/diagnostic/)
   })
 })

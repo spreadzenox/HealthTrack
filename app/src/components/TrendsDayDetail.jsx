@@ -1,55 +1,15 @@
 /**
  * Détail d'un jour passé de Journal › Tendances (ORG-3c, revue design du 07/11, maquette validée) :
- * « Expressions du visage » en étoile à 8 branches (rayon en racine carrée, le jour en couleur pleine, l'habitude des
- * 28 jours en trait gris), « Humeur et éveil » (un point par lecture, la moyenne du jour, l'habitude en ellipse grise)
+ * « Humeur et éveil » (un point par lecture, la moyenne du jour, l'habitude en ellipse grise)
  * et « Ce qui a pu jouer ce jour-là » (les 3 plus grandes contributions du modèle d'Analyses, barres de part et d'autre
- * de zéro, couleur du thème). Des estimations de l'expression du visage, jamais un diagnostic.
+ * de zéro, couleur du thème). Des estimations tirées de l'expression du visage, jamais un diagnostic. (L'étoile des
+ * « Expressions du visage », lue par HSEmotion, est retirée depuis le 11/12/2026.)
  */
 import { contributionText, formatPoints, weighView } from '../services/trendsDay'
 import { APP_NAME } from '../config/brand'
 import { monoDigits } from '../utils/monoDigits'
 
-const pct = (p) => `${Math.round(p * 100)} %`
 const THEME_TONE = { wellbeing: 'mint', digestion: 'peach', nutrition: 'peach', activity: 'lilac', sleep: 'night', body: 'rose', context: 'stone', habit: 'honey' }
-
-/** Étoile à 8 branches : rayon ∝ √part (une part double ne paraît pas quatre fois plus grande). */
-export function ExpressionStar({ mix }) {
-  const S = 220
-  const c = S / 2
-  const R = 64
-  const order = ['exHappiness', 'exSurprise', 'exFear', 'exAnger', 'exDisgust', 'exContempt', 'exSadness', 'exNeutral']
-  const items = order.map((k) => mix.items.find((it) => it.key === k)).filter(Boolean)
-  const max = Math.sqrt(Math.max(...items.flatMap((it) => [it.p, it.habit ?? 0]), 0.01))
-  const pt = (i, p) => {
-    const ang = -Math.PI / 2 + (i * 2 * Math.PI) / items.length
-    const r = (Math.sqrt(Math.max(0, p)) / max) * R
-    return [c + r * Math.cos(ang), c + r * Math.sin(ang)]
-  }
-  const poly = (key) => items.map((it, i) => pt(i, it[key] ?? 0).map((v) => v.toFixed(1)).join(',')).join(' ')
-  const hasHabit = items.every((it) => typeof it.habit === 'number')
-  return (
-    <svg className="tdd-star" viewBox={`0 0 ${S} ${S}`} role="img"
-      aria-label={`Expressions du visage : ${items.map((it) => `${it.label} ${pct(it.p)}`).join(', ')}`}>
-      {items.map((it, i) => {
-        const [x, y] = pt(i, max * max)
-        return <line key={it.key} className="tdd-star-axis" x1={c} y1={c} x2={x} y2={y} />
-      })}
-      {hasHabit && <polygon className="tdd-star-habit" points={poly('habit')} />}
-      <polygon className="tdd-star-day" points={poly('p')} />
-      {items.map((it, i) => {
-        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / items.length
-        const x = c + (R + 22) * Math.cos(ang)
-        const y = c + (R + 18) * Math.sin(ang)
-        return (
-          <text key={it.key} className="tdd-star-label" x={x} y={y} textAnchor="middle">
-            <tspan x={x} dy="-0.2em">{it.label}</tspan>
-            <tspan x={x} dy="1.15em" className="tdd-star-pct">{Math.round(it.p * 100)}</tspan><tspan>{'\u202f%'}</tspan>
-          </text>
-        )
-      })}
-    </svg>
-  )
-}
 
 /** Carte valence × éveil : désagréable / agréable, calme / animé ; coins tendu, enjoué, las, détendu. */
 export function MoodMap({ points, day, habit }) {
@@ -135,17 +95,6 @@ export default function TrendsDayDetail({ face, weighs = null, contributions = n
   const both = views.length > 1
   return (
     <>
-      {face?.mix && (
-        <section className="tdd-block" aria-label="Expressions du visage">
-          <h3 className="tdd-title">Expressions du visage</h3>
-          <ExpressionStar mix={face.mix} />
-          {(face.shifts || face.mix.habitDays) && (
-            <p className="tdd-text">
-              {[face.shifts && `${face.shifts}.`, face.mix.habitDays && 'Le trait gris montre votre habitude.'].filter(Boolean).join(' ')}
-            </p>
-          )}
-        </section>
-      )}
       {face?.points?.length > 0 && (
         <section className="tdd-block" aria-label="Humeur et éveil">
           <h3 className="tdd-title">Humeur et éveil</h3>
