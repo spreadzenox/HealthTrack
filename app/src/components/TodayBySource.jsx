@@ -19,17 +19,18 @@ import './TodayBySource.css'
 import { monoDigits } from '../utils/monoDigits'
 
 const ICONS = {
-  sleep: 'moon', hrv: 'pulse', restingHr: 'heart', steps: 'steps', screen: 'phone',
+  deepSleep: 'moon', heartRate: 'heart', nightOxygen: 'pulse', sleep: 'moon', hrv: 'pulse', restingHr: 'heart', steps: 'steps', screen: 'phone',
   wellbeing: 'smile', gut: 'digestion', meals: 'meal', cigarettes: 'cigarette', weight: 'gauge',
 }
 /** Clé du thème de chaque ligne (src/theme/themes.js). */
-const THEME_KEYS = { screen: 'screenMinutes', cigarettes: 'phone' }
+const THEME_KEYS = { deepSleep: 'sleep', nightOxygen: 'spo2', screen: 'screenMinutes', cigarettes: 'phone' }
 /** Lignes qui ont leur propre bloc sur Aujourd’hui. */
 const HOMED_ELSEWHERE = new Set(['meals', 'wellbeing'])
 /** Moments d’une valeur reprise de la veille (services/today.js `measureTiles`). */
 const FROM_YESTERDAY = new Set(['hier', 'nuit d’avant'])
 /** Courbe de chaque ligne dans Journal › Tendances (POLISH-SIM-2 : une ligne touchée ouvre sa courbe). */
 const TREND_KEYS = {
+  deepSleep: 'deepSleep', heartRate: 'heartRate', nightOxygen: 'nightOxygen',
   sleep: 'sleep', hrv: 'hrv', restingHr: 'restingHr', steps: 'steps', screen: 'screen', wellbeing: 'wellbeing', gut: 'digestion', weight: 'weight',
 }
 

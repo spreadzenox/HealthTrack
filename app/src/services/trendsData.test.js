@@ -267,3 +267,17 @@ describe('monthStart (POLISH-SIM-206) : Mois commence au premier jour avec une d
     expect(monthStart(dates, today, { sleep: [] }, ['sleep'])).toEqual(dates)
   })
 })
+
+it.each(['week', 'month'])('les courbes de la montre en %s gardent leurs unités et leurs jours mesurés', (period) => {
+  const days = [4, 5, 6, 7].map((n) => ({ dateKey: `2026-11-0${n}`,
+    summary: { deepMinutes: 90, meanHeartRate: 71, nightOxygen: 96, burnedKcal: 450 } }))
+  const { available, series } = buildTrendSeries({ days, period, now: NOW })
+  expect(available).toEqual(expect.arrayContaining(['deepSleep', 'heartRate', 'nightOxygen', 'burnedKcal']))
+  expect(series.deepSleep[0].value).toBe(1.5)
+  expect(series.heartRate[0].value).toBe(71)
+  expect(series.nightOxygen).toHaveLength(4)
+  expect(series.nightOxygen[0]).toMatchObject({ value: 96, observed: true, future: false })
+  expect(series.burnedKcal).toHaveLength(3)
+  expect(canAdd(['sleep', 'heartRate'], 'deepSleep')).toBe(true)
+  expect(canAdd(['sleep', 'heartRate'], 'nightOxygen')).toBe(false)
+})

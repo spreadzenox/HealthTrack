@@ -33,6 +33,14 @@ export const TREND_MEASURES = [
   { key: 'digestion', label: 'Confort digestif', unit: '/5', tone: 'peach', state: true, fmt: (v) => `${n1(v)} /5`,
     gloss: 'Calme 5, Gêne 3, Douleur 1' },
   { key: 'sleep', label: 'Sommeil', unit: 'h', tone: 'night', field: 'sleepMinutes', scale: 1 / 60, fmt: (v) => formatDuration(v * 60) },
+  { key: 'deepSleep', label: 'Sommeil profond', unit: 'h', tone: 'night', field: 'deepMinutes', scale: 1 / 60,
+    device: true, fmt: (v) => formatDuration(v * 60) },
+  { key: 'heartRate', label: 'Cœur', unit: 'bpm', tone: 'rose', field: 'meanHeartRate', device: true,
+    gloss: 'moyenne du jour en battements par minute', fmt: (v) => `${n0(v)} bpm` },
+  { key: 'nightOxygen', label: 'Oxygène la nuit', unit: '%', tone: 'rose', field: 'nightOxygen', device: true,
+    gloss: 'moyenne de la nuit, estimation de la montre', fmt: (v) => `${n1(v)} %` },
+  { key: 'burnedKcal', label: 'Calories d’activité', unit: 'kcal', tone: 'lilac', field: 'burnedKcal',
+    cumulative: true, device: true, fmt: (v) => `${n0(v)} kcal` },
   { key: 'steps', label: 'Pas', unit: 'pas', tone: 'lilac', field: 'steps', cumulative: true, fmt: (v) => n0(v) },
   // POLISH-SIM-47 : la pesée (à la main ou balance), dernière du jour ; thème corps
   { key: 'weight', label: 'Poids', unit: 'kg', tone: 'rose', field: 'weightKg', fmt: (v) => `${n1(v)} kg` },
@@ -213,7 +221,7 @@ export function changeMarks(all, keys, dates) {
  * @returns {{ period: 'day'|'week', keys: string[] }}
  */
 export function defaultTrendsView({ asked = null, askedDay = false, available = [], hasWellbeing = false, gut = false }) {
-  if (askedDay) return { period: 'day', keys: ['wellbeing'] }
+  if (askedDay) return { period: 'day', keys: [trendMeasure(asked)?.key ?? 'wellbeing'] }
   if (trendMeasure(asked)) return { period: 'week', keys: [asked] }
   const withGut = gut && available.includes('digestion')
   if (available.includes('wellbeing')) return { period: 'week', keys: withGut ? ['wellbeing', 'digestion'] : ['wellbeing'] }

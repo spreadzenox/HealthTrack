@@ -10,6 +10,8 @@ import { Link } from 'react-router-dom'
 import { TREND_MEASURES, buildTrendSeries, canAdd, monthStart, changeMarks, detailSource, detailValue, trendMeasure, unitsOf } from '../services/trendsData'
 import { appLocale } from '../i18n/locale.js'
 import { trendDomain } from '../services/trendsAxis'
+import { watchDayKeys } from '../services/trendsDay'
+import { SleepPhases, HeartHours } from './WatchDayChart'
 import LineIcon from './LineIcon'
 import TrendsDayDetail from './TrendsDayDetail'
 import DayEntries from './DayEntries'
@@ -226,7 +228,7 @@ function keyOfDate(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
-function DayDetail({ data, keys, date, onClose = null, extra = null, marks = [], titled = true, readEntries = undefined }) {
+function DayDetail({ summary, data, keys, date, onClose = null, extra = null, marks = [], titled = true, readEntries = undefined }) {
   const future = date > data.today
   const face = !future ? extra?.face ?? null : null
   return (
@@ -271,6 +273,11 @@ function DayDetail({ data, keys, date, onClose = null, extra = null, marks = [],
                 // T3-c : le chiffre en mono, « /5 » en petit texte normal (pas de grand espace de la police mono)
                 <span className="trends-detail-value"><span>{monoDigits(m.fmt(shown).replace(/\s\/5$/, ''))}</span><span className="trends-detail-unit">/5</span></span>
               ) : <span className="trends-detail-value">{monoDigits(m.fmt(shown))}</span>}
+              {summary && k === 'nightOxygen' && <span className="trends-detail-range">{m.gloss}</span>}
+              {summary && k === 'heartRate' && <span className="trends-detail-range">moyenne du jour</span>}
+              {summary?.heartHours?.length > 0 && k === 'heartRate' && <HeartHours hours={summary.heartHours} />}
+              {summary?.sleepPhases?.length > 0 && (k === 'sleep' || (k === 'deepSleep' && !keys.includes('sleep'))) &&
+                <SleepPhases phases={summary.sleepPhases} deepMinutes={k === 'sleep' && !keys.includes('deepSleep') ? summary.deepMinutes : null} />}
               {future && Number.isFinite(p.low) && (
                 <span className="trends-detail-range">{monoDigits(`${m.fmt(p.low)} à ${m.fmt(p.high)}`)}</span>
               )}
@@ -347,12 +354,17 @@ export default function TrendsViewer({
   const isDay = period === 'day'
   // Jour affiché : celui touché en Semaine ou Mois s'il n'est pas futur, sinon le dernier jour qui a une lecture ou
   // une note (aujourd'hui dès sa première lecture ; T3), sinon aujourd'hui
-  const day = dayDate ?? (initialDay && initialDay <= data.today ? initialDay : data.today)
-  // POLISH-SIM-107 : en Jour, les mesures choisies restent (Sommeil ne redevient plus Bien-être) ; seul le bien-être a
-  // un détail heure par heure : les autres mesures sont grisées dans « + », le bien-être s'y ajoute sans quitter Jour
-  const dayKeys = shown.length ? shown : ['wellbeing']
+  const watchDay = days?.filter((d) => d.dateKey <= data.today && watchDayKeys(d.summary).some((k) => keys.includes(k)))
+    .map((d) => d.dateKey).sort().at(-1)
+  const day = dayDate ?? watchDay ?? (initialDay && initialDay <= data.today ? initialDay : data.today)
+  // Les courbes horaires restent consultables dès le premier jour de relevés.
+  const summary = days?.find((d) => d.dateKey === day)?.summary
+  const hourlyKeys = watchDayKeys(summary)
+  const dayChoices = keys.filter((k) => month.available.includes(k) || hourlyKeys.includes(k) ||
+    (watchDay && ['sleep', 'deepSleep', 'heartRate'].includes(k)))
+  const dayKeys = dayChoices.length ? dayChoices : ['wellbeing']
   const dayHourly = dayKeys.includes('wellbeing')
-  const dayAddable = data.available.filter((k) => !dayKeys.includes(k))
+  const dayAddable = [...new Set([...data.available, ...hourlyKeys])].filter((k) => !dayKeys.includes(k))
   // POLISH-SIM-81 : une mesure touchée en Jour s'ouvre là où elle a une courbe, la Semaine d'abord, sinon le Mois
   // (trois pesées espacées n'ont de courbe qu'en Mois : en Semaine la mesure choisie disparaissait)
   const weekAvailable = useMemo(
@@ -403,12 +415,22 @@ export default function TrendsViewer({
   const pendingChips = pending.filter((k) => !shown.includes(k) && !(waitingNote && waiting.includes(k)))
   const hintKey = pendingChips.includes(hint) ? hint : null
   const toggleHint = (k) => setHint((h) => (h === k ? null : k))
+  const unavailable = TREND_MEASURES.filter((m) => m.device &&
+    !(isDay ? [...dayKeys, ...dayAddable] : data.available).includes(m.key) &&
+    (isDay || !pendingChips.includes(m.key)))
+  const unavailableRows = unavailable.map((m) => {
+    const hasData = days?.some((d) => Number.isFinite(d.summary?.[m.field]))
+    const reason = !hasData ? 'aucune donnée reçue' : month.available.includes(m.key) ? 'visible en Mois' : 'dès 3 jours'
+    return <li key={m.key}><button type="button" className="trends-chip is-pending" disabled>
+      {m.label} · {reason}
+    </button></li>
+  })
   const pendingHint = hintKey ? (
     <PendingHint k={hintKey} count={month.series[hintKey].filter((p) => !p.future && Number.isFinite(p.value)).length} />
   ) : null
   // Revue du 09/11 : historique vierge (aucune courbe, aucune lecture ni note) → le message seul, sans Jour / Semaine /
   // Mois qui ne montreraient rien
-  if (!data.available.length && !initialDay) {
+  if (!data.available.length && !initialDay && !watchDay) {
     return (
       <article className="today-card trends-card">
         {waitingNote ?? <p className="trends-empty">Vos courbes apparaîtront après 3 jours de mesures.</p>}
@@ -425,7 +447,7 @@ export default function TrendsViewer({
               <li key={k} className="trends-chip" data-tone={m.tone}>
                 <span className="trends-chip-dot" aria-hidden="true" />
                 {m.label}
-                {shown.length > 1 && (
+                {(isDay ? dayKeys : shown).length > 1 && (
                   <button type="button" className="trends-chip-remove" aria-label={`Retirer ${m.label}`}
                     onClick={() => setKeys(keys.filter((x) => x !== k))}>
                     <LineIcon name="close" size={12} />
@@ -442,7 +464,7 @@ export default function TrendsViewer({
               </button>
             </li>
           ))}
-          {(isDay ? dayAddable.length > 0 : (addable.length > 0 || blocked.length > 0 || pendingChips.length > 0) && shown.length > 0) && (
+          {(isDay ? dayAddable.length + unavailable.length > 0 : (unavailable.length > 0 || addable.length > 0 || blocked.length > 0 || pendingChips.length > 0) && shown.length > 0) && (
             <li>
               <button type="button" className="trends-add" aria-label="Ajouter une mesure" aria-expanded={adding}
                 onClick={() => setAdding(!adding)}>
@@ -460,27 +482,28 @@ export default function TrendsViewer({
       </div>
       {adding && isDay && (
         <>
-        <p className="trends-add-caption">
-          {dayAddable.filter((k) => k !== 'wellbeing').every((k) => dailyPeriod(k) === 'week') ? 'Une valeur par jour : ces courbes s’ouvrent en Semaine'
+        {dayAddable.some((k) => k !== 'wellbeing' && !hourlyKeys.includes(k)) && <p className="trends-add-caption">
+          {dayAddable.filter((k) => k !== 'wellbeing' && !hourlyKeys.includes(k)).every((k) => dailyPeriod(k) === 'week') ? 'Une valeur par jour : ces courbes s’ouvrent en Semaine'
             : 'Une valeur par jour : ces courbes s’ouvrent en Semaine ou en Mois'}
-        </p>
+        </p>}
         <ul className="trends-add-menu" aria-label="Mesures à ajouter">
           {dayAddable.map((k) => {
             const m = trendMeasure(k)
-            const hourly = k === 'wellbeing'
+            const hourly = k === 'wellbeing' || hourlyKeys.includes(k)
             return (
               <li key={k}>
                 <button type="button" className={`trends-chip${hourly ? '' : ' is-daily'}`} data-tone={m.tone}
                   onClick={() => {
-                    setKeys(canAdd(shown, k) ? [...shown, k] : [k])
+                    setKeys(canAdd(dayKeys, k) ? [...dayKeys, k] : [k])
                     if (hourly) setAdding(false)
                     else choosePeriod(dailyPeriod(k))
                   }}>
-                  <span className="trends-chip-dot" aria-hidden="true" />{m.label}
+                  <span className="trends-chip-dot" aria-hidden="true" />{m.label}{k === 'heartRate' && ' · moyenne du jour'}
                 </button>
               </li>
             )
           })}
+          {unavailableRows}
         </ul>
         </>
       )}
@@ -496,11 +519,12 @@ export default function TrendsViewer({
               <li key={k}>
                 <button type="button" className="trends-chip" data-tone={m.tone}
                   onClick={() => { setKeys([...shown, k]); setAdding(false) }}>
-                  <span className="trends-chip-dot" aria-hidden="true" />{m.label}
+                  <span className="trends-chip-dot" aria-hidden="true" />{m.label}{k === 'heartRate' && ' · moyenne du jour'}
                 </button>
               </li>
             )
           })}
+          {unavailableRows}
           {blocked.map((k) => (
             <li key={k}>
               <button type="button" className="trends-chip is-pending" aria-disabled="true"
@@ -527,7 +551,7 @@ export default function TrendsViewer({
             </button>
           </div>
           {dayHourly && <DayChart date={day} faceOn={faceOn} view={dayReadings ? dayReadings(day) : { readings: [], note: null, nowHour: null }} />}
-          <DayDetail data={data} keys={dayKeys} date={day} titled={false} readEntries={readDayEntries}
+          <DayDetail summary={summary} data={data} keys={dayKeys} date={day} titled={false} readEntries={readDayEntries}
             extra={dayExtra?.(day, dayKeys) ?? null} />
         </>
       ) : shown.length ? (

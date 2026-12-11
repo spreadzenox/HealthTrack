@@ -11,7 +11,7 @@ import { mealKcalExact } from './mealEditing'
 import { getNutritionTable } from '../data/nutritionTable'
 import { appLocale, localeDate } from '../i18n/locale.js'
 import { activityTotal, addActivity, createActivityTotal } from './activityTotals'
-import { oneSleepSourcePerNight, sleepNightKey } from './sleepSources'
+import { joinSleepPhases, oneSleepSourcePerNight, sleepNightKey } from './sleepSources'
 import { oneSourcePerWorkout } from './workoutSources'
 
 /** Types uniquement résumés (jamais listés individuellement). */
@@ -37,6 +37,10 @@ function emptyDay(dateKey) {
     _sleepScore: null,
     _sleepHr: null,
     _activity: { steps: createActivityTotal(), calories: createActivityTotal() },
+    _phases: [],
+    _heartHours: new Map(),
+    _nightOxygen: [],
+    _reportedOxygen: [],
     _hr: [],
     _resting: [],
     _hrv: [],
@@ -90,6 +94,11 @@ function workoutSummary(list) {
   }
 }
 
+function average(values) {
+  const count = values.reduce((total, point) => total + point.count, 0)
+  return count ? values.reduce((total, point) => total + point.sum, 0) / count : null
+}
+
 function finalize(day) {
   const hr = day._hr
   const wb = day._wellbeing
@@ -100,6 +109,12 @@ function finalize(day) {
       // « Au lit » seulement si la nuit n'a pas de phases (sinon il les chevauche)
       // À défaut de montre : nuit estimée par le téléphone (temps d'écran)
       sleepMinutes: day._sleep > 0 ? day._sleep : day._inBed > 0 ? day._inBed : phoneSleep(day),
+      sleepPhases: day._phases,
+      deepMinutes: day._phases.some((p) => p.state === 'deep')
+        ? day._phases.reduce((sum, p) => sum + (p.state === 'deep' ? p.minutes : 0), 0) : null,
+      meanHeartRate: average([...day._heartHours.values()]),
+      heartHours: [...day._heartHours].map(([hour, p]) => ({ hour, value: p.sum / p.count })),
+      nightOxygen: average(day._reportedOxygen.length ? day._reportedOxygen : day._nightOxygen),
       sleepEstimated: !(day._sleep > 0 || day._inBed > 0) && phoneSleep(day) != null,
       // Score de la nuit (0–100) et FC moyenne de la nuit, tels que la montre les calcule (MONTRE-SCORE)
       watchSleepScore: day._sleepScore != null ? Math.round(day._sleepScore) : null,
@@ -197,7 +212,13 @@ export function buildDailyJournal(entries) {
   // Ordre chronologique : « la dernière valeur » d'un jour est bien la plus récente.
   // Une nuit ou une séance vue par la montre et par Health Connect ne compte qu'une fois (sleepSources.js,
   // workoutSources.js).
-  const sorted = mergeWeighIns(oneSourcePerWorkout(oneSleepSourcePerNight((entries || []).filter((e) => e?.at)))).sort((a, b) => (a.at < b.at ? -1 : 1))
+  const sorted = mergeWeighIns(oneSourcePerWorkout(oneSleepSourcePerNight(joinSleepPhases((entries || []).filter((e) => e?.at))))).sort((a, b) => (a.at < b.at ? -1 : 1))
+
+  // Les plages horodatées permettent de rattacher les relevés d’oxygène à la nuit du réveil.
+  const intervals = sorted.filter((e) => e.type === 'sleep' && !e.payload?.nap && e.payload?.durationMinutes > 0)
+    .map((e) => ({ start: Date.parse(e.at), end: Date.parse(e.payload.endDate) || Date.parse(e.at) + e.payload.durationMinutes * 60000,
+      day: sleepNightKey(e) }))
+  let interval = 0
 
   for (const e of sorted) {
     const p = e.payload || {}
@@ -206,6 +227,9 @@ export function buildDailyJournal(entries) {
       const day = getDay(sleepNightKey(e))
       day._hasOwnData = true
       if (isNum(p.durationMinutes) && p.durationMinutes > 0) {
+        if (['deep', 'rem', 'light', 'awake'].includes(p.sleepState)) {
+          day._phases.push({ state: p.sleepState, start: Date.parse(e.at), minutes: p.durationMinutes })
+        }
         if (!NOT_ASLEEP.has(p.sleepState)) day._sleep += p.durationMinutes
         else if (p.sleepState === 'inBed') day._inBed += p.durationMinutes
       }
@@ -247,8 +271,29 @@ export function buildDailyJournal(entries) {
         else if (isDaytimeHrv(p)) day._hrvDay.push(v)
         else if (p.subtype === 'heartRateVariability') day._hrv.push(v)
         else if (p.subtype === 'heartRateVariabilitySdnn') day._hrvSdnn.push(v)
-        else if (p.subtype === 'oxygenSaturation') day._spo2.push(v)
-        else day._hr.push(v)
+        else if (p.subtype === 'oxygenSaturation') {
+          day._spo2.push(v)
+          if (v > 100 || p.nap) break
+          const percent = p.unit === 'percent' && v <= 1 ? v * 100 : v
+          const at = Date.parse(e.at)
+          while (interval < intervals.length && intervals[interval].end <= at) interval++
+          const night = intervals[interval]
+          if (p.during === 'sleep') day._reportedOxygen.push({ sum: percent, count: 1 })
+          else if (night && night.start <= at) {
+            const count = isNum(p.samples) && p.samples > 0 ? p.samples : 1
+            getDay(night.day)._nightOxygen.push({ sum: percent * count, count })
+          }
+        } else {
+          day._hr.push(v)
+          if (p.subtype === 'heartRate' || !p.subtype) {
+            const hour = new Date(e.at).getHours()
+            const point = day._heartHours.get(hour) ?? { sum: 0, count: 0 }
+            const count = isNum(p.samples) && p.samples > 0 ? p.samples : 1
+            point.sum += v * count
+            point.count += count
+            day._heartHours.set(hour, point)
+          }
+        }
         break
       }
       case 'respiratory_rate':

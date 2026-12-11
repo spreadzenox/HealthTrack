@@ -242,3 +242,14 @@ export function weighView(contributions, value = null) {
   const low = isNum(value) && value <= LOW_DAY
   return { items, note: low && !items.some((c) => c.points < 0) ? 'unexplained' : null }
 }
+
+/** Mesures qui ont un détail horaire sur cette journée. */
+export function watchDayKeys(summary) {
+  const keys = []
+  if (summary?.sleepPhases?.length) {
+    keys.push('sleep')
+    if (isNum(summary.deepMinutes)) keys.push('deepSleep')
+  }
+  if (summary?.heartHours?.length) keys.push('heartRate')
+  return keys
+}
