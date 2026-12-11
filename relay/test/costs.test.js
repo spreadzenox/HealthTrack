@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { DEFAULT_PRICES, costOf, createCostLedger, createFirestoreCostStore, parsePrices, priceFactorAt, priceOf, pricesAt, readUsage } from '../src/costs.js'
+import { DEFAULT_PRICES, PRICE_SCHEDULE, costOf, createCostLedger, createFirestoreCostStore, parsePrices, priceFactorAt, priceOf, pricesAt, readUsage } from '../src/costs.js'
 
 const MS_OCT = Date.UTC(2026, 9, 31, 12)
 const MS_NOV = Date.UTC(2026, 10, 1, 0, 5)
@@ -23,7 +23,7 @@ test('coût d’une analyse Gold dans la fourchette annoncée (1,4 à 4,3 centim
 })
 
 test('modèle inconnu : compté au prix le plus élevé de la grille', () => {
-  assert.deepEqual(priceOf('gemini-9-ultra'), DEFAULT_PRICES['gemini-3.8-flash'])
+  assert.deepEqual(priceOf('gemini-9-ultra'), DEFAULT_PRICES['gemini-4-hydrogen'])
 })
 
 test('MODEL_PRICES remplace la grille ; valeur illisible : grille par défaut', () => {
@@ -103,4 +103,28 @@ test('cumul du mois : la grille suit la date de l’appel (décembre 2026 puis j
   // Les seuils (15 € Gold, 19 € tout) restent en euros : atteints deux fois plus vite
   assert.equal(ledger.goldAllowed(), false)
   assert.equal(ledger.stopped(), false)
+})
+
+test('gemini-4-hydrogen : tarif UE définitif (non doublé au 1er janvier 2027), tandis que les 3.x doublent', async () => {
+  const worst = costOf('gemini-4-hydrogen', { input: 42000, cached: 0, thinking: 2500, output: 300 })
+  assert.ok(worst > 0.09 && worst < 0.095, `pire cas ${worst}`)
+  const best = costOf('gemini-4-hydrogen', { input: 42000, cached: 38000, thinking: 1000, output: 300 })
+  assert.ok(best > 0.02 && best < 0.023, `meilleur cas ${best}`)
+
+  const jan2027 = Date.UTC(2027, 0, 1, 0, 0, 0)
+  assert.equal(priceFactorAt(jan2027, PRICE_SCHEDULE, 'gemini-4-hydrogen'), 1)
+  assert.equal(priceFactorAt(jan2027, PRICE_SCHEDULE, 'gemini-3.8-flash'), 2)
+
+  const prices2027 = pricesAt(jan2027)
+  assert.deepEqual(prices2027['gemini-4-hydrogen'], { input: 1.65, cached: 0.09, output: 8.25 })
+  assert.deepEqual(prices2027['gemini-3.8-flash'], { input: 1.5, cached: 0.15, output: 9 })
+  assert.deepEqual(prices2027['gemini-3.5-flash-lite'], { input: 0.5, cached: 0.05, output: 3 })
+
+  let t = Date.UTC(2026, 11, 31, 22)
+  const ledger = createCostLedger({ now: () => t })
+  const usage = { input: 42000, cached: 38000, thinking: 1000, output: 300 }
+  const decCost = await ledger.add('gemini-4-hydrogen', usage)
+  t = Date.UTC(2027, 0, 1, 1)
+  const janCost = await ledger.add('gemini-4-hydrogen', usage)
+  assert.ok(Math.abs(decCost - janCost) < 1e-12)
 })
