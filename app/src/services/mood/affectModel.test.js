@@ -75,10 +75,11 @@ describe('withHomeAffect', () => {
     const expected = predictAffect(NEUTRAL)
     expect(v.valence).toBeCloseTo(expected.valence, 9)
     expect(v.arousal).toBeCloseTo(expected.arousal, 9)
-    for (const k of ['affectGap', 'affectFrames', 'affectModels']) expect(v).not.toHaveProperty(k)
+    for (const k of ['affectGap', 'affectFrames', 'affectModels', 'exHappiness', 'exSadness']) expect(v).not.toHaveProperty(k)
     expect(v.yaw).toBe(4)
     expect(v.light).toBe(0.5)
-    expect(HSEMOTION_TRACES).toEqual(['affectFrames', 'affectGap', 'affectModels'])
+    expect(HSEMOTION_TRACES).toEqual(expect.arrayContaining(['affectFrames', 'affectGap', 'affectModels', 'exHappiness', 'exNeutral']))
+    expect(HSEMOTION_TRACES).toHaveLength(11)
   })
 
   it('lecture sans valence (cas courant sans HSEmotion) : valence / éveil maison ajoutés', () => {

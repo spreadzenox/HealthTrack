@@ -187,39 +187,6 @@ export async function stopFaceUnlock(plugin = faceSensePlugin()) {
   }
 }
 
-/**
- * Télécharge le modèle valence / éveil s'il manque (FaceAffectModel : 16 Mo une fois, depuis le dépôt de ses auteurs,
- * empreinte SHA-256 vérifiée ; rien n'est envoyé). Rend { ready, downloading } ; ne lève jamais.
- */
-export async function prepareFaceAffect(plugin = faceSensePlugin()) {
-  if (!plugin?.prepareAffect) return { ready: false, downloading: false }
-  try {
-    const res = (await plugin.prepareAffect()) || {}
-    return { ready: !!res.ready, downloading: !!res.downloading }
-  } catch {
-    return { ready: false, downloading: false }
-  }
-}
-
-/** 'ready' | 'downloading' | 'error' | 'missing', ou null si le natif ne connaît pas encore ce modèle. */
-export function faceAffectState(status) {
-  if (!status || typeof status.affectModel !== 'boolean') return null
-  if (status.affectModel) return 'ready'
-  if (status.affectDownloading) return 'downloading'
-  return status.affectState === 'error' ? 'error' : 'missing'
-}
-
-/**
- * Second modèle du duo (MobileFaceNet, 8 Mo, I126) : 'ready' | 'downloading' | 'error' | 'missing', ou null si le
- * natif ne le connaît pas encore. Même téléchargement que le premier (prepareAffect les prend tous les deux).
- */
-export function faceAffectDuoState(status) {
-  if (!status || typeof status.affectModel2 !== 'boolean') return null
-  if (status.affectModel2) return 'ready'
-  if (status.affectDownloading) return 'downloading'
-  return status.affectState === 'error' ? 'error' : 'missing'
-}
-
 export async function requestFaceBatteryExemption(plugin = faceSensePlugin()) {
   try {
     await plugin?.requestBatteryExemption?.()
@@ -398,7 +365,8 @@ export function faceDiagnosticReport(status, { appVersion, now = new Date(), his
   const timed = s.timed || 0
   return {
     kind: 'healthtrack-face-diagnostic',
-    version: 5,
+    // v6 (11/12/2026, HUMEUR-MAISON) : plus d'`affect` (téléchargement HSEmotion) ni d'`estimate.agreement` (duo).
+    version: 6,
     at: now.toISOString(),
     appVersion: appVersion ?? null,
     device: { manufacturer: s.manufacturer ?? null, model: s.model ?? null, android: s.release ?? null, sdk: s.sdk ?? null },
@@ -503,8 +471,6 @@ export function faceDiagnosticReport(status, { appVersion, now = new Date(), his
         readingsToday: history.estimate.day?.readings ?? 0,
         baselineDays: history.estimate.baselineDays,
         calibrationDays: history.estimate.calibrationDays,
-        // Accord des deux modèles du visage (I126) : un mot, jamais l'écart ni la valeur.
-        agreement: history.estimate.duo?.agreement ?? null,
         // Lumière du visage du jour (I127b) : « correcte », « pénombre » ou « vive » ; null pour les anciennes lectures.
         lighting: history.estimate.day?.lighting ?? null,
       }
@@ -513,22 +479,6 @@ export function faceDiagnosticReport(status, { appVersion, now = new Date(), his
     eveningNote: eveningNoteDiagnostic(eveningNote),
     // v5 — sonde vocale (I124) : reconnaissance sur le téléphone en français ? Aucun micro ouvert, aucun son.
     voice: voiceProbeDiagnostic(voice),
-    // Modèle valence / éveil (étape 2) : état, temps, lectures qui en ont profité, erreur exacte ; jamais une valeur.
-    affect: faceAffectState(s)
-      ? {
-        model: 'enet_b0_8_va_mtl',
-        state: faceAffectState(s),
-        bursts: s.affectBursts ?? 0,
-        loadMs: s.affectLoadMs ?? null,
-        downloadMs: s.affectDownloadMs ?? null,
-        downloadErrors: s.affectDownloadErrors ?? 0,
-        error: s.affectError ?? null,
-        lastError: s.lastAffectError ?? null,
-        duo: faceAffectDuoState(s)
-          ? { model: 'mbf_va_mtl', state: faceAffectDuoState(s), bursts: s.affectDuoBursts ?? 0, loadMs: s.affect2LoadMs ?? null }
-          : null,
-      }
-      : null,
   }
 }
 
@@ -611,30 +561,7 @@ export function faceDiagnosticLines(status, { history = null, lastImport = null,
   if (!appOpen && r.retries.tried) lines.push(`2e essais (2 s après une lecture sans visage) : ${r.retries.tried}, visage lu ${r.retries.faces} fois`)
   if (r.estimate) {
     const e = r.estimate
-    lines.push(`Bien-être estimé : modèle ${MOOD_MODELS[e.model] || e.model}, confiance ${e.confidence}, ${plural(e.readingsToday, 'lecture')} aujourd’hui, visage habituel sur ${plural(e.baselineDays, 'jour')}${e.agreement ? `, deux modèles : ${e.agreement}` : ''}${e.lighting ? `, lumière ${LIGHTING_WORDS[e.lighting]}` : ''}`)
-  }
-  if (r.affect) {
-    const a = r.affect
-    if (a.state === 'ready') {
-      lines.push(`Modèle valence / éveil : prêt (HSEmotion, sur le téléphone) · ${plural(a.bursts, 'lecture')} avec valence${a.loadMs != null ? ` · chargé en ${a.loadMs} ms` : ''}`)
-    } else if (a.state === 'downloading') {
-      lines.push('Modèle valence / éveil : téléchargement en cours (16 Mo, une seule fois)')
-    } else if (a.state === 'error') {
-      lines.push(`Modèle valence / éveil : échec du téléchargement${a.error ? ` [${a.error}]` : ''}, nouvel essai à la prochaine ouverture`)
-    } else {
-      lines.push('Modèle valence / éveil : pas encore téléchargé (16 Mo, demandé à chaque ouverture de cette carte, lecture active)')
-    }
-    if (a.duo) {
-      const d = a.duo
-      lines.push(d.state === 'ready'
-        ? `Second modèle (MobileFaceNet) : prêt · ${plural(d.bursts, 'lecture')} ${d.bursts > 1 ? 'lues' : 'lue'} par les deux modèles${d.loadMs != null ? ` · chargé en ${d.loadMs} ms` : ''}`
-        : d.state === 'downloading'
-          ? 'Second modèle (MobileFaceNet) : téléchargement en cours (8 Mo, une seule fois)'
-          : d.state === 'error'
-            ? 'Second modèle (MobileFaceNet) : échec du téléchargement, nouvel essai à la prochaine ouverture'
-            : 'Second modèle (MobileFaceNet) : pas encore téléchargé (8 Mo, demandé à l’ouverture de cette carte, lecture active)')
-    }
-    if (a.lastError) lines.push(`Dernière erreur du modèle valence / éveil : ${a.lastError}`)
+    lines.push(`Bien-être estimé : modèle ${MOOD_MODELS[e.model] || e.model}, confiance ${e.confidence}, ${plural(e.readingsToday, 'lecture')} aujourd’hui, visage habituel sur ${plural(e.baselineDays, 'jour')}${e.lighting ? `, lumière ${LIGHTING_WORDS[e.lighting]}` : ''}`)
   }
   if (r.gate) {
     const g = r.gate

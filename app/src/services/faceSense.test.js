@@ -9,9 +9,6 @@ import {
   isFaceSenseEnabled,
   outcomeLabel,
   faceCameraAccess,
-  prepareFaceAffect,
-  faceAffectState,
-  faceAffectDuoState,
   faceStopCause,
   isSamsungDevice,
   openFaceNeverSleep,
@@ -266,7 +263,7 @@ describe('repérage du déverrouillage et accès caméra (signalement du 19/10 1
 
   it('export : allumages, déverrouillages par source, mode caméra, démarrage, dernières tentatives', () => {
     const r = faceDiagnosticReport(seen, { now: new Date(at(15, 10)) })
-    expect(r.version).toBe(5)
+    expect(r.version).toBe(6)
     expect(r.detection).toEqual({
       screenOns: 5,
       userPresents: 1,
@@ -322,68 +319,18 @@ describe('repérage du déverrouillage et accès caméra (signalement du 19/10 1
   })
 })
 
-describe('modèle valence / éveil (consigne du 19/10 au soir, étape 2)', () => {
-  it('téléchargement demandé au natif ; jamais d’exception, rien hors de l’app', async () => {
-    const plugin = { prepareAffect: vi.fn(async () => ({ ready: false, downloading: true })) }
-    expect(await prepareFaceAffect(plugin)).toEqual({ ready: false, downloading: true })
-    expect(await prepareFaceAffect({ prepareAffect: async () => { throw new Error('x') } })).toEqual({ ready: false, downloading: false })
-    expect(await prepareFaceAffect(null)).toEqual({ ready: false, downloading: false })
-    expect(await prepareFaceAffect({})).toEqual({ ready: false, downloading: false })
-  })
-
-  it('état : prêt, en cours, échec, absent ; inconnu d’une ancienne version native', () => {
-    expect(faceAffectState({ affectModel: true })).toBe('ready')
-    expect(faceAffectState({ affectModel: false, affectDownloading: true })).toBe('downloading')
-    expect(faceAffectState({ affectModel: false, affectState: 'error', affectError: 'IOException: HTTP 404' })).toBe('error')
-    expect(faceAffectState({ affectModel: false })).toBe('missing')
-    expect(faceAffectState({})).toBe(null)
-    expect(faceAffectState(null)).toBe(null)
-  })
-
-  it('export et lignes : état du modèle, lectures avec valence, erreur exacte ; jamais une valence', () => {
-    const s = { ...active, affectModel: true, affectBursts: 5, affectLoadMs: 310, affectDownloadMs: 9000, lastAffectError: 'IllegalStateException: ort' }
-    const r = faceDiagnosticReport(s)
-    expect(r.version).toBe(5)
-    expect(r.affect).toEqual({
-      model: 'enet_b0_8_va_mtl', state: 'ready', bursts: 5, loadMs: 310, downloadMs: 9000,
-      downloadErrors: 0, error: null, lastError: 'IllegalStateException: ort', duo: null,
-    })
-    const lines = faceDiagnosticLines(s)
-    expect(lines.some((l) => l.startsWith('Modèle valence / éveil : prêt (HSEmotion, sur le téléphone) · 5 lectures avec valence'))).toBe(true)
-    expect(lines.some((l) => l.includes('IllegalStateException: ort'))).toBe(true)
-    const err = faceDiagnosticLines({ ...active, affectModel: false, affectState: 'error', affectError: 'IOException: HTTP 404' })
-    expect(err.some((l) => l === 'Modèle valence / éveil : échec du téléchargement [IOException: HTTP 404], nouvel essai à la prochaine ouverture')).toBe(true)
-    expect(faceDiagnosticReport({ ...active }).affect).toBe(null)
-    expect(JSON.stringify(r)).not.toMatch(/"valence"\s*:/)
-  })
-})
-
-describe('duo de modèles du visage (I126)', () => {
-  it('état du second modèle : prêt, en cours, échec, absent ; inconnu d’une ancienne version native', () => {
-    expect(faceAffectDuoState({ affectModel: true, affectModel2: true })).toBe('ready')
-    expect(faceAffectDuoState({ affectModel: true, affectModel2: false, affectDownloading: true })).toBe('downloading')
-    expect(faceAffectDuoState({ affectModel: true, affectModel2: false, affectState: 'error' })).toBe('error')
-    expect(faceAffectDuoState({ affectModel: true, affectModel2: false })).toBe('missing')
-    expect(faceAffectDuoState({ affectModel: true })).toBe(null)
-    expect(faceAffectDuoState(null)).toBe(null)
-  })
-
-  it('export et lignes : second modèle, lectures lues par les deux, accord du jour ; jamais une valence', () => {
-    const s = { ...active, affectModel: true, affectModel2: true, affectBursts: 5, affectDuoBursts: 3, affect2LoadMs: 120 }
-    const r = faceDiagnosticReport(s, { history: { estimate: { model: 'va', confidence: 'moyenne', day: { readings: 3 }, baselineDays: 2, calibrationDays: 0, duo: { models: 2, gap: 0.08, agreement: 'accord' } } } })
-    expect(r.affect.duo).toEqual({ model: 'mbf_va_mtl', state: 'ready', bursts: 3, loadMs: 120 })
-    expect(r.estimate.agreement).toBe('accord')
-    expect(r.estimate.lighting).toBeNull()
-    const dim = faceDiagnosticReport(s, { history: { estimate: { model: 'va', confidence: 'faible', day: { readings: 2, lighting: 'pénombre' }, baselineDays: 0, calibrationDays: 0 } } })
-    expect(dim.estimate.lighting).toBe('pénombre')
-    const dimLines = faceDiagnosticLines(s, { history: { estimate: { model: 'va', confidence: 'faible', day: { readings: 2, lighting: 'pénombre' }, baselineDays: 0, calibrationDays: 0 } } })
-    expect(dimLines.some((l) => l.startsWith('Bien-être estimé :') && l.endsWith('lumière souvent dans la pénombre'))).toBe(true)
-    const lines = faceDiagnosticLines(s)
-    expect(lines.some((l) => l === 'Second modèle (MobileFaceNet) : prêt · 3 lectures lues par les deux modèles · chargé en 120 ms')).toBe(true)
-    const missing = faceDiagnosticLines({ ...active, affectModel: true, affectModel2: false })
-    expect(missing.some((l) => l.startsWith('Second modèle (MobileFaceNet) : pas encore téléchargé (8 Mo'))).toBe(true)
-    expect(faceDiagnosticReport({ ...active, affectModel: true }).affect.duo).toBe(null)
-    expect(JSON.stringify(r)).not.toMatch(/"(valence|gap)"\s*:/)
+describe('HUMEUR-MAISON : plus de téléchargement de modèle valence / éveil', () => {
+  it('export et lignes : ni état de téléchargement, ni accord de deux modèles ; lumière du jour gardée', () => {
+    const old = { ...active, affectModel: true, affectModel2: true, affectBursts: 5, affectDuoBursts: 3, affect2LoadMs: 120, lastAffectError: 'x' }
+    const history = { estimate: { model: 'va', confidence: 'faible', day: { readings: 2, lighting: 'pénombre' }, baselineDays: 0, calibrationDays: 0 } }
+    const r = faceDiagnosticReport(old, { history })
+    expect(r.version).toBe(6)
+    expect(r).not.toHaveProperty('affect')
+    expect(r.estimate).not.toHaveProperty('agreement')
+    expect(r.estimate.lighting).toBe('pénombre')
+    const lines = faceDiagnosticLines(old, { history })
+    expect(lines.some((l) => l.startsWith('Bien-être estimé : modèle valence / éveil (modèle maison)') && l.endsWith('lumière souvent dans la pénombre'))).toBe(true)
+    expect(lines.join(' ')).not.toMatch(/HSEmotion|MobileFaceNet|téléchargement|deux modèles/)
   })
 })
 
@@ -406,7 +353,7 @@ describe('cause de l’arrêt et « Applis jamais en veille » (signalement du 1
 
   it('diagnostic v4 : cause et repères bruts ; ligne lisible', () => {
     const r = faceDiagnosticReport(stopped)
-    expect(r.version).toBe(5)
+    expect(r.version).toBe(6)
     expect(r.service).toMatchObject({
       stopCause: 'system',
       lastUpdateAt: new Date(h(2)).toISOString(),

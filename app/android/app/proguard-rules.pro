@@ -9,12 +9,10 @@
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
 
-# Lecture du visage : ONNX Runtime et LiteRT appellent leurs classes Java depuis le code natif (JNI, par leur nom) ;
-# renommées, le modèle ne se chargerait plus. Règles étroites, limitées à leurs paquets.
--keep class ai.onnxruntime.** { *; }
+# Lecture du visage : LiteRT appelle ses classes Java depuis le code natif (JNI, par leur nom) ; renommées, le modèle
+# ne se chargerait plus. Règles étroites, limitées à ses paquets.
 -keep class com.google.ai.edge.litert.** { *; }
 -keep class org.tensorflow.lite.** { *; }
--dontwarn ai.onnxruntime.**
 
 # Plantage du 30/10 (« activer la lecture du visage ») : Capacitor lit les permissions d'un plugin dans son annotation
 # @CapacitorPlugin(permissions = @Permission(...)) au moment de getPermissionState (Bridge.getPermissionStates).

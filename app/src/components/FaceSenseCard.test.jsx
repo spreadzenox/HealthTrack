@@ -252,7 +252,7 @@ describe('FaceSenseCard', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Enregistrer le diagnostic' }))
     await waitFor(() => expect(save).toHaveBeenCalled())
     const report = JSON.parse(save.mock.calls[0][0])
-    expect(report.estimate).toEqual({ model: 'prior', confidence: 'faible', readingsToday: 1, baselineDays: 1, calibrationDays: 0, agreement: null, lighting: null })
+    expect(report.estimate).toEqual({ model: 'prior', confidence: 'faible', readingsToday: 1, baselineDays: 1, calibrationDays: 0, lighting: null })
     // (?<!\d) : un horodatage ISO comme « …:03.612Z » ne doit pas faire échouer le test (main, 23/10 17:52)
     expect(save.mock.calls[0][0]).not.toMatch(/(?<!\d)3\.6|plutôt bonne/)
   })
@@ -309,38 +309,12 @@ describe('FaceSenseCard', () => {
     expect(screen.getAllByText(/accordé en permanence/).length).toBeGreaterThan(0)
   })
 
-  it('active et modèle valence / éveil absent : téléchargement lancé une fois à l’ouverture (étape 2)', async () => {
-    const plugin = { ...fake({ ...base, affectModel: false }), prepareAffect: vi.fn(async () => ({ ready: false, downloading: true })) }
+  it('HUMEUR-MAISON : active, la carte ne demande plus aucun téléchargement de modèle', async () => {
+    const plugin = { ...fake({ ...base, affectModel: false }), prepareAffect: vi.fn(async () => ({})) }
     render(<FaceSenseCard plugin={plugin} importBursts={async () => {}} loadHistory={async () => null} loadEveningNote={async () => null} />)
     expect(await screen.findByText('Active')).toBeInTheDocument()
-    await waitFor(() => expect(plugin.prepareAffect).toHaveBeenCalledTimes(1))
-    document.dispatchEvent(new Event('visibilitychange'))
     await new Promise((r) => setTimeout(r, 20))
-    expect(plugin.prepareAffect).toHaveBeenCalledTimes(1)
-  })
-
-  it('désactivée ou modèle déjà là : aucun téléchargement', async () => {
-    const off = { ...fake({ ...base, enabled: false, running: false, affectModel: false }), prepareAffect: vi.fn(async () => ({})) }
-    const { unmount } = render(<FaceSenseCard plugin={off} importBursts={async () => {}} loadHistory={async () => null} loadEveningNote={async () => null} />)
-    expect(await screen.findByRole('button', { name: 'Activer la lecture du visage' })).toBeInTheDocument()
-    unmount()
-    const ready = { ...fake({ ...base, affectModel: true }), prepareAffect: vi.fn(async () => ({})) }
-    render(<FaceSenseCard plugin={ready} importBursts={async () => {}} loadHistory={async () => null} loadEveningNote={async () => null} />)
-    expect(await screen.findByText('Active')).toBeInTheDocument()
-    await new Promise((r) => setTimeout(r, 20))
-    expect(off.prepareAffect).not.toHaveBeenCalled()
-    expect(ready.prepareAffect).not.toHaveBeenCalled()
-  })
-
-  it('premier modèle déjà là, second absent : téléchargement du second lancé une fois (I126)', async () => {
-    const plugin = { ...fake({ ...base, affectModel: true, affectModel2: false }), prepareAffect: vi.fn(async () => ({ ready: true, downloading: true })) }
-    render(<FaceSenseCard plugin={plugin} importBursts={async () => {}} loadHistory={async () => null} loadEveningNote={async () => null} />)
-    expect(await screen.findByText('Active')).toBeInTheDocument()
-    await waitFor(() => expect(plugin.prepareAffect).toHaveBeenCalledTimes(1))
-    const both = { ...fake({ ...base, affectModel: true, affectModel2: true }), prepareAffect: vi.fn(async () => ({})) }
-    render(<FaceSenseCard plugin={both} importBursts={async () => {}} loadHistory={async () => null} loadEveningNote={async () => null} />)
-    await new Promise((r) => setTimeout(r, 30))
-    expect(both.prepareAffect).not.toHaveBeenCalled()
+    expect(plugin.prepareAffect).not.toHaveBeenCalled()
   })
 
   it('arrêtée par le téléphone sur un Samsung : la cause, et « Applis jamais en veille » en un geste (I123)', async () => {

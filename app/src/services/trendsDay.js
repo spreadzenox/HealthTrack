@@ -1,15 +1,14 @@
 /**
  * Détail d'un jour de Journal › Tendances (ORG-3c, revue design du 07/11). Fonction pure, sans React.
  * - lectures du visage du jour et note éventuelle ;
- * - « Expressions du visage » : les 8 expressions du jour, l'habitude des 28 jours et la phrase « Plus de tristesse,
- *   moins de joie que d'habitude » dès 5 points d'écart ;
  * - « Humeur et éveil » : un point par lecture (valence, éveil), la moyenne du jour, l'habitude (moyenne et dispersion
  *   des 28 jours) et la phrase « Éveil plutôt calme, moins que d'habitude ».
- * Ce sont des estimations de l'expression du visage, jamais un diagnostic.
+ * Ce sont des estimations tirées de l'expression du visage, jamais un diagnostic. (« Expressions du visage », les 8
+ * expressions d'AffectNet lues par HSEmotion, est retiré depuis le 11/12/2026 avec ce modèle.)
  */
 import { localDateKey } from './analysisEngine'
 import { moodFaceBursts } from './faceBursts'
-import { expressionMix, habitualMix, habitShifts, pointDetail, wellbeingHistory } from './mood/wellbeingHistory'
+import { pointDetail, wellbeingHistory } from './mood/wellbeingHistory'
 import { toDisplay, scoreToChoice } from './mood/wellbeingScale'
 import { faceMoodEstimate } from './mood/faceMood'
 import { FACE_MOOD_MIN_READINGS } from './mood/faceMoodDays'
@@ -27,14 +26,6 @@ export const VA_SHIFT = 0.1
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v)
 const mean = (xs) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : null)
 const sd = (xs, m) => (xs.length > 1 ? Math.sqrt(xs.reduce((s, x) => s + (x - m) ** 2, 0) / (xs.length - 1)) : 0)
-
-/** « Plus de tristesse, moins de joie que d'habitude » (habitShifts), ou null. */
-export function shiftsSentence(shifts) {
-  if (!shifts?.length) return null
-  const word = (s) => `${s.delta > 0 ? 'plus' : 'moins'} de ${s.label.toLowerCase()}`
-  const text = shifts.map(word).join(', ')
-  return `${text.charAt(0).toUpperCase()}${text.slice(1)} que d’habitude`
-}
 
 /** « Éveil plutôt calme, moins que d'habitude » : l'axe qui s'écarte le plus de l'habitude, sinon l'éveil. */
 export function vaSentence(day, habit) {
@@ -57,7 +48,7 @@ export function vaSentence(day, habit) {
 /**
  * @param {object[]} entries  rafales du visage (`face_burst`) et notes de bien-être
  * @param {string} dateKey    AAAA-MM-JJ
- * @returns {{ readings: number, faceNote: number | null, note: number | null, mix: object | null, shifts: string | null,
+ * @returns {{ readings: number, faceNote: number | null, note: number | null,
  *   points: { v: number, a: number }[], day: { v, a } | null, habit: { v, a, sv, sa } | null, vaText: string | null }}
  */
 export function dayFaceDetail(entries, dateKey) {
@@ -73,11 +64,6 @@ export function dayFaceDetail(entries, dateKey) {
   const dayNote = gutOfDay.filter((e) => isGutDayNote(e) && e.payload?.level in GUT_SCORE).sort((a, b) => (a.at < b.at ? -1 : 1)).pop()
   const gutDay = dayNote && dayNote.payload.level !== gutLevel ? gutLevelLabel(dayNote.payload.level).toLowerCase() : null
   const end = new Date(`${dateKey}T23:59:59`)
-  const habitMix = habitualMix(bursts, end)
-  const mix = expressionMix(ofDay)
-  const withHabit = mix && habitMix
-    ? { ...mix, habitDays: habitMix.days, items: mix.items.map((it) => ({ ...it, habit: habitMix.p[it.key], delta: Math.round((it.p - habitMix.p[it.key]) * 100) / 100 })) }
-    : mix
   const va = (b) => ({ v: b.payload.values?.valence, a: b.payload.values?.arousal })
   const points = ofDay.map(va).filter((p) => isNum(p.v) && isNum(p.a))
   const detail = pointDetail(ofDay)
@@ -111,8 +97,6 @@ export function dayFaceDetail(entries, dateKey) {
     // POLISH-SIM-233 : la note se donne en entiers ; une note de l'ancienne échelle (3 → 3,4) se dit comme la saisie
     // la pré-remplit (le choix le plus proche), jamais « 3,4 votre note »
     note: lastNote ? scoreToChoice(lastNote.payload.score) : null,
-    mix: withHabit,
-    shifts: shiftsSentence(habitShifts(withHabit)),
     points,
     day,
     habit,

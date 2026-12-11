@@ -132,7 +132,6 @@
  *   npm run visual -- --routes=/connectors --face       # « Lecture du visage » : faux plugin, service actif
  *   npm run visual -- --routes=/connectors --face=off   # … pas encore activée ; --face=stopped : arrêtée par le téléphone (Samsung) ;
  *                                                                      --face=blocked : caméra refusée en arrière-plan ;
- *                                                                      --face=nomodel : modèle valence / éveil absent ;
  *                                                                      --face-diag : Diagnostic de la carte déplié
  *   npm run visual -- --play --routes=/connectors --face   # variante play (VITE_DISTRIBUTION=play) : lecture à l'ouverture ;
  *                                                        --face=reading : bandeau « Lecture du visage » en cours (jalon 3b-2)
@@ -1234,10 +1233,6 @@ async function main() {
           retries: 3, retryFaces: 2,
           // Cause de l'arrêt (I123) : --face=stopped → arrêtée par le téléphone, sans mise à jour ni redémarrage.
           startedAt: Date.now() - 5 * 3600000, lastUpdateAt: Date.now() - 26 * 3600000, bootAt: Date.now() - 50 * 3600000,
-          // Modèle valence / éveil (étape 2) ; --face=nomodel : pas encore téléchargé.
-          affectModel: mode !== 'nomodel', affectBursts: 6, affectLoadMs: 280, affectDownloadMs: 8400,
-          // Duo (I126) : second modèle (MobileFaceNet) ; --face=nomodel : absent lui aussi.
-          affectModel2: mode !== 'nomodel', affectDuoBursts: 4, affect2LoadMs: 110,
           resumeNotices: 1, resumeTaps: 1, resumeCheck: 'running', resumeCheckAt: Date.now() - 40 * 60000, resumeCheckTrigger: 'periodic',
           // Repérage du déverrouillage et accès caméra (signalement du 19/10 15:05) ; --face=blocked : caméra refusée.
           dayScreenOns: 19, dayPresents: 12, dayUnlock_user_present: 12, dayUnlock_keyguard: 2, lastUnlockAt: Date.now() - 6 * 60000,
@@ -1276,7 +1271,6 @@ async function main() {
           test: async () => {},
           requestBatteryExemption: async () => {},
           openNeverSleep: async () => ({ opened: 'samsung' }),
-          prepareAffect: async () => ({ ready: mode !== 'nomodel', downloading: mode === 'nomodel' }),
           ...(play ? { readNow: () => new Promise((r) => setTimeout(() => r({ outcome: 'face' }), mode === 'reading' ? 600000 : 50)) } : {}),
         }
         // Sonde vocale (I124) : un A56 plausible, français téléchargeable mais pas encore installé.

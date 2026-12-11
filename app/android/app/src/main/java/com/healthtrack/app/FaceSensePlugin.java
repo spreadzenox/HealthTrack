@@ -24,6 +24,7 @@ import com.getcapacitor.annotation.PermissionCallback;
 import com.healthtrack.app.face.FaceSchedule;
 import com.healthtrack.app.huawei.CaptureInbox;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -52,8 +53,39 @@ public class FaceSensePlugin extends Plugin {
     private final ExecutorService oneShot = Executors.newSingleThreadExecutor();
 
     @Override
+    public void load() {
+        oneShot.execute(() -> forgetOldAffectModels(getContext()));
+    }
+
+    @Override
     protected void handleOnDestroy() {
         oneShot.shutdown();
+    }
+
+    /** Fichiers et clés de l'ancien modèle valence / éveil (HSEmotion, téléchargé jusqu'au 11/12/2026). */
+    static final String[] OLD_AFFECT_FILES = {
+        "enet_b0_8_va_mtl.onnx", "enet_b0_8_va_mtl.onnx.part", "mbf_va_mtl.onnx", "mbf_va_mtl.onnx.part",
+    };
+    static final String[] OLD_AFFECT_PREFS = {
+        "affectBursts", "affectDuoBursts", "affectLoadMs", "affect2LoadMs", "lastAffectError", "lastAffectErrorAt",
+        "affectState", "affectStateAt", "affectError", "affectDownloadMs", "affectDownloadErrors",
+    };
+
+    /**
+     * HUMEUR-MAISON : valence et éveil viennent du modèle maison, côté app (mood/affectModel.js). Les poids HSEmotion
+     * qu'un téléphone avait téléchargés (jusqu'à 24 Mo, hors sauvegarde) et leurs compteurs sont effacés une fois.
+     */
+    static void forgetOldAffectModels(Context context) {
+        File dir = new File(context.getNoBackupFilesDir(), "face");
+        for (String name : OLD_AFFECT_FILES) {
+            File f = new File(dir, name);
+            if (f.exists() && !f.delete()) f.deleteOnExit();
+        }
+        String[] left = dir.list();
+        if (dir.isDirectory() && left != null && left.length == 0) dir.delete();
+        SharedPreferences.Editor e = FaceSenseService.prefs(context).edit();
+        for (String key : OLD_AFFECT_PREFS) e.remove(key);
+        e.apply();
     }
 
     @PluginMethod
@@ -65,11 +97,6 @@ public class FaceSensePlugin extends Plugin {
         SharedPreferences p = FaceSenseService.prefs(context);
         JSObject ret = new JSObject();
         ret.put("models", FaceModels.available(context.getAssets()));
-        // Modèle valence / éveil : téléchargé une fois sur le téléphone (FaceAffectModel), jamais dans l'APK.
-        ret.put("affectModel", FaceAffectModel.available(context));
-        // Second modèle du duo (MobileFaceNet, 8 Mo, I126).
-        ret.put("affectModel2", FaceAffectModel.available(context, FaceAffectModel.MBF));
-        ret.put("affectDownloading", FaceAffectModel.isDownloading());
         ret.put("running", FaceSenseService.isRunning());
         // « unlock » : service au déverrouillage (sideload) ; « app_open » : lecture à l'ouverture de l'app (play).
         ret.put("mode", BuildConfig.FACE_KEEPALIVE ? "unlock" : "app_open");
@@ -142,20 +169,6 @@ public class FaceSensePlugin extends Plugin {
             return;
         }
         startService(call, FaceSenseService.ACTION_START);
-    }
-
-    /**
-     * Télécharge le modèle valence / éveil s'il manque (16 Mo, une fois, vérifié par SHA-256) : { ready, downloading }.
-     * Appelé app ouverte par la carte quand la lecture du visage est activée ; le service le prend à la rafale suivante.
-     */
-    @PluginMethod
-    public void prepareAffect(PluginCall call) {
-        boolean started = FaceAffectModel.ensure(getContext());
-        JSObject ret = new JSObject();
-        ret.put("ready", FaceAffectModel.available(getContext()));
-        ret.put("duo", FaceAffectModel.allAvailable(getContext()));
-        ret.put("downloading", started || FaceAffectModel.isDownloading());
-        call.resolve(ret);
     }
 
     /** Une rafale tout de suite, pour le diagnostic (déclencheur « manual », jamais compté pour l'humeur). */

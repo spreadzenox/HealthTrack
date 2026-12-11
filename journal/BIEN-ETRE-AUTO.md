@@ -254,3 +254,19 @@ colère −0,19 / 0,75, fatigue −0,02 / −0,64, neutre −0,03 / 0,03.
 tenté ici (pas de GPU gratuit dans la session ; à chiffrer : quelques milliers d'images sur CPU, et vérifier que
 le modèle d'images n'a pas lui-même été appris sur un jeu de visages à licence restreinte).
 
+**PR 2 — retrait de HSEmotion (11/12/2026, après le merge de #1506).**
+- Android : `FaceAffectModel.java` (téléchargement des poids, SHA-256), `OnnxModel.java`, `face/FaceAffect.java`, leurs
+  tests et vecteurs, la dépendance `onnxruntime-android` (≈ 18 Mo d'APK) et ses règles R8 retirés ; `FacePipeline`
+  ne fait plus que détection → blendshapes → indices → lumière ; `prepareAffect` et l'état du téléchargement
+  disparaissent du plugin. Au démarrage, le plugin efface une fois les poids déjà téléchargés (jusqu'à 24 Mo, hors
+  sauvegarde) et les compteurs du diagnostic de l'ancien modèle.
+- iPhone : HSEmotion n'y a jamais tourné ; les réponses factices (`prepareAffect`, `affectModel: false`) sont retirées
+  du Swift. Valence et éveil sont désormais les mêmes sur les deux, lus par le code partagé.
+- App : plus de téléchargement demandé par la carte « Lecture du visage », ni de lignes « Modèle valence / éveil :
+  prêt (HSEmotion…) » / « Second modèle (MobileFaceNet) » au diagnostic (export en **version 6**, sans `affect` ni
+  `estimate.agreement`) ; l'étoile « Expressions du visage » de Tendances › Jour (8 expressions d'AffectNet) et leur
+  habitude sont retirées ; les `ex…` d'anciennes lectures ne sont jamais lus. Page « Licences » : la détection du
+  visage seule (plus de HSEmotion ni d'ONNX Runtime), la même sur Android et iPhone.
+- `journal/protocoles/visage-va-vecteurs.py` (script des vecteurs HSEmotion) retiré ; l'historique reste dans ce
+  journal et dans `protocoles/visage.md` §9.
+

@@ -9,7 +9,7 @@
  * Ce qui est vérifié :
  *   - démarrage sans plantage, premier écran (onboarding) affiché ;
  *   - chaque plugin maison (et Health Connect) encore enregistré auprès de Capacitor (R8 ne l'a pas retiré) ;
- *   - lecture du visage : modèles LiteRT chargés, modèles ONNX valence / éveil téléchargés puis ouverts, une lecture
+ *   - lecture du visage : modèles LiteRT chargés, une lecture
  *     manuelle rendue (le résultat dépend de la caméra virtuelle ; seul compte qu'aucun modèle ne casse) ;
  *   - Play Billing, Play Integrity, Health Connect : une réponse (un refus est normal sans Play Store), jamais
  *     « not implemented » ;
@@ -251,30 +251,20 @@ async function main() {
   const extra = ABSENT.filter((p) => headers.includes(p))
   record('Pas de mise à jour hors Play (AppUpdate absent)', extra.length === 0, extra.length ? `présents : ${extra.join(', ')}` : 'absent')
 
-  // Lecture du visage : modèles LiteRT (embarqués) et ONNX (téléchargés à la demande)
-  const prep = await callPlugin('FaceSense', 'prepareAffect')
-  record('FaceSense.prepareAffect', prep.ok, brief(prep.ok ? prep.value : prep.error))
-  let status = null
-  const tDl = Date.now()
-  while (Date.now() - tDl < 240000) {
-    const s = await callPlugin('FaceSense', 'status')
-    status = s.ok ? s.value : null
-    if (!status || (status.affectModel && status.affectModel2) || !status.affectDownloading) break
-    await sleep(3000)
-  }
-  record('FaceSense.status', !!status && status.models === true, status ? `models ${status.models}, ONNX ${status.affectModel}/${status.affectModel2}` : 'pas de réponse')
-  const onnxReady = !!(status && status.affectModel && status.affectModel2)
-  if (!onnxReady) console.log('::warning::Modèles ONNX du visage non téléchargés sur l’émulateur : leur ouverture n’est pas vérifiée')
+  // Lecture du visage : modèles LiteRT embarqués. Valence et éveil sont lus côté app (modèle maison, HUMEUR-MAISON du
+  // 11/12/2026) : plus de modèle ONNX à télécharger.
+  const s0 = await callPlugin('FaceSense', 'status')
+  const status = s0.ok ? s0.value : null
+  record('FaceSense.status', !!status && status.models === true, status ? `models ${status.models}` : 'pas de réponse')
 
   const read = await callPlugin('FaceSense', 'test')
   const outcome = read.ok ? String(read.value?.outcome ?? '') : ''
   const after = (await callPlugin('FaceSense', 'status')).value || {}
-  const affectErr = after.lastAffectError ? String(after.lastAffectError) : ''
-  const modelsBroken = /no_models|inference_error/.test(outcome) || /Error$/.test(affectErr)
+  const modelsBroken = /no_models|inference_error/.test(outcome)
   record(
-    'Lecture du visage (LiteRT + ONNX)',
+    'Lecture du visage (LiteRT)',
     read.ok && outcome !== '' && !modelsBroken,
-    `issue « ${outcome || read.error} »${after.modelLoadMs != null ? `, modèles chargés en ${after.modelLoadMs} ms` : ''}${affectErr ? `, erreur ONNX ${affectErr}` : ''}${onnxReady ? '' : ' (ONNX absents)'}`,
+    `issue « ${outcome || read.error} »${after.modelLoadMs != null ? `, modèles chargés en ${after.modelLoadMs} ms` : ''}`,
   )
 
   for (const [plugin, method, options] of [

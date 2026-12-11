@@ -24,12 +24,15 @@ export const AFFECT_INPUTS = model.inputs
 const EXPRESSION_INPUTS = AFFECT_INPUTS.filter((k) => k !== 'jawOpen' && k !== 'asymmetry')
 
 /**
- * Valence / éveil de HSEmotion et leurs traces : le natif écrit toujours `affectFrames` avec la valence du modèle
- * (FacePipeline.java), et `affectGap` / `affectModels` pour le duo. Une rafale qui en porte est relue par le modèle
- * maison. Les probabilités d'expression (`ex…`, autre sortie de HSEmotion) partent avec le retrait du téléchargement
- * côté natif (2e PR).
+ * Valence / éveil de HSEmotion et leurs traces : jusqu'au 11/12/2026, le natif écrivait `affectFrames` avec la
+ * valence du modèle (FacePipeline.java), `affectGap` / `affectModels` pour le duo, et les probabilités des
+ * 8 expressions (`ex…`). Il n'écrit plus rien de tout cela ; une rafale ancienne qui en porte est relue par le modèle
+ * maison et ces sorties ne sont jamais lues (licence de recherche des poids).
  */
-export const HSEMOTION_TRACES = ['affectFrames', 'affectGap', 'affectModels']
+export const HSEMOTION_TRACES = [
+  'affectFrames', 'affectGap', 'affectModels',
+  'exAnger', 'exContempt', 'exDisgust', 'exFear', 'exHappiness', 'exNeutral', 'exSadness', 'exSurprise',
+]
 const AFFECT_KEYS = ['valence', 'arousal', ...HSEMOTION_TRACES]
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v)

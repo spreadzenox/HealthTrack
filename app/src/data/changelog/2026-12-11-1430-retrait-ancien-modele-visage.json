@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-11",
+  "kind": "amélioration",
+  "title": "Lecture du visage : plus rien à télécharger",
+  "items": [
+    "L'humeur lue sur le visage n'a plus besoin de télécharger un modèle de 24 Mo : tout est dans l'app, et l'ancien fichier est effacé de votre téléphone.",
+    "Dans Tendances, le détail d'un jour ne montre plus l'étoile des 8 expressions, qui venait de l'ancien modèle ; « Humeur et éveil » reste."
+  ]
+}
