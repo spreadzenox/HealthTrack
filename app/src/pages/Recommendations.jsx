@@ -55,7 +55,7 @@ import { FEATURES, IN_APP_SETTINGS } from '../config/distribution'
 import { FIRST_RESULTS_DAY, FIRST_SCORE_DAY } from '../config/firstResults'
 import { useEntitlement } from '../hooks/useEntitlement'
 import { gutCardMode } from '../settings/onboarding'
-import { appLocale } from '../i18n/locale.js'
+import { formatSigned } from '../utils/format'
 import { keepWhole } from '../utils/keepWhole'
 import './Recommendations.css'
 import TrialLink from '../components/TrialLink'
@@ -74,7 +74,8 @@ const listFr = (names) => {
 }
 const COMPARED_UP_TO = { short: 'à la veille', medium: 'à 6 jours avant', long: 'à 27 jours avant' }
 
-const pts = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toLocaleString(appLocale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`
+// POLISH-SIM-247 : un effet qui s'arrondit à zéro s'écrit « 0,0 », jamais « −0,0 » (formatSigned).
+const pts = (v) => formatSigned(v, 1)
 
 /** POLISH-SIM-82 : les niveaux notés aujourd'hui (notes au fil de l'eau et bilan du jour), dans l'ordre de l'échelle. */
 function gutLevelsToday(gutEntries, now = new Date()) {
@@ -526,8 +527,9 @@ function Results({ outcome, view, locked, families = [], base, usuals }) {
   const nextLock = view.nextLock && (
     <p className="reco-next">
       {/* POLISH-SIM-56 : dire ce qui est compté (jours avec ce résultat) et de quel délai il s'agit ;
-          passage du 26/11 20:30 : dire aussi les jours déjà comptés (« 45 jours que je note, et encore 11 ? ») */}
-      {view.nextLock.label}{view.nextLock.window ? ` (${view.nextLock.window})` : ''} : <span className="mono">{view.nextLock.have}</span> jour{view.nextLock.have > 1 ? 's' : ''} sur <span className="mono">{view.nextLock.need}</span> {w.days}, encore <span className="mono">{view.nextLock.daysLeft}</span>.
+          passage du 26/11 20:30 : dire aussi les jours déjà comptés (« 45 jours que je note, et encore 11 ? ») ;
+          POLISH-SIM-248 : « encore 7 » ne disait pas quoi, « encore 7 jours » */}
+      {view.nextLock.label}{view.nextLock.window ? ` (${view.nextLock.window})` : ''} : <span className="mono">{view.nextLock.have}</span> jour{view.nextLock.have > 1 ? 's' : ''} sur <span className="mono">{view.nextLock.need}</span> {w.days}, encore <span className="mono">{view.nextLock.daysLeft}</span> jour{view.nextLock.daysLeft > 1 ? 's' : ''}.
     </p>
   )
   return (
