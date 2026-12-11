@@ -3,13 +3,15 @@
  *
  * Une entrée = un fichier `changelog/AAAA-MM-JJ-HHMM-<slug>.json` (heure UTC) :
  *   { "date": "AAAA-MM-JJ", "kind": "nouveau" | "amélioration" | "correctif",
- *     "title": "…", "items": ["…"], "variants"?: ["play"] | ["sideload"] | ["play", "sideload"] | ["appstore"], "aLaUne"?: true }
+ *     "title": "…", "items": ["…"], "variants"?: ["play"] | ["sideload"] | ["play", "sideload"] | ["appstore"],
+ *     "aLaUne"?: true, "hidden"?: true }
  * L'id est le nom du fichier, dont l'ordre alphabétique est chronologique.
  * Un fichier par changement évite les conflits Git entre branches parallèles.
  * `variants` (facultatif) limite l'entrée à une variante ; sans lui, elle vaut pour toutes. Une note propre à Android
  * (barres système, sauvegarde Android, montre en Bluetooth, Health Connect) porte `["play", "sideload"]` : l'app
  * iPhone, construite depuis ce code, ne la montre pas. Une note propre à l'iPhone porte `["appstore"]` et vit dans
  * `iphone/overlay/app/src/data/changelog/`.
+ * `hidden` masque l'entrée sur toutes les variantes tant que la fonction est désactivée.
  * `aLaUne` : le bandeau des Nouveautés titre cette note tant qu'elle n'est pas lue, même si d'autres sont plus
  * récentes (une seule à la fois, réservée à un changement que tout le monde doit lire : la refonte).
  */
@@ -47,7 +49,8 @@ export function changelogFor(entries, distribution) {
   const d = resolveDistribution(distribution)
   return entries.filter(
     (e) =>
-      (!Array.isArray(e.variants) || e.variants.includes(d)) && (d !== 'play' || e.id >= PLAY_CHANGELOG_SINCE) &&
+      !e.hidden && (!Array.isArray(e.variants) || e.variants.includes(d)) &&
+      (d !== 'play' || e.id >= PLAY_CHANGELOG_SINCE) &&
       (d !== 'appstore' || (e.id >= APPSTORE_CHANGELOG_SINCE && !APPSTORE_HIDDEN.has(e.id))),
   )
 }

@@ -1,6 +1,7 @@
 {
   "date": "2026-12-11",
   "kind": "amélioration",
+  "hidden": true,
   "title": "Lecture du visage : plus rien à télécharger",
   "items": [
     "L'humeur lue sur le visage n'a plus besoin de télécharger un modèle de 24 Mo : tout est dans l'app, et l'ancien fichier est effacé de votre téléphone.",
