@@ -37,4 +37,5 @@ jobs:
       - run: node scripts/store-subscriptions.mjs --dry-run
       - run: node --test scripts/store-beta.test.mjs
       - run: node --test scripts/store-beta-submit.test.mjs
+      - run: node --test scripts/store-submission.test.mjs
       - run: node scripts/store-beta-submit.mjs --dry-run
