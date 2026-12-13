@@ -1,0 +1,512 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/_temp/dd-tests/Build/Products/HalcyaUITests_iphonesimulator26.5-arm64-x86_64.xctestrun -destination id=3A3833F0-9ECC-41F1-AACC-C86662581AFB "-only-testing:HalcyaUITests/DonneesUITests/testEnregistrerLeRapportDansFichiers"
+
+2026-12-13 09:34:07.576 xcodebuild[12717:295480] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-13 09:34:07.596 xcodebuild[12717:295480] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:3A3833F0-9ECC-41F1-AACC-C86662581AFB, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:3A3833F0-9ECC-41F1-AACC-C86662581AFB, OS:26.2, name:iPhone 17 Pro }
+2026-12-13 09:34:10.478 xcodebuild[12717:295480] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-13 09:34:15.074706+0000 HalcyaUITests-Runner[13468:297224] [Default] Running tests...
+2026-12-13 09:34:15.235401+0000 HalcyaUITests-Runner[13468:297335] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+2026-12-13 09:34:16.803478+0000 HalcyaUITests-Runner[13468:297338] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2026-12-13 09:34:16.993.
+Test Suite 'HalcyaUITests.xctest' started at 2026-12-13 09:34:16.994.
+Test Suite 'DonneesUITests' started at 2026-12-13 09:34:16.994.
+Test Case '-[HalcyaUITests.DonneesUITests testEnregistrerLeRapportDansFichiers]' started.
+    t =     0.00s Start Test at 2026-12-13 09:34:16.995
+    t =     0.12s Set Up
+    t =     0.12s Open fr.jpesquet.sante
+    t =     0.12s     Activate fr.jpesquet.sante
+    t =     0.28s         Wait for fr.jpesquet.sante to idle
+    t =     0.33s Waiting 1.0s for "Annuler" Button to exist
+    t =     1.33s     Checking existence of `"Annuler" Button`
+    t =     1.46s Collecting debug information to assist test failure triage
+    t =     1.46s     Requesting snapshot of accessibility hierarchy for app with pid 73308
+    t =     1.61s Waiting 30.0s for Any (First Match) to exist
+    t =     2.61s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     2.62s         Checking existence of `Any (First Match)`
+    t =     2.69s Tap Any (First Match)
+    t =     2.69s     Wait for fr.jpesquet.sante to idle
+    t =     2.70s     Find the Any (First Match)
+    t =     2.77s     Check for interrupting elements affecting "Créer le PDF" Button
+    t =     2.90s     Synthesize event
+    t =     3.24s     Wait for fr.jpesquet.sante to idle
+    t =     3.31s Waiting 2.0s for Any (First Match) to exist
+    t =     4.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     4.31s         Checking existence of `Any (First Match)`
+    t =     4.55s         Capturing element debug description
+    t =     5.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     5.31s         Checking existence of `Any (First Match)`
+    t =     5.41s         Capturing element debug description
+    t =     5.41s     Checking existence of `Any (First Match)`
+    t =     5.57s Collecting debug information to assist test failure triage
+    t =     5.57s     Requesting snapshot of accessibility hierarchy for app with pid 73308
+    t =     6.99s Checking existence of `Any (First Match)`
+    t =     7.19s Waiting 2.0s for Any (First Match) to exist
+    t =     8.26s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     8.27s         Checking existence of `Any (First Match)`
+    t =     8.47s         Capturing element debug description
+    t =     9.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     9.20s         Checking existence of `Any (First Match)`
+    t =     9.38s         Capturing element debug description
+    t =     9.38s     Checking existence of `Any (First Match)`
+    t =     9.58s Collecting debug information to assist test failure triage
+    t =     9.59s     Requesting snapshot of accessibility hierarchy for app with pid 73308
+    t =     9.89s Checking existence of `Any (First Match)`
+    t =    10.04s Press Any (First Match)[0.50, 0.50] for 0.2 seconds, then drag to Application 'fr.jpesquet.sante'[0.50, 0.08] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    10.04s     Wait for fr.jpesquet.sante to idle
+    t =    10.04s     Find the Any (First Match)
+    t =    10.18s     Check for interrupting elements affecting "LP.CaptionBar.BottomCaption" Other
+    t =    10.35s     Synthesize event
+    t =    10.38s         Find the "LP.CaptionBar.BottomCaption" Other
+    t =    10.56s         Find the "LP.CaptionBar.BottomCaption" Other
+    t =    10.70s         Find the Application 'fr.jpesquet.sante'
+    t =    10.78s         Find the Application 'fr.jpesquet.sante'
+    t =    10.88s         Find the "LP.CaptionBar.BottomCaption" Other
+    t =    12.49s     Wait for fr.jpesquet.sante to idle
+    t =    12.51s Waiting 2.0s for Any (First Match) to exist
+    t =    13.58s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    13.59s         Checking existence of `Any (First Match)`
+    t =    13.86s Checking existence of `Any (First Match)`
+    t =    14.04s Tap Any (First Match)
+    t =    14.04s     Wait for fr.jpesquet.sante to idle
+    t =    14.05s     Find the Any (First Match)
+    t =    14.24s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =    14.41s     Synthesize event
+    t =    14.74s     Wait for fr.jpesquet.sante to idle
+    t =    14.75s Waiting 20.0s for "Enregistrer" Button to exist
+    t =    15.83s     Checking `Expect predicate `existsNoRetry == 1` for object "Enregistrer" Button`
+    t =    15.83s         Checking existence of `"Enregistrer" Button`
+    t =    17.24s         Capturing element debug description
+    t =    17.81s     Checking `Expect predicate `existsNoRetry == 1` for object "Enregistrer" Button`
+    t =    17.82s         Checking existence of `"Enregistrer" Button`
+    t =    20.01s Waiting 3.0s for Cell (First Match) to exist
+    t =    21.07s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    21.07s         Checking existence of `Cell (First Match)`
+    t =    21.40s         Capturing element debug description
+    t =    22.04s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    22.04s         Checking existence of `Cell (First Match)`
+    t =    22.41s         Capturing element debug description
+    t =    23.02s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    23.02s         Checking existence of `Cell (First Match)`
+    t =    23.34s         Capturing element debug description
+    t =    23.34s     Checking existence of `Cell (First Match)`
+    t =    23.85s Collecting debug information to assist test failure triage
+    t =    23.85s     Requesting snapshot of accessibility hierarchy for app with pid 73308
+étape « Sur mon iPhone » absente
+    t =    24.31s Waiting 3.0s for Cell (First Match) to exist
+    t =    25.40s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    25.40s         Checking existence of `Cell (First Match)`
+    t =    25.63s Tap Cell (First Match)
+    t =    25.63s     Wait for fr.jpesquet.sante to idle
+    t =    25.64s     Find the Cell (First Match)
+    t =    25.93s     Check for interrupting elements affecting "Halcya-rapport-2026-12-13, pdf" Cell
+    t =    26.18s     Synthesize event
+    t =    26.63s     Wait for fr.jpesquet.sante to idle
+    t =    26.65s Requesting snapshot of accessibility hierarchy for app with pid 73308
+    t =    28.45s Requesting snapshot of accessibility hierarchy for app with pid 73308
+Attributes: Application, 0x101c12bf0, pid: 73308, label: 'Halcya'
+Element subtree:
+ →Application, 0x101c12bf0, pid: 73308, label: 'Halcya'
+    Window (Main), 0x101c72b70, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x101c6f940, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x101c74910, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101c85670, {{0.0, 0.0}, {402.0, 874.0}}
+          WebView, 0x101c79050, {{0.0, 0.0}, {402.0, 874.0}}
+            WebView, 0x101c6f480, {{0.0, 0.0}, {402.0, 874.0}}
+              WebView, 0x101c615b0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x101c74290, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x101c74c70, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x101c95ff0, {{0.0, -642.0}, {402.0, 874.0}}
+                      Other, 0x101c77eb0, {{0.0, -642.0}, {402.0, 1780.0}}, label: 'Halcya – ventre et bien-être', Focused
+                        Other, 0x101c75030, {{16.0, -580.0}, {370.0, 70.0}}, label: 'bannière', Focused
+                          Other, 0x101c6fca0, {{58.0, -558.0}, {61.0, 28.0}}, label: 'Halcya', value: 1, Focused
+                            StaticText, 0x101c6fdc0, {{58.0, -558.0}, {61.0, 28.0}}, label: 'Halcya', value: Halcya, Focused
+                          Link, 0x101c76d60, {{342.0, -566.0}, {44.0, 44.0}}, label: 'Réglages', Focused
+                        Other, 0x101c76e80, {{16.0, -510.0}, {370.0, 1542.0}}, label: 'principal', Focused
+                          Other, 0x101c7a7a0, {{16.0, -510.0}, {370.0, 29.0}}, label: 'Sauvegarde', value: 2, Focused
+                            StaticText, 0x101c7a8c0, {{16.0, -510.0}, {110.0, 29.0}}, label: 'Sauvegarde', value: Sauvegarde, Focused
+                          Other, 0x101c7a380, {{16.0, -473.0}, {370.0, 110.0}}, Focused
+                            StaticText, 0x101c7a4a0, {{16.0, -473.0}, {336.0, 44.0}}, label: 'Vos données sont sur ce téléphone et passent les mises à jour.', value: Vos données sont s..., Focused
+                            StaticText, 0x101c7db90, {{16.0, -451.0}, {356.0, 88.0}}, label: 'Une copie de secours est tenue à jour dans l’app Fichiers › Sur mon iPhone › Halcya ; avant de réinstaller ou de changer de téléphone, exportez-les aussi.', value: Une copie de secou..., Focused
+                          Other, 0x101c82fd0, {{32.0, -331.0}, {338.0, 23.0}}, label: 'Exporter (sauvegarde)', value: 3, Focused
+                            StaticText, 0x101c7dfb0, {{32.0, -331.0}, {163.0, 23.0}}, label: 'Exporter (sauvegarde)', value: Exporter (sauvegar..., Focused
+                          Other, 0x101c7e0d0, {{32.0, -297.0}, {338.0, 21.0}}, Focused
+                            StaticText, 0x101c88880, {{32.0, -297.0}, {235.0, 21.0}}, label: 'Un fichier JSON, à garder en lieu sûr.', value: Un fichier JSON, à..., Focused
+                          Other, 0x101c889a0, {{32.0, -268.0}, {338.0, 56.0}}, Focused
+                            StaticText, 0x101c85cd0, {{32.0, -268.0}, {24.0, 18.0}}, label: '111', value: 111, Focused
+                            StaticText, 0x101c85df0, {{55.0, -267.0}, {42.0, 18.0}}, label: 'repas,', value:  repas, , Focused
+                            StaticText, 0x101c773d0, {{96.0, -268.0}, {16.0, 18.0}}, label: '76', value: 76, Focused
+                            StaticText, 0x101c774f0, {{111.0, -267.0}, {116.0, 18.0}}, label: 'notes de bien-être,', value:  notes de bien-êtr..., Focused
+                            StaticText, 0x101c860f0, {{226.0, -268.0}, {16.0, 18.0}}, label: '15', value: 15, Focused
+                            StaticText, 0x101c86210, {{241.0, -267.0}, {116.0, 18.0}}, label: 'notes de digestion,', value:  notes de digestio..., Focused
+                            StaticText, 0x101c86330, {{356.0, -268.0}, {9.0, 18.0}}, label: '6', value: 6, Focused
+                            StaticText, 0x101c76550, {{32.0, -248.0}, {102.0, 18.0}}, label: 'relevés de selles,', value: relevés de selles, , Focused
+                            StaticText, 0x101c76670, {{133.0, -249.0}, {24.0, 18.0}}, label: '190', value: 190, Focused
+                            StaticText, 0x101c76790, {{156.0, -248.0}, {67.0, 18.0}}, label: 'cigarettes,', value:  cigarettes, , Focused
+                            StaticText, 0x101c6ef80, {{222.0, -249.0}, {9.0, 18.0}}, label: '2', value: 2, Focused
+                            StaticText, 0x101c6f0a0, {{230.0, -248.0}, {81.0, 18.0}}, label: 'autres notes,', value:  autres notes, , Focused
+                            StaticText, 0x101c6f1c0, {{310.0, -249.0}, {24.0, 18.0}}, label: '856', value: 856, Focused
+                            StaticText, 0x101c89300, {{32.0, -230.0}, {110.0, 18.0}}, label: 'mesures importées', value: mesures importées, Focused
+                            StaticText, 0x101c89420, {{141.0, -230.0}, {81.0, 18.0}}, label: 'et votre profil', value:  et votre profil, Focused
+                          Button, 0x101c89540, {{32.0, -200.0}, {338.0, 52.0}}, label: 'Télécharger la sauvegarde', Focused
+                          Other, 0x101c89660, {{32.0, -136.0}, {338.0, 42.0}}, Focused
+                            StaticText, 0x101c89900, {{32.0, -136.0}, {337.0, 42.0}}, label: 'halcya-export-2026-12-13.json est aussi dans l’app Fichiers › Sur mon iPhone › Halcya.', value: halcya-export-2026..., Focused
+                          Other, 0x101c89a20, {{32.0, -38.0}, {338.0, 23.0}}, label: 'Exporter pour un tableur', value: 3, Focused
+                            StaticText, 0x101c89b40, {{32.0, -38.0}, {181.0, 23.0}}, label: 'Exporter pour un tableur', value: Exporter pour un t..., Focused
+                          Other, 0x101c89c60, {{32.0, -4.0}, {338.0, 61.0}}, Focused
+                            StaticText, 0x101c89d80, {{32.0, -4.0}, {330.0, 61.0}}, label: 'Un fichier CSV, une ligne par saisie : repas, digestion, bien-être et mesures importées. Pour restaurer vos données, gardez la sauvegarde JSON.', value: Un fichier CSV, un..., Focused
+                          Button, 0x101c8a120, {{32.0, 69.0}, {338.0, 52.0}}, label: 'Télécharger en CSV', Focused
+                          Other, 0x101c8a240, {{16.0, 161.0}, {370.0, 318.0}}, label: 'Rapport PDF pour mon médecin, article', Focused
+                            Other, 0x101c8a360, {{32.0, 177.0}, {338.0, 23.0}}, label: 'Rapport PDF pour mon médecin', value: 3, Focused
+                              StaticText, 0x101c8a480, {{32.0, 177.0}, {235.0, 23.0}}, label: 'Rapport PDF pour mon médecin', value: Rapport PDF pour m..., Focused
+                            Other, 0x101c8a5a0, {{32.0, 211.0}, {338.0, 61.0}}, Focused
+                              StaticText, 0x101c8a6c0, {{32.0, 211.0}, {330.0, 61.0}}, label: 'Deux pages à montrer à votre médecin ou à votre diététicienne. Le fichier est créé sur le téléphone, et c’est vous qui l’envoyez.', value: Deux pages à montr..., Focused
+                            Other, 0x101c8aa20, {{32.0, 284.0}, {338.0, 71.0}}, label: 'Période', Focused
+                              Other, 0x101c8ab40, {{32.0, 284.0}, {338.0, 21.0}}, Focused
+                                StaticText, 0x101c8ac60, {{34.0, 284.0}, {50.0, 21.0}}, label: 'Période', value: Période, Focused
+                              Other, 0x101c8ad80, {{32.0, 311.0}, {84.0, 44.0}}, Focused
+                                Other, 0x101c8aea0, {{32.0, 311.0}, {84.0, 44.0}}, label: '2 sem.', value: 0, Focused
+                                StaticText, 0x101c87ff0, {{50.0, 321.0}, {10.0, 23.0}}, label: '2', value: 2, Focused
+                                StaticText, 0x101c88110, {{59.0, 321.0}, {39.0, 24.0}}, label: 'sem.', value:  sem., Focused
+                              Other, 0x101c88230, {{123.0, 311.0}, {85.0, 44.0}}, Focused
+                                Other, 0x101c88350, {{123.0, 311.0}, {85.0, 44.0}}, label: '4 sem.', value: 1, Focused
+                                StaticText, 0x101c88470, {{141.0, 321.0}, {11.0, 23.0}}, label: '4', value: 4, Focused
+                                StaticText, 0x101c88590, {{151.0, 321.0}, {39.0, 24.0}}, label: 'sem.', value:  sem., Focused
+                              Other, 0x101c78170, {{215.0, 311.0}, {94.0, 44.0}}, Focused
+                                Other, 0x101c78290, {{215.0, 311.0}, {94.0, 44.0}}, label: '12 sem.', value: 0, Focused
+                                StaticText, 0x101c783b0, {{233.0, 321.0}, {20.0, 23.0}}, label: '12', value: 12, Focused
+                                StaticText, 0x101c7b4b0, {{252.0, 321.0}, {40.0, 24.0}}, label: 'sem.', value:  sem., Focused
+                            Other, 0x101c7b5d0, {{32.0, 359.0}, {338.0, 44.0}}, Focused
+                              Switch, 0x101c7b6f0, {{32.0, 359.0}, {338.0, 44.0}}, label: 'Inclure mon bien-être estimé (caméra)', value: 0, Focused
+                              StaticText, 0x101c7b810, {{66.0, 370.0}, {259.0, 22.0}}, label: 'Inclure mon bien-être estimé (caméra)', value: Inclure mon bien-ê..., Focused
+                            Button, 0x101c7b930, {{32.0, 411.0}, {338.0, 52.0}}, label: 'Création…', Focused, Disabled
+                          Other, 0x101c7ba50, {{32.0, 519.0}, {338.0, 23.0}}, label: 'Importer (restaurer)', value: 3, Focused
+                            StaticText, 0x101c7bb70, {{32.0, 519.0}, {145.0, 23.0}}, label: 'Importer (restaurer)', value: Importer (restaurer), Focused
+                          Other, 0x101c7bc90, {{32.0, 553.0}, {338.0, 41.0}}, Focused
+                            StaticText, 0x101c7bdb0, {{32.0, 553.0}, {312.0, 41.0}}, label: 'Vous verrez son contenu, puis choisirez d’ajouter (sans doublons) ou de remplacer.', value: Vous verrez son co..., Focused
+                          Button, 0x101c7bed0, {{16.0, 503.0}, {370.0, 10.0}}, label: 'Choisir un fichier de sauvegarde', Focused
+                          Button, 0x101c7bff0, {{32.0, 606.0}, {338.0, 52.0}}, label: 'Choisir un fichier à importer', Focused
+                          Button, 0x101c7c110, {{32.0, 670.0}, {338.0, 74.0}}, label: 'Restaurer la copie de secours (il y a moins d’une heure)', Focused
+                          Other, 0x101c7c230, {{32.0, 756.0}, {338.0, 21.0}}, Focused
+                            StaticText, 0x101c7c350, {{32.0, 756.0}, {337.0, 21.0}}, label: '2 entrées ajoutées. Le tableau de bord se met à jour.', value: 2 entrées ajoutées..., Focused
+                          Other, 0x101c7c470, {{32.0, 833.0}, {338.0, 23.0}}, label: 'Supprimer', value: 3, Focused
+                            StaticText, 0x101c7c590, {{32.0, 833.0}, {77.0, 23.0}}, label: 'Supprimer', value: Supprimer, Focused
+                          Other, 0x101c7c6b0, {{32.0, 867.0}, {338.0, 61.0}}, Focused
+                            StaticText, 0x101c7c7d0, {{32.0, 867.0}, {326.0, 61.0}}, label: 'Efface de ce téléphone vos entrées et votre profil. Notre serveur ne garde qu’un compteur d’analyses IA, anonyme, effacé après 13 mois sans analyse.', value: Efface de ce télép..., Focused
+                          Button, 0x101f57550, {{32.0, 940.0}, {338.0, 52.0}}, label: 'Supprimer toutes mes données', Focused
+                        Other, 0x101f54ac0, {{0.0, 777.0}, {402.0, 97.0}}, label: 'Principal, navigation', Focused
+                          Link, 0x101f527b0, {{37.0, 817.0}, {39.0, 17.0}}, label: 'Accueil', Focused
+                            StaticText, 0x101f528d0, {{37.0, 817.0}, {39.0, 17.0}}, label: 'Accueil', value: Accueil, Focused
+                          Link, 0x101f529f0, {{123.0, 817.0}, {59.0, 17.0}}, label: 'Ma journée', Focused
+                            StaticText, 0x101f52b10, {{123.0, 817.0}, {59.0, 17.0}}, label: 'Ma journée', value: Ma journée, Focused
+                          Link, 0x101f52c30, {{226.0, 817.0}, {47.0, 17.0}}, label: 'Objectifs', Focused
+                            StaticText, 0x101f52d50, {{226.0, 817.0}, {47.0, 17.0}}, label: 'Objectifs', value: Objectifs, Focused
+                          Link, 0x101f52e70, {{322.0, 817.0}, {47.0, 17.0}}, label: 'Données', Focused
+                            StaticText, 0x101f52f90, {{322.0, 817.0}, {47.0, 17.0}}, label: 'Données', value: Données, Focused
+              Other, 0x101f530b0, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Barre de défilement verticale, 3 pages', value: 71 %
+                Other, 0x101f531d0, {{396.0, 333.3}, {3.0, 365.3}}
+              Other, 0x101f532f0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Barre de défilement horizontale, 1 page', value: 0 %
+                Other, 0x101f53410, {{65.0, 868.0}, {272.0, 3.0}}
+              Other, 0x101f53530, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Barre de défilement verticale, 3 pages', value: 71 %
+                Other, 0x101f53650, {{396.0, 333.3}, {3.0, 365.3}}
+              Other, 0x101f53770, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Barre de défilement horizontale, 1 page', value: 0 %
+                Other, 0x101f53890, {{65.0, 868.0}, {272.0, 3.0}}
+      Other, 0x101f539b0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101f53ad0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'PopoverDismissRegion', label: 'fermer le pop-up'
+        Popover, 0x101f57eb0, {{0.0, 63.0}, {402.0, 811.0}}
+          Image, 0x101f57fd0, {{-150.0, -87.0}, {702.0, 1111.0}}
+          Other, 0x101f580f0, {{0.0, 63.0}, {402.0, 811.0}}
+            Other, 0x101f63b10, {{0.0, 63.0}, {402.0, 811.0}}
+              Other, 0x101f63c30, {{0.0, 63.0}, {402.0, 811.0}}
+                Other, 0x101f63d50, {{0.0, 63.0}, {402.0, 811.0}}
+                  Other, 0x101f63e70, {{0.0, 63.0}, {402.0, 811.0}}
+                    Other, 0x101f63f90, {{0.0, 63.0}, {402.0, 811.0}}
+                      Other, 0x101f640b0, {{0.0, 63.0}, {0.0, 0.0}}
+                        Other, 0x101f641d0, {{0.0, 63.0}, {402.0, 811.0}}
+                          Other, 0x101f642f0, {{0.0, 63.0}, {402.0, 811.0}}
+                            Other, 0x101f64410, {{0.0, 63.0}, {402.0, 811.0}}
+                              Other, 0x101f64530, {{0.0, 63.0}, {402.0, 811.0}}
+            Other, 0x101f64650, {{0.0, 63.0}, {402.0, 811.0}}
+              Other, 0x101f64770, {{0.0, 63.0}, {402.0, 811.0}}, identifier: 'ActivityListView'
+                Other, 0x101f64890, {{0.0, 63.0}, {402.0, 811.0}}
+                Other, 0x101f649b0, {{0.0, 63.0}, {402.0, 811.0}}, identifier: 'ShareSheet.RemoteContainerView'
+                  Other, 0x101f64ad0, {{0.0, 63.0}, {402.0, 811.0}}
+                    Other, 0x101f64bf0, {{0.0, 63.0}, {402.0, 811.0}}
+                      Other, 0x101f64d10, {{0.0, 63.0}, {402.0, 811.0}}
+                        Other, 0x101f64e30, {{0.0, 63.0}, {402.0, 811.0}}
+                          Other, 0x101f64f50, {{0.0, 63.0}, {402.0, 811.0}}
+                            Other, 0x101f46ee0, {{0.0, 63.0}, {402.0, 811.0}}
+                              Other, 0x101f47000, {{0.0, 63.0}, {402.0, 811.0}}
+                                Other, 0x101f47120, {{0.0, 63.0}, {402.0, 811.0}}
+                                  NavigationBar, 0x101f47240, {{0.0, 73.0}, {402.0, 98.0}}, identifier: 'UIActivityContentView'
+                                    Image, 0x101f5f520, {{28.0, 91.0}, {45.0, 64.0}}
+                                    Button, 0x101f5f640, {{346.0, 77.0}, {36.0, 36.0}}, identifier: 'header.closeButton', label: 'Fermer'
+                                    Other, 0x101f5f760, {{88.0, 104.0}, {239.0, 18.0}}, identifier: 'LP.CaptionBar.TopCaption', label: 'Halcya-rapport-2026-12-13'
+                                    Other, 0x101f5f880, {{88.0, 122.0}, {239.0, 20.0}}, identifier: 'LP.CaptionBar.BottomCaption', label: 'Document PDF · 24 ko'
+                                  Other, 0x101f5f9a0, {{0.0, 63.0}, {402.0, 811.0}}
+                                    Other, 0x101f5fac0, {{0.0, 63.0}, {402.0, 811.0}}
+                                      Other, 0x101f5fbe0, {{0.0, 63.0}, {402.0, 811.0}}, identifier: 'shareSheet.activity.contentView'
+                                        CollectionView, 0x101f49c80, {{0.0, 63.0}, {402.0, 811.0}}, identifier: 'activityCollectionView'
+                                          Other, 0x101f49da0, {{0.0, 63.0}, {402.0, 811.0}}
+                                            Other, 0x101f49ec0, {{0.0, 63.0}, {402.0, 162.8}}
+                                          Other, 0x101f49fe0, {{0.0, 63.0}, {402.0, 811.0}}
+                                          ScrollView, 0x101f4a100, {{22.0, 171.0}, {358.0, 123.0}}
+                                            Cell, 0x101f4a220, {{22.0, 171.0}, {82.0, 122.3}}, identifier: 'shareCell', label: 'Aperçu'
+                                              Other, 0x101f6aed0, {{22.0, 171.0}, {82.0, 122.3}}
+                                                Other, 0x101f6aff0, {{22.0, 263.0}, {82.0, 14.3}}
+                                                  StaticText, 0x101f6b110, {{22.0, 263.0}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'Aperçu'
+                                                  StaticText, 0x101f6b230, {{22.0, 263.0}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x101f6b350, {{22.0, 263.0}, {82.0, 14.3}}
+                                                Image, 0x101f6b470, {{29.0, 187.0}, {68.0, 68.0}}, identifier: 'activityImageView'
+                                            Cell, 0x101f6b590, {{114.0, 171.0}, {82.0, 122.3}}, identifier: 'shareCell', label: 'Plus'
+                                              Other, 0x101f6b6b0, {{114.0, 171.0}, {82.0, 122.3}}
+                                                Other, 0x101f6b7d0, {{114.0, 263.0}, {82.0, 14.3}}
+                                                  StaticText, 0x101f6b8f0, {{114.0, 263.0}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'Plus'
+                                                  StaticText, 0x101f6ba10, {{114.0, 263.0}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x101f6bb30, {{114.0, 263.0}, {82.0, 14.3}}
+                                                Image, 0x101f6bc50, {{121.0, 187.0}, {68.0, 68.0}}, identifier: 'activityImageView'
+                                          ScrollView, 0x101f6bd70, {{22.0, 295.0}, {358.0, 138.3}}
+                                            Cell, 0x101f6be90, {{22.0, 295.0}, {82.0, 138.3}}, identifier: 'actionGroupCell', label: 'Copier'
+                                              Other, 0x101f6bfb0, {{22.0, 295.0}, {82.0, 138.3}}
+                                                Other, 0x101f6c0d0, {{22.0, 387.0}, {82.0, 14.3}}
+                                                  StaticText, 0x101f6c1f0, {{22.0, 387.0}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'Copier'
+                                                  StaticText, 0x101f6c310, {{22.0, 387.0}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x101f6c430, {{22.0, 387.0}, {82.0, 14.3}}
+                                                Other, 0x101f6c550, {{28.0, 311.0}, {70.0, 70.0}}
+                                                Image, 0x101f6c670, {{47.0, 327.7}, {32.0, 36.7}}, identifier: 'activityImageView', label: 'copier'
+                                            Cell, 0x101f6c790, {{114.0, 295.0}, {82.0, 138.3}}, identifier: 'actionGroupCell', label: 'Annoter'
+                                              Other, 0x101f6c8b0, {{114.0, 295.0}, {82.0, 138.3}}
+                                                Other, 0x101f6c9d0, {{114.0, 387.0}, {82.0, 14.3}}
+                                                  StaticText, 0x101f6caf0, {{114.0, 387.0}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'Annoter'
+                                                  StaticText, 0x101f6cc10, {{114.0, 387.0}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x101f6cd30, {{114.0, 387.0}, {82.0, 14.3}}
+                                                Other, 0x101f6ce50, {{120.0, 311.0}, {70.0, 70.0}}
+                                                Image, 0x101f6cf70, {{139.0, 330.7}, {32.0, 30.7}}, identifier: 'activityImageView', label: 'Annotation'
+                                            Cell, 0x101f6d090, {{206.0, 295.0}, {82.0, 138.3}}, identifier: 'actionGroupCell', label: 'Imprimer'
+                                              Other, 0x101f6d1b0, {{206.0, 295.0}, {82.0, 138.3}}
+                                                Other, 0x101f6d2d0, {{206.0, 387.0}, {82.0, 14.3}}
+                                                  StaticText, 0x101f6d3f0, {{206.0, 387.0}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'Imprimer'
+                                                  StaticText, 0x101f6d510, {{206.0, 387.0}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x101f6d630, {{206.0, 387.0}, {82.0, 14.3}}
+                                                Other, 0x101f6d750, {{212.0, 311.0}, {70.0, 70.0}}
+                                                Image, 0x101f6d870, {{231.0, 330.3}, {32.0, 32.0}}, identifier: 'activityImageView', label: 'imprimer'
+                                            Cell, 0x101f6d990, {{298.0, 295.0}, {82.0, 138.3}}, identifier: 'actionGroupCell', label: 'Ajouter des tags'
+                                              Other, 0x101f6dab0, {{298.0, 295.0}, {82.0, 138.3}}
+                                                Other, 0x101f6dbd0, {{298.0, 387.0}, {82.0, 30.3}}
+                                                  StaticText, 0x101f6dcf0, {{298.0, 387.0}, {82.0, 30.3}}, identifier: 'cellTitleLabel', label: 'Ajouter des tags'
+                                                  StaticText, 0x101f6de10, {{298.0, 387.0}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x101f481e0, {{298.0, 387.0}, {82.0, 30.3}}
+                                                Other, 0x101f48300, {{304.0, 311.0}, {70.0, 70.0}}
+                                                Image, 0x101f48420, {{317.3, 324.3}, {43.3, 43.3}}, identifier: 'activityImageView'
+                                          Other, 0x101f48540, {{28.0, 294.0}, {346.0, 1.0}}, identifier: 'collectionView.footerView'
+                                          Cell, 0x101f48660, {{16.0, 443.3}, {370.0, 50.3}}, identifier: 'actionGroupCell', label: 'Enregistrer dans Fichiers'
+                                            Other, 0x101f48780, {{16.0, 443.3}, {370.0, 50.3}}
+                                              Other, 0x101f488a0, {{16.0, 443.3}, {370.0, 50.3}}
+                                            Other, 0x101f489c0, {{16.0, 443.3}, {370.0, 50.3}}
+                                              Other, 0x101f48ae0, {{16.0, 443.3}, {370.0, 50.3}}
+                                              Other, 0x101f48c00, {{32.0, 452.7}, {32.0, 32.0}}, identifier: 'imageStackView'
+                                                Image, 0x101f48d20, {{32.0, 452.7}, {32.0, 32.0}}, identifier: 'activityImageView'
+                                              Other, 0x101f48e40, {{32.0, 452.7}, {32.0, 32.0}}
+                                              Other, 0x101f557c0, {{72.0, 458.3}, {298.0, 20.3}}, identifier: 'titleStackView'
+                                                StaticText, 0x101f558e0, {{72.0, 458.3}, {298.0, 20.3}}, identifier: 'titleLabel', label: 'Enregistrer dans Fichiers'
+                                              Other, 0x101f55a00, {{72.0, 458.3}, {298.0, 20.3}}
+                                          Other, 0x101f65190, {{16.0, 493.7}, {370.0, 74.3}}, identifier: 'collectionView.footerEditView'
+                                            Button, 0x101f652b0, {{115.0, 513.7}, {172.3, 34.3}}, identifier: 'editButton', label: 'Modifier les actions'
+                                              StaticText, 0x101f653d0, {{127.0, 520.7}, {148.3, 20.3}}, label: 'Modifier les actions'
+                                        Other, 0x101f654f0, {{28.0, 171.0}, {346.0, 1.0}}
+                                  Other, 0x101f65610, {{0.0, 63.0}, {402.0, 811.0}}
+                                    Other, 0x101f65730, {{0.0, 63.0}, {402.0, 811.0}}
+      Other, 0x101f65850, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101f65970, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x101f65a90, {{0.0, 72.0}, {402.0, 802.0}}
+          Image, 0x101f65bb0, {{-150.0, -78.0}, {702.0, 1102.0}}
+          Other, 0x101f65cd0, {{0.0, 72.0}, {402.0, 802.0}}
+            Other, 0x101f65df0, {{0.0, 72.0}, {402.0, 802.0}}
+              Other, 0x101f65f10, {{0.0, 72.0}, {402.0, 802.0}}
+                Other, 0x101f66030, {{0.0, 72.0}, {402.0, 802.0}}
+                  Other, 0x101f66150, {{0.0, 72.0}, {402.0, 802.0}}
+                    Other, 0x101f66270, {{0.0, 72.0}, {402.0, 802.0}}
+                      Other, 0x101f66390, {{0.0, 72.0}, {402.0, 802.0}}
+                        Other, 0x101f664b0, {{0.0, 72.0}, {402.0, 802.0}}
+                          Other, 0x101f665d0, {{0.0, 72.0}, {402.0, 802.0}}
+                            Other, 0x101f666f0, {{0.0, 72.0}, {402.0, 802.0}}
+                              Other, 0x101f66810, {{0.0, 72.0}, {402.0, 802.0}}
+                                Other, 0x101f66930, {{0.0, 72.0}, {402.0, 802.0}}
+                                  Other, 0x101f66a50, {{0.0, 72.0}, {402.0, 802.0}}, identifier: 'Browse View (Picker)'
+                                    Other, 0x101f66b70, {{0.0, 72.0}, {402.0, 802.0}}
+                                      Other, 0x101f66c90, {{0.0, 72.0}, {402.0, 802.0}}
+                                        Other, 0x101f66db0, {{0.0, 72.0}, {402.0, 802.0}}
+                                          Other, 0x101f66ed0, {{0.0, 72.0}, {402.0, 802.0}}
+                                          Other, 0x101f66ff0, {{0.0, 72.0}, {402.0, 802.0}}, identifier: 'DOC.browsingRoot Source: com.apple.FileProvider.LocalStorage, Title: Halcya'
+                                            NavigationBar, 0x101f67110, {{0.0, 88.0}, {402.0, 114.0}}, identifier: 'FullDocumentManagerViewControllerNavigationBar'
+                                              Button, 0x101f67230, {{16.0, 88.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Sur mon iPhone'
+                                              Button, 0x101f67350, {{72.0, 99.7}, {54.3, 20.7}}, label: 'Halcya, Menu d’actions'
+                                              Button, 0x101f67470, {{213.7, 92.0}, {36.0, 36.0}}, identifier: 'OverflowBarButtonItem', label: 'Plus'
+                                              Button, 0x101f67590, {{269.7, 92.0}, {112.3, 36.0}}, label: 'Enregistrer'
+                                              SearchField, 0x101f676b0, {{16.0, 143.0}, {370.0, 44.0}}, label: 'Rechercher', placeholderValue: 'Rechercher'
+                                                Image, 0x101f677d0, {{28.0, 155.0}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: 'Rechercher'
+                                            Other, 0x101f678f0, {{0.0, 72.0}, {402.0, 802.0}}
+                                              Other, 0x101f67a10, {{0.0, 72.0}, {402.0, 802.0}}
+                                                Other, 0x101f67b30, {{0.0, 72.0}, {402.0, 802.0}}
+                                                  Other, 0x101f67c50, {{0.0, 72.0}, {402.0, 802.0}}
+                                                    ScrollView, 0x101f67d70, {{0.0, 72.0}, {402.0, 802.0}}
+                                                      Other, 0x101f67e90, {{0.0, 72.0}, {402.0, 802.0}}
+                                                        Other, 0x101f67fb0, {{0.0, 72.0}, {402.0, 179.8}}
+                                                      Other, 0x101f680d0, {{0.0, 72.0}, {402.0, 802.0}}
+                                                        Other, 0x101f681f0, {{0.0, 72.0}, {402.0, 179.8}}
+                                                          Image, 0x101f68310, {{-120.0, -175.0}, {642.0, 350.0}}, identifier: 'AdditionalDimmingOverlay'
+                                                          Other, 0x101f68430, {{0.0, 72.0}, {402.0, 115.0}}
+                                                          Other, 0x101f68550, {{0.0, 72.0}, {402.0, 179.8}}
+                                                            Other, 0x101f68670, {{0.0, 72.0}, {402.0, 179.8}}
+                                                          Other, 0x101f68790, {{0.0, 72.0}, {402.0, 179.8}}
+                                                            Other, 0x101f688b0, {{0.0, 72.0}, {402.0, 179.8}}
+                                                          Other, 0x101f689d0, {{0.0, 72.0}, {402.0, 179.8}}
+                                                            Other, 0x101f68af0, {{0.0, 72.0}, {402.0, 179.8}}
+                                                            Other, 0x101f68c10, {{0.0, 72.0}, {402.0, 179.8}}
+                                                      CollectionView, 0x101f68d30, {{0.0, 72.0}, {402.0, 802.0}}, identifier: 'File View', value: Icon Mode
+                                                        Other, 0x101f68e50, {{0.0, 72.0}, {402.0, 802.0}}
+                                                        Other, 0x101f68f70, {{0.0, 72.0}, {402.0, 802.0}}
+                                                        Cell, 0x101f69090, {{10.0, 212.0}, {122.0, 189.7}}, identifier: 'capture, Folder', label: 'capture, 3 éléments'
+                                                          Other, 0x101f691b0, {{10.0, 212.0}, {122.0, 189.7}}
+                                                          Other, 0x101f692d0, {{10.0, 212.0}, {122.0, 189.7}}
+                                                            Other, 0x101f693f0, {{29.0, 216.0}, {84.0, 84.0}}
+                                                              Image, 0x101f69510, {{29.0, 216.0}, {84.0, 84.0}}
+                                                            Other, 0x101f69630, {{13.0, 305.0}, {116.0, 55.7}}
+                                                              StaticText, 0x101f69750, {{13.0, 305.0}, {116.0, 20.0}}, label: 'capture'
+                                                              StaticText, 0x101f69870, {{13.0, 328.0}, {116.0, 14.3}}, label: '3 éléments'
+                                                              StaticText, 0x101f69990, {{13.0, 346.3}, {116.0, 14.3}}
+                                                        Cell, 0x101f69ab0, {{140.0, 212.0}, {122.0, 189.7}}, identifier: 'Copie de secours, Folder', label: 'Copie de secours, 1 élément'
+                                                          Other, 0x101f69bd0, {{140.0, 212.0}, {122.0, 189.7}}
+                                                          Other, 0x101f69cf0, {{140.0, 212.0}, {122.0, 189.7}}
+                                                            Other, 0x101f69e10, {{159.0, 216.0}, {84.0, 84.0}}
+                                                              Image, 0x101f69f30, {{159.0, 216.0}, {84.0, 84.0}}
+                                                            Other, 0x101f7d710, {{143.0, 305.0}, {116.0, 75.7}}
+                                                              StaticText, 0x101f7d830, {{143.0, 305.0}, {116.0, 40.0}}, label: 'Copie de secours'
+                                                              StaticText, 0x101f7d950, {{143.0, 348.0}, {116.0, 14.3}}, label: '1 élément'
+                                                              StaticText, 0x101f7da70, {{143.0, 366.3}, {116.0, 14.3}}
+                                                        Cell, 0x101f7db90, {{270.0, 212.0}, {122.0, 189.7}}, identifier: 'halcya-export-2026-12-13 2.json, json', label: 'halcya-export-2026-12-13 2.json, json, 09:33, 506 ko', Disabled
+                                                          Other, 0x101f7dcb0, {{270.0, 212.0}, {122.0, 189.7}}
+                                                          Other, 0x101f7ddd0, {{270.0, 212.0}, {122.0, 189.7}}
+                                                            Other, 0x101f7def0, {{289.0, 216.0}, {84.0, 84.0}}
+                                                              Image, 0x101f7e010, {{299.7, 216.0}, {63.0, 84.0}}
+                                                              Other, 0x101f7e130, {{299.7, 216.0}, {63.0, 84.0}}
+                                                            Other, 0x101f7e250, {{273.0, 305.0}, {116.0, 75.7}}
+                                                              StaticText, 0x101f7e370, {{273.0, 305.0}, {116.0, 40.0}}, label: 'halcya-export-2026-12-13 2.json'
+                                                              StaticText, 0x101f7e490, {{273.0, 348.0}, {116.0, 14.3}}, label: '09:33'
+                                                              StaticText, 0x101f7e5b0, {{273.0, 366.3}, {116.0, 14.3}}, label: '506 ko'
+                                                        Cell, 0x101f7e6d0, {{10.0, 409.7}, {122.0, 189.7}}, identifier: 'halcya-export-2026-12-13.json, json', label: 'halcya-export-2026-12-13.json, json, 09:33, 506 ko', Disabled
+                                                          Other, 0x101f7e7f0, {{10.0, 409.7}, {122.0, 189.7}}
+                                                          Other, 0x101f7e910, {{10.0, 409.7}, {122.0, 189.7}}
+                                                            Other, 0x101f7ea30, {{29.0, 413.7}, {84.0, 84.0}}
+                                                              Image, 0x101f7eb50, {{39.7, 413.7}, {63.0, 84.0}}
+                                                              Other, 0x101f7ec70, {{39.7, 413.7}, {63.0, 84.0}}
+                                                            Other, 0x101f7ed90, {{13.0, 502.7}, {116.0, 75.7}}
+                                                              StaticText, 0x101f7eeb0, {{13.0, 502.7}, {116.0, 40.0}}, label: 'halcya-export-2026-12-13.json'
+                                                              StaticText, 0x101f7efd0, {{13.0, 545.7}, {116.0, 14.3}}, label: '09:33'
+                                                              StaticText, 0x101f7f0f0, {{13.0, 564.0}, {116.0, 14.3}}, label: '506 ko'
+                                                        Cell, 0x101f7f210, {{140.0, 409.7}, {122.0, 189.7}}, identifier: 'Halcya-rapport-2026-12-13, pdf', label: 'Halcya-rapport-2026-12-13, pdf, 09:34, 24 ko', Disabled
+                                                          Other, 0x101f7f330, {{140.0, 409.7}, {122.0, 189.7}}
+                                                          Other, 0x101f7f450, {{140.0, 409.7}, {122.0, 189.7}}
+                                                            Other, 0x101f7f570, {{159.0, 413.7}, {84.0, 84.0}}
+                                                              Image, 0x101f7f690, {{171.3, 413.7}, {59.7, 84.0}}
+                                                              Other, 0x101f7f7b0, {{171.3, 413.7}, {59.7, 84.0}}
+                                                            Other, 0x101f7f8d0, {{143.0, 502.7}, {116.0, 75.7}}
+                                                              StaticText, 0x101f7f9f0, {{143.0, 502.7}, {116.0, 40.0}}, label: 'Halcya-rapport-2026-12-13'
+                                                              StaticText, 0x101f7fb10, {{143.0, 545.7}, {116.0, 14.3}}, label: '09:34'
+                                                              StaticText, 0x101f7fc30, {{143.0, 564.0}, {116.0, 14.3}}, label: '24 ko'
+                                                        Other, 0x101f7fd50, {{0.0, 738.0}, {402.0, 38.0}}
+                                                          Other, 0x101f7fe70, {{0.0, 738.0}, {402.0, 38.0}}, identifier: 'DOCItemCollectionViewFooterViewIdentifier'
+                                                            StaticText, 0x101f7ff90, {{160.7, 738.0}, {81.0, 18.0}}, label: '5 éléments'
+                                                        Other, 0x101f800b0, {{369.0, 202.0}, {30.0, 574.0}}, label: 'Barre de défilement verticale, 1 page', value: 0 %
+                                                          Other, 0x101f801d0, {{396.0, 323.7}, {3.0, 449.3}}
+                                                        Other, 0x101f802f0, {{369.0, 202.0}, {30.0, 574.0}}, label: 'Barre de défilement verticale, 1 page', value: 0 %
+                                                          Other, 0x101f80410, {{396.0, 323.7}, {3.0, 449.3}}
+                                                      Other, 0x101f80530, {{369.0, 202.0}, {30.0, 574.0}}, label: 'Barre de défilement verticale, 1 page', value: 0 %
+                                                        Other, 0x101f80650, {{396.0, 205.0}, {3.0, 640.0}}
+                                                      Other, 0x101f80770, {{56.0, 743.0}, {290.0, 30.0}}, label: 'Barre de défilement horizontale, 1 page', value: 0 %
+                                                        Other, 0x101f80890, {{3.0, 770.0}, {396.0, 3.0}}
+                                                      Other, 0x101f809b0, {{369.0, 202.0}, {30.0, 574.0}}, label: 'Barre de défilement verticale, 1 page', value: 0 %
+                                                        Other, 0x101f80ad0, {{396.0, 205.0}, {3.0, 640.0}}
+                                                      Other, 0x101f80bf0, {{56.0, 743.0}, {290.0, 30.0}}, label: 'Barre de défilement horizontale, 1 page', value: 0 %
+                                                        Other, 0x101f80d10, {{3.0, 770.0}, {396.0, 3.0}}
+                                            Other, 0x101f80e30, {{0.0, 72.0}, {402.0, 802.0}}
+                                              Other, 0x101f80f50, {{0.0, 72.0}, {402.0, 802.0}}
+                                          Other, 0x101f81070, {{0.0, 776.0}, {402.0, 98.0}}
+                                            Other, 0x101f81190, {{0.0, 776.0}, {402.0, 98.0}}
+                                            Other, 0x101f812b0, {{28.0, 776.0}, {346.0, 70.0}}
+                                              Other, 0x101f813d0, {{28.0, 776.0}, {346.0, 70.0}}
+                                                Other, 0x101f814f0, {{28.0, 776.0}, {346.0, 70.0}}
+                                                  Other, 0x101f81610, {{28.0, 776.0}, {346.0, 70.0}}
+                                                    Other, 0x101f81730, {{28.0, 776.0}, {346.0, 70.0}}
+                                                      Other, 0x101f81850, {{28.0, 776.0}, {346.0, 70.0}}
+                                                        Other, 0x101f81970, {{28.0, 776.0}, {346.0, 70.0}}
+                                                    Other, 0x101f81a90, {{28.0, 776.0}, {346.0, 70.0}}
+                                                      Other, 0x101f81bb0, {{28.0, 776.0}, {346.0, 70.0}}
+                                              Other, 0x101f81cd0, {{48.0, 786.0}, {306.0, 50.0}}
+                                                Other, 0x101f81df0, {{48.0, 786.0}, {35.7, 50.0}}
+                                                  Image, 0x101f81f10, {{48.0, 786.0}, {35.7, 50.0}}
+                                                Other, 0x101f82030, {{95.7, 791.7}, {212.0, 38.7}}
+                                                  StaticText, 0x101f82150, {{95.7, 791.7}, {98.7, 15.7}}, label: 'Enregistrer sous'
+                                                  TextField, 0x101f82270, {{95.7, 808.3}, {212.0, 22.0}}, identifier: 'DOCPicker.filenameTextField', value: Halcya-rapport-202...
+                                                Button, 0x101f82390, {{319.7, 794.0}, {34.3, 34.3}}, label: 'circlebadge.2'
+                                    Other, 0x101f824b0, {{0.0, 72.0}, {402.0, 802.0}}
+                                      Other, 0x101f825d0, {{0.0, 72.0}, {402.0, 802.0}}
+                    Other, 0x101f826f0, {{0.0, 0.0}, {0.0, 0.0}}
+    Window, 0x101f82810, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x101f82930, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101f82a50, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x101c12bf0, pid: 73308, label: 'Halcya'
+Query chain:
+ →Find: Application 'fr.jpesquet.sante'
+  Output: {
+    Application, 0x101e53520, pid: 73308, label: 'Halcya'
+  }
+
+    t =    28.95s Tap "Enregistrer" Button
+    t =    28.95s     Wait for fr.jpesquet.sante to idle
+    t =    28.95s     Find the "Enregistrer" Button
+    t =    29.19s     Check for interrupting elements affecting "Enregistrer" Button
+    t =    29.39s     Synthesize event
+    t =    29.80s     Wait for fr.jpesquet.sante to idle
+    t =    29.82s Waiting 5.0s for Any (First Match) to exist
+    t =    30.83s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    30.83s         Checking existence of `Any (First Match)`
+    t =    31.31s Tap Any (First Match)
+    t =    31.31s     Wait for fr.jpesquet.sante to idle
+    t =    31.31s     Find the Any (First Match)
+    t =    31.62s     Check for interrupting elements affecting "Garder les deux" Button
+    t =    31.88s     Synthesize event
+    t =    32.25s     Wait for fr.jpesquet.sante to idle
+    t =    33.35s Checking `Expect predicate `exists == 0` for object "Enregistrer" Button`
+    t =    33.36s     Checking existence of `"Enregistrer" Button`
+    t =    35.41s     Capturing element debug description
+    t =    35.42s         Requesting snapshot of accessibility hierarchy for app with pid 73308
+    t =    35.92s         Find: Descendants matching type Button
+    t =    35.92s         Find: Elements matching predicate '"Enregistrer" IN identifiers'
+    t =    35.96s         Requesting snapshot of accessibility hierarchy for app with pid 73308
+    t =    36.30s         Find: Descendants matching type Button
+    t =    36.31s         Requesting snapshot of accessibility hierarchy for app with pid 73308
+    t =    37.28s Checking `Expect predicate `exists == 0` for object "Enregistrer" Button`
+    t =    37.28s     Checking existence of `"Enregistrer" Button`
+    t =    37.38s Tear Down
+Test Case '-[HalcyaUITests.DonneesUITests testEnregistrerLeRapportDansFichiers]' passed (37.483 seconds).
+Test Suite 'DonneesUITests' passed at 2026-12-13 09:34:54.480.
+	 Executed 1 test, with 0 failures (0 unexpected) in 37.483 (37.486) seconds
+Test Suite 'HalcyaUITests.xctest' passed at 2026-12-13 09:34:54.480.
+	 Executed 1 test, with 0 failures (0 unexpected) in 37.483 (37.487) seconds
+Test Suite 'Selected tests' passed at 2026-12-13 09:34:54.481.
+	 Executed 1 test, with 0 failures (0 unexpected) in 37.483 (37.488) seconds
+2026-12-13 09:34:55.694 xcodebuild[12717:295480] [MT] IDETestOperationsObserverDebug: 45.208 elapsed -- Testing started completed.
+2026-12-13 09:34:55.695 xcodebuild[12717:295480] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-13 09:34:55.695 xcodebuild[12717:295480] [MT] IDETestOperationsObserverDebug: 45.208 sec, +45.208 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/HalcyaUITests-hdmarytuqeaszheunqorspnzpuzh/Logs/Test/Test-HalcyaUITests-2026.12.13_09-34-07-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
